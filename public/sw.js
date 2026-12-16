@@ -1,8 +1,13 @@
-const CACHE_NAME = "askfordy-shell-v20";
+const CACHE_NAME = "askfordy-shell-v21";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/styles.css",
+  "/voice.css",
+  "/js/voice-farm.js",
+  "/styles.css?v=20261216v",
+  "/js/app.js?v=20261216v",
+  "/?view=voice",
   "/manifest.webmanifest",
   "/icons/icon.svg",
   "/js/app.js",

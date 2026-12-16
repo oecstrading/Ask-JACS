@@ -16,9 +16,59 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261215f">
+  <link rel="stylesheet" href="/styles.css?v=20261216v">
+  <link rel="stylesheet" href="/voice.css">
 </head>
 <body>
+  <a class="vf-skip" href="#appMain">Skip to farm workspace</a>
+  <button id="vfLaunch" type="button" aria-haspopup="dialog" onclick="window.openVoiceFarm?.()"><span aria-hidden="true">◉</span> Hands-free &amp; large print</button>
+  <dialog id="vf" aria-labelledby="vfTitle" lang="en">
+    <div class="vf-bar">
+      <button id="vfStart" autofocus>Start listening</button>
+      <button id="vfStop">Stop</button>
+      <button id="vfClose">Exit</button>
+    </div>
+    <div class="vf-body">
+      <p class="vf-brand">ASK JACS · CARIBBEAN FARM OS</p>
+      <h1 id="vfTitle">Voice guide</h1>
+      <div id="vfState" role="status" aria-atomic="true">Microphone off</div>
+      <div id="vfText" tabindex="0" aria-label="Guide transcript"></div>
+      <div id="vfPhoto" hidden>
+        <video muted playsinline aria-label="Rear camera preview"></video>
+        <img alt="Captured field photo for review" hidden>
+        <button data-say="capture">Capture now</button>
+        <button data-say="retake">Retake</button>
+      </div>
+      <div id="vfConfirm" hidden>
+        <button data-say="confirm">Confirm &amp; send</button>
+        <button data-say="review">Review draft</button>
+        <button data-say="cancel">Cancel draft</button>
+      </div>
+      <div class="vf-grid">
+        <button data-say="repeat">Repeat</button><button data-say="next">Next part</button>
+        <button data-say="previous">Previous part</button><button data-say="help">Help</button>
+      </div>
+      <p id="vfNotice">Start once to speak in English. Your phone may send audio to its speech service. Use Stop to turn off the microphone and camera. Voice commands work while this guide is open.</p>
+      <label for="vfInput">Ask Fordy or enter a command</label>
+      <form id="vfForm"><input id="vfInput" maxlength="1100" autocomplete="off" placeholder="Ask about my tomatoes" required><button>Review</button></form>
+      <button data-say="camera">Guided field photo</button>
+      <button data-say="summary">Farm summary</button>
+      <button data-say="tasks">My open tasks</button>
+      <button data-say="sign in">Sign in for live advice</button>
+      <p>To record something for today, say “Add task inspect tomatoes” or “Log expense 20 for seeds”. Check the details before you confirm.</p>
+      <button data-say="last answer">Last answer</button>
+      <button data-say="read page">Read current page</button>
+      <details><summary>Open a farm tool</summary><div id="vfTools"></div></details>
+      <h2>Reading preferences</h2>
+      <label for="vfScale">Text size</label><select id="vfScale"><option value="1">Standard</option><option value="1.3">Large</option><option value="1.6">Extra large</option><option value="2">Double</option></select>
+      <label for="vfRate">Voice speed</label><select id="vfRate"><option value=".65">Slow</option><option value=".9">Regular</option><option value="1.2">Fast</option></select>
+      <button id="vfContrast" aria-pressed="false">Yellow on black</button>
+      <button id="vfReader" aria-pressed="false">Screen reader only</button>
+      <button id="vfDefault" aria-pressed="false">Open guide at startup</button>
+      <p>With VoiceOver or TalkBack, use screen reader only to avoid double speech. Tap Start for each command in this mode. Your preferences stay on this device.</p>
+    </div>
+  </dialog>
+  <script type="module" src="/js/voice-farm.js"></script>
   <div class="app-shell">
     <!-- Left Workspace Rail (Lovable-inspired SaaS Navigation) -->
     <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
@@ -69,7 +119,7 @@
         </div>
       </header>
 
-      <main id="appMain" class="workspace-main">
+      <main id="appMain" tabindex="-1" class="workspace-main">
         <section class="surface-card">
           <p>Loading AskFordy…</p>
         </section>
@@ -96,6 +146,6 @@
   <div id="modalRoot"></div>
   <div id="toastRoot" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=20261215f"></script>
+  <script type="module" src="/js/app.js?v=20261216v"></script>
 </body>
 </html>

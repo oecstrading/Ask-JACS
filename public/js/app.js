@@ -5895,6 +5895,7 @@ function renderModal() {
 
     root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)__AF.closeModal()">
       <div class="modal-card wide tele-consult-modal" role="dialog" aria-modal="true" aria-label="Live Tele-Agronomy and Tele-Vet Consultation Room">
+        <button class="vf-entry" onclick="window.openVoiceFarm()" aria-haspopup="dialog">Hands-free &amp; large print</button>
         <div class="modal-header tele-header">
           <div>
             <div class="row" style="gap:6px;margin-bottom:5px;flex-wrap:wrap">
@@ -10388,18 +10389,20 @@ actions.dismissCaption = () => {
   renderChrome();
 };
 
-actions.readFarmSummaryAloud = () => {
+function farmSummaryText() {
   const farm = getActiveFarm();
   const cycle = getActiveCycle();
   if (!farm || !cycle) {
-    speakFordy("No active farm cycle yet. Open Farm Ledger to create your first season.", "Farm Summary");
-    return;
+    return "No active farm cycle yet. Open Farm Ledger to create your first season.";
   }
   const unit = cycle.unit || farm.unit || "XCD";
   const totals = computeCycleTotals(state.ledgerEntries, cycle.replantingReservePct ?? 25);
   const imp = computeNutritionAndImportImpact(state.ledgerEntries, cycle.cropName);
   const summary = `${farm.name}, ${cycle.cropName}. Harvest sales ${unit} ${totals.sales.toFixed(2)}. Total costs ${unit} ${totals.cost.toFixed(2)}. Net crop income ${unit} ${totals.net.toFixed(2)}. Field cash ${unit} ${totals.cash.toFixed(2)}. Bank balance ${unit} ${totals.bank.toFixed(2)}. You have logged ${imp.totalLbsProduced} pounds of local produce, supplying about ${imp.healthyServingsSupplied} nutritious servings and replacing EC$${imp.importBillReplacedXcd.toFixed(2)} on the national food import bill.`;
-  speakFordy(summary, "Live Farm & Nutrition Summary");
+  return summary;
+}
+actions.readFarmSummaryAloud = () => {
+  speakFordy(farmSummaryText(), "Live Farm & Nutrition Summary");
 };
 
 actions.speakTurn = (turnIdx) => {
@@ -11371,8 +11374,8 @@ actions.consult = (q) => {
   actions.ask(q);
 };
 
-actions.ask = async (questionText) => {
-  const attachedPhoto = state.chatPhoto;
+actions.ask = async (questionText, guide = null) => {
+  const attachedPhoto = guide ? guide.photo : state.chatPhoto;
   const rawQ = String(questionText || "").trim();
   const q =
     rawQ ||
@@ -11380,7 +11383,7 @@ actions.ask = async (questionText) => {
       ? "Analyze this field photo and return the Top 3 differential diagnoses, confidence notes, immediate biosecurity steps, and safe treatment options."
       : "");
   if (!q || state.pendingAI) return;
-  if (attachedPhoto) state.chatPhoto = null;
+  if (!guide && attachedPhoto) state.chatPhoto = null;
 
   const c = getSelectedCountry();
   const farm = getActiveFarm();
@@ -11478,7 +11481,7 @@ actions.ask = async (questionText) => {
     }
     render();
     $("thread")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    if (state.a11y.autoReadAnswers) {
+    if (!guide && state.a11y.autoReadAnswers) {
       speakFordy(reply, "Ask Fordy Advice");
     }
     if (attachedPhoto) {
@@ -11492,7 +11495,7 @@ actions.ask = async (questionText) => {
     } else {
       showToast("You are offline — showing Master Field Guide + Repository Links.");
     }
-    return;
+    return reply;
   }
 
   state.pendingAI = true;
@@ -11558,13 +11561,14 @@ actions.ask = async (questionText) => {
         ],
       });
     }
-    if (res?.reply && state.a11y.autoReadAnswers) {
+    if (!guide && res?.reply && state.a11y.autoReadAnswers) {
       speakFordy(res.reply, "Ask Fordy Advice");
     }
+    return res.reply;
   } catch (err) {
     if (err.code === "daily_quota_exceeded" || err.status === 429) {
       state.aiError = err.message;
-      actions.openPricing();
+      if (!guide) actions.openPricing();
     } else {
       state.aiError = err.message || "AskFordy could not respond right now.";
       showToast(state.aiError, true);
@@ -12123,7 +12127,7 @@ async function boot() {
   }
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.modal) {
+    if (e.key === "Escape" && state.modal && !$("vf")?.open) {
       actions.closeModal();
     }
   });
@@ -12563,4 +12567,63 @@ async function boot() {
   });
 }
 
+window.voiceFarmBridge = {
+  tools: TABS.map(t => t.label),
+  prepare() {
+    stopVoiceListening();
+    state.voiceListening = false;
+    state.teleConsult.listening = false;
+    stopTeleConsultCameraStream();
+    stopEncCameraStream();
+    state.encCameraOpen = false;
+    actions.stopVoiceSpeech();
+  },
+  summary: farmSummaryText,
+  context() {
+    const farm = getActiveFarm(), cycle = getActiveCycle();
+    return { id: JSON.stringify([state.user?.uid, farm?.id, cycle?.id]), name: farm?.name,
+      open: Boolean(farm && cycle && cycle.status !== "closed"), demo: !state.user,
+      currency: cycle?.unit || farm?.unit || "XCD", date: todayStr() };
+  },
+  async record(item) {
+    const ctx = this.context();
+    if (!ctx.open || ctx.id !== item.id || ctx.date !== item.date || ctx.currency !== item.currency)
+      return "Farm or date changed. Nothing saved. Please start again.";
+    if (state.user && !state.online) return "Offline. Reconnect before saving your record.";
+    if (item.kind === "task") {
+      const cycle = getActiveCycle();
+      const tasks = [...(cycle.tasks || []), {note:item.note,date:item.date,done:false}];
+      if (state.user) await updateCycleFields(getActiveFarm().id,cycle.id,{tasks});
+      else { cycle.tasks = tasks; render(); }
+    } else {
+      const ok = await recordLedgerEntryPayload({stage:item.stage,entryType:"Expense",
+        account:"Cash-on-Hand",amount:item.amount,category:item.category,notes:item.notes,date:item.date});
+      if (!ok) return "Expense could not be saved. Check the ledger.";
+    }
+    return (ctx.demo ? "Demo only. " : "") + (item.kind === "task" ? "Task added." : "Cash expense recorded.");
+  },
+  tasks() {
+    const cycle = getActiveCycle();
+    if (!cycle) return "No active farm cycle. Say open ledger to begin.";
+    const tasks = (cycle.tasks || []).filter(t => !t.done).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    return tasks.length ? tasks.map(t => (t.date < todayStr() ? "Overdue " : "Due ") + t.date + ". " + t.note).join(". ") : "No open tasks.";
+  },
+  last: () => getAllMessagesForActiveFarm().at(-1)?.r,
+  online: () => Boolean(state.user && state.online),
+  async ask(q, photo) {
+    if (state.pendingAI) return "Fordy is still answering. Try again shortly.";
+    if (photo && !this.online()) return "Image analysis requires sign-in and a connection. No photo sent.";
+    const local = !this.online();
+    const answer = await actions.ask(q, {photo});
+    return answer ? (local ? "Local reference guide. " : "") + answer : state.aiError || "No answer available. Try again.";
+  },
+  go(index) {
+    if (state.modal) actions.closeModal();
+    if (index === "consult") actions.openTeleConsult();
+    else actions.go(index);
+    const target = index === "consult" ? document.querySelector(".tele-consult-modal .vf-entry") : $("appMain");
+    target?.focus();
+  }
+};
+window.dispatchEvent(new Event("voice-farm-ready"));
 boot();

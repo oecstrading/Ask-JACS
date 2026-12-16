@@ -1,0 +1,217 @@
+.vf-skip {
+  position: fixed;
+  top: -20rem;
+  z-index: 99999;
+  background: white;
+  color: #07362c;
+  padding: 1rem;
+}
+.vf-skip:focus {
+  top: 0;
+}
+#vfLaunch,
+.vf-entry {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  background: #073e34;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  font: 700 1.1rem/1.4 system-ui;
+  padding: 0.8rem;
+}
+#vfLaunch span {
+  color: #cff67c;
+  margin-right: 0.45em;
+}
+#vfLaunch:focus-visible,
+.vf-entry:focus-visible,
+#vf :focus-visible {
+  outline: 4px solid #ffb91d !important;
+  outline-offset: -5px !important;
+  box-shadow: 0 0 0 3px #13252a !important;
+}
+body:has(#vf[open]) {
+  overflow: hidden;
+}
+#vf {
+  --paper: #f6f8ef;
+  --ink: #0c362d;
+  --panel: white;
+  --key: #124e40;
+  --on: #fff;
+  --accent: #dbf5a4;
+  --accentink: #12392c;
+  box-sizing: border-box;
+  width: min(100%, 38rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  font: calc(1.125rem * var(--vfScale, 1)) / 1.5 system-ui;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  color-scheme: light;
+}
+#vf::backdrop {
+  background: #001d19dc;
+}
+#vf.night {
+  --paper: black;
+  --ink: #ffef60;
+  --panel: black;
+  --key: #ffef60;
+  --on: black;
+  --accent: #ffef60;
+  --accentink: black;
+  color-scheme: dark;
+}
+#vf * {
+  box-sizing: border-box;
+  letter-spacing: normal;
+  scroll-margin-top: 10rem;
+}
+#vf .vf-body {
+  padding: 1em clamp(12px, 4vw, 24px) max(2rem, env(safe-area-inset-bottom));
+}
+#vf h1,
+#vf h2,
+#vf p,
+#vf label,
+#vf summary {
+  font: inherit;
+  color: inherit;
+  margin: 0 0 0.7em;
+}
+#vf h1 {
+  font-size: 1.65em;
+  font-weight: 800;
+  line-height: 1.12;
+}
+#vf h2 {
+  font-size: 1.2em;
+  font-weight: 750;
+  margin-top: 1em;
+}
+#vf .vf-brand {
+  font-weight: 800;
+  font-size: 0.82em;
+  letter-spacing: 0.07em;
+}
+#vf button,
+#vf input,
+#vf select,
+#vf summary {
+  display: block;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  min-width: 0;
+  min-height: 60px;
+  white-space: normal;
+  width: 100%;
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid currentColor;
+  border-radius: 14px;
+  padding: 0.65em 0.42em;
+  margin: 0 0 0.5em;
+  text-align: center;
+  touch-action: manipulation;
+  height: auto;
+}
+#vf input {
+  text-align: left;
+  font-weight: 500;
+}
+#vf summary {
+  cursor: pointer;
+  list-style: inside;
+  display: list-item;
+}
+#vf button:active,
+#vf [aria-pressed="true"],
+#vf #vfStart,
+#vf #vfConfirm button:first-child,
+#vf form button {
+  background: var(--key);
+  color: var(--on);
+}
+#vf [aria-pressed="true"]::after {
+  content: " ✓";
+}
+#vf .vf-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  padding: max(8px, env(safe-area-inset-top)) 8px 8px;
+  border-bottom: 1px solid currentColor;
+}
+#vf .vf-bar button {
+  margin: 0;
+  padding: 0.5em 0.15em;
+}
+#vf #vfStop {
+  background: #9b1e16;
+  color: white;
+}
+#vf #vfState {
+  font-weight: 800;
+  padding: 0.6em;
+  background: var(--accent);
+  color: var(--accentink);
+  border-radius: 14px 14px 0 0;
+}
+#vf #vfText {
+  margin-bottom: 1em;
+  padding: 0.75em;
+  border: 2px solid currentColor;
+  border-radius: 0 0 14px 14px;
+  background: var(--panel);
+  white-space: pre-wrap;
+}
+#vf .vf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7em), 1fr));
+  column-gap: 0.5em;
+}
+#vf [hidden] {
+  display: none !important;
+}
+#vf video,
+#vf img {
+  width: 100%;
+  max-height: 30dvh;
+  object-fit: contain;
+  background: #000;
+}
+#vf.big .vf-bar {
+  grid-template-columns: 1fr 1fr;
+  position: static;
+}
+#vf.big #vfStart {
+  grid-column: 1/-1;
+}
+@media (max-height: 480px) {
+  #vf .vf-bar {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  body * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
