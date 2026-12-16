@@ -16,11 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261216v">
+  <link rel="stylesheet" href="/styles.css?v=20261216q">
   <link rel="stylesheet" href="/voice.css">
 </head>
 <body>
   <a class="vf-skip" href="#appMain">Skip to farm workspace</a>
+  <a class="public-ask" href="#askPublic" onclick="if(window.__AF){event.preventDefault();__AF.go(0);document.getElementById('question')?.focus()}">Ask a question · Free, no sign-up</a>
   <button id="vfLaunch" type="button" aria-haspopup="dialog" onclick="window.openVoiceFarm?.()"><span aria-hidden="true">◉</span> Hands-free &amp; large print</button>
   <dialog id="vf" aria-labelledby="vfTitle" lang="en">
     <div class="vf-bar">
@@ -56,6 +57,7 @@
       <button data-say="tasks">My open tasks</button>
       <button data-say="sign in">Sign in for live advice</button>
       <p>To record something for today, say “Add task inspect tomatoes” or “Log expense 20 for seeds”. Check the details before you confirm.</p>
+      <button id="vfWeb" hidden data-say="search google">Search Google for this question</button>
       <button data-say="last answer">Last answer</button>
       <button data-say="read page">Read current page</button>
       <details><summary>Open a farm tool</summary><div id="vfTools"></div></details>
@@ -146,6 +148,6 @@
   <div id="modalRoot"></div>
   <div id="toastRoot" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=20261216v"></script>
+  <script type="module" src="/js/app.js?v=20261216q"></script>
 </body>
 </html>

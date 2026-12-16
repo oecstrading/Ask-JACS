@@ -348,6 +348,7 @@ async function camera() {
   }
 }
 function review(q, item = null) {
+  el("Web").hidden=true;
   record = item;
   reviewedContext = bridge()?.context().id;
   panel.querySelector('[data-say="confirm"]').textContent = item
@@ -392,7 +393,10 @@ async function submit() {
     const answer = item
       ? await bridge().record(item)
       : await bridge().ask(q, p);
-    if (panel.open && id === generation) say(answer);
+    if (panel.open && id === generation) {
+      el("Web").hidden=Boolean(item || p || bridge().webQuestion()!==q);
+      say(answer);
+    }
   } catch {
     if (panel.open && id === generation)
       say(
@@ -423,6 +427,11 @@ function run(raw) {
     clearDraft();
     say("Cancelled. Nothing sent.");
     return;
+  }
+  if (s === "search google" || s === "google") {
+    if (el("Web").hidden || !bridge()?.webQuestion()) return say("Ask a question first.");
+    if (!navigator.onLine) return say("Reconnect to search Google.");
+    stop();return bridge().search();
   }
   if (s === "repeat") return show();
   if (s === "next" || s === "previous") {
@@ -536,6 +545,7 @@ function run(raw) {
   review(raw.replace(/^(ask (fordy )?|change )/i, "").trim() || raw);
 }
 function exit() {
+  el("Web").hidden=true;
   stop();
   clearDraft();
   parts = [intro];
@@ -600,6 +610,6 @@ window.addEventListener("pagehide", () => {
 const params = new URLSearchParams(location.search);
 if (
   params.get("view") === "voice" ||
-  (prefs.Default && !location.search.replace(/^\?source=pwa$/, ""))
+  (prefs.Default && location.hash !== "#askPublic" && !location.search.replace(/^\?source=pwa$/, ""))
 )
   open();

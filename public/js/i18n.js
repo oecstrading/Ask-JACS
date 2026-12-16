@@ -114,12 +114,12 @@ export const TRANSLATIONS = {
     install_app: "⬇ Install",
     upgrade_pro: "Upgrade to Pro",
     sign_in_register: "Sign in / Register",
-    guest_preview: "Guest Preview",
+    guest_preview: "Free questions",
     // Home hero & cards
     hero_tag: "Caribbean Agricultural Extension",
     hero_title: "What’s growing on your farm?",
     hero_sub:
-      "Consult Fordy on tropical crops, soil pH, IPM scouting, and seasonal profitability — backed by Cloud Firestore offline sync.",
+      "Ask a farming question for free. No account or sign-up needed.",
     composer_placeholder:
       "Ask Fordy or tap Speak: e.g. 'Log expense 200 for fertilizer', 'Weigh and sell', 'Read my profit', or any crop question…",
     ask_fordy_btn: "Ask Fordy ↑",
@@ -244,7 +244,7 @@ export const TRANSLATIONS = {
     hero_tag: "Vulgarisation Agricole Caribéenne",
     hero_title: "Que cultivez-vous sur votre ferme ?",
     hero_sub:
-      "Consultez Fordy sur les cultures tropicales, le pH du sol, la lutte intégrée (IPM) et la rentabilité — synchronisé hors ligne avec Cloud Firestore.",
+      "Posez gratuitement votre question agricole, sans créer de compte.",
     composer_placeholder:
       "Posez une question ou appuyez sur Parler : ex. « Peser et vendre », « Lire mon profit », « Enregistrer dépense 200 engrais »…",
     ask_fordy_btn: "Demander à Fordy ↑",
@@ -364,7 +364,7 @@ export const TRANSLATIONS = {
     hero_tag: "Extensión Agrícola del Caribe",
     hero_title: "¿Qué está cultivando en su finca?",
     hero_sub:
-      "Consulte a Fordy sobre cultivos tropicales, pH del suelo, manejo integrado de plagas (MIP) y rentabilidad — con sincronización sin conexión.",
+      "Pregunte gratis sobre agricultura, sin crear una cuenta.",
     composer_placeholder:
       "Pregunte a Fordy o toque Hablar: ej. « Pesar y vender », « Leer mi ganancia », « Registrar gasto 200 abono »…",
     ask_fordy_btn: "Preguntar a Fordy ↑",
@@ -485,7 +485,7 @@ export const TRANSLATIONS = {
     hero_tag: "Konsèy Agrikilti Karayib",
     hero_title: "Ki sa ou ka planté anlè jaden’w ?",
     hero_sub:
-      "Mandé Fordy konsèy anlè plantasyon, kalité tè (pH), pwotéjé jaden kont bèt, èk kalkilé pwofi’w — i ka maché menm san entènèt.",
+      "Pozé Fordy yon kwèsyon asou agrikilti pou anyen. Ou pa bizwen kont.",
     composer_placeholder:
       "Mandé Fordy oben pézé Palé : ex. « Pézé épi vann », « Li pwofi mwen », « Dépans 200 dola pou angrè »…",
     ask_fordy_btn: "Mandé Fordy ↑",

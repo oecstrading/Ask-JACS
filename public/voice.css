@@ -215,3 +215,11 @@ body:has(#vf[open]) {
     animation: none !important;
   }
 }
+.public-ask,.public-opt,.public-search button{display:flex;align-items:center;justify-content:center;min-height:52px;gap:12px;padding:10px 14px;font:700 1.1rem/1.4 system-ui}
+.public-ask,.public-ask:visited{color:#092f22;background:#dcf7ad;text-decoration:underline}
+.public-opt{background:#fff;color:#10392e;text-align:left;border-radius:12px;margin:12px auto;font-size:1rem}
+.public-opt input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:#10533c}
+.public-search{background:#fff;color:#11382d;border:2px solid #145440;border-radius:16px;padding:16px;margin:14px 0;overflow-wrap:anywhere;scroll-margin-top:100px}
+.public-search small{display:block;margin-top:10px;color:#244536;font-size:1rem}
+.public-search button{width:100%;white-space:normal}
+.public-search:focus,.public-ask:focus{outline:4px solid #d47b00}

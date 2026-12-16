@@ -1,3 +1,4 @@
+import {automaticSearch, canAutoSearch, needsSearch, searchURL} from "./public-questions.js";
 import {
   ALL_TERRITORY_NAMES,
   CURRENCIES,
@@ -641,6 +642,25 @@ const tr = (key, fb = "") => t(state.language, key, fb);
 
 const actions = {};
 window.__AF = actions;
+let publicSearch = null;
+actions.autoSearch = enabled => {
+  if (automaticSearch(enabled) !== enabled) showToast("Browser storage unavailable. Use the Google button.");
+};
+actions.searchPublic = () => {
+  if (!publicSearch) return;
+  if (!navigator.onLine) {showToast("Reconnect to search Google.",true);return;}
+  location.assign(searchURL(publicSearch.q));
+};
+function publicSearchCard() {
+  if (!publicSearch) return "";
+  const {q, missing}=publicSearch;
+  return `<section id="searchAnswer" tabindex="-1" class="public-search" aria-labelledby="searchTitle">
+    <h2 id="searchTitle">${missing ? "No direct answer in the field guide" : "Need more detail?"}</h2>
+    <p>${esc(q)}</p>
+    <button class="go" type="button" onclick="__AF.searchPublic()" ${state.online ? "" : "disabled"}>${state.online ? "Search Google for this question" : "Reconnect to search Google"}</button>
+    <small>Only this question goes to Google. Use Back to return. AI summaries depend on the search.</small>
+  </section>`;
+}
 
 function showToast(msg, isError = false) {
   const root = $("toastRoot");
@@ -803,6 +823,7 @@ function bindFarmListeners(farmId) {
 }
 
 function switchToGuestMode() {
+  publicSearch=null;
   clearAllSubscriptions();
   state.user = null;
   state.profile = null;
@@ -823,6 +844,7 @@ function switchToGuestMode() {
 }
 
 function bindAuthenticatedUser(user) {
+  publicSearch=null;
   clearAllSubscriptions();
   state.user = user;
   state.legacyLocal = detectLegacyLocalData();
@@ -1014,7 +1036,7 @@ function renderChrome() {
       : tr("guest_preview");
     const subLabel = state.user
       ? `${getRoleLabel(getActiveRole())} · ${plan.toUpperCase()}`
-      : "Sign in for Gemini AI & Cloud Sync";
+      : "Optional account for cloud sync";
     const initials = displayName
       .split(" ")
       .map((s) => s[0])
@@ -1303,14 +1325,14 @@ function renderHome() {
     </div>
   </section>
 
-  <section class="lovable-hero">
+  <section id="askPublic" class="lovable-hero">
     ${HERO_ART}
     <div class="lovable-hero-inner">
       <b class="tag">${esc(tr("hero_tag"))} · ${esc(c.name)}</b>
       <h1>${esc(tr("hero_title"))}</h1>
       <p>${esc(tr("hero_sub"))}</p>
 
-      <form class="composer-shell" onsubmit="event.preventDefault();__AF.ask(document.getElementById('question').value)">
+      <form class="composer-shell" onsubmit="event.preventDefault();__AF.ask(document.getElementById('question').value,null,false,true)">
         ${
           state.chatPhoto
             ? `<div class="chat-photo-chip">
@@ -1323,7 +1345,7 @@ function renderHome() {
               </div>`
             : ""
         }
-        <textarea id="question" class="composer-input" rows="2" ${state.chatPhoto ? "" : "required"} maxlength="1200" aria-label="Ask Fordy" placeholder="${state.chatPhoto ? "Optional: describe crop/animal, parish, or duration (or press Ask Fordy directly to analyze photo)…" : esc(tr("composer_placeholder"))}" ${state.pendingAI ? "disabled" : ""} onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();__AF.ask(this.value)}"></textarea>
+        <textarea id="question" class="composer-input" rows="2" ${state.chatPhoto ? "" : "required"} maxlength="1200" aria-label="Ask Fordy" placeholder="${state.chatPhoto ? "Optional: describe crop/animal, parish, or duration (or press Ask Fordy directly to analyze photo)…" : esc(tr("composer_placeholder"))}" ${state.pendingAI ? "disabled" : ""} onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();__AF.ask(this.value,null,false,true)}"></textarea>
         <div class="composer-bar">
           <div class="composer-meta">
             ${roleSelectHtml}
@@ -1342,6 +1364,7 @@ function renderHome() {
         </div>
       </form>
 
+      <label class="public-opt"><input type="checkbox" onchange="__AF.autoSearch(this.checked)" ${automaticSearch()?"checked":""}>Open Google automatically for unanswered public questions in this tab. The question goes to Google.</label>
       <div class="chip-row">
         ${quickPrompts.map(
           (x, i) =>
@@ -1356,6 +1379,7 @@ function renderHome() {
     </div>
   </section>
 
+  ${publicSearch?.missing ? publicSearchCard() : ""}
   ${state.aiError ? `<div class="banner error"><span>${esc(state.aiError)}</span><button type="button" class="go" onclick="__AF.openPricing()">${esc(tr("upgrade_pro"))}</button></div>` : ""}
 
   <div class="split">
@@ -1492,6 +1516,7 @@ function renderHome() {
                     </div>
                     ${visionCardHtml}
                     <div class="chat">${formatAssistantReplyHtml(t.r)}</div>
+                    ${i===turns.length-1 && !publicSearch?.missing && publicSearch?.q===t.q ? publicSearchCard() : ""}
                     ${sourcesCardHtml}
                     <div class="field-note-bar">
                       ${
@@ -7195,7 +7220,20 @@ function render() {
   ];
 
   const viewFn = views[state.page] || renderHome;
+  const previous = $("question");
+  const focused = previous && previous === document.activeElement;
   mainEl.innerHTML = renderTopBanners() + viewFn();
+  if (previous?.value && $("question")) {
+    $("question").value = previous.value;
+    if (focused && !state.modal) {
+      $("question").focus({preventScroll:true});
+      $("question").setSelectionRange(previous.selectionStart,previous.selectionEnd);
+    }
+  }
+  if (state.page===0 && location.hash==="#askPublic" && !window.askPublicOpened && !state.modal) {
+    window.askPublicOpened=true;
+    requestAnimationFrame(()=>$("question")?.focus());
+  }
   if (state.page === 10) actions.forecast();
   renderModal();
 }
@@ -11071,6 +11109,7 @@ actions.migrateLocal = async () => {
 };
 
 actions.selectFarm = (farmId) => {
+  publicSearch = null;
   state.selectedFarmId = farmId;
   state.activeChatId = null;
   if (state.user) {
@@ -11374,7 +11413,7 @@ actions.consult = (q) => {
   actions.ask(q);
 };
 
-actions.ask = async (questionText, guide = null) => {
+actions.ask = async (questionText, guide = null, localOnly = false, fromComposer = false) => {
   const attachedPhoto = guide ? guide.photo : state.chatPhoto;
   const rawQ = String(questionText || "").trim();
   const q =
@@ -11383,6 +11422,7 @@ actions.ask = async (questionText, guide = null) => {
       ? "Analyze this field photo and return the Top 3 differential diagnoses, confidence notes, immediate biosecurity steps, and safe treatment options."
       : "");
   if (!q || state.pendingAI) return;
+  if (!guide && $("question")?.value.trim() === rawQ) $("question").value = "";
   if (!guide && attachedPhoto) state.chatPhoto = null;
 
   const c = getSelectedCountry();
@@ -11395,8 +11435,9 @@ actions.ask = async (questionText, guide = null) => {
   const unit = cycle?.unit || farm?.unit || "XCD";
 
   state.aiError = null;
+  publicSearch = null;
 
-  if (!state.user || !state.online) {
+  if (!state.user || !state.online || localOnly) {
     const activeRole = getActiveRole();
     let visionDiagnosis = null;
     let baseReply = "";
@@ -11433,6 +11474,17 @@ actions.ask = async (questionText, guide = null) => {
           netFormatted: formatMoney(totals.net, unit),
           reserveFormatted: formatMoney(totals.reserve, unit),
         });
+    }
+    if (!attachedPhoto) {
+      const direct = buildClientDiagnosticResources(q, "", c.name, state.encyclopediaEntries).matchedEntryId;
+      const missing = needsSearch(q, masterGuide, direct, !baseReply.startsWith("Field Guide fallback"));
+      publicSearch = {q, missing};
+      if (missing) {
+        baseReply = state.online
+          ? "I could not find a direct answer in the field guide. " + (guide ? "Say search Google to send this question to Google, or ask another question." : "Choose Search Google to continue with the same question.")
+          : "No direct match in the field guide. Reconnect to search Google.";
+        masterGuide = null;
+      }
     }
     const reply =
       state.language === "en"
@@ -11480,6 +11532,17 @@ actions.ask = async (questionText, guide = null) => {
       if (!state.user) state.consultations = list;
     }
     render();
+    if (publicSearch?.missing) {
+      if (fromComposer && !guide && state.online && automaticSearch() && canAutoSearch(q) && !localOnly && $("searchAnswer")) {
+        actions.searchPublic();
+        return reply;
+      }
+      if (!guide) {
+        $("searchAnswer")?.focus();
+        if (state.a11y.autoReadAnswers) speakFordy(reply,"Field guide");
+      }
+      return reply;
+    }
     $("thread")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     if (!guide && state.a11y.autoReadAnswers) {
       speakFordy(reply, "Ask Fordy Advice");
@@ -11491,7 +11554,7 @@ actions.ask = async (questionText, guide = null) => {
           : "📷 Offline Visual Field Triage ready — reconnect for live Gemini Vision."
       );
     } else if (!state.user) {
-      showToast("Showing Master Field Guide + 14-Repository Links. Sign in for live Gemini AI.");
+      showToast("Free field guide answer. No account required.");
     } else {
       showToast("You are offline — showing Master Field Guide + Repository Links.");
     }
@@ -11537,6 +11600,9 @@ actions.ask = async (questionText, guide = null) => {
       history: recentTurns,
     });
 
+    if (!res?.reply?.trim() || /^(?:i (?:do not know|don't know|could not find|couldn't find)|no (?:matching|relevant) (?:answer|information))/i.test(res.reply.trim())) {
+      throw new Error("No direct answer.");
+    }
     if (res.chatId) {
       state.activeChatId = res.chatId;
     } else if (!farm) {
@@ -11566,6 +11632,10 @@ actions.ask = async (questionText, guide = null) => {
     }
     return res.reply;
   } catch (err) {
+    if (!attachedPhoto) {
+      state.pendingAI = false;
+      return await actions.ask(q,guide,true);
+    }
     if (err.code === "daily_quota_exceeded" || err.status === 429) {
       state.aiError = err.message;
       if (!guide) actions.openPricing();
@@ -11574,9 +11644,11 @@ actions.ask = async (questionText, guide = null) => {
       showToast(state.aiError, true);
     }
   } finally {
-    state.pendingAI = false;
-    render();
-    $("thread")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (state.pendingAI) {
+      state.pendingAI = false;
+      render();
+      $("thread")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 };
 
@@ -12608,6 +12680,8 @@ window.voiceFarmBridge = {
     const tasks = (cycle.tasks || []).filter(t => !t.done).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
     return tasks.length ? tasks.map(t => (t.date < todayStr() ? "Overdue " : "Due ") + t.date + ". " + t.note).join(". ") : "No open tasks.";
   },
+  webQuestion: () => publicSearch?.q,
+  search: actions.searchPublic,
   last: () => getAllMessagesForActiveFarm().at(-1)?.r,
   online: () => Boolean(state.user && state.online),
   async ask(q, photo) {
@@ -12615,7 +12689,8 @@ window.voiceFarmBridge = {
     if (photo && !this.online()) return "Image analysis requires sign-in and a connection. No photo sent.";
     const local = !this.online();
     const answer = await actions.ask(q, {photo});
-    return answer ? (local ? "Local reference guide. " : "") + answer : state.aiError || "No answer available. Try again.";
+    if (publicSearch?.missing) return answer;
+    return answer ? (local || publicSearch ? "Local reference guide. " : "") + answer : state.aiError || "No answer available. Try again.";
   },
   go(index) {
     if (state.modal) actions.closeModal();

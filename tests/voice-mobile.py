@@ -6,7 +6,7 @@ url="http://127.0.0.1:"+str(server.server_port)
 from playwright.sync_api import sync_playwright
 import re
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path="/tmp/chromium",args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
+ b=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"),args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
  p=b.new_page(viewport={'width':360,'height':760},is_mobile=True,has_touch=True,service_workers='block')
  p.set_default_timeout(3500)
  errors=[]
@@ -44,7 +44,7 @@ with sync_playwright() as pw:
  click('#vfStart');cmd('open ledger')
  assert not p.locator('#vf').is_visible()
  click('#vfLaunch')
- p.evaluate('voiceFarmBridge.online=()=>true;window.sent=0;voiceFarmBridge.ask=async(q,photo)=>{if(photo?.base64)sent++;return "answer received"}')
+ p.evaluate('window.originalAsk=voiceFarmBridge.ask;voiceFarmBridge.online=()=>true;window.sent=0;voiceFarmBridge.ask=async(q,photo)=>{if(photo?.base64)sent++;return "answer received"}')
  click('[data-say=camera]')
  p.wait_for_function("document.querySelector('#vf video').videoWidth>0")
  p.evaluate("window.track=document.querySelector('#vf video').srcObject.getVideoTracks()[0]")
@@ -59,6 +59,10 @@ with sync_playwright() as pw:
  p.evaluate("()=>{navigator.mediaDevices.getUserMedia=async()=>{throw new Error('denied')}}")
  click('[data-say=camera]')
  assert 'Camera unavailable' in p.inner_text('#vfText')
+ p.evaluate('()=>{voiceFarmBridge.ask=originalAsk;voiceFarmBridge.online=()=>false}')
+ click('#vfStart');cmd('how do I grow yacon');cmd('confirm')
+ assert p.locator('#vfWeb').is_visible()
+ click('#vfStop')
  click('#vfReader');click('#vfDefault');p.reload();p.wait_for_selector('#vf[open]')
  assert p.get_attribute('#vfReader','aria-pressed')=='true'
  click('#vfClose')
@@ -75,3 +79,41 @@ with sync_playwright() as pw:
  assert 'dictation' in p.inner_text('#vfState')
  assert not errors,errors
  print('Voice guide tests passed')
+ from urllib.parse import urlparse,parse_qs
+ requests=[]
+ def search(route):
+  requests.append(parse_qs(urlparse(route.request.url).query))
+  route.fulfill(content_type='text/html',body='<h1>Search test</h1>')
+ p.route('https://www.google.com/search**',search)
+ p.evaluate("localStorage.clear()")
+ p.goto(url+'/#askPublic')
+ p.wait_for_function("!!window.voiceFarmBridge")
+ def ask(q):
+  p.fill('#question',q)
+  click('.composer-send')
+ ask("How do I grow tomatoes?")
+ p.locator('#thread').get_by_text('Tomatoes',exact=False).first.wait_for(state='visible')
+ assert 'Tomatoes' in p.inner_text('#thread')
+ assert not requests
+ q="How do I grow yacon & oca in Saint Lucia?"
+ ask(q)
+ assert 'No direct answer' in p.inner_text('#searchAnswer')
+ assert not requests
+ click('#searchAnswer button')
+ p.wait_for_url("https://www.google.com/search**")
+ assert requests==[{'q':[q]}]
+ p.goto(url+'/#askPublic')
+ p.locator('.public-opt input').check()
+ ask("What is my address in Castries?")
+ assert len(requests)==1
+ p.context.set_offline(True)
+ p.wait_for_function("!navigator.onLine")
+ ask(q)
+ assert p.locator('#searchAnswer button').is_disabled()
+ p.context.set_offline(False)
+ p.wait_for_function("navigator.onLine")
+ ask("What are today's tomato prices?")
+ p.wait_for_url("https://www.google.com/search**")
+ assert requests[-1]=={'q':["What are today's tomato prices?"]}
+ assert not errors
+ print('Guest search tests passed')
