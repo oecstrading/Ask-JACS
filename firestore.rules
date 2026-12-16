@@ -18,8 +18,7 @@ service cloud.firestore {
         'commercial_farmer',
         'student',
         'extension_officer',
-        'scientist',
-        'ministry_admin'
+        'scientist'
       ];
     }
 
@@ -63,10 +62,12 @@ service cloud.firestore {
         && request.resource.data.email is string
         && isValidRole(request.resource.data.role)
         && isValidInitialSubscription(request.resource.data.subscription)
-        && !('aiUsage' in request.resource.data);
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.keys().hasOnly(['name','email','phone','country','parish','role','buyerType','farmSizeAcres','subscription','academyProgress','createdAt']);
 
       allow update: if isOwner(userId)
-        && (!('role' in request.resource.data) || isValidRole(request.resource.data.role))
+        && (request.resource.data.role == resource.data.role || isValidRole(request.resource.data.role))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','country','parish','role','buyerType','farmSizeAcres','academyProgress','language','accessibility'])
         && request.resource.data.subscription == resource.data.subscription
         && (!('aiUsage' in request.resource.data)
             || (('aiUsage' in resource.data) && request.resource.data.aiUsage == resource.data.aiUsage))
@@ -180,7 +181,7 @@ service cloud.firestore {
       return isSignedIn() && (
         (exists(/databases/$(database)/documents/users/$(request.auth.uid))
           && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ministry_admin')
-        || (request.auth.token.email is string
+        || (request.auth.token.email_verified == true && request.auth.token.email is string
             && request.auth.token.email in [
               'admin@oecstrading.com',
               'fordy@askfordy.org',
@@ -326,6 +327,11 @@ service cloud.firestore {
         && request.resource.data.category is string;
 
       allow delete: if false;
+    }
+
+    match /referenceData/territories {
+      allow get: if true;
+      allow write: if false;
     }
 
     // Default deny for everything else

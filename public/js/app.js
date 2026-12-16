@@ -1,3 +1,5 @@
+import {locations} from "./locations.js";
+import {loadLocationDirectory} from "./firebase-service.js";
 import {automaticSearch, canAutoSearch, needsSearch, searchURL} from "./public-questions.js";
 import {
   ALL_TERRITORY_NAMES,
@@ -1290,7 +1292,7 @@ function renderHome() {
   const advisory = buildTerritoryAgroAdvisory(c, state.weatherData);
 
   const roleSelectHtml = `<select class="composer-select" aria-label="Role" onchange="__AF.changeRole(this.value)">
-    ${USER_ROLES.map(
+    ${USER_ROLES.filter(r=>r.id!=="ministry_admin" || state.profile?.role==="ministry_admin").map(
       (r) =>
         `<option value="${r.id}" ${r.id === activeRole ? "selected" : ""}>${esc(r.label)}</option>`
     ).join("")}
@@ -4555,7 +4557,50 @@ function renderPlans() {
 // MODALS (AUTH, PROFILE, PRICING & VOUCHER)
 // ============================================================
 
+function placeOptions(country, selected="") {
+  const groups=locations[country] || [[],[]];
+  const headings=["Parishes, districts, regions and islands","Towns, villages and communities"];
+  const option=value=>`<option value="${esc(value)}" ${value===selected?"selected":""}>${esc(value)}</option>`;
+  return '<option value="">Select your location</option>' +
+    groups.map((values,i)=>values.length ? '<optgroup label="'+headings[i]+'">'+values.map(option).join("")+'</optgroup>' : "").join("") +
+    (selected && !groups.flat().includes(selected) && selected!=="Other / not listed" ? option(selected):"") +
+    option("Other / not listed");
+}
+actions.changeCountry = select => {
+  const area=select.form.elements.parish;
+  area.innerHTML=placeOptions(select.value);
+  area.value="";
+  area.setAttribute("aria-label","Parish, town or district in "+select.value);
+};
+
 function renderModal() {
+  const root=$("modalRoot");
+  const previous=root?.querySelector("form[data-location]");
+  const kind=state.modal?.type==="profile"?"profile":state.modal?.type==="auth" && state.modal.tab==="register"?"register":"";
+  if (!previous || previous.dataset.location!==kind) return renderModalBody();
+  const active=document.activeElement;
+  const scroll=previous.closest(".modal-card")?.scrollTop;
+  const fields=Array.from(previous.elements).filter(field=>field.name && field.type!=="password");
+  const changed=kind==="register" && previous.dataset.tile!==String(state.authRoleTile || "smallholder_farmer");
+  renderModalBody();
+  const next=root.querySelector("form[data-location]");
+  if(!next)return;
+  for(const field of fields){
+    if(changed && ["role","buyerType"].includes(field.name))continue;
+    const target=next.elements.namedItem(field.name);
+    if(!target)continue;
+    if(field.name==="parish")target.innerHTML=placeOptions(next.elements.country.value,field.value);
+    target.value=field.value;
+  }
+  // Keep the original password input on incidental UI refreshes, never on submission.
+  if(!state.modalBusy && !state.modalError && next.elements.password && previous.elements.password){
+    next.elements.password.replaceWith(previous.elements.password);
+  }
+  if(scroll)next.closest(".modal-card").scrollTop=scroll;
+  if(active?.name && !state.modalBusy)next.elements.namedItem(active.name)?.focus({preventScroll:true});
+}
+
+function renderModalBody() {
   const root = $("modalRoot");
   if (!root) return;
   if (!state.modal) {
@@ -4677,7 +4722,7 @@ function renderModal() {
           </div>
         </div>
 
-        ${state.modalError ? `<div class="banner error">${esc(state.modalError)}</div>` : ""}
+        ${state.modalError ? `<div class="banner error" role="alert">${esc(state.modalError)}</div>` : ""}
 
         <button type="button" class="google-btn" ${state.modalBusy ? "disabled" : ""} onclick="__AF.googleSignIn()">
           ${GOOGLE_G_ICON}<span>Continue with Google (Gmail)</span>
@@ -4687,7 +4732,7 @@ function renderModal() {
 
         ${
           isRegister
-            ? `<form onsubmit="event.preventDefault();__AF.submitRegister(this)">
+            ? `<form data-location="register" data-tile="${esc(tile)}" onsubmit="event.preventDefault();__AF.submitRegister(this)">
                 <div style="margin-bottom:12px">
                   <span style="display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px">Choose Your Primary Profile</span>
                   <div class="role-tile-grid" role="radiogroup" aria-label="Primary profile type">
@@ -4708,17 +4753,17 @@ function renderModal() {
                   <label>Password (min 6 chars)<input required type="password" minlength="6" name="password"></label>
                   <label>Phone (WhatsApp / Mobile)<input name="phone" maxlength="30" placeholder="+1 758 ..."></label>
                   <label>Territory (OECS / CARICOM)
-                    <select name="country">
+                    <select name="country" onchange="__AF.changeCountry(this)">
                       ${ALL_TERRITORY_NAMES.map(
                         (t) =>
                           `<option value="${esc(t)}" ${t === getSelectedCountry().name ? "selected" : ""}>${esc(t)}</option>`
                       ).join("")}
                     </select>
                   </label>
-                  <label>Parish / District<input name="parish" maxlength="60" placeholder="e.g. Dennery, St. George"></label>
+                  <label>Parish, town or district<select name="parish" required>${placeOptions(getSelectedCountry().name)}</select></label>
                   <label>Role
                     <select name="role">
-                      ${USER_ROLES.map(
+                      ${USER_ROLES.filter(r=>r.id!=="ministry_admin" || state.profile?.role==="ministry_admin").map(
                         (r) =>
                           `<option value="${r.id}" ${r.id === defaultRole ? "selected" : ""}>${esc(r.label)}</option>`
                       ).join("")}
@@ -4914,25 +4959,25 @@ function renderModal() {
           <button type="button" class="accent" onclick="__AF.openPricing()">Manage Plan</button>
         </div>
 
-        ${state.modalError ? `<div class="banner error">${esc(state.modalError)}</div>` : ""}
+        ${state.modalError ? `<div class="banner error" role="alert">${esc(state.modalError)}</div>` : ""}
 
-        <form onsubmit="event.preventDefault();__AF.saveProfile(this)">
+        <form data-location="profile" onsubmit="event.preventDefault();__AF.saveProfile(this)">
           <div class="form-grid-2">
             <label>Full name<input required name="name" value="${esc(p.name || "")}"></label>
             <label>Email<input disabled value="${esc(p.email || state.user?.email || "")}"></label>
             <label>Phone<input name="phone" value="${esc(p.phone || "")}"></label>
             <label>Territory
-              <select name="country">
+              <select name="country" onchange="__AF.changeCountry(this)">
                 ${ALL_TERRITORY_NAMES.map(
                   (t) =>
                     `<option value="${esc(t)}" ${t === (p.country || "Saint Lucia") ? "selected" : ""}>${esc(t)}</option>`
                 ).join("")}
               </select>
             </label>
-            <label>Parish / District<input name="parish" value="${esc(p.parish || "")}"></label>
+            <label>Parish, town or district<select name="parish" required>${placeOptions(p.country || "Saint Lucia",p.parish || "")}</select></label>
             <label>Role
               <select name="role">
-                ${USER_ROLES.map(
+                ${USER_ROLES.filter(r=>r.id!=="ministry_admin" || state.profile?.role==="ministry_admin").map(
                   (r) =>
                     `<option value="${r.id}" ${r.id === (p.role || "smallholder_farmer") ? "selected" : ""}>${esc(r.label)}</option>`
                 ).join("")}
@@ -4987,7 +5032,7 @@ function renderModal() {
           </div>
         </div>
 
-        ${state.modalError ? `<div class="banner error">${esc(state.modalError)}</div>` : ""}
+        ${state.modalError ? `<div class="banner error" role="alert">${esc(state.modalError)}</div>` : ""}
         ${state.pricingResult ? `<div class="banner info">${esc(state.pricingResult)}</div>` : ""}
 
         <div class="pricing-grid">
@@ -10976,6 +11021,19 @@ actions.setBillingCycle = (cycle) => {
   renderModal();
 };
 
+function loginMessage(err) {
+  return ({
+    "auth/email-already-in-use":"This email already has an account. Choose Sign In.",
+    "auth/invalid-credential":"Check your email and password and try again.",
+    "auth/operation-not-allowed":"That sign-in method is unavailable. Try another method.",
+    "auth/configuration-not-found":"Sign-in is temporarily unavailable. Please try again later or continue as a guest.",
+    "auth/weak-password":"Choose a stronger password of at least six characters.",
+    "auth/popup-blocked":"Allow pop-ups for this site to sign in with Google.",
+    "auth/popup-closed-by-user":"Google sign-in was cancelled.",
+    "auth/network-request-failed":"Check your internet connection and try again.",
+    "auth/too-many-requests":"Too many attempts. Please wait before trying again.",
+  })[err.code] || err.message || "Please try again.";
+}
 actions.submitLogin = async (form) => {
   const data = Object.fromEntries(new FormData(form));
   state.modalBusy = true;
@@ -10986,7 +11044,7 @@ actions.submitLogin = async (form) => {
     state.modal = null;
     showToast("Signed in to AskFordy Cloud.");
   } catch (err) {
-    state.modalError = err.message || "Sign in failed.";
+    state.modalError = loginMessage(err);
   } finally {
     state.modalBusy = false;
     render();
@@ -11029,7 +11087,7 @@ actions.submitRegister = async (form) => {
     state.modal = { type: "onboardingReady" };
     showToast(`Welcome to AskFordy! Your cloud profile is ready.${voucherNote}`);
   } catch (err) {
-    state.modalError = err.message || "Registration failed.";
+    state.modalError = loginMessage(err);
   } finally {
     state.modalBusy = false;
     render();
@@ -11037,15 +11095,22 @@ actions.submitRegister = async (form) => {
 };
 
 actions.googleSignIn = async () => {
+  const form=document.querySelector('form[data-location="register"]');
+  const profile={};
+  if(form) {
+    for(const key of ["name","country","parish","role","phone","buyerType","farmSizeAcres"]) {
+      profile[key]=form.elements.namedItem(key)?.value;
+    }
+  }
   state.modalBusy = true;
   state.modalError = "";
   renderModal();
   try {
-    await signInWithGoogle();
+    await signInWithGoogle(profile);
     state.modal = null;
     showToast("Signed in with Google.");
   } catch (err) {
-    state.modalError = err.message || "Google sign-in failed.";
+    state.modalError = loginMessage(err);
   } finally {
     state.modalBusy = false;
     render();
@@ -12309,6 +12374,9 @@ async function boot() {
     state.page = 9;
   }
 
+  if (viewParam === "register" && !state.modal && !state.user) {
+    state.modal={type:"auth",tab:"register"};
+  }
   if ((inviteParam === "1" || inviteParam === "true" || voucherParam) && !state.modal) {
     state.modal = { type: "welcome" };
   }
@@ -12463,6 +12531,12 @@ async function boot() {
 
   const { configured } = await initFirebase();
   state.firebaseConfigured = configured;
+  if (configured) loadLocationDirectory().then(directory=>{
+    for (const country of ALL_TERRITORY_NAMES) {
+      const groups=directory?.[country];
+      if (Array.isArray(groups) && groups.length===2 && groups.every(g=>Array.isArray(g) && g.every(v=>typeof v==="string" && v.length<=100))) locations[country]=groups;
+    }
+  }).catch(()=>{}); // Bundled directory is available immediately and offline.
   if (!configured) {
     state.authReady = true;
     render();

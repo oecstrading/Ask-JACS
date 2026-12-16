@@ -42,7 +42,7 @@ import {
   shouldUseEmulators,
 } from "./firebase-config.js";
 import { transformLegacyDataForFirestore } from "./migration.js";
-import { DEMO_ENTRIES, LEGACY_STORAGE_KEY } from "./data.js";
+import { LEGACY_STORAGE_KEY } from "./data.js";
 
 let app = null;
 let auth = null;
@@ -91,6 +91,11 @@ export async function initFirebase() {
   return { configured: true, auth, db };
 }
 
+export async function loadLocationDirectory() {
+  const result = await getDoc(doc(db,"referenceData","territories"));
+  return result.exists() ? JSON.parse(result.data().directory) : null;
+}
+
 export function watchAuthState(callback) {
   if (!auth) {
     callback(null);
@@ -137,36 +142,40 @@ export async function ensureUserProfile(user, extra = {}) {
 export async function registerWithEmail(fields, password) {
   if (!auth || !db) throw new Error("Firebase is not configured yet.");
   const cred = await createUserWithEmailAndPassword(auth, fields.email.trim(), password);
-  if (fields.name?.trim()) {
-    await updateProfile(cred.user, { displayName: fields.name.trim() });
+  try {
+    if (fields.name?.trim()) {
+      await updateProfile(cred.user, { displayName: fields.name.trim() });
+    }
+    const profile = await ensureUserProfile(cred.user, fields);
+
+    // Provision a clean starter farm + crop cycle so new growers can begin immediately
+    if (!fields.buyerType) await createFarmWithCycle(
+      cred.user.uid,
+      {
+        name: fields.parish
+          ? `${fields.parish} Home Farm`
+          : `${fields.country || "Saint Lucia"} Starter Farm`,
+        country: fields.country || "Saint Lucia",
+        areaAcres: Number(fields.farmSizeAcres || 2),
+        unit: "XCD",
+      },
+      {
+        cropName: "First season",
+        variety: "",
+        plotSize: Number(fields.farmSizeAcres || 2),
+        startDate: new Date().toISOString().slice(0,10),
+        status: "active",
+        replantingReservePct: 25,
+        unit: "XCD",
+        tasks: [],
+      },
+      []
+    );
+
+    return { user: cred.user, profile };
+  } catch (cause) {
+    throw Object.assign(new Error("Your account was created, but profile setup was interrupted. Sign in and check your profile before creating a farm."), {code:"profile/incomplete",cause});
   }
-  const profile = await ensureUserProfile(cred.user, fields);
-
-  // Provision a clean starter farm + crop cycle so new growers can begin immediately
-  await createFarmWithCycle(
-    cred.user.uid,
-    {
-      name: fields.parish
-        ? `${fields.parish} Home Farm`
-        : `${fields.country || "Saint Lucia"} Starter Farm`,
-      country: fields.country || "Saint Lucia",
-      areaAcres: Number(fields.farmSizeAcres || 2),
-      unit: "XCD",
-    },
-    {
-      cropName: "Dasheen & Sweet Pepper",
-      variety: "Demo · Dennery A-01",
-      plotSize: Number(fields.farmSizeAcres || 2),
-      startDate: "2026-01-12",
-      status: "active",
-      replantingReservePct: 25,
-      unit: "XCD",
-      tasks: [],
-    },
-    DEMO_ENTRIES
-  );
-
-  return { user: cred.user, profile };
 }
 
 export async function signInWithEmail(email, password) {
@@ -176,12 +185,12 @@ export async function signInWithEmail(email, password) {
   return cred.user;
 }
 
-export async function signInWithGoogle() {
+export async function signInWithGoogle(profile = {}) {
   if (!auth || !db) throw new Error("Firebase is not configured yet.");
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
   const cred = await signInWithPopup(auth, provider);
-  await ensureUserProfile(cred.user);
+  await ensureUserProfile(cred.user,profile);
   return cred.user;
 }
 
