@@ -15,3 +15,5 @@ export { discoverSupermarketProducts } from "./supermarketCatalog";
 export { postFarmFinance, setFarmLenderConsent, readFarmFinance } from "./farmFinance";
 
 export { saveFarmOperation, listFarmOperations } from "./farmOperations";
+
+export { draftFarmAccounting, reviewFarmEvidence, listAssignedEvidence, readLenderPortfolio } from "./farmIntelligence";
