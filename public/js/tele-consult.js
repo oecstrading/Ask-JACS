@@ -12,6 +12,87 @@
 import { buildOfflineVisionDiagnosis } from "./precision-ag.js";
 
 export const MAX_TELE_CONSULT_PHOTOS = 4;
+export const FREE_MONTHLY_TELE_CONSULT_LIMIT = 2;
+
+export function getCaribbeanMonthKey(now = new Date()) {
+  try {
+    const formatted = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/St_Lucia",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(now);
+    return formatted.slice(0, 7);
+  } catch {
+    return now.toISOString().slice(0, 7);
+  }
+}
+
+export function evaluateClientTeleConsultQuota(
+  plan = "free",
+  monthlyUsage = null,
+  activeCaseId = null,
+  now = new Date()
+) {
+  const monthKey = getCaribbeanMonthKey(now);
+  const isUnlimited = plan === "pro" || plan === "sponsored";
+  const sameMonth = !monthlyUsage?.month || monthlyUsage.month === monthKey;
+  const usedThisMonth = sameMonth
+    ? Math.max(0, Math.floor(Number(monthlyUsage?.teleConsultCount || 0)))
+    : 0;
+  const activeCaseIds =
+    sameMonth && Array.isArray(monthlyUsage?.activeCaseIds)
+      ? monthlyUsage.activeCaseIds.filter(Boolean)
+      : [];
+  const isActiveFollowUp = Boolean(activeCaseId && activeCaseIds.includes(activeCaseId));
+
+  if (isUnlimited) {
+    return {
+      allowed: true,
+      isUnlimited: true,
+      isFollowUp: isActiveFollowUp,
+      monthKey,
+      usedThisMonth,
+      remainingThisMonth: null,
+      monthlyLimit: null,
+      badgeLabel: plan === "sponsored" ? "🏛️ Sponsored Unlimited" : "⭐ Pro Unlimited",
+      badgeTone: "pro",
+    };
+  }
+
+  const remaining = Math.max(0, FREE_MONTHLY_TELE_CONSULT_LIMIT - usedThisMonth);
+  const allowed = isActiveFollowUp || usedThisMonth < FREE_MONTHLY_TELE_CONSULT_LIMIT;
+  return {
+    allowed,
+    code: allowed ? null : "QUOTA_EXCEEDED",
+    isUnlimited: false,
+    isFollowUp: isActiveFollowUp,
+    monthKey,
+    usedThisMonth,
+    remainingThisMonth: remaining,
+    monthlyLimit: FREE_MONTHLY_TELE_CONSULT_LIMIT,
+    badgeLabel: `Free Plan: ${remaining} of ${FREE_MONTHLY_TELE_CONSULT_LIMIT} Visual Exams Remaining This Month`,
+    badgeTone: remaining === 0 ? "exhausted" : remaining === 1 ? "warn" : "free",
+  };
+}
+
+export const PRO_UPGRADE_TRIGGERS = {
+  tele_quota: {
+    kicker: "Monthly Free Visual Exam Limit Reached (2 of 2 Used)",
+    title: "Unlock Unlimited AI Crop & Livestock Camera Diagnostics",
+    body: "You have used both of your free AI visual Tele-Consultations this month (follow-ups inside your 2 active cases remain free!). Upgrade to AskFordy Pro or redeem a Ministry/Co-op voucher for unlimited multi-angle photo exams all season.",
+  },
+  specialist_escalation: {
+    kicker: "Pro & Ministry-Sponsored Specialist Feature",
+    title: "Escalate Cases Directly to Your Local Extension Officer or Vet",
+    body: "Generate verified one-tap WhatsApp, Email, and shareable clinical case packets for District Agricultural Extension Officers and Veterinarians with AskFordy Pro or a Ministry/Co-op Sponsorship Voucher.",
+  },
+  clinical_print: {
+    kicker: "Pro & Ministry-Sponsored Clinical Record Feature",
+    title: "Export Official Printable Field Prescription PDFs",
+    body: "Download & print official OECS AI Institute Field Prescriptions (with photos, biosecurity steps, PPE & withdrawal periods) for farm compliance, export audits, or loan documentation.",
+  },
+};
 
 export const TELE_CONSULT_SUBJECTS = [
   {

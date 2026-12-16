@@ -53,6 +53,7 @@ import {
   subscribeFarms,
   subscribeLedgerEntries,
   subscribeMarketplaceListings,
+  subscribeMonthlyTeleUsage,
   subscribeSupermarketCatalog,
   subscribeTeleConsultations,
   subscribeUserMarketplaceOrders,
@@ -199,7 +200,9 @@ import {
   compressDiagnosticImageFile,
 } from "./precision-ag.js";
 import {
+  FREE_MONTHLY_TELE_CONSULT_LIMIT,
   MAX_TELE_CONSULT_PHOTOS,
+  PRO_UPGRADE_TRIGGERS,
   SEVERITY_TRIAGE_META,
   TELE_CASE_STATUSES,
   TELE_CONSULT_SUBJECTS,
@@ -210,7 +213,9 @@ import {
   buildTeleConsultPrintHtml,
   computeFollowUpDateIso,
   countAnsweredVitals,
+  evaluateClientTeleConsultQuota,
   formatVitalsSummaryLines,
+  getCaribbeanMonthKey,
   getTeleConsultSubject,
   inferSubjectModeFromContext,
 } from "./tele-consult.js";
@@ -536,6 +541,8 @@ const state = {
     escalationPacket: null,
   },
   teleConsultCases: [], // Synced with farms/{farmId}/teleConsultations/{consultId} or guestData
+  monthlyTeleUsage: { month: getCaribbeanMonthKey(), teleConsultCount: 0, activeCaseIds: [] },
+  pricingReason: null, // "tele_quota" | "specialist_escalation" | "clinical_print" | null
   encyclopediaEntries: STARTER_ENCYCLOPEDIA_ENTRIES,
   encyclopediaCached: false,
   encyclopediaSynced: false,
@@ -817,6 +824,11 @@ function switchToGuestMode() {
     guestData.teleCasesByFarm[state.selectedFarmId] = [];
   }
   state.teleConsultCases = guestData.teleCasesByFarm[state.selectedFarmId];
+  const monthKey = getCaribbeanMonthKey();
+  if (!guestData.monthlyTeleUsage || guestData.monthlyTeleUsage.month !== monthKey) {
+    guestData.monthlyTeleUsage = { month: monthKey, teleConsultCount: 0, activeCaseIds: [] };
+  }
+  state.monthlyTeleUsage = guestData.monthlyTeleUsage;
   state.activeChatId = null;
   state.legacyLocal = detectLegacyLocalData();
   render();
@@ -826,6 +838,27 @@ function bindAuthenticatedUser(user) {
   clearAllSubscriptions();
   state.user = user;
   state.legacyLocal = detectLegacyLocalData();
+
+  try {
+    const monthKey = getCaribbeanMonthKey();
+    state.unsubs.monthlyTeleUsage = subscribeMonthlyTeleUsage(
+      user.uid,
+      monthKey,
+      (usageDoc) => {
+        state.monthlyTeleUsage = {
+          month: usageDoc?.month || monthKey,
+          teleConsultCount: Number(usageDoc?.teleConsultCount || 0),
+          activeCaseIds: Array.isArray(usageDoc?.activeCaseIds) ? usageDoc.activeCaseIds : [],
+        };
+        if (state.modal === "teleConsult") renderModal();
+      },
+      () => {
+        // Offline or unprovisioned usage doc — retain local snapshot
+      }
+    );
+  } catch {
+    // ignore in offline/unprovisioned Firestore
+  }
 
   try {
     state.unsubs.orders = subscribeUserMarketplaceOrders(
@@ -4944,18 +4977,36 @@ function renderModal() {
   if (state.modal.type === "pricing") {
     const annual = state.billingCycle === "annual";
     const plan = getEffectivePlan();
+    const triggerMeta = state.pricingReason ? PRO_UPGRADE_TRIGGERS[state.pricingReason] : null;
     root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)__AF.closeModal()">
       <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Upgrade to AskFordy Pro">
         <div class="modal-header">
           <div>
-            <b class="tag">The OECS AI Institute · SaaS Plans</b>
+            <b class="tag">The OECS AI Institute · SaaS &amp; Tele-Agronomy Plans</b>
             <h2 style="margin:0">Upgrade to AskFordy Pro</h2>
           </div>
           <button type="button" class="ghost" aria-label="Close" onclick="__AF.closeModal()">✕</button>
         </div>
 
-        <div class="row between" style="margin-bottom:8px">
-          <small>Pay locally in XCD via WiPay Caribbean, internationally via Stripe USD, or activate a Ministry/Co-op voucher.</small>
+        ${
+          triggerMeta
+            ? `<div class="pro-trigger-banner">
+                <b class="tag" style="color:#b6e97f">${esc(triggerMeta.kicker)}</b>
+                <h3 style="margin:4px 0 4px;color:#ffffff">${esc(triggerMeta.title)}</h3>
+                <p style="margin:0;font-size:13px;color:#e5f3ea">${esc(triggerMeta.body)}</p>
+              </div>`
+            : ""
+        }
+
+        <div class="pro-pillars-strip">
+          <div><strong>📷 Unlimited AI Camera Diagnostics</strong><small>Multi-angle crop, poultry &amp; livestock exams</small></div>
+          <div><strong>👨‍⚕️ Extension Officer &amp; Vet Escalation</strong><small>WhatsApp/Email case packets &amp; Printable PDFs</small></div>
+          <div><strong>📒 Full Farm Accounting Ledger</strong><small>Seed-to-bank ledger, CSV &amp; Digital Scale POS</small></div>
+          <div><strong>🛒 Priority Marketplace Placement</strong><small>Featured harvests for hotels &amp; supermarkets</small></div>
+        </div>
+
+        <div class="row between" style="margin-bottom:8px;gap:8px;flex-wrap:wrap">
+          <small>Pay locally in XCD via WiPay Caribbean / Card, internationally via Stripe USD, or activate a Ministry/Co-op Voucher Code.</small>
           <div class="segmented">
             <button type="button" class="${!annual ? "on" : ""}" onclick="__AF.setBillingCycle('monthly')">Monthly</button>
             <button type="button" class="${annual ? "on" : ""}" onclick="__AF.setBillingCycle('annual')">Annual (2 mo free)</button>
@@ -4972,10 +5023,10 @@ function renderModal() {
               <div class="num">EC$0 <small>/ mo</small></div>
               <small>Essential seasonal tools for smallholders</small>
               <ul>
-                <li>3 AskFordy Gemini AI questions / day</li>
+                <li><strong>${FREE_MONTHLY_TELE_CONSULT_LIMIT} AI visual Tele-Consultations / month</strong> (+ unlimited follow-ups inside active cases)</li>
+                <li>3 text AskFordy AI questions / day</li>
                 <li>Cloud Firestore sync + offline persistence</li>
-                <li>Seasonal Farm Ledger &amp; Replanting Reserve</li>
-                <li>11 OECS Territory profiles &amp; Field Academy</li>
+                <li>Encyclopedia, Field Calculator &amp; 11 OECS Territories</li>
               </ul>
             </div>
             <button type="button" disabled>${plan === "free" && state.user ? "Current Plan" : "Included Free"}</button>
@@ -4987,15 +5038,15 @@ function renderModal() {
               <div class="num">${annual ? "EC$400" : "EC$40"} <small class="price-sub">/ ${annual ? "yr" : "mo"}</small></div>
               <small class="price-sub">or ${annual ? "US$150/yr" : "US$15/mo"} via Stripe</small>
               <ul>
-                <li><strong>Unlimited</strong> AskFordy Gemini AI consultations</li>
-                <li>Unlimited farms, plots &amp; crop cycles</li>
-                <li>QuickBooks Bank CSV &amp; full Ledger exports</li>
-                <li>Priority agronomy &amp; export readiness guidance</li>
+                <li><strong>Unlimited</strong> AI crop &amp; livestock camera diagnostics (up to 4 angles)</li>
+                <li><strong>Human Extension Officer &amp; Vet Escalation</strong> + Printable Field Prescription PDFs</li>
+                <li>Full Seed-to-Bank Farm Accounting Ledger &amp; QuickBooks CSV exports</li>
+                <li><strong>Priority</strong> Caribbean Agri-Marketplace harvest placement</li>
               </ul>
             </div>
             <div style="display:grid;gap:8px">
-              <button type="button" class="accent" ${state.modalBusy ? "disabled" : ""} onclick="__AF.startCheckout('wipay')">${state.modalBusy ? "Preparing…" : `Pay with WiPay Caribbean (${annual ? "EC$400" : "EC$40"})`}</button>
-              <button type="button" ${state.modalBusy ? "disabled" : ""} onclick="__AF.startCheckout('stripe')">${state.modalBusy ? "Preparing…" : `Pay with Stripe (${annual ? "US$150" : "US$15"})`}</button>
+              <button type="button" class="accent" ${state.modalBusy ? "disabled" : ""} onclick="__AF.startCheckout('wipay')">${state.modalBusy ? "Preparing…" : `WiPay / Card Checkout (${annual ? "EC$400" : "EC$40"})`}</button>
+              <button type="button" ${state.modalBusy ? "disabled" : ""} onclick="__AF.startCheckout('stripe')">${state.modalBusy ? "Preparing…" : `Stripe Card Checkout (${annual ? "US$150" : "US$15"})`}</button>
             </div>
           </article>
 
@@ -5005,14 +5056,15 @@ function renderModal() {
               <div class="num">Sponsored</div>
               <small>Zero cost to registered farmers</small>
               <ul>
-                <li>Full AskFordy Pro unlimited AI access</li>
+                <li><strong>Unlimited</strong> AI Tele-Agronomy &amp; Tele-Vet visual diagnostics</li>
+                <li>Direct human Extension Officer &amp; Vet case escalation + PDF Prescriptions</li>
                 <li>Funded by your Ministry of Agriculture or Cooperative</li>
                 <li>Instant activation with official voucher code</li>
               </ul>
             </div>
             <form style="margin:0;display:grid;gap:8px" onsubmit="event.preventDefault();__AF.submitVoucher(this)">
               <input name="code" required maxlength="48" placeholder="e.g. SLU-MOA-2026" style="text-transform:uppercase">
-              <button type="submit" class="go" ${state.modalBusy ? "disabled" : ""}>${state.modalBusy ? "Validating…" : "Redeem Voucher"}</button>
+              <button type="submit" class="go" ${state.modalBusy ? "disabled" : ""}>${state.modalBusy ? "Validating…" : "🎟️ Redeem Ministry/Co-op Voucher Code"}</button>
             </form>
           </article>
         </div>
@@ -5644,6 +5696,7 @@ function renderModal() {
     const assessment = tc.assessment;
     const plan = getEffectivePlan();
     const canEscalate = plan === "pro" || plan === "sponsored";
+    const quotaInfo = evaluateClientTeleConsultQuota(plan, state.monthlyTeleUsage, tc.activeCaseId);
     const cases = Array.isArray(state.teleConsultCases) ? state.teleConsultCases : [];
     const activeCase = cases.find((x) => x.id === tc.activeCaseId) || null;
     const caseStatus = activeCase?.status || assessment?.status || "monitoring";
@@ -5704,7 +5757,7 @@ function renderModal() {
                           ? `<button type="button" class="ghost" style="padding:5px 10px;font-size:12px" onclick="__AF.updateTeleConsultCaseStatus('${esc(cs.id)}','resolved')">✅ Mark Resolved</button>`
                           : ""
                       }
-                      <button type="button" class="ghost" style="padding:5px 10px;font-size:12px" onclick="__AF.escalateTeleConsultCase('${esc(cs.id)}')">👨‍⚕️ Send to Extension / Vet</button>
+                      <button type="button" class="ghost" style="padding:5px 10px;font-size:12px" onclick="__AF.escalateTeleConsultCase('${esc(cs.id)}')">👨‍⚕️ Send to Extension / Vet ${canEscalate ? "" : "⭐ Pro"}</button>
                     </div>
                   </article>`;
                 })
@@ -5746,7 +5799,7 @@ function renderModal() {
                 <div class="row" style="gap:6px;flex-wrap:wrap">
                   <button type="button" class="accent" style="padding:6px 11px;font-size:12px" onclick="__AF.speakTeleConsultAssessment()">🔊 Read Aloud</button>
                   <button type="button" class="ghost" style="padding:6px 11px;font-size:12px" onclick="__AF.saveTeleConsultToLibrary()">📚 Save to Farm Library</button>
-                  <button type="button" class="ghost" style="padding:6px 11px;font-size:12px" onclick="__AF.printTeleConsultReport()">🖨️ Print / PDF Prescription</button>
+                  <button type="button" class="ghost" style="padding:6px 11px;font-size:12px" onclick="__AF.printTeleConsultReport()">🖨️ Print / PDF Prescription ${canEscalate ? "" : "⭐ Pro"}</button>
                   <button type="button" class="ghost" style="padding:6px 11px;font-size:12px" onclick="__AF.openTeleConsultInChat()">💬 Open in Chat</button>
                   <button type="button" class="ghost" style="padding:6px 11px;font-size:12px" onclick="__AF.resetTeleConsultExam()">🔄 New Exam</button>
                 </div>
@@ -5897,14 +5950,16 @@ function renderModal() {
       <div class="modal-card wide tele-consult-modal" role="dialog" aria-modal="true" aria-label="Live Tele-Agronomy and Tele-Vet Consultation Room">
         <div class="modal-header tele-header">
           <div>
-            <div class="row" style="gap:6px;margin-bottom:5px;flex-wrap:wrap">
+            <div class="row" style="gap:6px;margin-bottom:5px;flex-wrap:wrap;align-items:center">
               <span class="tele-live-pill"><span class="tele-pulse-dot"></span>LIVE EXAM ROOM</span>
+              <span id="teleQuotaBadge" class="tele-quota-pill tone-${esc(quotaInfo.badgeTone)}" ${!quotaInfo.isUnlimited ? `onclick="__AF.openPricing('tele_quota')" style="cursor:pointer" title="Click to upgrade to AskFordy Pro or redeem a Ministry/Co-op voucher"` : ""}>
+                ${esc(quotaInfo.badgeLabel)}${!quotaInfo.isUnlimited && quotaInfo.remainingThisMonth === 0 ? " · Upgrade →" : ""}
+              </span>
               <span class="pill" style="font-size:11px">📍 ${esc(c.name)}</span>
               ${tc.contextLabel ? `<span class="pill pro" style="font-size:11px">📖 Focus: ${esc(tc.contextLabel)}</span>` : ""}
-              <span class="pill" style="font-size:11px">${state.user ? "☁ Live Gemini Multimodal Vision" : "⚡ Instant Clinical Triage (Guest)"}</span>
             </div>
             <h2 style="margin:0 0 2px">🩺 ${esc(subject.roleTitle)}</h2>
-            <small style="color:var(--ink-soft)">Telemedicine-style field exam: snap up to 4 angles, speak naturally to Fordy, tap 3 clinical vitals, answer clarifying questions, and receive a printable Field Prescription Card.</small>
+            <small style="color:var(--ink-soft)">Telemedicine-style field exam: snap up to 4 angles, speak naturally to Fordy, tap 3 clinical vitals, answer clarifying questions, and receive a Field Prescription Card.</small>
           </div>
           <button type="button" class="ghost" onclick="__AF.closeModal()">${esc(tr("close"))}</button>
         </div>
@@ -6068,11 +6123,22 @@ function renderModal() {
                   </section>
 
                   <div class="tele-submit-bar">
+                    ${
+                      !quotaInfo.isUnlimited && !quotaInfo.allowed
+                        ? `<div class="banner warn" style="margin:0 0 8px;padding:8px 11px;font-size:12.5px">
+                            <div><strong>Monthly Free Limit Reached (2 of 2 Visual Exams Used).</strong> Follow-ups inside your 2 active cases remain free — or upgrade to Pro / redeem a Ministry voucher for unlimited exams.</div>
+                          </div>`
+                        : !quotaInfo.isUnlimited && quotaInfo.isFollowUp
+                          ? `<small style="display:block;margin-bottom:6px;color:var(--forest);font-weight:700">✅ Active Case Follow-Up — Does not count against your monthly Free visual exam limit.</small>`
+                          : ""
+                    }
                     <button type="button" class="go" style="width:100%;padding:12px 16px;font-size:14.5px;justify-content:center" ${tc.submitting ? "disabled" : ""} onclick="__AF.runTeleConsultDiagnosis()">
                       ${
                         tc.submitting
                           ? "⏳ Fordy is Examining Photos & Vitals…"
-                          : `🩺 ${tc.isSevenDayFollowUp ? "Submit 7-Day Progress Check" : "Diagnose with Fordy"} (${capturedPhotos.length} Photo${capturedPhotos.length === 1 ? "" : "s"} · ${vitalsCount.answered}/${vitalsCount.total} Vitals)`
+                          : !quotaInfo.isUnlimited && !quotaInfo.allowed
+                            ? "⭐ Upgrade to AskFordy Pro for Unlimited Visual Exams"
+                            : `🩺 ${tc.isSevenDayFollowUp ? "Submit 7-Day Progress Check" : "Diagnose with Fordy"} (${capturedPhotos.length} Photo${capturedPhotos.length === 1 ? "" : "s"} · ${vitalsCount.answered}/${vitalsCount.total} Vitals)`
                       }
                     </button>
                   </div>

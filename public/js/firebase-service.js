@@ -482,6 +482,17 @@ export async function updateTeleConsultation(farmId, consultId, updates) {
   });
 }
 
+export function subscribeMonthlyTeleUsage(uid, monthKey, onData, onError) {
+  const ref = doc(db, "users", uid, "usage", monthKey);
+  return onSnapshot(
+    ref,
+    (snap) => {
+      onData(snap.exists() ? { id: snap.id, ...snap.data() } : { month: monthKey, teleConsultCount: 0, activeCaseIds: [] });
+    },
+    onError
+  );
+}
+
 export async function createFarmWithCycle(uid, farmData, cycleData, initialEntries = []) {
   const farmRef = await addDoc(collection(db, "farms"), {
     ownerId: uid,
