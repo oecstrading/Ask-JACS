@@ -1,0 +1,458 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as crypto from "node:crypto";
+import {
+  evaluateDailyQuota,
+  evaluateMonthlyTeleConsultQuota,
+  FREE_DAILY_LIMIT,
+  FREE_MONTHLY_TELE_CONSULT_LIMIT,
+  getCaribbeanDateKey,
+  getCaribbeanMonthKey,
+  resolveEffectivePlan,
+} from "../quota";
+import { findTerritory } from "../territories";
+import {
+  buildFordySystemPrompt,
+  buildDiagnosticResources,
+  buildVisionDiagnosticPrompt,
+  extractFieldPrescriptionPlan,
+  extractVisionDiagnosisSummary,
+} from "../fordyPrompt";
+import {
+  KNOWLEDGE_REPOSITORIES,
+  buildRecommendedLinksForQuestion,
+} from "../knowledgeRepositories";
+import {
+  normalizeVoucherCode,
+  verifyStripeSignature,
+  verifyWiPayHash,
+} from "../monetization";
+import {
+  matchProducePhotoPath,
+  slugifyProductId,
+  sanitizeDiscoveredProducts,
+} from "../supermarketCatalog";
+import type { UserSubscription } from "../types";
+
+test("free user is limited to 3 questions per Caribbean calendar day", () => {
+  const now = new Date("2026-06-15T14:00:00Z"); // 10:00 AM AST (UTC-4)
+  const sub: UserSubscription = {
+    plan: "free",
+    status: "active",
+    provider: null,
+    expiresAt: null,
+  };
+
+  let usage = undefined;
+  for (let i = 1; i <= FREE_DAILY_LIMIT; i++) {
+    const res = evaluateDailyQuota(sub, usage, now);
+    assert.equal(res.allowed, true);
+    assert.equal(res.effectivePlan, "free");
+    assert.equal(res.usedToday, i);
+    assert.equal(res.remainingToday, FREE_DAILY_LIMIT - i);
+    usage = res.nextUsage;
+  }
+
+  // 4th question same day should be denied
+  const blocked = evaluateDailyQuota(sub, usage, now);
+  assert.equal(blocked.allowed, false);
+  assert.equal(blocked.remainingToday, 0);
+  assert.equal(blocked.dailyLimit, 3);
+
+  // Next day resets quota
+  const nextDay = new Date("2026-06-16T05:00:00Z"); // 01:00 AM AST next day
+  assert.notEqual(getCaribbeanDateKey(now), getCaribbeanDateKey(nextDay));
+  const reset = evaluateDailyQuota(sub, usage, nextDay);
+  assert.equal(reset.allowed, true);
+  assert.equal(reset.usedToday, 1);
+  assert.equal(reset.remainingToday, 2);
+});
+
+test("active pro and sponsored users receive unlimited consultations", () => {
+  const now = new Date("2026-06-15T14:00:00Z");
+  const futureTimestamp = {
+    toMillis: () => now.getTime() + 86_400_000 * 30,
+  } as unknown as UserSubscription["expiresAt"];
+
+  for (const plan of ["pro", "sponsored"] as const) {
+    const sub: UserSubscription = {
+      plan,
+      status: "active",
+      provider: plan === "pro" ? "wipay" : "voucher",
+      expiresAt: futureTimestamp,
+    };
+    const res = evaluateDailyQuota(
+      sub,
+      { date: getCaribbeanDateKey(now), count: 42 },
+      now
+    );
+    assert.equal(res.allowed, true);
+    assert.equal(res.effectivePlan, plan);
+    assert.equal(res.remainingToday, null);
+    assert.equal(res.dailyLimit, null);
+    assert.equal(res.usedToday, 43);
+  }
+});
+
+test("expired or past_due pro subscription falls back to free plan", () => {
+  const nowMs = Date.parse("2026-06-15T14:00:00Z");
+  const pastTimestamp = {
+    toMillis: () => nowMs - 1000,
+  } as unknown as UserSubscription["expiresAt"];
+
+  assert.equal(
+    resolveEffectivePlan(
+      { plan: "pro", status: "active", provider: "stripe", expiresAt: pastTimestamp },
+      nowMs
+    ),
+    "free"
+  );
+  assert.equal(
+    resolveEffectivePlan(
+      { plan: "pro", status: "past_due", provider: "stripe", expiresAt: null },
+      nowMs
+    ),
+    "free"
+  );
+});
+
+test("buildFordySystemPrompt grounds persona, role-tailored depth, 5-section diagnostic format, and Ministry confirmation", () => {
+  const territory = findTerritory("lc");
+  const farmerPrompt = buildFordySystemPrompt(territory, "smallholder_farmer", "Dennery", {
+    farmName: "Dennery Valley Plot",
+    cropName: "Dasheen",
+    plotSize: 2,
+    unit: "XCD",
+    sales: 12075,
+    costs: 6420,
+    netIncome: 5655,
+    replantingReserve: 1413.75,
+  });
+
+  assert.match(farmerPrompt, /Leandre "Fordy" Rufus/);
+  assert.match(farmerPrompt, /Senior Caribbean Agricultural Extension & Veterinary Advisory Specialist/);
+  assert.match(farmerPrompt, /FARMER FIELD-READY MODE/);
+  assert.match(farmerPrompt, /1\. Likely Condition\(s\) & Pathogen\/Cause/);
+  assert.match(farmerPrompt, /2\. Key Field Symptoms to Confirm/);
+  assert.match(farmerPrompt, /3\. Immediate Biosecurity & Containment Steps/);
+  assert.match(farmerPrompt, /4\. Treatment & Management Options/);
+  assert.match(farmerPrompt, /5\. Credible Reference & Video Links/);
+  assert.match(farmerPrompt, /Saint Lucia/);
+  assert.match(farmerPrompt, /Dennery/);
+  assert.match(farmerPrompt, /Ministry of Agriculture/);
+  assert.match(farmerPrompt, /confirm active subsidy programmes/i);
+
+  const extPrompt = buildFordySystemPrompt(territory, "extension_officer", "Castries");
+  assert.match(extPrompt, /TECHNICAL \/ EXTENSION \/ SCIENTIFIC MODE/);
+  assert.match(extPrompt, /pathogen taxonomy/i);
+  assert.match(extPrompt, /differential diagnosis/i);
+
+  const acfPrompt = buildFordySystemPrompt(territory, "smallholder_farmer", "Dennery", undefined, "acf");
+  assert.match(acfPrompt, /Kwéyòl Sent Lisi/);
+  const frPrompt = buildFordySystemPrompt(territory, "smallholder_farmer", undefined, undefined, "fr");
+  assert.match(frPrompt, /Caribbean French/);
+  const esPrompt = buildFordySystemPrompt(territory, "smallholder_farmer", undefined, undefined, "es");
+  assert.match(esPrompt, /Caribbean Spanish/);
+});
+
+test("buildDiagnosticResources generates valid authority repository and YouTube extension links for crops and livestock", () => {
+  const cropDiag = buildDiagnosticResources(
+    "My banana leaves have dark streaks with yellow halos — is this Black Sigatoka?",
+    "",
+    "Saint Lucia"
+  );
+  assert.equal(cropDiag.isDiagnostic, true);
+  assert.equal(cropDiag.domain, "crops");
+  assert.match(cropDiag.topicTitle, /Black Sigatoka/);
+  assert.ok(cropDiag.sources.some((s) => s.authority === "CABI PlantwisePlus" && s.url.startsWith("https://plantwiseplusknowledgebank.org/")));
+  assert.ok(cropDiag.sources.some((s) => s.authority === "FAO" && s.url.startsWith("https://www.fao.org/")));
+  assert.ok(cropDiag.sources.some((s) => s.authority === "CARDI" && s.url.startsWith("https://www.cardi.org/")));
+  assert.ok(cropDiag.sources.some((s) => s.authority === "USDA Extension" && s.url.startsWith("https://www.nal.usda.gov/")));
+  assert.ok(cropDiag.videos.every((v) => v.url.startsWith("https://www.youtube.com/results?search_query=")));
+
+  const liveDiag = buildDiagnosticResources(
+    "My dairy goat has a hot swollen udder with clots in the milk — mastitis differential diagnosis?",
+    "",
+    "Saint Lucia"
+  );
+  assert.equal(liveDiag.isDiagnostic, true);
+  assert.equal(liveDiag.domain, "livestock");
+  assert.match(liveDiag.topicTitle, /Mastitis/);
+  assert.ok(liveDiag.sources.some((s) => s.authority === "WOAH" && s.url.startsWith("https://www.woah.org/")));
+  assert.ok(liveDiag.sources.some((s) => s.authority === "Merck Veterinary Manual" && s.url.startsWith("https://www.merckvetmanual.com/")));
+  assert.ok(liveDiag.sources.some((s) => s.authority === "FAO"));
+  assert.ok(liveDiag.sources.some((s) => s.authority === "CARDI"));
+  assert.ok(liveDiag.videos.length >= 2);
+});
+
+test("voucher normalization and payment signature verifiers work accurately", () => {
+  assert.equal(normalizeVoucherCode("  slu-moa-2026! "), "SLU-MOA-2026");
+
+  // Stripe HMAC-SHA256 verification
+  const rawBody = Buffer.from('{"id":"evt_123","type":"checkout.session.completed"}');
+  const secret = "whsec_test_secret";
+  const ts = "1700000000";
+  const sig = crypto
+    .createHmac("sha256", secret)
+    .update(`${ts}.${rawBody.toString("utf8")}`)
+    .digest("hex");
+  assert.equal(verifyStripeSignature(rawBody, `t=${ts},v1=${sig}`, secret), true);
+  assert.equal(verifyStripeSignature(rawBody, `t=${ts},v1=${"0".repeat(64)}`, secret), false);
+
+  // WiPay MD5 verification
+  const txId = "WP-9991";
+  const total = "40.00";
+  const apiKey = "wipay_secret_key";
+  const hash = crypto.createHash("md5").update(`${txId}${total}${apiKey}`).digest("hex");
+  assert.equal(verifyWiPayHash(txId, total, hash, apiKey), true);
+  assert.equal(verifyWiPayHash(txId, total, "badhash", apiKey), false);
+});
+
+test("supermarketCatalog maps authentic produce photos and sanitizes AI-discovered items", () => {
+  assert.equal(matchProducePhotoPath("Irish / White Potatoes"), "/images/produce/irish_potato.jpg");
+  assert.equal(matchProducePhotoPath("Yellow Yam"), "/images/produce/yellow_yam.jpg");
+  assert.equal(matchProducePhotoPath("Dasheen Taro"), "/images/produce/dasheen_taro.jpg");
+  assert.equal(matchProducePhotoPath("Grade A Brown Eggs"), "/images/produce/brown_eggs.jpg");
+  assert.equal(matchProducePhotoPath("Fresh Dressed Broiler Chicken"), "/images/produce/broiler_chicken.jpg");
+  assert.equal(slugifyProductId("Irish / White Potatoes"), "irish-white-potatoes");
+
+  const sanitized = sanitizeDiscoveredProducts(
+    [
+      {
+        name: "Irish / White Potatoes",
+        localNames: ["Ponm tè"],
+        variety: "Spunta",
+        category: "Root Crops",
+        defaultUnit: "lbs",
+        wholesaleBenchmarkXCD: 3.6,
+        retailBenchmarkXCD: 5.25,
+        buyerSpecs: "Washed firm tubers",
+      },
+      {
+        name: "Irish / White Potatoes", // duplicate should be skipped
+        category: "Root Crops",
+      },
+      {
+        name: "Fresh Carrots",
+        category: "Vegetables & Herbs",
+        wholesaleBenchmarkXCD: 4.25,
+      },
+    ],
+    "Massy Stores Saint Lucia",
+    "https://massystoresslu.com/",
+    "Saint Lucia"
+  );
+
+  assert.equal(sanitized.length, 2);
+  assert.equal(sanitized[0].id, "irish-white-potatoes");
+  assert.equal(sanitized[0].category, "Root Crops & Ground Provisions");
+  assert.equal(sanitized[0].photoUrl, "/images/produce/irish_potato.jpg");
+  assert.deepEqual(sanitized[0].supermarketBuyers, ["Massy Stores Saint Lucia"]);
+  assert.equal(sanitized[1].photoUrl, "/images/produce/carrots_onions.jpg");
+});
+
+test("knowledgeRepositories configures all 14 premier sources and builds targeted recommendedLinks", () => {
+  assert.equal(KNOWLEDGE_REPOSITORIES.length, 14, "Must configure exactly 14 premier repositories");
+  const ids = KNOWLEDGE_REPOSITORIES.map((r) => r.id);
+  for (const required of [
+    "cardi",
+    "uwispace",
+    "iica",
+    "ministry_slu",
+    "cabi",
+    "fao_teca",
+    "fao_crop",
+    "plantvillage",
+    "cip",
+    "usda_nal",
+    "woah",
+    "merck_vet",
+    "fao_animal",
+    "ilri_cgspace",
+  ]) {
+    assert.ok(ids.includes(required), `Missing required repository ${required}`);
+  }
+
+  const spLinks = buildRecommendedLinksForQuestion(
+    "How do I plant sweet potatoes on clay soil in Saint Lucia and prevent sweet potato weevil?",
+    "",
+    "Saint Lucia"
+  );
+  assert.equal(spLinks.domain, "crops");
+  assert.equal(spLinks.isRootCrop, true);
+  assert.ok(spLinks.recommendedLinks.some((l) => l.id === "cip" && l.url.includes("cipotato.org")));
+  assert.ok(spLinks.recommendedLinks.some((l) => l.id === "cabi" && l.url.includes("plantwiseplusknowledgebank.org")));
+  assert.ok(spLinks.recommendedLinks.some((l) => l.id === "cardi" && l.url.includes("cardi.org")));
+  assert.ok(spLinks.recommendedLinks.some((l) => l.id === "fao_teca" && l.url.includes("teca.apps.fao.org")));
+  assert.ok(spLinks.recommendedLinks.some((l) => l.id === "uwispace" && l.url.includes("uwispace.sta.uwi.edu")));
+  assert.ok(spLinks.recommendedLinks.some((l) => l.type === "video" && l.url.includes("youtube.com")));
+
+  const broilerLinks = buildRecommendedLinksForQuestion(
+    "How do I manage coccidiosis in broilers?",
+    "",
+    "Saint Lucia"
+  );
+  assert.equal(broilerLinks.domain, "livestock");
+  assert.ok(broilerLinks.recommendedLinks.some((l) => l.id === "merck_vet" && l.url.includes("merckvetmanual.com")));
+  assert.ok(broilerLinks.recommendedLinks.some((l) => l.id === "woah" && l.url.includes("woah.org")));
+  assert.ok(broilerLinks.recommendedLinks.some((l) => l.id === "fao_animal"));
+  assert.ok(broilerLinks.recommendedLinks.some((l) => l.id === "ilri_cgspace" && l.url.includes("cgspace.cgiar.org")));
+  assert.ok(broilerLinks.recommendedLinks.some((l) => l.type === "video"));
+
+  const prompt = buildFordySystemPrompt(findTerritory("saint-lucia"), "smallholder_farmer", "Dennery");
+  assert.match(prompt, /1\. Direct Practical Answer & Step-by-Step Protocol/);
+  assert.match(prompt, /2\. Caribbean Soil, Climate & Biosecurity Considerations/);
+  assert.match(prompt, /3\. Interactive Knowledge Links/);
+});
+
+test("multimodal vision prompt and extractor produce Top 3 differential diagnoses and matched Encyclopedia ID", () => {
+  const visionPrompt = buildVisionDiagnosticPrompt(
+    "What are these dark streaks on my banana leaves?",
+    "Saint Lucia",
+    "Banana leaf underside photo"
+  );
+  assert.match(visionPrompt, /Top 3 Differential Diagnoses/);
+  assert.match(visionPrompt, /Immediate Biosecurity/);
+  assert.match(visionPrompt, /Saint Lucia/);
+
+  const summary = extractVisionDiagnosisSummary(
+    "Dark black leaf streaks on banana",
+    "Primary suspect is Black Sigatoka (Pseudocercospora fijiensis); rule out Moko disease.",
+    "Saint Lucia"
+  );
+  assert.equal(summary.topDiagnoses.length, 3);
+  assert.equal(summary.matchedEncyclopediaId, "black-sigatoka");
+  assert.equal(summary.topDiagnoses[0].matchedEntryId, "black-sigatoka");
+  assert.ok(summary.immediateBiosecurity.length >= 2);
+});
+
+test("tele-consult prompt incorporates multi-angle exam labels and guided clinical triage vitals", () => {
+  const telePrompt = buildVisionDiagnosticPrompt(
+    "Fordy, look at these yellow spots on my dasheen leaves—started after Tuesday's rain",
+    "Dominica",
+    "Dasheen (Colocasia esculenta)",
+    {
+      subjectMode: "crop",
+      triageAnswers: {
+        duration: "3–7 days",
+        recent_weather_input: "Heavy rain / wet soil",
+        spread_pattern: "Low wet patch",
+      },
+      contextLabel: "Dasheen (Colocasia esculenta)",
+    },
+    ["1. Close-Up Lesion", "2. Whole Plant", "3. Leaf Underside", "4. Stem Base & Soil"]
+  );
+  assert.match(telePrompt, /LIVE TELE-AGRONOMY & TELE-VET/);
+  assert.match(telePrompt, /Subject Mode: CROP/);
+  assert.match(telePrompt, /Heavy rain \/ wet soil/);
+  assert.match(telePrompt, /Attached Multi-Angle Exam Photos \(4\)/);
+  assert.match(telePrompt, /Photo #3 \(3\. Leaf Underside\)/);
+  assert.match(telePrompt, /Visual Inspection Observation/);
+  assert.match(telePrompt, /Severity Triage Classification/);
+  assert.match(telePrompt, /Interactive Clarifying Questions/);
+});
+
+test("extractFieldPrescriptionPlan classifies Routine/Urgent/Critical triage and builds complete Treatment & Biosecurity Protocol", () => {
+  const criticalCase = extractFieldPrescriptionPlan(
+    "Sudden mortality and twisted necks in broiler flock",
+    "Suspected Newcastle Disease (Avian paramyxovirus type 1). Critical biosecurity alert.",
+    "Saint Lucia",
+    "livestock",
+    { appetite_water: "Off feed & water", vaccination_status: "Unvaccinated / unknown" },
+    2
+  );
+  assert.equal(criticalCase.severityLevel, "critical");
+  assert.equal(criticalCase.isReportable, true);
+  assert.match(criticalCase.severityBadge, /Critical Biosecurity/);
+  assert.ok(criticalCase.biosecurityProtocol.some((s) => s.includes("STOP ALL MOVEMENT")));
+  assert.ok(criticalCase.treatmentProtocol.withdrawalWarning.includes("MANDATORY WITHDRAWAL"));
+  assert.ok(criticalCase.clarifyingQuestions.length >= 2);
+
+  const urgentCase = extractFieldPrescriptionPlan(
+    "Yellow purple spots on dasheen leaves after rain",
+    "Primary suspect is Taro Leaf Blight (Phytophthora colocasiae).",
+    "Dominica",
+    "crop",
+    { duration: "3–7 days", recent_weather_input: "Heavy rain / wet soil" },
+    3
+  );
+  assert.equal(urgentCase.severityLevel, "urgent");
+  assert.equal(urgentCase.isReportable, false);
+  assert.equal(urgentCase.retakeSuggested, false);
+  assert.ok(urgentCase.treatmentProtocol.cultural.length >= 1);
+  assert.ok(urgentCase.treatmentProtocol.biological.length >= 1);
+  assert.ok(urgentCase.treatmentProtocol.chemicalOrVet.length >= 1);
+  assert.ok(urgentCase.treatmentProtocol.dosageAndPpeSafety.includes("PPE") || urgentCase.treatmentProtocol.dosageAndPpeSafety.includes("gloves"));
+
+  const routineCase = extractFieldPrescriptionPlan(
+    "Checking spacing and mulch on healthy lettuce bed",
+    "Routine maintenance and light compost side-dressing recommended.",
+    "Grenada",
+    "soil",
+    {},
+    0
+  );
+  assert.equal(routineCase.severityLevel, "routine");
+  assert.equal(routineCase.retakeSuggested, true);
+});
+
+test("monthly Tele-Consult quota enforces 2 free visual exams/month, unlimited active-case follow-ups, QUOTA_EXCEEDED on 3rd exam, and unlimited Pro/Sponsored", () => {
+  const decNow = new Date("2026-12-15T15:00:00Z");
+  const monthKey = getCaribbeanMonthKey(decNow);
+  assert.equal(monthKey, "2026-12");
+  assert.equal(FREE_MONTHLY_TELE_CONSULT_LIMIT, 2);
+
+  const freeSub = { plan: "free" as const, status: "active" as const, provider: null, expiresAt: null };
+  // 1st new visual exam
+  const r1 = evaluateMonthlyTeleConsultQuota(freeSub, null, "case-1", decNow);
+  assert.equal(r1.allowed, true);
+  assert.equal(r1.usedThisMonth, 1);
+  assert.equal(r1.remainingThisMonth, 1);
+  assert.equal(r1.isFollowUp, false);
+  assert.deepEqual(r1.nextActiveCaseIds, ["case-1"]);
+
+  // 2nd new visual exam
+  const usage1 = { month: monthKey, teleConsultCount: r1.nextCount, activeCaseIds: r1.nextActiveCaseIds };
+  const r2 = evaluateMonthlyTeleConsultQuota(freeSub, usage1, "case-2", decNow);
+  assert.equal(r2.allowed, true);
+  assert.equal(r2.usedThisMonth, 2);
+  assert.equal(r2.remainingThisMonth, 0);
+  assert.deepEqual(r2.nextActiveCaseIds, ["case-1", "case-2"]);
+
+  // Unlimited follow-up inside active case-1 even when 2/2 monthly exams are used!
+  const usage2 = { month: monthKey, teleConsultCount: r2.nextCount, activeCaseIds: r2.nextActiveCaseIds };
+  const followUp = evaluateMonthlyTeleConsultQuota(freeSub, usage2, "case-1", decNow);
+  assert.equal(followUp.allowed, true);
+  assert.equal(followUp.isFollowUp, true);
+  assert.equal(followUp.nextCount, 2);
+
+  // 3rd NEW visual exam attempt returns structured QUOTA_EXCEEDED
+  const r3 = evaluateMonthlyTeleConsultQuota(freeSub, usage2, "case-3", decNow);
+  assert.equal(r3.allowed, false);
+  assert.equal(r3.code, "QUOTA_EXCEEDED");
+  assert.equal(r3.remainingThisMonth, 0);
+
+  // Resets cleanly on next calendar month
+  const janNow = new Date("2027-01-02T15:00:00Z");
+  const rJan = evaluateMonthlyTeleConsultQuota(freeSub, usage2, "case-3", janNow);
+  assert.equal(rJan.allowed, true);
+  assert.equal(rJan.monthKey, "2027-01");
+  assert.equal(rJan.usedThisMonth, 1);
+  assert.equal(rJan.remainingThisMonth, 1);
+
+  // Pro & Sponsored plans get unlimited visual exams
+  const proSub = { plan: "pro" as const, status: "active" as const, provider: "wipay" as const, expiresAt: null };
+  const sponsoredSub = { plan: "sponsored" as const, status: "active" as const, provider: "voucher" as const, expiresAt: null };
+  const rPro = evaluateMonthlyTeleConsultQuota(proSub, { month: monthKey, teleConsultCount: 15, activeCaseIds: [] }, "case-16", decNow);
+  assert.equal(rPro.allowed, true);
+  assert.equal(rPro.remainingThisMonth, null);
+  assert.equal(rPro.monthlyLimit, null);
+  const rSpon = evaluateMonthlyTeleConsultQuota(sponsoredSub, { month: monthKey, teleConsultCount: 40, activeCaseIds: [] }, "case-41", decNow);
+  assert.equal(rSpon.allowed, true);
+  assert.equal(rSpon.remainingThisMonth, null);
+});
+
+
+
+
+

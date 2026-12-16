@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>AskFordy · Caribbean Farm OS</title>
+  <meta name="description" content="AskFordy — Mobile-first Caribbean AI agricultural extension, seed-to-bank farm workflow, digital scale sales, offline ledger, GIS maps, and food-security platform by The OECS AI Institute.">
+  <meta name="theme-color" content="#124838">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AskFordy">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261215f">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Workspace Rail (Lovable-inspired SaaS Navigation) -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <a href="#top" class="brand-mark" onclick="event.preventDefault();__AF.go(0)">
+            <span class="brand-emblem" aria-hidden="true">❧</span>
+            <span class="brand-text">Ask<i>Fordy</i></span>
+          </a>
+          <button type="button" class="icon-btn mobile-only" aria-label="Close navigation" onclick="__AF.toggleSidebar(false)">✕</button>
+        </div>
+
+        <div class="territory-box" style="display:grid;gap:6px">
+          <label class="sr-only" for="place">Territory</label>
+          <select id="place" aria-label="Territory"></select>
+          <label class="sr-only" for="sidebarLangSelect">Language</label>
+          <select id="sidebarLangSelect" aria-label="Language"></select>
+        </div>
+
+        <nav id="tabsNav" class="side-nav" aria-label="Primary navigation"></nav>
+      </div>
+
+      <div class="sidebar-bottom" id="sidebarFooter"></div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" onclick="__AF.toggleSidebar(false)"></div>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" aria-label="Open navigation" onclick="__AF.toggleSidebar(true)">☰</button>
+          <div class="topbar-crumb" id="topbarTitle">Ask Fordy</div>
+          <span id="syncPill" class="pill guest"><span class="dot"></span>Guest Preview</span>
+        </div>
+        <div class="topbar-right">
+          <button id="teleConsultTopBtn" class="accent" type="button" title="Open Live Tele-Agronomy & Tele-Vet Consultation Room" onclick="__AF.openTeleConsult()">🩺 Live Field Consult</button>
+          <button id="encTopBtn" class="ghost" type="button" title="Open Caribbean Disease & Pest Encyclopedia" onclick="__AF.go(1)">📖 Encyclopedia</button>
+          <button id="mktTopBtn" class="ghost" type="button" title="Open Caribbean Agri-Marketplace" onclick="__AF.go(2)">🛒 Marketplace</button>
+          <label class="sr-only" for="langSelect">Language</label>
+          <select id="langSelect" class="lang-select" aria-label="Language"></select>
+          <button id="voiceMicTopBtn" class="mic-btn" type="button" title="Speak a command or question to Fordy" onclick="__AF.toggleVoiceCommand()">🎙️ Speak</button>
+          <button id="a11yBtn" class="ghost" type="button" title="Adjust voice, hearing captions, text size, and high contrast" onclick="__AF.openA11y()">♿ Voice &amp; Vision</button>
+          <button id="shareBtn" class="ghost" type="button" title="Share app via QR code, WhatsApp, Gmail, Google Meet or Teams" onclick="__AF.openShare()">📲 Share &amp; QR</button>
+          <button id="installAppBtn" class="ghost" type="button" style="display:none" onclick="__AF.installPwa()">⬇ Install</button>
+          <button id="upgradeBtn" class="btn-upgrade" type="button">Upgrade to Pro</button>
+          <button id="authBtn" class="btn-primary" type="button">Sign in</button>
+        </div>
+      </header>
+
+      <main id="appMain" class="workspace-main">
+        <section class="surface-card">
+          <p>Loading AskFordy…</p>
+        </section>
+      </main>
+
+      <footer class="workspace-footer">
+        <div>
+          <strong>The OECS AI Institute · OECS Trading &amp; Investment Company LLC</strong>
+          <span> · Knowledge lead: Leandre “Fordy” Rufus, former Chief Agricultural Extension Officer, Saint Lucia</span>
+        </div>
+        <div class="footer-note">
+          Installable mobile Farm OS with Live Tele-Agronomy &amp; Tele-Vet Consultations, Caribbean Agri-Marketplace, voice commands, low-vision &amp; hearing support, offline Encyclopedia, and IndexedDB sync. Advancing Caribbean nutrition security &amp; CARICOM 25-by-25 food import-bill reduction.
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Thumb-Friendly Mobile Bottom Action Bar -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile quick navigation"></nav>
+
+  <!-- Live Voice & Hearing Captions Bar -->
+  <div id="voiceCaptionRoot" aria-live="assertive"></div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js?v=20261215f"></script>
+</body>
+</html>

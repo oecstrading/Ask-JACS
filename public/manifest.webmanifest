@@ -1,0 +1,46 @@
+{
+  "name": "AskFordy · Caribbean Farm OS",
+  "short_name": "AskFordy",
+  "description": "AI-powered Caribbean agricultural extension, mobile seed-to-bank farm workflow, digital scale POS, offline ledger, GIS maps, and nutrition/food-security tracker by The OECS AI Institute.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f9f5",
+  "theme_color": "#124838",
+  "categories": ["business", "finance", "productivity", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Weigh & Sell (Scale POS)",
+      "short_name": "Weigh & Sell",
+      "url": "/?view=workflow&step=sales",
+      "description": "Connect Bluetooth/USB scale, weigh harvest, print receipt, and record sale"
+    },
+    {
+      "name": "Ask Fordy AI",
+      "short_name": "Ask Fordy",
+      "url": "/?view=home",
+      "description": "Consult Caribbean agricultural extension AI"
+    },
+    {
+      "name": "Caribbean Agri-Marketplace",
+      "short_name": "Marketplace",
+      "url": "/?view=marketplace",
+      "description": "Browse ready-now and projected harvests or list your farm produce directly to buyers"
+    },
+    {
+      "name": "Farm Ledger",
+      "short_name": "Ledger",
+      "url": "/?view=ledger",
+      "description": "Track crop costs, cash, bank deposits, loans, and replanting reserve"
+    }
+  ]
+}

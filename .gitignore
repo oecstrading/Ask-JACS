@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Build output
+functions/lib/
+
+# Firebase & environment secrets
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+functions/.env
+functions/.env.*
+!functions/.env.example
+.runtimeconfig.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
