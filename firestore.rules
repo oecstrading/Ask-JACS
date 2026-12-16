@@ -334,6 +334,14 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Financial records are accessible only through authenticated callable functions.
+    match /farmFinance/{farmId}/{document=**} {
+      allow read, write: if false;
+    }
+    match /verifiedLenders/{lenderId} {
+      allow read, write: if false;
+    }
+
     // Default deny for everything else
     match /{document=**} {
       allow read, write: if false;
