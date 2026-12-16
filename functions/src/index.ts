@@ -11,3 +11,5 @@ export {
   redeemVoucher,
 } from "./monetization";
 export { discoverSupermarketProducts } from "./supermarketCatalog";
+
+export { postFarmFinance, setFarmLenderConsent, readFarmFinance } from "./farmFinance";
