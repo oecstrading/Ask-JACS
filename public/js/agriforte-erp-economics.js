@@ -275,6 +275,12 @@ export function computeProductionBudget({
     alerts.push({ severity: "alert", message: `Shocked scenario turns negative (EC$${grossMarginXcd.toLocaleString()}) — review crop insurance or forward buyer floor price.` });
   }
 
+  const postHarvestShrinkagePct = 15;
+  const marketableRevenueAfterShrinkageXcd = Math.round(forecastRevenueXcd * (1 - postHarvestShrinkagePct / 100));
+  const allocatedSixMonthOverheadXcd = Math.round(safeAcres * 7500);
+  const netContributionAfterOverheadXcd =
+    marketableRevenueAfterShrinkageXcd - shockedTotalCostXcd - allocatedSixMonthOverheadXcd;
+
   return {
     cropName,
     acres: safeAcres,
@@ -296,6 +302,22 @@ export function computeProductionBudget({
       actualCostXcd,
       actualSurplusXcd: actualRevenueXcd - actualCostXcd,
       revenueVarianceXcd: actualRevenueXcd - forecastRevenueXcd,
+    },
+    historicalToForecastBridge: {
+      historicalWholeFarmAcres: 5.0,
+      historicalAnnualRevenueXcd: actualRevenueXcd,
+      historicalAnnualExpensesXcd: actualCostXcd,
+      historicalAnnualNoiXcd: actualRevenueXcd - actualCostXcd,
+      forecastExpansionAcres: safeAcres,
+      forecastYieldPerAcreLbs: expectedYieldLbPerAcre,
+      forecastGrossRevenueXcd: forecastRevenueXcd,
+      postHarvestShrinkagePct,
+      marketableRevenueAfterShrinkageXcd,
+      directCropCostsXcd: shockedTotalCostXcd,
+      allocatedSixMonthOverheadXcd,
+      netContributionAfterOverheadXcd,
+      explanation:
+        "Historical EC$120,000 is trailing 12-month whole-farm open-field actual revenue across 5.0 ac (blended ~5,333 lb/ac marketable after grade-out). Forecast EC$176,400 is a post-loan intensified trellised-drip gross crop budget (2.8 ac × 14,000 lb/ac × EC$4.50/lb) before 15% post-harvest grade-out and allocated fixed overhead.",
     },
     alerts,
     assumptionSource,

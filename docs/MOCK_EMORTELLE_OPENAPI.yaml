@@ -1,0 +1,201 @@
+openapi: 3.1.0
+info:
+  title: AgriForté Core Banking Gateway — Mock Emortelle Adapter API (Sandbox Only)
+  version: 1.0.0-sandbox
+  description: |
+    Vendor-neutral Credit Union Core Banking Integration contract with a Mock Emortelle
+    adapter for institutional pilots and architectural validation.
+
+    IMPORTANT NOTICE:
+    - SANDBOX / MOCK SPECIFICATION ONLY.
+    - Does NOT connect to live Emortelle servers, invent real Emortelle production URLs,
+      or access live Credit Union member data.
+    - Every mutating request requires `Idempotency-Key`, `X-Tenant-Id`, and HMAC-SHA256
+      request signature (`X-AgriForte-Signature`) verified server-side.
+  contact:
+    name: The OECS AI Institute · OECS Trading & Investment Company LLC
+servers:
+  - url: https://sandbox.agriforte.local/mock-emortelle/v1
+    description: Isolated Local/Staging Mock Emortelle Sandbox (Non-Live)
+x-sandbox-only: true
+x-live-endpoints-invented: false
+
+security:
+  - BearerAuth: []
+  - HmacSignature: []
+
+paths:
+  /members/sync:
+    post:
+      summary: Map and verify Credit Union Member ID to AgriForté Farm Profile
+      operationId: syncMemberIdentity
+      parameters:
+        - $ref: '#/components/parameters/TenantIdHeader'
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [memberNumber, farmId, consentToken]
+              properties:
+                memberNumber: { type: string, example: "LCU-1001" }
+                farmId: { type: string, example: "laborie-farm-01" }
+                consentToken: { type: string, example: "CNS-LCU-2026-01" }
+      responses:
+        '200':
+          description: Member identity synchronized (sandbox)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemberSyncResponse'
+        '403':
+          description: Cross-tenant violation or member consent revoked
+        '409':
+          description: Duplicate member-to-farm mapping rejected
+
+  /members/{memberNumber}/balances:
+    get:
+      summary: Read member share savings and loan principal snapshot (consent-gated)
+      operationId: getMemberBalances
+      parameters:
+        - $ref: '#/components/parameters/TenantIdHeader'
+        - name: memberNumber
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Integer minor-unit balances snapshot
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  memberNumber: { type: string }
+                  currency: { type: string, example: "XCD" }
+                  sharesMinor: { type: integer, example: 612500 }
+                  outstandingPrincipalMinor: { type: integer, example: 2500000 }
+                  daysOverdue: { type: integer, example: 0 }
+                  asOf: { type: string, format: date-time }
+
+  /loans/disbursements:
+    post:
+      summary: Stage and settle an approved agricultural loan disbursement (idempotent)
+      operationId: stageLoanDisbursement
+      parameters:
+        - $ref: '#/components/parameters/TenantIdHeader'
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [applicationId, memberNumber, productId, amountMinor, currency, committeeApprovalHash]
+              properties:
+                applicationId: { type: string, example: "APP-LCU-2026-01" }
+                memberNumber: { type: string, example: "LCU-1001" }
+                productId: { type: string, example: "CU-CLIM-CSA" }
+                amountMinor: { type: integer, minimum: 100, example: 3500000 }
+                currency: { type: string, example: "XCD" }
+                committeeApprovalHash: { type: string, example: "afh-9f21ab04c81e3021" }
+      responses:
+        '201':
+          description: Simulated disbursement settled in sandbox ledger
+        '403':
+          description: Missing independent approval, maker-checker breach, or revoked consent
+        '409':
+          description: Duplicate Idempotency-Key rejected
+        '503':
+          description: Temporary gateway outage — safely queued in Dead-Letter Queue for idempotent replay
+
+  /loans/repayments:
+    post:
+      summary: Post member loan repayment and reconcile with AgriForté GL (idempotent)
+      operationId: postLoanRepayment
+      parameters:
+        - $ref: '#/components/parameters/TenantIdHeader'
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [memberNumber, amountMinor, currency, valueDate]
+              properties:
+                memberNumber: { type: string, example: "LCU-1001" }
+                amountMinor: { type: integer, minimum: 1, example: 85000 }
+                currency: { type: string, example: "XCD" }
+                valueDate: { type: string, format: date, example: "2026-12-21" }
+      responses:
+        '201':
+          description: Repayment posted and aging bucket updated
+        '409':
+          description: Duplicate Idempotency-Key rejected
+
+  /gl/reconciliation-batches:
+    post:
+      summary: Export balanced double-entry GL control totals to Credit Union core ledger
+      operationId: exportGlControlBatch
+      parameters:
+        - $ref: '#/components/parameters/TenantIdHeader'
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [batchDate, totalDebitMinor, totalCreditMinor, lines]
+              properties:
+                batchDate: { type: string, format: date }
+                totalDebitMinor: { type: integer }
+                totalCreditMinor: { type: integer }
+                lines:
+                  type: array
+                  items:
+                    type: object
+                    required: [glControlCode, debitMinor, creditMinor]
+                    properties:
+                      glControlCode: { type: string, example: "1350-CLIM" }
+                      debitMinor: { type: integer }
+                      creditMinor: { type: integer }
+      responses:
+        '200':
+          description: Balanced GL control batch accepted (zero debit/credit variance)
+        '422':
+          description: Unbalanced GL batch rejected
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    HmacSignature:
+      type: apiKey
+      in: header
+      name: X-AgriForte-Signature
+  parameters:
+    TenantIdHeader:
+      name: X-Tenant-Id
+      in: header
+      required: true
+      schema: { type: string, example: "laborie-cu-demo" }
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, example: "disb-APP-LCU-2026-01-v1" }
+  schemas:
+    MemberSyncResponse:
+      type: object
+      properties:
+        status: { type: string, enum: [synced_sandbox] }
+        memberNumber: { type: string }
+        farmId: { type: string }
+        coreReference: { type: string }
+        sandboxOnly: { type: boolean, const: true }

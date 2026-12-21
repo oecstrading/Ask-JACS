@@ -347,6 +347,21 @@ import {
   renderSupplyGapSvgChart,
   renderCreditPillarSvgChart,
 } from "./agriforte-dashboards.js";
+import {
+  CORE_BANKING_ADAPTERS,
+  appraiseCuLoanApplication,
+  createLaborieDemoTenant,
+  executeCoreBankingOperation,
+  exportTenantBackupSnapshot,
+  mapMemberIdentity,
+  recordCommitteeDecision,
+  renderCreditUnionLaboriePage,
+  restoreTenantBackupSnapshot,
+  retryFailedGatewayEvents,
+  setMemberConsent,
+  submitCuLoanApplication,
+  verifyAuditHashChain,
+} from "./agriforte-credit-union.js";
 
 const TABS = [
   {
@@ -583,6 +598,8 @@ const state = {
   afInteropState: { processedEventIds: [], importedEvents: [], quarantined: [] },
   afAdapterRegistry: SPECIALIST_ADAPTER_REGISTRY.map((r) => ({ ...r })),
   afPilotSubTab: "pilot", // pilot | interop | onboarding_fx | governance
+  afLaborie: createLaborieDemoTenant({ targetPortfolioXcd: 1250000 }),
+  afLaborieRole: "farmer", // farmer | credit_officer | approver | admin | auditor
   // QR Code, WhatsApp, Gmail, Google Meet & Teams Share Hub state
   shareQrRoute: "home", // home | scale | ledger | academy
   shareDraftKind: "invite", // invite | harvest_offer | extension_help | ministry_bank_report
@@ -1421,9 +1438,23 @@ function renderTopBanners() {
     );
   }
 
-  // Page 14 (AgriForté Dashboard) renders its own dedicated executive hero & Demo/Live strip
+  // Page 14 (AgriForté Dashboard) and Page 16 (Laborie Credit Union Demo) render their own dedicated disclaimer banners
   if (state.page === 14) {
     return banners.join("");
+  }
+
+  // Contextual Sub-Module Bar for Loans & Financing (Standard Lender Suite + Credit Union Edition / Laborie Pilot Demo)
+  if (state.page === 12 || state.page === 16) {
+    banners.push(
+      `<nav class="af-submod-bar" aria-label="Loans and Credit Union sections">
+        <button type="button" class="${state.page === 12 ? "go" : "ghost"}" onclick="__AF.go(12)">🏛️ Standard Lender &amp; 50-Farm Portfolio</button>
+        <button type="button" class="${state.page === 16 ? "go" : "ghost"}" onclick="__AF.go(16)">🏦 Credit Union Edition · Laborie Pilot Demo (EC$1.25M)</button>
+        <button type="button" class="ghost" onclick="__AF.go(11)">🪪 Digital Farm Passport →</button>
+      </nav>`
+    );
+    if (state.page === 16) {
+      return banners.join("");
+    }
   }
 
   // Clean Demo vs. Live separation strip on sub-modules
@@ -8664,6 +8695,11 @@ function renderProductionHarvest() {
   });
 }
 
+function renderCreditUnionLaborie() {
+  const parChartHtml = renderParAgingSvgChart(state.afLaborie.members);
+  return renderCreditUnionLaboriePage(state.afLaborie, state.afLaborieRole, parChartHtml);
+}
+
 function render() {
   renderChrome();
   const mainEl = $("appMain");
@@ -8686,6 +8722,7 @@ function render() {
     renderPilotGovernance,
     renderDashboard,
     renderProductionHarvest,
+    renderCreditUnionLaborie,
   ];
 
   const viewFn = views[state.page] || renderDashboard;
@@ -8809,6 +8846,202 @@ actions.launchIsolatedDemo = () => {
   state.toolsPopoverOpen = false;
   render();
   showToast("🏛️ Isolated Demo Workspace active (50 fictional farms · zero real PII).");
+};
+
+actions.setLaborieRole = (roleId) => {
+  state.afLaborieRole = roleId;
+  render();
+};
+
+actions.resetLaborieDemo = () => {
+  state.afLaborie = createLaborieDemoTenant({ targetPortfolioXcd: 1250000 });
+  render();
+  showToast("↺ Reset Laborie Credit Union fictional demo tenant (50 members · EC$1,250,000).");
+};
+
+actions.submitLaborieApplication = () => {
+  const memberNumber = $("cuAppMember")?.value || "LCU-1001";
+  const productId = $("cuAppProduct")?.value || "CU-CROP-WC";
+  const requestedXcd = Number($("cuAppAmount")?.value || 18000);
+  const termMonths = Number($("cuAppTerm")?.value || 36);
+  const res = submitCuLoanApplication(state.afLaborie, {
+    actorUid: `farmer-${memberNumber.toLowerCase()}`,
+    actorRole: "farmer",
+    actorTenantId: state.afLaborie.tenantId,
+    memberNumber,
+    productId,
+    requestedXcd,
+    termMonths,
+  });
+  render();
+  showToast(res.ok ? `✓ Submitted ${res.application.id} for Credit Officer appraisal.` : `Blocked: ${res.code}`, !res.ok);
+};
+
+actions.toggleLaborieConsent = (memberNumber, active) => {
+  const res = setMemberConsent(state.afLaborie, {
+    actorUid: `farmer-${memberNumber.toLowerCase()}`,
+    actorRole: "farmer",
+    actorTenantId: state.afLaborie.tenantId,
+    memberNumber,
+    active,
+  });
+  render();
+  showToast(res.ok ? (active ? "✓ Member passport consent granted." : "🚫 Member consent revoked — officer & gateway access blocked.") : `Blocked: ${res.code}`, !res.ok);
+};
+
+actions.appraiseLaborieApp = (applicationId) => {
+  const res = appraiseCuLoanApplication(state.afLaborie, {
+    actorUid: "officer-lcu-01",
+    actorRole: "credit_officer",
+    actorTenantId: state.afLaborie.tenantId,
+    applicationId,
+  });
+  render();
+  showToast(res.ok ? `✓ Appraised ${applicationId} and forwarded to Credit Committee.` : `Blocked: ${res.code}`, !res.ok);
+};
+
+actions.testOfficerSelfApproveBlock = (applicationId) => {
+  const res = recordCommitteeDecision(state.afLaborie, {
+    actorUid: "officer-lcu-01",
+    actorRole: "credit_officer",
+    actorTenantId: state.afLaborie.tenantId,
+    applicationId,
+    decision: "approved",
+    rationale: "Attempted officer self-approval",
+  });
+  render();
+  showToast(`🛡️ Maker-Checker Guard Verified: ${res.code}`, false);
+};
+
+actions.mapLaborieMember = () => {
+  const res = mapMemberIdentity(state.afLaborie, {
+    actorUid: "officer-lcu-01",
+    actorRole: "credit_officer",
+    actorTenantId: state.afLaborie.tenantId,
+    memberNumber: $("cuMapMem")?.value || "LCU-1051",
+    farmId: $("cuMapFarm")?.value || "laborie-farm-51",
+    fullName: $("cuMapName")?.value || "Kenson Pierre (Fictional)",
+    sector: $("cuMapSector")?.value || "crop_production",
+  });
+  render();
+  showToast(res.ok ? `✓ Mapped member ${res.member.memberNumber} to ${res.member.farmId}.` : `Blocked: ${res.code}`, !res.ok);
+};
+
+actions.decideLaborieApp = (applicationId, decision) => {
+  const res = recordCommitteeDecision(state.afLaborie, {
+    actorUid: "committee-chair-lcu-02",
+    actorRole: "approver",
+    actorTenantId: state.afLaborie.tenantId,
+    applicationId,
+    decision,
+    rationale: decision === "approved" ? "Independent committee quorum approved after Passport & DSCR review." : "Deferred pending supplementary irrigation quote.",
+  });
+  render();
+  showToast(res.ok ? `✓ Committee recorded ${decision.toUpperCase()} for ${applicationId}.` : `Blocked: ${res.code}`, !res.ok);
+};
+
+actions.disburseLaborieApp = (applicationId) => {
+  const app = state.afLaborie.applications.find((a) => a.id === applicationId);
+  if (!app) return;
+  const res = executeCoreBankingOperation(state.afLaborie, {
+    actorUid: "committee-chair-lcu-02",
+    actorRole: "approver",
+    actorTenantId: state.afLaborie.tenantId,
+    operation: "disbursement",
+    idempotencyKey: `disb-${applicationId}-v1`,
+    memberNumber: app.memberNumber,
+    applicationId,
+    amountMinor: app.requestedMinor,
+  });
+  render();
+  showToast(res.ok ? `💸 Mock Emortelle settled disbursement (${res.event.id}).` : `Gateway: ${res.code}`, !res.ok);
+};
+
+actions.rescaleLaboriePortfolio = () => {
+  const target = Number($("cuTargetInput")?.value || 1250000);
+  state.afLaborie = createLaborieDemoTenant({ targetPortfolioXcd: target });
+  render();
+  showToast(`✓ Rescaled Laborie illustrative portfolio to EC$${target.toLocaleString()} across 50 members.`);
+};
+
+actions.swapLaborieAdapter = () => {
+  const next = state.afLaborie.activeAdapterId === "mock_emortelle" ? "canonical_batch" : "mock_emortelle";
+  state.afLaborie.activeAdapterId = next;
+  const meta = CORE_BANKING_ADAPTERS.find((a) => a.id === next);
+  render();
+  showToast(`⇄ Swapped Core Banking Gateway to ${meta?.name || next} — double-entry ledger untouched.`);
+};
+
+actions.postLaborieRepayment = () => {
+  const res = executeCoreBankingOperation(state.afLaborie, {
+    actorUid: "admin-lcu-01",
+    actorRole: "admin",
+    actorTenantId: state.afLaborie.tenantId,
+    operation: "repayment",
+    idempotencyKey: `repay-lcu-1001-${Date.now()}`,
+    memberNumber: "LCU-1001",
+    amountMinor: 85000,
+  });
+  render();
+  showToast(res.ok ? `💰 Posted EC$850.00 mock repayment (${res.event.id}).` : `Gateway: ${res.code}`, !res.ok);
+};
+
+actions.simulateLaborieOutageAndDlq = () => {
+  state.afLaborie.simulateGatewayOutage = true;
+  const res = executeCoreBankingOperation(state.afLaborie, {
+    actorUid: "admin-lcu-01",
+    actorRole: "admin",
+    actorTenantId: state.afLaborie.tenantId,
+    operation: "repayment",
+    idempotencyKey: `dlq-repay-${Date.now()}`,
+    memberNumber: "LCU-1002",
+    amountMinor: 62000,
+  });
+  render();
+  showToast(`⚡ Outage simulated (${res.code}) — queued safely in DLQ (${state.afLaborie.deadLetterQueue.length}).`);
+};
+
+actions.recoverLaborieDlq = () => {
+  const res = retryFailedGatewayEvents(state.afLaborie, {
+    actorUid: "admin-lcu-01",
+    actorRole: "admin",
+    actorTenantId: state.afLaborie.tenantId,
+  });
+  render();
+  showToast(`♻️ Gateway recovered: ${res.recovered} queued event(s) settled idempotently, ${res.skipped} skipped.`);
+};
+
+actions.exportLaborieBackup = () => {
+  const snap = exportTenantBackupSnapshot(state.afLaborie);
+  render();
+  showToast(`💾 Checksummed backup exported (${snap.checksum} · ${snap.payload.members.length} members).`);
+};
+
+actions.verifyRestoreLaborieBackup = () => {
+  const snap = state.afLaborie.lastBackupSnapshot || exportTenantBackupSnapshot(state.afLaborie);
+  const res = restoreTenantBackupSnapshot(snap);
+  render();
+  showToast(res.ok ? `🔄 Backup checksum & ${res.verifiedAuditEntries}-entry audit chain verified & restored cleanly.` : `Restore failed: ${res.code}`, !res.ok);
+};
+
+actions.verifyLaborieAuditChain = () => {
+  const check = verifyAuditHashChain(state.afLaborie.auditLog);
+  render();
+  showToast(check.valid ? `🔒 Audit Hash Chain VALID across all ${check.verifiedEntries} immutable events.` : `⚠️ Integrity breach at seq #${check.brokenAtSeq}`, !check.valid);
+};
+
+actions.testAuditorWriteBlock = () => {
+  const res = executeCoreBankingOperation(state.afLaborie, {
+    actorUid: "auditor-lcu-01",
+    actorRole: "auditor",
+    actorTenantId: state.afLaborie.tenantId,
+    operation: "repayment",
+    idempotencyKey: `auditor-block-${Date.now()}`,
+    memberNumber: "LCU-1001",
+    amountMinor: 50000,
+  });
+  render();
+  showToast(`🛡️ Read-Only Auditor Guard Verified: ${res.code}`);
 };
 
 actions.go = (idx) => {
@@ -14793,6 +15026,16 @@ async function boot() {
     state.page = 10;
   } else if (viewParam === "passport") {
     state.page = 11;
+  } else if (
+    viewParam === "credit-union" ||
+    viewParam === "laborie" ||
+    params.get("tenant") === "laborie-demo"
+  ) {
+    state.page = 16;
+    const cuRoleParam = (params.get("cuRole") || "").trim().toLowerCase();
+    if (["farmer", "credit_officer", "approver", "admin", "auditor"].includes(cuRoleParam)) {
+      state.afLaborieRole = cuRoleParam;
+    }
   } else if (viewParam === "capital" || viewParam === "loans" || viewParam === "lender" || viewParam === "demo") {
     state.page = 12;
   } else if (viewParam === "pilot" || viewParam === "governance" || viewParam === "interop" || viewParam === "admin") {

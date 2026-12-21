@@ -803,6 +803,145 @@ test("Server-side lender, extension verifier, and government controls enforce MF
   );
 });
 
+import { authorizeCreditUnionAction, evaluateMockEmortelleTransfer } from "../creditUnionCore";
+
+test("Checkpoint 36.5 Server Credit Union RBAC enforces Maker-Checker, cross-tenant denial, and Auditor read-only guard", () => {
+  // Cross-tenant access denied
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "officer-piton",
+      actorRole: "credit_officer",
+      actorTenantId: "piton-cu",
+      targetTenantId: "laborie-cu-demo",
+      action: "appraise_application",
+      memberConsentActive: true,
+    }).code,
+    "CROSS_TENANT_DENIED"
+  );
+
+  // Officer self-approval blocked (Maker-Checker)
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "officer-lcu-01",
+      actorRole: "credit_officer",
+      actorTenantId: "laborie-cu-demo",
+      targetTenantId: "laborie-cu-demo",
+      action: "committee_decision",
+      appraisedByUid: "officer-lcu-01",
+      memberConsentActive: true,
+      independentVerificationPassed: true,
+    }).code,
+    "INDEPENDENT_APPROVER_REQUIRED"
+  );
+
+  // Even an approver who appraised the same file is blocked
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "dual-user-1",
+      actorRole: "approver",
+      actorTenantId: "laborie-cu-demo",
+      targetTenantId: "laborie-cu-demo",
+      action: "committee_decision",
+      appraisedByUid: "dual-user-1",
+      memberConsentActive: true,
+      independentVerificationPassed: true,
+    }).code,
+    "MAKER_CHECKER_VIOLATION_SELF_APPROVAL"
+  );
+
+  // Auditor read-only enforced
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "auditor-1",
+      actorRole: "auditor",
+      actorTenantId: "laborie-cu-demo",
+      targetTenantId: "laborie-cu-demo",
+      action: "read_audit",
+    }).allowed,
+    true
+  );
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "auditor-1",
+      actorRole: "auditor",
+      actorTenantId: "laborie-cu-demo",
+      targetTenantId: "laborie-cu-demo",
+      action: "disburse_loan",
+      memberConsentActive: true,
+    }).code,
+    "AUDITOR_READ_ONLY"
+  );
+});
+
+test("Checkpoint 36.5 Server Credit Union Consent & Independent Verification guard blocks revoked/unverified loans", () => {
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "approver-2",
+      actorRole: "approver",
+      actorTenantId: "laborie-cu-demo",
+      targetTenantId: "laborie-cu-demo",
+      action: "committee_decision",
+      appraisedByUid: "officer-1",
+      memberConsentActive: false,
+      independentVerificationPassed: true,
+    }).code,
+    "MEMBER_CONSENT_REVOKED"
+  );
+
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "approver-2",
+      actorRole: "approver",
+      actorTenantId: "laborie-cu-demo",
+      targetTenantId: "laborie-cu-demo",
+      action: "committee_decision",
+      appraisedByUid: "officer-1",
+      memberConsentActive: true,
+      independentVerificationPassed: false,
+    }).code,
+    "INDEPENDENT_VERIFICATION_REQUIRED"
+  );
+
+  assert.equal(
+    authorizeCreditUnionAction({
+      actorUid: "approver-2",
+      actorRole: "approver",
+      actorTenantId: "laborie-cu-demo",
+      targetTenantId: "laborie-cu-demo",
+      action: "committee_decision",
+      appraisedByUid: "officer-1",
+      memberConsentActive: true,
+      independentVerificationPassed: true,
+    }).allowed,
+    true
+  );
+});
+
+test("Checkpoint 36.5 Mock Emortelle server transfer validator enforces idempotency, consent, integer minor units & outage DLQ queueing", () => {
+  const keys = new Set<string>(["disb-001"]);
+  assert.equal(
+    evaluateMockEmortelleTransfer({ idempotencyKey: "disb-001", processedKeys: keys, amountMinor: 3500000, memberConsentActive: true }).status,
+    "duplicate_rejected"
+  );
+  assert.equal(
+    evaluateMockEmortelleTransfer({ idempotencyKey: "disb-002", processedKeys: keys, amountMinor: 3500000, memberConsentActive: false }).status,
+    "blocked_consent"
+  );
+  assert.equal(
+    evaluateMockEmortelleTransfer({ idempotencyKey: "disb-003", processedKeys: keys, amountMinor: 3500000, memberConsentActive: true, simulateOutage: true }).status,
+    "queued_dlq"
+  );
+  assert.equal(
+    evaluateMockEmortelleTransfer({ idempotencyKey: "disb-004", processedKeys: keys, amountMinor: 3500000, memberConsentActive: true }).status,
+    "settled_mock"
+  );
+  assert.equal(
+    evaluateMockEmortelleTransfer({ idempotencyKey: "disb-005", processedKeys: keys, amountMinor: 12.5, memberConsentActive: true }).status,
+    "invalid_amount"
+  );
+});
+
+
 
 
 

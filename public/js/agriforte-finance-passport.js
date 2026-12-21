@@ -132,12 +132,12 @@ export function revokePassportConsent(passport, consentId) {
 
 export function canLenderAccessPassport(passport, recipientOrgId, nowIso = new Date().toISOString()) {
   const nowMs = new Date(nowIso).getTime();
-  return passport.consents.some(
-    (c) =>
-      c.recipientOrgId === recipientOrgId &&
-      c.status === "active" &&
-      new Date(`${c.expiresAt}T23:59:59Z`).getTime() >= nowMs
-  );
+  return passport.consents.some((c) => {
+    if (c.recipientOrgId !== recipientOrgId || c.status !== "active") return false;
+    const raw = String(c.expiresAt || "");
+    const expMs = new Date(raw.includes("T") ? raw : `${raw}T23:59:59Z`).getTime();
+    return Number.isFinite(expMs) && expMs >= nowMs;
+  });
 }
 
 /**

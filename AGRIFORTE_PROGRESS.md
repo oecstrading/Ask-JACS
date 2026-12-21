@@ -63,3 +63,18 @@
   - Mobile (`390×844`): `0px` horizontal overflow, clean mobile topbar with direct `☰` slide-over drawer open/close, 5-button mobile bottom bar, `0` console errors.
 - **Production Protection Status:** `https://askfordy.web.app/` and Firestore `(default)` (`nam5`) remain **100% untouched** pending explicit owner UI review and cutover authorization.
 
+---
+
+## Institutional Acceptance & Credit Union Edition (Checkpoints 36.1–36.6 · 21 Dec 2026)
+
+- **36.1 Source Code Sync:** Branch `agriforte-dev` cleanly committed with zero credentials/secrets tracked (`main` baseline `01a06d4` and rollback tag `pre-agriforte-cutover` preserved). Remote `ask-jacs` configured for `https://github.com/oecstrading/Ask-JACS.git` (requires GitHub OAuth plugin authorization to resolve HTTP 403 push denial).
+- **36.2 Independent 50-Farm Financial Reconciliation:** Executed `node scripts/reconcile-50-farms.mjs` across all **50 fictional farms** (`FINANCIAL_RECONCILIATION_REPORT.md`):
+  - **50 / 50 Farms Balanced:** Zero Trial Balance diff (`EC$0.00`), zero Balance Sheet diff (`A = L + E`), zero Cash Flow variance, zero Bank Reconciliation variance, 100% Loan Amortization & Portfolio principal match (`EC$1,403,300`, `PAR30 11.3%`, `PAR90 3.3%`).
+  - **Green Valley Variance Reconciled:** Trailing 12-month historical actuals (`5.0 ac`, `EC$120,000` revenue, `EC$85,000` full expenses, `EC$35,000` NOI, `29.2%`) reconciled against 6-month post-loan intensified drip forecast (`2.8 ac`, `14,000 lb/ac`, `39,200 lb`, `EC$4.50/lb`, `EC$176,400` gross, `EC$34,440` direct cost, `EC$23,419` Month-3 peak cash deficit) via `historicalToForecastBridge` (15% post-harvest grade-out + allocated fixed overhead).
+  - **Exact Risk Metrics & Genuine Bugs Fixed:** Drought Stressed DSCR verified at `1.13×` (`1,380,000 / 1,216,584 cents`), Underwriting DSCR `1.54×`, Base DSCR `2.88×`, Credit Readiness `78.1/100`. Fixed two real defects: (1) `renderCreditPillarSvgChart` array-breakdown reading bug so chart bars match `78.1` exactly; (2) `canLenderAccessPassport` full-ISO timestamp parsing bug.
+- **36.3 Prompt 35 — Credit Union Edition & Mock Emortelle Gateway:** Built `public/js/agriforte-credit-union.js`, `functions/src/creditUnionCore.ts`, `docs/MOCK_EMORTELLE_OPENAPI.yaml` (`OpenAPI 3.1`, `x-sandbox-only: true`, zero live Emortelle endpoints invented), and `docs/MOCK_EMORTELLE_INTEGRATION.md`.
+- **36.4 Isolated Laborie Credit Union Demonstration Tenant:** Dedicated tenant `laborie-cu-demo` accessible at `https://askfordy--agriforte-staging-lxnac1a5.web.app/?view=credit-union&tenant=laborie-demo` — 50 fictional southern Saint Lucia members, configurable illustrative `EC$1,250,000` portfolio across all 6 required sub-sectors (`Crop Production`, `Livestock & Poultry`, `Fisheries`, `Agricultural Equipment`, `Climate-Smart Agriculture`, `Agro-Processing`), 5 interactive workflows (`Farmer Member`, `Credit Officer`, `Independent Approver`, `Institution Admin`, `Auditor Read-Only`), and prominent non-endorsement disclaimer.
+- **36.5 End-to-End Institutional Testing (All 19 Positive & Negative Categories):** `node scripts/reconcile-50-farms.mjs` + `node test.cjs` (section `14l`) + `npm --prefix functions test` (**25 / 25 PASSED, 0 FAILED**) verifying Maker-Checker, cross-tenant denial, auditor read-only guard, consent revocation, duplicate rejection, Mock Emortelle 503 outage DLQ recovery, cryptographic audit hash-chain tamper detection, checksummed backup/restore, Mobile PWA, and Vision-First accessibility.
+- **36.6 Isolated Staging Deployment:** Deployed to isolated preview channel `https://askfordy--agriforte-staging-lxnac1a5.web.app` (refreshed `--expires 30d` TTL; production `https://askfordy.web.app/` and Firestore `nam5` untouched).
+
+

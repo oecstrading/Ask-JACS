@@ -73,7 +73,7 @@ export const AGRIFORTE_SIDEBAR_MODULES = [
     label: "Loans and Financing",
     shortLabel: "Loans",
     page: 12,
-    matchPages: [12],
+    matchPages: [12, 16],
     access: "farmer_lender_committee",
     icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M6 10v11"/><path d="M10 10v11"/><path d="M14 10v11"/><path d="M18 10v11"/></svg>`,
   },
@@ -418,13 +418,22 @@ export function renderSupplyGapSvgChart() {
  * Interactive Retina Vector Chart #5: 6-Pillar Explainable Credit Readiness Breakdown
  */
 export function renderCreditPillarSvgChart(readiness) {
+  const getPillarVal = (key, fallback) => {
+    if (Array.isArray(readiness?.breakdown)) {
+      const hit = readiness.breakdown.find((d) => d.key === key);
+      if (hit && hit.value !== null && hit.value !== undefined) return Number(hit.value);
+    } else if (readiness?.breakdown && readiness.breakdown[key] !== undefined && readiness.breakdown[key] !== null) {
+      return Number(readiness.breakdown[key]);
+    }
+    return fallback;
+  };
   const pillars = [
-    { label: "Financial History (25%)", score: readiness?.breakdown?.financial ?? 82 },
-    { label: "Cash Flow & DSCR (25%)", score: readiness?.breakdown?.cashFlow ?? 86 },
-    { label: "Production Capacity (15%)", score: readiness?.breakdown?.production ?? 78 },
-    { label: "Verified Evidence (15%)", score: readiness?.breakdown?.evidence ?? 67 },
-    { label: "Market Offtake (10%)", score: readiness?.breakdown?.market ?? 75 },
-    { label: "Climate Resilience (10%)", score: readiness?.breakdown?.climate ?? 72 },
+    { label: "Financial History (25%)", score: getPillarVal("financial", 82) },
+    { label: "Cash Flow & DSCR (25%)", score: getPillarVal("cashFlow", 88) },
+    { label: "Production Capacity (15%)", score: getPillarVal("production", 80) },
+    { label: "Verified Evidence (15%)", score: getPillarVal("evidence", 60) },
+    { label: "Market Offtake (10%)", score: getPillarVal("market", 74) },
+    { label: "Climate Resilience (10%)", score: getPillarVal("climate", 72) },
   ];
   const rows = pillars.map((p, i) => {
     const y = 16 + i * 31;
@@ -555,6 +564,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
         </p>
         <div class="af-exec-actions">
           <button type="button" class="af-btn-gold" onclick="__AF.launchIsolatedDemo()">🏛️ Explore Isolated Demo (50 Farms)</button>
+          <button type="button" class="af-btn-outline-light" onclick="__AF.go(16)">🏦 Laborie Credit Union Pilot Demo</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(0)">✦ Ask AskJacs AI (Public Q&amp;A)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.openTeleConsult()">🩺 Live Field Consult</button>
           ${

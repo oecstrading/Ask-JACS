@@ -1571,12 +1571,123 @@ const { pathToFileURL } = require("node:url");
   assert.ok(idxHtml.includes("sidebarCollapseBtn") && idxHtml.includes("toggleSidebarCollapsed()"), "index.html must include collapsible sidebar button");
   assert.ok(idxHtml.includes("af-dark-sidebar") && idxHtml.includes("afToolsPopover"), "index.html must use dark-forest sidebar and executive tools popover");
 
+  // 14l. Checkpoint 36.3–36.5: AgriForté Credit Union Edition, Mock Emortelle Gateway & Isolated Laborie EC$1.25M Pilot Tenant (All 19 Positive & Negative Categories)
+  const cuMod = await import("./public/js/agriforte-credit-union.js");
+  const laborie = cuMod.createLaborieDemoTenant({ targetPortfolioXcd: 1250000 });
+  const cuSummary = cuMod.computeCreditUnionPortfolioSummary(laborie);
+  assert.strictEqual(laborie.tenantId, "laborie-cu-demo");
+  assert.strictEqual(laborie.isFictionalDemo, true);
+  assert.strictEqual(laborie.endorsementImplied, false, "Laborie demo must never imply endorsement");
+  assert.strictEqual(cuSummary.memberCount, 50, "Laborie tenant must include exactly 50 fictional farmer members");
+  assert.strictEqual(cuSummary.totalOutstandingMinor, 125000000, "Laborie illustrative portfolio must reconcile exactly to EC$1,250,000.00");
+  assert.strictEqual(cuSummary.sectorBreakdown.length, 6, "Must cover all 6 agricultural sub-sectors");
+  assert.ok(cuSummary.sectorBreakdown.every((s) => s.outstandingMinor > 0), "Every sub-sector (crop, livestock, fisheries, equipment, climate-smart, agro-processing) must have active exposure");
+  assert.ok(cuSummary.par30Pct > 0 && cuSummary.par90Pct > 0, "Portfolio aging must compute PAR30 and PAR90 buckets");
+
+  // Member identity mapping: positive + duplicate + cross-tenant denial
+  const mapCross = cuMod.mapMemberIdentity(laborie, {
+    actorUid: "off-other", actorRole: "credit_officer", actorTenantId: "piton-cu",
+    memberNumber: "LCU-9999", farmId: "f-9999", fullName: "Cross Tenant", sector: "fisheries",
+  });
+  assert.strictEqual(mapCross.code, "CROSS_TENANT_DENIED");
+  const mapOk = cuMod.mapMemberIdentity(laborie, {
+    actorUid: "off-1", actorRole: "credit_officer", actorTenantId: "laborie-cu-demo",
+    memberNumber: "LCU-1051", farmId: "laborie-farm-51", fullName: "Kenson Pierre (Fictional)", sector: "fisheries",
+  });
+  assert.strictEqual(mapOk.ok, true);
+  const mapDup = cuMod.mapMemberIdentity(laborie, {
+    actorUid: "off-1", actorRole: "credit_officer", actorTenantId: "laborie-cu-demo",
+    memberNumber: "LCU-1051", farmId: "laborie-farm-52", fullName: "Dup", sector: "fisheries",
+  });
+  assert.strictEqual(mapDup.code, "DUPLICATE_MEMBER_OR_FARM_MAPPING");
+
+  // Loan application -> officer appraisal -> self-approve block -> independent committee approval -> Mock Emortelle disbursement -> duplicate rejection -> repayment
+  const subApp = cuMod.submitCuLoanApplication(laborie, {
+    actorUid: "farmer-1001", actorRole: "farmer", actorTenantId: "laborie-cu-demo",
+    memberNumber: "LCU-1001", productId: "CU-CLIM-CSA", requestedXcd: 25000, termMonths: 48,
+  });
+  assert.strictEqual(subApp.ok, true);
+  const appId = subApp.application.id;
+  assert.strictEqual(
+    cuMod.appraiseCuLoanApplication(laborie, { actorUid: "officer-1", actorRole: "credit_officer", actorTenantId: "laborie-cu-demo", applicationId: appId }).ok,
+    true
+  );
+  // Maker-checker & unauthorized role escalation checks
+  assert.strictEqual(
+    cuMod.recordCommitteeDecision(laborie, { actorUid: "officer-1", actorRole: "credit_officer", actorTenantId: "laborie-cu-demo", applicationId: appId, decision: "approved", rationale: "Self approve" }).code,
+    "INDEPENDENT_APPROVER_REQUIRED"
+  );
+  assert.strictEqual(
+    cuMod.recordCommitteeDecision(laborie, { actorUid: "officer-1", actorRole: "approver", actorTenantId: "laborie-cu-demo", applicationId: appId, decision: "approved", rationale: "Same actor" }).code,
+    "MAKER_CHECKER_VIOLATION_SELF_APPROVAL"
+  );
+  // Consent revocation immediately blocks approval & disbursement
+  cuMod.setMemberConsent(laborie, { actorUid: "farmer-1001", actorRole: "farmer", actorTenantId: "laborie-cu-demo", memberNumber: "LCU-1001", active: false });
+  assert.strictEqual(
+    cuMod.recordCommitteeDecision(laborie, { actorUid: "chair-2", actorRole: "approver", actorTenantId: "laborie-cu-demo", applicationId: appId, decision: "approved", rationale: "Revoked test" }).code,
+    "MEMBER_CONSENT_REVOKED"
+  );
+  cuMod.setMemberConsent(laborie, { actorUid: "farmer-1001", actorRole: "farmer", actorTenantId: "laborie-cu-demo", memberNumber: "LCU-1001", active: true });
+  // Independent approver approves & disburses via Mock Emortelle
+  assert.strictEqual(
+    cuMod.recordCommitteeDecision(laborie, { actorUid: "chair-2", actorRole: "approver", actorTenantId: "laborie-cu-demo", applicationId: appId, decision: "approved", rationale: "Independent quorum approval" }).ok,
+    true
+  );
+  const disb1 = cuMod.executeCoreBankingOperation(laborie, {
+    actorUid: "chair-2", actorRole: "approver", actorTenantId: "laborie-cu-demo",
+    operation: "disbursement", idempotencyKey: "disb-test-1", memberNumber: "LCU-1001", applicationId: appId, amountMinor: 2500000,
+  });
+  assert.strictEqual(disb1.ok, true);
+  // Duplicate disbursement rejected
+  const disbDup = cuMod.executeCoreBankingOperation(laborie, {
+    actorUid: "chair-2", actorRole: "approver", actorTenantId: "laborie-cu-demo",
+    operation: "disbursement", idempotencyKey: "disb-test-1", memberNumber: "LCU-1001", applicationId: appId, amountMinor: 2500000,
+  });
+  assert.strictEqual(disbDup.code, "DUPLICATE_TRANSACTION_REJECTED");
+
+  // Failed integration outage -> DLQ -> idempotent recovery
+  laborie.simulateGatewayOutage = true;
+  const dlqAttempt = cuMod.executeCoreBankingOperation(laborie, {
+    actorUid: "admin-1", actorRole: "admin", actorTenantId: "laborie-cu-demo",
+    operation: "repayment", idempotencyKey: "repay-dlq-1", memberNumber: "LCU-1001", amountMinor: 100000,
+  });
+  assert.strictEqual(dlqAttempt.code, "GATEWAY_TEMP_UNAVAILABLE_QUEUED");
+  assert.strictEqual(laborie.deadLetterQueue.length, 1);
+  const recov = cuMod.retryFailedGatewayEvents(laborie, { actorUid: "admin-1", actorRole: "admin", actorTenantId: "laborie-cu-demo" });
+  assert.strictEqual(recov.recovered, 1);
+  assert.strictEqual(laborie.deadLetterQueue.length, 0);
+
+  // Auditor read-only guard & Cryptographic Audit Trail tamper detection
+  assert.strictEqual(
+    cuMod.executeCoreBankingOperation(laborie, { actorUid: "aud-1", actorRole: "auditor", actorTenantId: "laborie-cu-demo", operation: "repayment", idempotencyKey: "aud-nope", memberNumber: "LCU-1001", amountMinor: 50000 }).code,
+    "AUDITOR_READ_ONLY"
+  );
+  assert.strictEqual(cuMod.verifyAuditHashChain(laborie.auditLog).valid, true, "Untampered audit hash chain must verify valid");
+  const tamperedLog = JSON.parse(JSON.stringify(laborie.auditLog));
+  tamperedLog[0].details = "TAMPERED_AMOUNT";
+  assert.strictEqual(cuMod.verifyAuditHashChain(tamperedLog).valid, false, "Tampered audit log must fail cryptographic chain check");
+
+  // Backup & restoration + corrupted backup rejection
+  const snap = cuMod.exportTenantBackupSnapshot(laborie);
+  const restored = cuMod.restoreTenantBackupSnapshot(snap);
+  assert.strictEqual(restored.ok, true);
+  assert.strictEqual(restored.tenant.members.length, laborie.members.length);
+  const corruptSnap = JSON.parse(JSON.stringify(snap));
+  corruptSnap.payload.targetPortfolioXcd = 9999999;
+  assert.strictEqual(cuMod.restoreTenantBackupSnapshot(corruptSnap).code, "BACKUP_CHECKSUM_MISMATCH");
+
+  // OpenAPI & integration docs exist and do NOT invent live Emortelle URLs
+  const openApiText = fs.readFileSync("docs/MOCK_EMORTELLE_OPENAPI.yaml", "utf8");
+  assert.ok(openApiText.includes("openapi: 3.1.0") && openApiText.includes("x-sandbox-only: true"), "Mock Emortelle OpenAPI spec must be present and flagged sandbox-only");
+  assert.ok(fs.existsSync("FINANCIAL_RECONCILIATION_REPORT.md"), "50-farm financial reconciliation report must exist");
+
   // 15. Verify security hygiene: no client-side GEMINI_API_KEY or WebLLM in public/
   const publicFiles = [
     "public/index.html",
     "public/sw.js",
     "public/js/app.js",
     "public/js/agriforte-dashboards.js",
+    "public/js/agriforte-credit-union.js",
     "public/js/agriforte-accounting.js",
     "public/js/agriforte-finance-passport.js",
     "public/js/agriforte-demo.js",
