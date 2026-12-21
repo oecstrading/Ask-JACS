@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AskFordy · Chief Architect Full-Screen Platform UI Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #f8f9f5;
+      --card: #ffffff;
+      --foreground: #14221b;
+      --muted-foreground: #4c5f55;
+      --border: #d9e2da;
+      --primary: #124838;
+    }
+    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
+    .font-editorial { font-family: "Fraunces", Georgia, serif !important; }
+  </style>
+
+  <style>
+    .font-editorial { font-family: Georgia, "Times New Roman", serif; }
+    .desktop-frame {
+      border-radius: 18px;
+      border: 1px solid rgba(18, 72, 56, 0.25);
+      background: #f8f9f5;
+      color: #14221b;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(10, 36, 28, 0.18);
+    }
+    .nav-item.active {
+      background: #e5f1e3;
+      color: #0e3a2d;
+      font-weight: 700;
+    }
+    .subtab.active {
+      background: #124838;
+      color: #ffffff;
+      border-color: #124838;
+    }
+    .mode-btn.active {
+      background: #124838;
+      color: #ffffff;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; }
+      .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Chief Architect Top Review Control Bar -->
+  <header class="no-print sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-[#124838] text-[#d5f092] flex items-center justify-center font-bold text-sm shrink-0">🖥️</span>
+        <div class="text-xs leading-tight">
+          <div class="font-bold">AskFordy · Full-Screen Desktop Platform UI Blueprint (Every Tab, Card, Button, Sign-On &amp; Sign-Off)</div>
+          <div class="text-[var(--muted-foreground)]">Click any left-sidebar tab, topbar modal, Sign-On, or Sign-Off inside the full-screen frame below</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+          <button id="btnInteractive" type="button" onclick="setMode('interactive')" class="mode-btn active px-3 py-1 rounded-md font-bold cursor-pointer">🖥️ Live Full-Screen Frame</button>
+          <button id="btnMatrix" type="button" onclick="setMode('matrix')" class="mode-btn px-3 py-1 rounded-md font-semibold text-[var(--muted-foreground)] cursor-pointer">📋 Full Inventory Matrix (14 Views)</button>
+        </div>
+        <button type="button" onclick="openOverlay('signon')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#5e8f24] text-white cursor-pointer">🔑 Sign-On Flow</button>
+        <button type="button" onclick="openOverlay('signoff')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#9e2a20] text-white cursor-pointer">🚪 Sign-Off Flow</button>
+        <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer">🖨️ Print Spec</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-5">
+    <!-- INTERACTIVE FULL-SCREEN DESKTOP WORKSTATION -->
+    <section id="interactiveSection" class="space-y-4">
+      <!-- Quick Jump Bar for Every Screen + Overlay -->
+      <div class="no-print rounded-xl bg-[var(--card)] border border-[var(--border)] p-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="font-bold text-[#5e8f24] px-1.5 uppercase tracking-wider text-[11px]">Jump:</span>
+        <button type="button" onclick="openOverlay('signon')" class="px-2.5 py-1 rounded-lg bg-[#eef6e8] text-[#124838] font-bold border border-[#124838]/25 cursor-pointer">🔑 Sign-On</button>
+        <button type="button" onclick="selectTab('home')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">✦ Ask Fordy</button>
+        <button type="button" onclick="selectTab('encyclopedia')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">📖 Encyclopedia</button>
+        <button type="button" onclick="selectTab('marketplace')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">🛒 Marketplace</button>
+        <button type="button" onclick="selectTab('workflow')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">⚖️ Scale POS</button>
+        <button type="button" onclick="selectTab('ledger')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">📒 Ledger</button>
+        <button type="button" onclick="selectTab('tasks')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">✅ Tasks</button>
+        <button type="button" onclick="selectTab('gis')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">🛰️ GIS Map</button>
+        <button type="button" onclick="selectTab('hub')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">🌍 OECS Hub</button>
+        <button type="button" onclick="selectTab('standards')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">🛡️ Standards</button>
+        <button type="button" onclick="selectTab('academy')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">🎓 Academy</button>
+        <button type="button" onclick="selectTab('plans')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">💎 Plans</button>
+        <button type="button" onclick="openOverlay('a11y')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">♿ Voice/Vision</button>
+        <button type="button" onclick="openOverlay('share')" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold cursor-pointer">📲 QR/Share</button>
+        <button type="button" onclick="openOverlay('signoff')" class="px-2.5 py-1 rounded-lg bg-[#fdecec] text-[#9e2a20] font-bold border border-[#e6a09a] cursor-pointer">🚪 Sign-Off</button>
+      </div>
+
+      <!-- FULL-SCREEN BROWSER WINDOW FRAME -->
+      <div class="desktop-frame relative">
+        <!-- Browser Chrome -->
+        <div class="bg-[#0e362a] text-white px-4 py-2 flex items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#ff5f57] inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-[#febc2e] inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-[#28c840] inline-block"></span>
+            <span class="ml-2 px-3 py-0.5 rounded-md bg-white/10 font-mono text-[11px] text-emerald-100" id="browserUrl">https://askfordy.web.app/</span>
+          </div>
+          <div class="text-[11px] text-[#d5f092] font-semibold hidden sm:block">Desktop / Tablet Full-Screen Architecture · Responsive 1280px+</div>
+        </div>
+
+        <!-- Real Application Shell (Left Rail + Right Workspace) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[680px] relative">
+          <!-- LEFT SIDEBAR RAIL (All 11 Tabs + Profile + Sign Off) -->
+          <aside class="lg:col-span-3 xl:col-span-2 bg-white border-r border-[#d9e2da] p-3 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <!-- Brand Mark -->
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-xl bg-[#124838] text-[#d5f092] flex items-center justify-center font-bold">❧</span>
+                  <span class="font-editorial text-lg font-bold text-[#14221b]">Ask<i class="text-[#5e8f24]">Fordy</i></span>
+                </div>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#eef6e8] text-[#124838]">OS 2.0</span>
+              </div>
+
+              <!-- Territory + Language Selectors -->
+              <div class="space-y-1.5">
+                <div class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] text-xs font-semibold flex justify-between">
+                  <span>🇱🇨 Saint Lucia</span><span>▾</span>
+                </div>
+                <div class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] text-xs font-semibold flex justify-between">
+                  <span>🇬🇧 English (4 Langs)</span><span>▾</span>
+                </div>
+              </div>
+
+              <!-- ALL 11 PRIMARY NAVIGATION TABS -->
+              <nav class="space-y-0.5 text-xs" id="sidebarNav"></nav>
+            </div>
+
+            <!-- Sidebar Bottom: Signed-In User Card + Sign-Off Button -->
+            <div class="border-t border-[#d9e2da] pt-3 space-y-2" id="sidebarAccountCard"></div>
+          </aside>
+
+          <!-- MAIN WORKSPACE AREA (Topbar + Full Content + Footer) -->
+          <div class="lg:col-span-9 xl:col-span-10 flex flex-col bg-[#f8f9f5] min-w-0">
+            <!-- Persistent Full-Screen Topbar -->
+            <div class="bg-white border-b border-[#d9e2da] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span id="workspaceCrumb" class="font-editorial text-lg font-bold text-[#14221b]">Ask Fordy</span>
+                <span id="authStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e6f6ec] text-[#11532d] border border-[#8fd1a6]">● Signed In · Cloud Sync</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <button type="button" onclick="selectTab('encyclopedia')" class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] font-semibold hover:bg-[#eef6e8] cursor-pointer">📖 Encyclopedia</button>
+                <button type="button" onclick="selectTab('marketplace')" class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] font-semibold hover:bg-[#eef6e8] cursor-pointer">🛒 Marketplace</button>
+                <button type="button" onclick="openOverlay('voice')" class="px-2.5 py-1.5 rounded-lg bg-[#eef6e8] border border-[#124838]/30 text-[#124838] font-bold cursor-pointer">🎙️ Speak</button>
+                <button type="button" onclick="openOverlay('a11y')" class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] font-semibold cursor-pointer">♿ Voice &amp; Vision</button>
+                <button type="button" onclick="openOverlay('share')" class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] font-semibold cursor-pointer">📲 Share &amp; QR</button>
+                <button type="button" onclick="selectTab('plans')" class="px-2.5 py-1.5 rounded-lg bg-[#5e8f24] text-white font-bold cursor-pointer">★ Upgrade / Voucher</button>
+                <button id="topbarAuthBtn" type="button" onclick="toggleAuthOverlay()" class="px-3 py-1.5 rounded-lg bg-[#124838] text-white font-bold cursor-pointer">👤 Account / Sign Out</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Full-Screen Workspace Body -->
+            <div id="workspaceContent" class="p-4 sm:p-5 space-y-4 flex-1"></div>
+
+            <!-- Persistent Live Voice/Hearing Caption Strip (optional preview) -->
+            <div id="captionPreviewBar" class="hidden bg-[#0b241d] text-[#fffef0] px-4 py-2 border-t-2 border-[#b6e071] flex items-center justify-between text-xs">
+              <div><strong class="text-[#b6e071]">🔊 LIVE HEARING CAPTIONS:</strong> “Taro Leaf Blight spreads rapidly after heavy rain in Dennery. Remove infected leaves and check approved copper fungicide withdrawal intervals with the Ministry.”</div>
+              <button type="button" onclick="document.getElementById('captionPreviewBar').classList.add('hidden')" class="text-[#d5f092] font-bold ml-3 cursor-pointer">✕</button>
+            </div>
+
+            <!-- Persistent Institutional Footer -->
+            <footer class="bg-white border-t border-[#d9e2da] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4c5f55]">
+              <div><strong>The OECS AI Institute · OECS Trading &amp; Investment Company LLC</strong> · Knowledge Lead: Leandre “Fordy” Rufus</div>
+              <div>CARICOM 25-by-25 Food Security · Offline IndexedDB Sync Active</div>
+            </footer>
+          </div>
+
+          <!-- IN-FRAME MODAL OVERLAY (Sign-On, Sign-Off, Post Harvest, Accessibility, QR Share) -->
+          <div id="frameOverlay" class="hidden absolute inset-0 z-30 bg-[#0b241d]/65 backdrop-blur-[2px] flex items-center justify-center p-4">
+            <div id="frameOverlayCard" class="bg-white text-[#14221b] rounded-2xl shadow-2xl border border-[#d9e2da] w-full max-w-2xl max-h-[630px] overflow-y-auto p-5 space-y-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synchronized Chief Architect Screen Inventory Strip -->
+      <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div>
+          <div class="font-bold uppercase tracking-wider text-[#5e8f24] mb-1">Active View Architecture</div>
+          <div id="archViewTitle" class="font-editorial text-base font-bold"></div>
+          <p id="archViewDesc" class="text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+        </div>
+        <div>
+          <div class="font-bold uppercase tracking-wider text-[#5e8f24] mb-1">Cards &amp; Primary Buttons Rendered</div>
+          <ul id="archCardsList" class="space-y-1 text-[var(--muted-foreground)]"></ul>
+        </div>
+        <div>
+          <div class="font-bold uppercase tracking-wider text-[#5e8f24] mb-1">Firebase &amp; Offline Data Binding</div>
+          <p id="archDataBinding" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+      </section>
+    </section>
+
+    <!-- FULL INVENTORY MATRIX MODE (All 14 Views at a Glance for Print/Review) -->
+    <section id="matrixSection" class="hidden space-y-4">
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-editorial text-xl font-bold">Complete Full-Screen Platform Architecture Inventory (All 14 Views)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Every single screen, tab, sub-tab, card, button, Sign-On flow, Sign-Off flow, and global modal across AskFordy · Caribbean Farm OS. Click any card to open it live in the Full-Screen Frame.</p>
+        </div>
+        <button type="button" onclick="setMode('interactive')" class="no-print px-3 py-1.5 rounded-lg bg-[#124838] text-white text-xs font-bold cursor-pointer">← Back to Live Frame</button>
+      </div>
+      <div id="matrixGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <script>
+    const PHOTOS = {
+      potatoes: "/images/produce/irish_potato.jpg",
+      tomatoes: "/images/produce/roma_tomatoes.jpg",
+      peppers: "/images/produce/sweet_peppers.jpg",
+      eggs: "/images/produce/brown_eggs.jpg",
+    };
+
+    let signedIn = true;
+    let activeTab = "home";
+    let mktSub = "browse";
+    let academySub = "gardens";
+
+    const TABS = [
+      { id: "home", icon: "✦", label: "Ask Fordy", path: "/?view=home" },
+      { id: "encyclopedia", icon: "📖", label: "Encyclopedia", path: "/?view=encyclopedia" },
+      { id: "marketplace", icon: "🛒", label: "Marketplace", path: "/?view=marketplace" },
+      { id: "workflow", icon: "⚖️", label: "Farm Workflow & Scale", path: "/?view=workflow" },
+      { id: "ledger", icon: "📒", label: "Farm Ledger", path: "/?view=ledger" },
+      { id: "tasks", icon: "✅", label: "Field Tasks", path: "/?view=tasks" },
+      { id: "gis", icon: "🛰️", label: "Farm Map & GIS", path: "/?view=gis" },
+      { id: "hub", icon: "🌍", label: "OECS Hub", path: "/?view=hub" },
+      { id: "standards", icon: "🛡️", label: "Standards", path: "/?view=standards" },
+      { id: "academy", icon: "🎓", label: "Academy", path: "/?view=academy" },
+      { id: "plans", icon: "💎", label: "Plans & Partners", path: "/?view=plans" },
+    ];
+
+    const VIEW_SPECS = {
+      home: {
+        title: "Tab 1 · Ask Fordy AI Extension & Veterinary Diagnostics",
+        desc: "Primary workspace with Territory Hero, Nutrition & Import-Bill Impact KPIs, Voice/Text Question Composer, Structured 5-Section Diagnostic Reply, Credible Sources & YouTube Guides card, and Field Note / PDF Export.",
+        cards: ["Territory Welcome Hero + Daily Quota Pill", "Nutrition & 25×25 Import-Bill Reduction KPI Strip", "Voice Mic + Quick Prompts + Chat Composer", "5-Section Diagnostic Card + CABI/FAO/CARDI/WOAH Citations", "Save Field Note · Print PDF · Export .txt · Read Aloud Buttons"],
+        binding: "POST /askFordy Cloud Function (GEMINI_API_KEY secret) → Firestore users/{uid}.aiUsage quota + farms/{farmId}/aiConsultations/{chatId} + offline IndexedDB Field Notes.",
+      },
+      encyclopedia: {
+        title: "Tab 2 · Offline Caribbean Disease & Pest Encyclopedia",
+        desc: "20+ Caribbean crop & livestock threat profiles with Domain/Category/Territory filters, Early vs. Advanced visual symptom cards, Live Camera Compare Scanner, verified manuals, and 1-click Ask Fordy handoff.",
+        cards: ["Domain Tabs (Crops vs. Livestock & Poultry) + Category Pills", "Fast Offline IndexedDB Search Bar", "Structured Disease Cards with Severity & Species Badges", "Detail Modal: Early vs. Advanced Visuals + Live Camera Compare", "CABI / FAO / CARDI / WOAH Manuals + YouTube Video Links"],
+        binding: "Firestore encyclopedia/{entryId} (public read-only, admin updatable without redeploy) cached locally in IndexedDB askfordy-encyclopedia-db.",
+      },
+      marketplace: {
+        title: "Tab 3 · Caribbean Agri-Marketplace (All 4 Sub-Tabs)",
+        desc: "Forward-supply & live harvest directory with authentic real produce photos, AI Supermarket Produce Database (Massy, RAM's, Glace, Foodland, Epicurean), Firebase Product Dropdown, Buyer Reservations & Orders, and Phase 2 POS settings.",
+        cards: ["Sub-Tab 1: Browse Harvests + Firebase Product Dropdown + Store Filters + Real-Photo Cards", "Sub-Tab 2: 🏪 Supermarket DB & AI Scanner (6 linked grocers + 30 verified items)", "Sub-Tab 3: 📦 My Orders & Inquiries (Farmer Accept + Auto Stock Decrement, Counter-Offer, Chat/WhatsApp)", "Sub-Tab 4: ⚙️ Phase 2 Checkout & POS (Disabled Cart Toggle, WiPay/Stripe, SKU/EAN-13)", "Modals: + Post Harvest (Firebase Dropdown) · Listing Spec Sheet · Reservation Quote Modal"],
+        binding: "Firestore marketplaceListings/{id}, marketplaceOrders/{id}, supermarketCatalog/{id}, Firebase Storage compressed photos, and POST /discoverSupermarketProducts.",
+      },
+      workflow: {
+        title: "Tab 4 · Seed-to-Bank Mobile Farm Workflow & Digital Scale POS",
+        desc: "7-step end-to-end agricultural operations workflow connecting Land Prep through Bluetooth/USB Digital Scale weighing, farm-gate receipts, cash reconciliation, loan payments, and Replanting Reserve.",
+        cards: ["7-Step Farm Workflow Stepper (Land → Plants → Cultivate → Reap → Weigh/Sell → Cash/Bank → Loans)", "High-Contrast Bluetooth / USB Digital Scale LCD Readout + Tare Control", "Buyer Channel & Crop Pricing Card + Instant WhatsApp/Print Receipt", "Nutrition & Import-Bill Reduction Live Impact Strip"],
+        binding: "Web Bluetooth / Web Serial Scale APIs + Firestore farms/{farmId}/cropCycles/{cycleId}/ledgerEntries/{entryId} with offline persistence.",
+      },
+      ledger: {
+        title: "Tab 5 · Bankable Farm Ledger & Cash Reconciliation",
+        desc: "Complete crop-cycle accounting suite giving farmers verifiable financial records for Credit Unions, Development Banks, and Ministry grant programmes.",
+        cards: ["Farm & Crop Cycle Selector + Rollover Cycle CTA", "6 Financial KPIs (Revenue, Expenses, Cash, Banked, Replanting Reserve 25%, Loan Balance)", "End-of-Day Physical Cash Reconciliation Checker", "Stage Filter Pills + Add Entry Form + Voidable Ledger Table + Export CSV"],
+        binding: "Firestore farms/{farmId}/cropCycles/{cycleId}/ledgerEntries/{entryId} with strict owner-only rules & 1-click Legacy Local Data Migration.",
+      },
+      tasks: {
+        title: "Tab 6 · Field Tasks & Crop-Cycle Checklists",
+        desc: "Stage-aligned agronomic & livestock task manager ensuring timely fertilizing, IPM scouting, vaccination, harvesting, and bank deposit discipline.",
+        cards: ["Stage Filter Pills (Land Prep through Sales & Reserve)", "Quick Add Field Task Bar", "Interactive Checklist Cards with Due Dates, Completion Toggle & Delete"],
+        binding: "Synced in real time on farms/{farmId}/cropCycles/{cycleId}.tasks with offline IndexedDB queueing.",
+      },
+      gis: {
+        title: "Tab 7 · Island Farm Plot Map, Google Earth & Free GIS Portals",
+        desc: "Geospatial land intelligence for every OECS/CARICOM island — drop a GPS pin on your exact plot, view Google Satellite / Earth 3D / Street View, inspect live agro-weather, and open free soil/climate datasets.",
+        cards: ["Interactive Satellite Parcel Map + GPS Pin & Elevation Saver", "1-Click Google Maps, Google Earth 3D & Street View Launchers", "Live Agro-Weather & Spray Window Telemetry (Temp, Rain, Wind)", "Free Regional & Global GIS Portals (Copernicus Sentinel, FAO Hand-in-Hand, CIMH, SoilGrids)"],
+        binding: "Saves plot coordinates to farms/{farmId}.location; fetches live weather via Open-Meteo agro-weather API.",
+      },
+      hub: {
+        title: "Tab 8 · OECS & CARICOM Territory Agricultural Hub",
+        desc: "Complete 11-territory agricultural reference covering island climates, soils, priority crops, currencies, rainy seasons, and Ministry of Agriculture extension contacts.",
+        cards: ["11-Island Quick Switcher Grid", "Active Territory Climate, Soil & Priority Crop Profile Card", "Ministry of Agriculture, CARDI & Cooperative Contacts Card"],
+        binding: "Bundled offline in public/js/data.js so every territory profile loads instantaneously with zero signal.",
+      },
+      standards: {
+        title: "Tab 9 · Export, GAP, SPS & Supermarket Quality Standards",
+        desc: "Actionable grading, post-harvest cold-chain, chemical withdrawal, and CAHFSA/GLOBALG.A.P. readiness checklists helping smallholders qualify for supermarkets and export.",
+        cards: ["GLOBALG.A.P. & Good Agricultural Practices Checklist", "CAHFSA Sanitary & Phytosanitary (SPS) Export Protocols", "Supermarket Receiving & Cold-Chain Grading Matrix"],
+        binding: "Offline-cached quality checklists linked directly into Marketplace Grade A / Organic GAP badges.",
+      },
+      academy: {
+        title: "Tab 10 · AI Extension Academy & National Backyard/Greenhouse Programme",
+        desc: "Unified capacity-building hub combining 4 zero-duplication modules: AI Extension Capacity Platform, National Backyard Gardening & Greenhouse AI Project, Modernized FAO Livestock AI Keynote, and SALCC Syllabus.",
+        cards: ["Module 1: National Backyard Gardening & Greenhouse AI Blueprint + Live Country Impact Simulator", "Module 2: Modernized FAO Livestock Extension AI Keynote Deck (Interactive Slides)", "Module 3: SALCC Agricultural Science Syllabus & Student Progress Tracker", "Module 4: AI-Powered Agricultural Extension Capacity Development Platform"],
+        binding: "Student & extension officer progress syncs to Firestore users/{uid}.academyProgress.",
+      },
+      plans: {
+        title: "Tab 11 · Plans, WiPay/Stripe Billing, Ministry Vouchers & Partners",
+        desc: "Monetization and institutional sponsorship hub featuring Free Smallholder, AskFordy Pro Farmer, Ministry/Co-op Voucher Redemption, and Regional Partner Directory.",
+        cards: ["3-Tier Pricing Comparison (Free · Pro EC$40/mo · Ministry/Co-op Sponsored)", "WiPay Caribbean (XCD/USD) & Stripe Checkout Buttons", "Instant Ministry/Co-op Voucher Code Redemption Box", "OECS Institutional Partner Directory & Impact Forecaster"],
+        binding: "Server-side Cloud Functions /createCheckoutSession, /paymentWebhook (HMAC/MD5 verified), and /redeemVoucher.",
+      },
+    };
+
+    function renderSidebar() {
+      document.getElementById("sidebarNav").innerHTML = TABS.map(
+        (t) => `<button type="button" onclick="selectTab('${t.id}')" class="nav-item ${activeTab === t.id ? "active" : "text-[#4c5f55] hover:bg-[#f8f9f5]"} w-full px-2.5 py-2 rounded-xl flex items-center gap-2 text-left cursor-pointer">
+          <span class="w-4 text-center">${t.icon}</span><span class="truncate">${t.label}</span>
+        </button>`
+      ).join("");
+
+      const acctEl = document.getElementById("sidebarAccountCard");
+      const badgeEl = document.getElementById("authStatusBadge");
+      const topBtn = document.getElementById("topbarAuthBtn");
+      if (signedIn) {
+        acctEl.innerHTML = `
+          <div class="rounded-xl bg-[#f8f9f5] border border-[#d9e2da] p-2.5 space-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-[#124838] text-[#d5f092] font-bold flex items-center justify-center shrink-0">JC</div>
+              <div class="min-w-0 leading-tight">
+                <div class="font-bold truncate">Jean-Luc Charles</div>
+                <div class="text-[10px] text-[#5e8f24] font-bold">★ Sponsored Pro · Dennery</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <button type="button" onclick="openOverlay('signon')" class="py-1.5 rounded-lg bg-white border border-[#d9e2da] cursor-pointer">Profile</button>
+              <button type="button" onclick="openOverlay('signoff')" class="py-1.5 rounded-lg bg-[#fdecec] text-[#9e2a20] border border-[#e6a09a] cursor-pointer">🚪 Sign Out</button>
+            </div>
+          </div>`;
+        badgeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e6f6ec] text-[#11532d] border border-[#8fd1a6]";
+        badgeEl.textContent = "● Signed In · Cloud Sync";
+        topBtn.textContent = "👤 Account / Sign Out";
+      } else {
+        acctEl.innerHTML = `
+          <div class="rounded-xl bg-[#fffbeb] border border-[#f59e0b]/40 p-2.5 space-y-2 text-xs">
+            <div class="font-bold text-[#92400e]">👀 Guest Preview Mode</div>
+            <div class="text-[10px] text-[#78350f]">Signed out · Offline local demo data active</div>
+            <button type="button" onclick="openOverlay('signon')" class="w-full py-2 rounded-lg bg-[#124838] text-white font-bold text-xs cursor-pointer">🔑 Sign In / Register</button>
+          </div>`;
+        badgeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fffbeb] text-[#92400e] border border-[#f59e0b]/50";
+        badgeEl.textContent = "● Guest Preview (Signed Out)";
+        topBtn.textContent = "🔑 Sign In / Register";
+      }
+    }
+
+    function renderWorkspace() {
+      const tabMeta = TABS.find((t) => t.id === activeTab) || TABS[0];
+      document.getElementById("workspaceCrumb").textContent = tabMeta.label;
+      document.getElementById("browserUrl").textContent = "https://askfordy.web.app" + tabMeta.path;
+
+      let html = "";
+      if (activeTab === "home") {
+        html = `
+          <div class="rounded-2xl bg-gradient-to-r from-[#0d362b] via-[#124838] to-[#1f6246] text-white p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-8 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 border border-white/25 text-[#ffe29a]">Saint Lucia · Chief Extension AI Advisory</span>
+              <h2 class="font-editorial text-2xl font-bold">Good day, Jean-Luc — Ask Fordy Anything</h2>
+              <p class="text-xs text-emerald-100">Grounded in Leandre “Fordy” Rufus’s extension methodology · Verified CABI, FAO, CARDI &amp; WOAH references · Always confirm subsidies with the Ministry of Agriculture.</p>
+            </div>
+            <div class="md:col-span-4 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="font-bold text-base text-[#d5f092]">1,240 lb</div><div class="text-[10px] text-emerald-100">Harvest Logged</div></div>
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="font-bold text-base text-[#d5f092]">31</div><div class="text-[10px] text-emerald-100">Homes Fed/Wk</div></div>
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="font-bold text-base text-[#d5f092]">EC$4.9k</div><div class="text-[10px] text-emerald-100">Imports Saved</div></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <div class="xl:col-span-8 bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <strong class="text-sm text-[#124838]">✦ Ask Fordy Diagnostic Chat</strong>
+                <div class="flex gap-1.5 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-full bg-[#eef6e8] text-[#124838] font-bold">${signedIn ? "★ Unlimited · Sponsored" : "3 Free Questions / Day"}</span>
+                  <button type="button" onclick="document.getElementById('captionPreviewBar').classList.toggle('hidden')" class="px-2 py-0.5 rounded-full border border-[#d9e2da] font-semibold cursor-pointer">🔊 Toggle Captions</button>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-[#f8f9f5] border border-[#d9e2da] p-3.5 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <strong class="text-[#124838]">5-Section Diagnostic Report — Taro Leaf Blight (Dasheen)</strong>
+                  <span class="text-[10px] font-semibold text-[#4c5f55]">Role: Smallholder Farmer · Saint Lucia</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-white border border-[#d9e2da]"><strong>1. Likely Condition:</strong> Taro Leaf Blight (<em>Phytophthora colocasiae</em>)</div>
+                  <div class="p-2 rounded-lg bg-white border border-[#d9e2da]"><strong>2. Field Symptoms:</strong> Purple-brown water-soaked spots with yellow halo &amp; orange exudate</div>
+                  <div class="p-2 rounded-lg bg-white border border-[#d9e2da]"><strong>3. Biosecurity:</strong> Rogue infected leaves, sanitize cutlasses, improve valley drainage</div>
+                  <div class="p-2 rounded-lg bg-white border border-[#d9e2da]"><strong>4. Treatment:</strong> Copper protectants + wider spacing (confirm approved label &amp; withdrawal with MoA)</div>
+                </div>
+                <div class="rounded-xl bg-[#eef6e8] border border-[#5e8f24]/30 p-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-[11px] font-bold text-[#124838]">📚 5. Credible Sources &amp; Video Guides:</div>
+                  <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                    <span class="px-2 py-1 rounded bg-white border border-[#d9e2da]">CABI Plantwise ↗</span>
+                    <span class="px-2 py-1 rounded bg-white border border-[#d9e2da]">FAO ↗</span>
+                    <span class="px-2 py-1 rounded bg-white border border-[#d9e2da]">CARDI ↗</span>
+                    <span class="px-2 py-1 rounded bg-[#fee2e2] text-[#991b1b]">▶ YouTube Extension ↗</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-[#d9e2da]">🔊 Read Aloud</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#124838] text-white">📌 Save to Encyclopedia / Field Notes</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-[#d9e2da]">🖨️ Print PDF Sheet</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-[#d9e2da]">⬇ Export .txt</span>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <input type="text" readonly value="Ask about crop pests, poultry mortality, soil pH, or greenhouse fertigation…" class="flex-1 px-3 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] text-xs text-[#4c5f55]">
+                <button type="button" onclick="openOverlay('voice')" class="px-3 py-2 rounded-xl bg-[#eef6e8] border border-[#124838]/30 text-[#124838] text-xs font-bold cursor-pointer">🎙️ Speak</button>
+                <button type="button" class="px-4 py-2 rounded-xl bg-[#124838] text-white text-xs font-bold">Send →</button>
+              </div>
+            </div>
+
+            <div class="xl:col-span-4 space-y-3 text-xs">
+              <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-2">
+                <div class="font-bold text-[#124838]">⚡ Quick Field Prompts</div>
+                <div class="space-y-1.5">
+                  <div class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-semibold">🌿 Black Sigatoka schedule for wet season</div>
+                  <div class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-semibold">🐔 Broiler heat stress &amp; Newcastle biosecurity</div>
+                  <div class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-semibold">🍅 Massy Seven Crops tomato fertigation</div>
+                </div>
+              </div>
+              <div class="bg-[#eef6e8] rounded-2xl border border-[#5e8f24]/30 p-4 space-y-2">
+                <div class="font-bold text-[#124838]">⚡ Fast Workspace Jumps</div>
+                <div class="grid grid-cols-2 gap-1.5 font-bold text-[11px]">
+                  <button type="button" onclick="selectTab('marketplace')" class="p-2 rounded-lg bg-white border border-[#d9e2da] cursor-pointer">🛒 Post Harvest</button>
+                  <button type="button" onclick="selectTab('workflow')" class="p-2 rounded-lg bg-white border border-[#d9e2da] cursor-pointer">⚖️ Open Scale</button>
+                  <button type="button" onclick="selectTab('encyclopedia')" class="p-2 rounded-lg bg-white border border-[#d9e2da] cursor-pointer">📷 Pest Camera</button>
+                  <button type="button" onclick="selectTab('gis')" class="p-2 rounded-lg bg-white border border-[#d9e2da] cursor-pointer">🛰️ Plot Map</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (activeTab === "encyclopedia") {
+        html = `
+          <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-editorial text-xl font-bold">📖 Caribbean Disease &amp; Pest Encyclopedia</h2>
+                <p class="text-xs text-[#4c5f55]">20+ verified Caribbean crop &amp; livestock threats · Offline IndexedDB cached · Live Camera Compare</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#eef6e8] text-[#124838] text-xs font-bold">✓ Offline Ready · Firestore Synced</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-[#124838] text-white font-bold">All Domains (20)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-semibold">🌱 Crops (12)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-semibold">🐔 Livestock &amp; Poultry (8)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">Fungal · Bacterial · Viral · Parasite · Nutritional</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            ${[
+              ["Black Sigatoka", "Pseudocercospora fijiensis", "CRITICAL · Fungal", "Bananas & Plantains", "Dark leaf streaks with yellow halos; premature ripening."],
+              ["Taro Leaf Blight", "Phytophthora colocasiae", "HIGH · Oomycete", "Dasheen / Taro", "Purple-brown water-soaked lesions expanding rapidly after rain."],
+              ["Newcastle Disease", "Avian orthoavulavirus 1", "CRITICAL · Viral", "Broilers & Layers", "Respiratory distress, greenish diarrhea, torticollis; strict biosecurity."],
+            ].map(([name, sci, sev, sp, desc]) => `
+              <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded-full bg-[#fdecec] text-[#9e2a20] text-[10px] font-bold">${sev}</span><span class="text-[10px] text-[#4c5f55] font-semibold">${sp}</span></div>
+                  <div class="font-editorial text-base font-bold">${name}</div>
+                  <div class="text-[11px] italic text-[#4c5f55]">${sci}</div>
+                  <p class="text-[#4c5f55] leading-snug">${desc}</p>
+                </div>
+                <div class="flex gap-1.5 font-bold text-[11px]">
+                  <span class="flex-1 py-2 text-center rounded-xl bg-[#0b241d] text-[#d5f092]">📷 Compare Camera</span>
+                  <button type="button" onclick="selectTab('home')" class="flex-1 py-2 text-center rounded-xl bg-[#124838] text-white cursor-pointer">✦ Ask Fordy</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+      } else if (activeTab === "marketplace") {
+        html = `
+          <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-editorial text-xl font-bold">🛒 Caribbean Agri-Marketplace &amp; Supermarket AI</h2>
+                <p class="text-xs text-[#4c5f55]">Direct forward-supply linking farmers to Massy Stores, RAM’s, Glace (Glass), Foodland, Epicurean, hotels &amp; families.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] text-xs font-semibold">Buyer: Supermarket / Retail ▾</span>
+                <button type="button" onclick="openOverlay('postHarvest')" class="px-3.5 py-1.5 rounded-xl bg-[#124838] text-white text-xs font-bold cursor-pointer">+ Post Harvest / List Product</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" onclick="setMktSub('browse')" class="subtab ${mktSub === "browse" ? "active" : "bg-[#f8f9f5] text-[#4c5f55]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">🛒 Browse Harvests (13)</button>
+              <button type="button" onclick="setMktSub('supermarkets')" class="subtab ${mktSub === "supermarkets" ? "active" : "bg-[#f8f9f5] text-[#4c5f55]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">🏪 Supermarket DB &amp; AI Scanner (30)</button>
+              <button type="button" onclick="setMktSub('orders')" class="subtab ${mktSub === "orders" ? "active" : "bg-[#f8f9f5] text-[#4c5f55]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">📦 My Orders &amp; Inquiries (2)</button>
+              <button type="button" onclick="setMktSub('commerce')" class="subtab ${mktSub === "commerce" ? "active" : "bg-[#f8f9f5] text-[#4c5f55]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">⚙️ Phase 2 Checkout &amp; POS</button>
+            </div>
+          </div>
+
+          ${
+            mktSub === "browse"
+              ? `<div class="bg-white rounded-xl border border-[#d9e2da] p-3 grid grid-cols-1 md:grid-cols-4 gap-2 text-xs">
+                  <div class="px-2.5 py-2 rounded-lg bg-[#eef6e8] border border-[#124838]/30 font-bold text-[#124838] flex justify-between"><span>🥬 Firebase Product DB (30)</span><span>▾</span></div>
+                  <div class="px-2.5 py-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] flex justify-between"><span>🏪 All Supermarkets (Massy…)</span><span>▾</span></div>
+                  <div class="px-2.5 py-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] flex justify-between"><span>📍 All Islands &amp; Parishes</span><span>▾</span></div>
+                  <div class="px-2.5 py-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] flex justify-between"><span>Sort: Ready Now First</span><span>▾</span></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+                  ${[
+                    [PHOTOS.potatoes, "READY NOW", "#124838", "Irish / White Potatoes", "Dennery Co-op", "EC$3.60/lb", "US$1.33", "Massy · RAM’s · Glace"],
+                    [PHOTOS.tomatoes, "READY NOW", "#124838", "Roma Plum Tomatoes", "Mabouya Greenhouse", "EC$6.50/lb", "US$2.41", "Massy · Glace · RAM’s"],
+                    [PHOTOS.peppers, "READY DEC 20", "#c26d0a", "Sweet Bell Peppers", "Roseau Drip-Tech", "EC$145/cr", "US$53.70", "Massy · Glace · RAM’s"],
+                    [PHOTOS.eggs, "READY NOW", "#124838", "Grade A Brown Eggs", "Vieux Fort Layer Farm", "EC$12.50/dz", "US$4.63", "Massy · Foodland · Epicurean"],
+                  ].map(([img, badge, bg, title, farm, xcd, usd, buyers]) => `
+                    <div class="bg-white rounded-2xl border border-[#d9e2da] overflow-hidden flex flex-col justify-between">
+                      <div>
+                        <div class="relative"><img src="${img}" alt="${title}" class="w-full h-28 object-cover block"><span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-white text-[10px] font-bold" style="background:${bg}">${badge}</span></div>
+                        <div class="p-3 space-y-1">
+                          <div class="font-bold text-sm">${title}</div>
+                          <div class="text-[11px] text-[#4c5f55]">${farm} · <span class="text-[#1e7a48] font-bold">✓ Verified</span></div>
+                          <div class="text-[10px] font-semibold text-[#124838]">🏪 ${buyers}</div>
+                          <div class="flex justify-between pt-1.5 border-t border-[#d9e2da]"><strong class="text-[#124838]">${xcd}</strong><span class="text-[#4c5f55]">≈ ${usd}</span></div>
+                        </div>
+                      </div>
+                      <div class="px-3 pb-3 flex gap-1.5 text-[11px] font-bold">
+                        <span class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da]">Spec</span>
+                        <button type="button" onclick="setMktSub('orders')" class="flex-1 py-1.5 rounded-lg bg-[#124838] text-white cursor-pointer">🤝 Reserve</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>`
+              : mktSub === "supermarkets"
+                ? `<div class="bg-[#eef6e8] rounded-2xl border border-[#124838]/25 p-4 space-y-3 text-xs">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                      <div><strong class="text-sm text-[#124838]">🤖 AI Supermarket Product Scanner (Gemini + Firestore)</strong><div class="text-[#4c5f55]">Scans Massy Stores, RAM’s, Glace (Glass), Huggins Foodland, Epicurean or any custom supermarket URL and updates the Firebase Dropdown.</div></div>
+                      <span class="px-3 py-1.5 rounded-xl bg-[#124838] text-white font-bold">✦ AI Scan Supermarket &amp; Update DB</span>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                      ${["Massy Stores Saint Lucia ↗", "RAM's Supermarkets (SKN/GD) ↗", "Glace Supermarket / Glass ↗", "Huggins Foodland (Grenada) ↗", "Epicurean Fine Foods (Antigua) ↗", "Massy Barbados & Trinidad ↗"].map((s) => `<div class="p-2.5 rounded-xl bg-white border border-[#d9e2da] font-bold text-[#124838]">🏪 ${s}</div>`).join("")}
+                    </div>
+                  </div>`
+                : mktSub === "orders"
+                  ? `<div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3 text-xs">
+                      <div class="flex justify-between items-center"><strong class="text-sm">📦 My Orders &amp; Inquiries (Farmer Incoming · Buyer Requests)</strong><span class="px-2.5 py-1 rounded-lg bg-[#eef6e8] text-[#124838] font-bold">Auto Stock Decrement Active</span></div>
+                      <div class="rounded-xl border border-[#d9e2da] p-3 flex flex-wrap justify-between items-center gap-3">
+                        <div><strong>Dasheen · 200 lbs</strong> — Bay Gardens Resorts (HoReCa · 🔄 Recurring Weekly)<div class="text-[#4c5f55]">Delivery Dec 17 · Rodney Bay · EC$650.00 (US$240.74) · Payment: UNPAID (Phase 2)</div></div>
+                        <div class="flex gap-1.5 font-bold">
+                          <span class="px-3 py-1.5 rounded-lg bg-[#124838] text-white">✓ Accept &amp; Reserve (-200 lbs)</span>
+                          <span class="px-3 py-1.5 rounded-lg border border-[#d9e2da]">💬 Counter-Offer</span>
+                          <span class="px-3 py-1.5 rounded-lg bg-[#1b8a42] text-white">WhatsApp</span>
+                        </div>
+                      </div>
+                    </div>`
+                  : `<div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3 text-xs">
+                      <div class="flex items-center justify-between p-3 rounded-xl bg-[#f8f9f5] border border-[#d9e2da]">
+                        <div><strong>🛒 Add to Cart / Instant Checkout — Coming Soon</strong><div class="text-[#4c5f55]">Zero-migration Firestore schema ready for WiPay Caribbean, Stripe &amp; Farm-Gate POS receipts.</div></div>
+                        <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 font-bold">Disabled · Phase 2</span>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl border border-[#d9e2da]"><strong>WiPay Caribbean</strong><div class="text-[#4c5f55] mt-1">XCD/USD webhook settlement</div></div>
+                        <div class="p-3 rounded-xl border border-[#d9e2da]"><strong>Stripe Multi-Vendor</strong><div class="text-[#4c5f55] mt-1">Hotel cards &amp; recurring billing</div></div>
+                        <div class="p-3 rounded-xl border border-[#d9e2da]"><strong>POS SKU &amp; EAN-13</strong><div class="text-[#4c5f55] mt-1">AF-LC-DAS-001 · 7580018294127</div></div>
+                      </div>
+                    </div>`
+          }`;
+      } else if (activeTab === "workflow") {
+        html = `
+          <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3">
+            <h2 class="font-editorial text-xl font-bold">⚖️ Seed-to-Bank Mobile Farm Workflow &amp; Digital Scale POS</h2>
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+              ${["1. Land Prep", "2. Buy Plants", "3. Cultivate", "4. Reap", "5. Weigh & Sell ✓", "6. Cash & Bank", "7. Loans & Reserve"].map((st, idx) => `<span class="px-3 py-1.5 rounded-xl ${idx === 4 ? "bg-[#124838] text-[#d5f092]" : "bg-[#f8f9f5] border border-[#d9e2da] text-[#4c5f55]"}">${st}</span>`).join("")}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-1">
+              <div class="md:col-span-5 rounded-2xl bg-[#0b2c23] text-white p-5 space-y-3">
+                <div class="flex justify-between text-xs"><span class="text-[#d5f092] font-bold">DIGITAL SCALE LCD</span><span>🔵 Bluetooth Connected</span></div>
+                <div class="font-mono text-4xl font-bold text-[#d5f092]">42.50 lbs</div>
+                <div class="text-xs text-emerald-100 flex justify-between border-t border-white/15 pt-2"><span>Crate Tare: 2.50 lb</span><strong class="text-white text-base">EC$153.00</strong></div>
+                <div class="grid grid-cols-2 gap-2 text-xs font-bold"><span class="py-2 text-center rounded-xl bg-white/15">🔵 Connect BT Scale</span><span class="py-2 text-center rounded-xl bg-white/15">🔌 USB Serial</span></div>
+              </div>
+              <div class="md:col-span-7 rounded-2xl bg-[#f8f9f5] border border-[#d9e2da] p-4 space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-xl bg-white border border-[#d9e2da]"><strong>Product:</strong> Roma Tomatoes</div>
+                  <div class="p-2.5 rounded-xl bg-white border border-[#d9e2da]"><strong>Buyer:</strong> Massy Stores Receiving</div>
+                  <div class="p-2.5 rounded-xl bg-white border border-[#d9e2da]"><strong>Unit Price:</strong> EC$3.60 / lb</div>
+                  <div class="p-2.5 rounded-xl bg-white border border-[#d9e2da]"><strong>Settlement:</strong> Cash / Bank Transfer</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[#eef6e8] border border-[#5e8f24]/30 font-semibold text-[#124838]">🥗 Nutrition &amp; 25×25 Impact: Feeds ~11 families this week · Saves EC$153 in foreign food imports.</div>
+                <div class="flex gap-2 font-bold"><span class="flex-1 py-2.5 text-center rounded-xl bg-[#124838] text-white">✓ Log Weighed Sale to Ledger</span><span class="px-4 py-2.5 rounded-xl bg-[#1b8a42] text-white">💬 WhatsApp Receipt</span></div>
+              </div>
+            </div>
+          </div>`;
+      } else if (activeTab === "ledger") {
+        html = `
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-2.5 text-xs">
+            ${[["Revenue", "EC$8,420", "#124838"], ["Expenses", "EC$3,190", "#9a3412"], ["Cash on Hand", "EC$840", "#124838"], ["Bank Deposits", "EC$3,420", "#124838"], ["Replanting 25%", "EC$1,240", "#5e8f24"], ["Loans Due", "EC$650", "#9a3412"]].map(([k, v, col]) => `
+              <div class="bg-white rounded-xl border border-[#d9e2da] p-3"><div class="text-[11px] text-[#4c5f55]">${k}</div><div class="font-mono font-bold text-base mt-0.5" style="color:${col}">${v}</div></div>
+            `).join("")}
+          </div>
+          <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <strong class="text-sm">📒 Crop-Cycle Financial Ledger · Dennery Dasheen (2.5 ac)</strong>
+              <div class="flex gap-1.5 font-bold">
+                <span class="px-3 py-1.5 rounded-lg bg-[#124838] text-white">+ Add Transaction</span>
+                <span class="px-3 py-1.5 rounded-lg border border-[#d9e2da]">🔄 Rollover Cycle</span>
+                <span class="px-3 py-1.5 rounded-lg border border-[#d9e2da]">⬇ Export Bank CSV</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#e6f6ec] border border-[#8fd1a6] text-[#11532d] font-bold">✓ End-of-Day Cash Reconciliation Balanced (Physical Cash EC$840.00 = Ledger EC$840.00)</div>
+            <div class="divide-y divide-[#d9e2da]">
+              <div class="py-2 flex justify-between"><span><strong>Weighed Sale · Massy Stores</strong> (42.5 lbs Roma Tomatoes)</span><span class="font-mono font-bold text-[#1e7a48]">+EC$153.00</span></div>
+              <div class="py-2 flex justify-between"><span><strong>Replanting Reserve Transfer</strong> (25% protected seed fund)</span><span class="font-mono font-bold text-[#124838]">EC$38.25</span></div>
+              <div class="py-2 flex justify-between"><span><strong>Bank Deposit · Bank of Saint Lucia</strong> (Cash banked)</span><span class="font-mono font-bold text-[#4c5f55]">EC$450.00</span></div>
+            </div>
+          </div>`;
+      } else if (activeTab === "tasks") {
+        html = `
+          <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3 text-xs">
+            <div class="flex justify-between items-center"><h2 class="font-editorial text-xl font-bold">✅ Field Tasks &amp; Agronomic Schedule</h2><span class="px-3 py-1.5 rounded-xl bg-[#124838] text-white font-bold">+ Add Task</span></div>
+            <div class="space-y-2">
+              ${[["☑", "Cultivation", "Scout lower valley dasheen plot for Taro Leaf Blight after rainfall", "Done"], ["☐", "Harvest", "Wash & grade 200 lbs Grade A dasheen for Bay Gardens delivery", "Due Dec 17"], ["☐", "Banking", "Deposit weekly cash sales & allocate 25% Replanting Reserve", "Due Fri"]].map(([chk, stage, txt, due]) => `
+                <div class="p-3 rounded-xl bg-[#f8f9f5] border border-[#d9e2da] flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2"><span class="text-base">${chk}</span><span class="px-2 py-0.5 rounded bg-[#eef6e8] text-[#124838] font-bold">${stage}</span><span class="font-semibold">${txt}</span></div>
+                  <span class="text-[#4c5f55] font-semibold">${due}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>`;
+      } else if (activeTab === "gis") {
+        html = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs">
+            <div class="md:col-span-7 bg-white rounded-2xl border border-[#d9e2da] overflow-hidden">
+              <div class="h-52 bg-gradient-to-br from-[#1b4d3e] via-[#2e6f40] to-[#6a994e] p-4 text-white flex flex-col justify-between">
+                <div class="flex justify-between font-bold"><span class="px-2.5 py-1 rounded-full bg-black/50">🛰️ Dennery Valley · Saint Lucia</span><span class="px-2.5 py-1 rounded-full bg-[#124838]">13.914°N, 60.892°W · 84m</span></div>
+                <div class="self-center text-4xl">📍</div>
+                <div class="flex gap-2 font-bold"><span class="px-3 py-1.5 rounded-lg bg-white text-[#124838]">🗺️ Google Maps ↗</span><span class="px-3 py-1.5 rounded-lg bg-white text-[#124838]">🌍 Google Earth 3D ↗</span><span class="px-3 py-1.5 rounded-lg bg-white text-[#124838]">🚶 Street View ↗</span></div>
+              </div>
+              <div class="p-3 flex justify-between items-center"><span>Drop GPS pin on any parcel across all 11 islands</span><span class="px-3 py-1.5 rounded-lg bg-[#124838] text-white font-bold">📍 Save Plot Pin</span></div>
+            </div>
+            <div class="md:col-span-5 space-y-3">
+              <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-2">
+                <strong class="text-sm text-[#124838]">🌦️ Live Plot Agro-Weather</strong>
+                <div class="grid grid-cols-3 gap-2 text-center"><div class="p-2 rounded-xl bg-[#f8f9f5]"><strong>29°C</strong><div>Temp</div></div><div class="p-2 rounded-xl bg-[#f8f9f5]"><strong>4.2 mm</strong><div>Rain 24h</div></div><div class="p-2 rounded-xl bg-[#eef6e8] text-[#124838]"><strong>Good</strong><div>Spray Window</div></div></div>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-2">
+                <strong class="text-sm text-[#124838]">🌍 Free Land, Soil &amp; Climate Portals</strong>
+                <div class="flex flex-wrap gap-1.5 font-bold text-[11px]">
+                  <span class="px-2.5 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">Copernicus Sentinel ↗</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">FAO Hand-in-Hand ↗</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">CIMH Climate ↗</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">ISRIC SoilGrids ↗</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (activeTab === "hub") {
+        html = `
+          <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3 text-xs">
+            <h2 class="font-editorial text-xl font-bold">🌍 OECS &amp; CARICOM 11-Territory Agricultural Hub</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-bold">
+              ${["🇱🇨 Saint Lucia (Active)", "🇩🇲 Dominica", "🇬🇩 Grenada", "🇻🇨 St. Vincent & Grenadines", "🇦🇬 Antigua & Barbuda", "🇰🇳 St. Kitts & Nevis", "🇲🇸 Montserrat", "🇦🇮 Anguilla", "🇻🇬 BVI", "🇬🇵 Guadeloupe", "🇲🇶 Martinique"].map((t, i) => `<div class="p-2.5 rounded-xl border ${i === 0 ? "bg-[#eef6e8] border-[#124838] text-[#124838]" : "bg-[#f8f9f5] border-[#d9e2da]"}">${t}</div>`).join("")}
+            </div>
+          </div>`;
+      } else if (activeTab === "standards") {
+        html = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            ${[["🌿 GLOBALG.A.P. Readiness", "Water testing, chemical storage logs, traceability batch codes & worker hygiene."], ["🛡️ CAHFSA / SPS Export", "Phytosanitary certificates, pest-free nursery material & inter-island schooner compliance."], ["🏪 Supermarket Receiving Specs", "Washing, sizing, Brix maturity, 0–12°C cold chain & crate sanitation for Massy/RAM's/Glace."]].map(([t, d]) => `
+              <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-2"><strong class="text-sm text-[#124838]">${t}</strong><p class="text-[#4c5f55] leading-relaxed">${d}</p><span class="inline-block px-2.5 py-1 rounded-lg bg-[#eef6e8] text-[#124838] font-bold">Open Checklist →</span></div>
+            `).join("")}
+          </div>`;
+      } else if (activeTab === "academy") {
+        html = `
+          <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h2 class="font-editorial text-xl font-bold">🎓 AI Extension Academy &amp; National Backyard/Greenhouse Hub</h2>
+              <span class="px-2.5 py-1 rounded-full bg-[#eef6e8] text-[#124838] font-bold">4 Unified Modules · Zero Duplication</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setAcadSub('gardens')" class="subtab ${academySub === "gardens" ? "active" : "bg-[#f8f9f5]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">🏡 National Backyard &amp; Greenhouse AI</button>
+              <button type="button" onclick="setAcadSub('livestock')" class="subtab ${academySub === "livestock" ? "active" : "bg-[#f8f9f5]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">🐄 FAO Livestock AI Keynote</button>
+              <button type="button" onclick="setAcadSub('salcc')" class="subtab ${academySub === "salcc" ? "active" : "bg-[#f8f9f5]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">📘 SALCC Syllabus</button>
+              <button type="button" onclick="setAcadSub('platform')" class="subtab ${academySub === "platform" ? "active" : "bg-[#f8f9f5]"} px-3 py-1.5 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">🌐 Extension Capacity Platform</button>
+            </div>
+            <div class="p-4 rounded-xl bg-[#eef6e8] border border-[#5e8f24]/30 space-y-2">
+              ${
+                academySub === "gardens"
+                  ? `<strong class="text-sm text-[#124838]">🏡 Country-Wide Backyard Gardening &amp; Greenhouse AI Blueprint</strong><p class="text-[#2a3b32]">Turnkey national project framework with container/hydroponic kits, shade-house fertigation schedules, and live Ministry Food Import-Bill Reduction Simulator.</p>`
+                  : academySub === "livestock"
+                    ? `<strong class="text-sm text-[#124838]">🐄 Modernized FAO-Aligned Livestock Extension AI Keynote Deck</strong><p class="text-[#2a3b32]">Interactive modernized slide deck upgrading classic Caribbean livestock extension with AI herd health, FAMACHA parasite triage, and climate-smart pasture rations.</p>`
+                    : academySub === "salcc"
+                      ? `<strong class="text-sm text-[#124838]">📘 Sir Arthur Lewis Community College (SALCC) AI-Integrated Syllabus</strong><p class="text-[#2a3b32]">Full competency units mapped to AI field labs, digital farm accounting, and Caribbean agri-entrepreneurship for farm students.</p>`
+                      : `<strong class="text-sm text-[#124838]">🌐 AI-Powered Agricultural Extension Capacity Development Platform</strong><p class="text-[#2a3b32]">Integrated OECS extension officer curriculum, AI prompt labs, and certification tracking synced to user profiles.</p>`
+              }
+            </div>
+          </div>`;
+      } else if (activeTab === "plans") {
+        html = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 space-y-2"><strong class="text-base">Free Smallholder</strong><div class="text-xl font-bold font-mono">EC$0/mo</div><p class="text-[#4c5f55]">3 Ask Fordy AI queries/day · Full Offline Encyclopedia, Scale POS, Ledger, GIS &amp; Marketplace.</p></div>
+            <div class="bg-white rounded-2xl border-2 border-[#124838] p-4 space-y-2"><strong class="text-base text-[#124838]">★ AskFordy Pro Farmer</strong><div class="text-xl font-bold font-mono">EC$40/mo</div><p class="text-[#4c5f55]">Unlimited AI consultations, AI Supermarket Scanner &amp; priority buyer alerts via WiPay / Stripe.</p><div class="flex gap-1.5 pt-1 font-bold"><span class="px-2.5 py-1.5 rounded-lg bg-[#124838] text-white">Pay WiPay</span><span class="px-2.5 py-1.5 rounded-lg border border-[#d9e2da]">Pay Stripe</span></div></div>
+            <div class="bg-[#eef6e8] rounded-2xl border border-[#5e8f24]/40 p-4 space-y-2"><strong class="text-base text-[#124838]">🏛️ Ministry / Co-op Sponsored</strong><div class="text-xl font-bold font-mono">Voucher Code</div><p class="text-[#2a3b32]">Redeem code (e.g. <code>SLU-MOA-2026</code>) for 100% Free Unlimited Sponsored Pro access.</p><span class="inline-block px-3 py-1.5 rounded-lg bg-[#5e8f24] text-white font-bold">🎟️ Redeem Voucher</span></div>
+          </div>`;
+      }
+
+      document.getElementById("workspaceContent").innerHTML = html;
+
+      const sp = VIEW_SPECS[activeTab] || VIEW_SPECS.home;
+      document.getElementById("archViewTitle").textContent = sp.title;
+      document.getElementById("archViewDesc").textContent = sp.desc;
+      document.getElementById("archCardsList").innerHTML = sp.cards.map((c) => `<li>• ${c}</li>`).join("");
+      document.getElementById("archDataBinding").textContent = sp.binding;
+      renderSidebar();
+    }
+
+    function openOverlay(kind) {
+      const wrap = document.getElementById("frameOverlay");
+      const card = document.getElementById("frameOverlayCard");
+      wrap.classList.remove("hidden");
+
+      if (kind === "signon") {
+        card.innerHTML = `
+          <div class="flex justify-between items-start border-b border-[#d9e2da] pb-3">
+            <div><span class="text-[11px] font-bold uppercase text-[#5e8f24]">Firebase Authentication · Sign-On Modal</span><h3 class="font-editorial text-xl font-bold">🔑 Sign In or Register for AskFordy</h3></div>
+            <button type="button" onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg border border-[#d9e2da] text-xs font-bold cursor-pointer">✕ Close</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2.5">
+              <button type="button" onclick="completeSignOn()" class="w-full py-2.5 rounded-xl bg-white border-2 border-[#124838] font-bold flex items-center justify-center gap-2 cursor-pointer"><span class="text-[#4285F4] font-extrabold">G</span> Continue with Google (Gmail)</button>
+              <div class="text-center text-[11px] text-[#4c5f55]">— or Email &amp; Password —</div>
+              <input readonly value="jeanluc.dennery@gmail.com" class="w-full px-3 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5]">
+              <input readonly type="password" value="••••••••••••" class="w-full px-3 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5]">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="px-2.5 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5]">🇱🇨 Saint Lucia ▾</div>
+                <div class="px-2.5 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5]">Dennery ▾</div>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="font-bold text-[#124838]">Role &amp; Account Type</div>
+              <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+                <span class="p-2 rounded-lg bg-[#eef6e8] border border-[#124838] text-[#124838]">🌱 Smallholder ✓</span>
+                <span class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">🚜 Commercial</span>
+                <span class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">🎓 Extension/Student</span>
+                <span class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">🏪 Buyer / HoReCa</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#eef6e8] border border-[#5e8f24]/40">
+                <div class="font-bold text-[#124838]">🎟️ Ministry Voucher (Optional)</div>
+                <div class="font-mono font-bold text-[#124838] mt-0.5">SLU-MOA-2026 ✓</div>
+              </div>
+              <button type="button" onclick="completeSignOn()" class="w-full py-2.5 rounded-xl bg-[#124838] text-white font-bold cursor-pointer">✓ Sign In &amp; Sync Cloud Farm OS</button>
+              <button type="button" onclick="completeSignOff()" class="w-full py-2 rounded-xl border border-[#d9e2da] text-[#4c5f55] font-semibold cursor-pointer">👀 Continue in Guest Preview Mode</button>
+            </div>
+          </div>`;
+      } else if (kind === "signoff") {
+        card.innerHTML = `
+          <div class="flex justify-between items-start border-b border-[#d9e2da] pb-3">
+            <div><span class="text-[11px] font-bold uppercase text-[#9e2a20]">Session &amp; Offline Safety · Sign-Off Modal</span><h3 class="font-editorial text-xl font-bold">🚪 Account &amp; Sign Out of AskFordy</h3></div>
+            <button type="button" onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg border border-[#d9e2da] text-xs font-bold cursor-pointer">✕ Close</button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#f8f9f5] border border-[#d9e2da] flex items-center justify-between">
+              <div><strong class="text-sm">Jean-Luc Charles</strong><div class="text-[#4c5f55]">jeanluc.dennery@gmail.com · Smallholder Farmer · Dennery, Saint Lucia</div></div>
+              <span class="px-2.5 py-1 rounded-full bg-[#eef6e8] text-[#124838] font-bold">★ Sponsored Pro</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#e6f6ec] border border-[#8fd1a6] text-[#11532d]">
+              <strong>✓ All Cloud Records Synced:</strong> Your farm ledger, crop cycles, marketplace listings, and AI consultations are safely backed up in Cloud Firestore. Signing out cleanly closes your cloud session and returns this device to Guest Preview mode (recommended on shared co-op or school computers).
+            </div>
+            <div class="flex flex-wrap justify-end gap-2 pt-2">
+              <button type="button" onclick="closeOverlay()" class="px-4 py-2 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">Cancel (Stay Signed In)</button>
+              <button type="button" onclick="completeSignOff()" class="px-4 py-2 rounded-xl bg-[#9e2a20] text-white font-bold cursor-pointer">🚪 Confirm Sign Out → Guest Preview</button>
+            </div>
+          </div>`;
+      } else if (kind === "postHarvest") {
+        card.innerHTML = `
+          <div class="flex justify-between items-start border-b border-[#d9e2da] pb-3">
+            <div><span class="text-[11px] font-bold uppercase text-[#5e8f24]">Marketplace Farmer Listing Modal</span><h3 class="font-editorial text-xl font-bold">🌾 Post Harvest / List Product</h3></div>
+            <button type="button" onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg border border-[#d9e2da] text-xs font-bold cursor-pointer">✕ Close</button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#eef6e8] border border-[#124838]/30 space-y-1">
+              <div class="font-bold text-[#124838]">🏪 Select Product from Firebase Supermarket Database (30 Verified Items)</div>
+              <div class="px-3 py-2 rounded-lg bg-white border border-[#124838]/30 font-bold flex justify-between"><span>Irish / White Potatoes — EC$3.60/lb · Massy, RAM's, Glace, Foodland</span><span>▾</span></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+              <div class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]"><strong>Status:</strong> 🟢 Ready Now</div>
+              <div class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]"><strong>Qty:</strong> 500 lbs (MOQ 25)</div>
+              <div class="p-2 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]"><strong>Price:</strong> EC$3.60 (≈ US$1.33)</div>
+            </div>
+            <img src="${PHOTOS.potatoes}" alt="Potatoes" class="w-full h-32 object-cover rounded-xl">
+            <div class="flex justify-end gap-2"><button type="button" onclick="closeOverlay()" class="px-4 py-2 rounded-xl border border-[#d9e2da] font-bold cursor-pointer">Cancel</button><button type="button" onclick="closeOverlay()" class="px-4 py-2 rounded-xl bg-[#124838] text-white font-bold cursor-pointer">✓ Publish Listing</button></div>
+          </div>`;
+      } else if (kind === "a11y" || kind === "voice") {
+        card.innerHTML = `
+          <div class="flex justify-between items-start border-b border-[#d9e2da] pb-3">
+            <div><span class="text-[11px] font-bold uppercase text-[#5e8f24]">Senior &amp; Field Accessibility Studio</span><h3 class="font-editorial text-xl font-bold">♿ Voice, Hearing Captions &amp; Low-Vision Settings</h3></div>
+            <button type="button" onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg border border-[#d9e2da] text-xs font-bold cursor-pointer">✕ Close</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#f8f9f5] border border-[#d9e2da] space-y-2"><strong>👁️ Vision Optimization</strong><div>Text Scale: 100% · 120% · <strong>140%</strong> · 160%</div><div>☑ High-Contrast Sunlight Mode · ☑ Senior Easy Mode (52px buttons)</div></div>
+            <div class="p-3 rounded-xl bg-[#f8f9f5] border border-[#d9e2da] space-y-2"><strong>🔊 Crisp Voice &amp; Hearing</strong><div>Voice Speed: 0.9× · Pitch: 1.0 · Auto-Read Replies: ON</div><div>☑ High-Contrast Live Hearing Captions Bar</div></div>
+          </div>
+          <div class="flex justify-end"><button type="button" onclick="closeOverlay();document.getElementById('captionPreviewBar').classList.remove('hidden')" class="px-4 py-2 rounded-xl bg-[#124838] text-white text-xs font-bold cursor-pointer">✓ Apply &amp; Preview Live Captions</button></div>`;
+      } else if (kind === "share") {
+        card.innerHTML = `
+          <div class="flex justify-between items-start border-b border-[#d9e2da] pb-3">
+            <div><span class="text-[11px] font-bold uppercase text-[#5e8f24]">Viral Farmer &amp; Co-op Distribution</span><h3 class="font-editorial text-xl font-bold">📲 Share AskFordy via QR Code, WhatsApp, Gmail &amp; Teams</h3></div>
+            <button type="button" onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg border border-[#d9e2da] text-xs font-bold cursor-pointer">✕ Close</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center text-xs">
+            <div class="sm:col-span-4 p-4 rounded-xl border-2 border-[#124838] text-center space-y-1"><div class="flex justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" width="130" height="130" role="img" aria-label="QR code for https://askfordy.web.app" shape-rendering="crispEdges"><rect width="33" height="33" fill="#ffffff"/><g fill="#124838"><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="26" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="19" y="5" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="22" y="7" width="1" height="1"/><rect x="24" y="7" width="1" height="1"/><rect x="25" y="7" width="1" height="1"/><rect x="26" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="25" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="28" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="25" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="22" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="25" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="23" y="14" width="1" height="1"/><rect x="25" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/><rect x="28" y="16" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="7" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="25" y="18" width="1" height="1"/><rect x="27" y="18" width="1" height="1"/><rect x="28" y="18" width="1" height="1"/><rect x="4" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="23" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="7" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/><rect x="27" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="28" y="23" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="7" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="6" y="25" width="1" height="1"/><rect x="7" y="25" width="1" height="1"/><rect x="8" y="25" width="1" height="1"/><rect x="10" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="20" y="25" width="1" height="1"/><rect x="21" y="25" width="1" height="1"/><rect x="22" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="26" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="4" y="26" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="7" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="10" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="25" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="4" y="27" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="19" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="5" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="8" y="28" width="1" height="1"/><rect x="9" y="28" width="1" height="1"/><rect x="10" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="13" y="28" width="1" height="1"/><rect x="14" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="24" y="28" width="1" height="1"/><rect x="25" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="27" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/></g></svg></div><div class="font-bold text-[#124838]">Scannable QR Code</div><div class="font-mono text-[10px]">askfordy.web.app</div></div>
+            <div class="sm:col-span-8 space-y-2">
+              <div class="p-2.5 rounded-xl bg-[#f8f9f5] border border-[#d9e2da]">AI-Drafted Invite Message ready in English, Français, Español &amp; Kwéyòl Sent Lisi.</div>
+              <div class="grid grid-cols-2 gap-2 font-bold text-white">
+                <span class="py-2 text-center rounded-xl bg-[#1b8a42]">💬 WhatsApp</span>
+                <span class="py-2 text-center rounded-xl bg-[#c53929]">📧 Gmail</span>
+                <span class="py-2 text-center rounded-xl bg-[#0b6e69]">📹 Google Meet</span>
+                <span class="py-2 text-center rounded-xl bg-[#4b53bc]">👥 Microsoft Teams</span>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function closeOverlay() {
+      document.getElementById("frameOverlay").classList.add("hidden");
+    }
+
+    function toggleAuthOverlay() {
+      openOverlay(signedIn ? "signoff" : "signon");
+    }
+
+    function completeSignOn() {
+      signedIn = true;
+      closeOverlay();
+      renderWorkspace();
+    }
+
+    function completeSignOff() {
+      signedIn = false;
+      closeOverlay();
+      renderWorkspace();
+    }
+
+    function selectTab(tabId) {
+      activeTab = tabId;
+      closeOverlay();
+      renderWorkspace();
+    }
+
+    function setMktSub(sub) {
+      mktSub = sub;
+      renderWorkspace();
+    }
+
+    function setAcadSub(sub) {
+      academySub = sub;
+      renderWorkspace();
+    }
+
+    function renderMatrix() {
+      const extras = [
+        { id: "signon", badge: "Auth Gate", title: "Sign-On · Google (Gmail), Email, Role, Island & Ministry Voucher", desc: "Clean authentication modal supporting Email/Password, Google Sign-In, Role & Buyer Type onboarding, optional Ministry Voucher redemption, and Guest Preview entry.", cards: ["Google (Gmail) 1-Tap Sign-In", "Email/Password Registration + Island & Parish", "4 Role Tiles + Buyer Account Type", "Ministry/Co-op Voucher Code Field", "Guest Preview Option"], action: "openOverlay('signon')" },
+        { id: "signoff", badge: "Session Safety", title: "Sign-Off · Account Profile, Sync Confirmation & Safe Sign Out", desc: "Verifies Cloud Firestore sync status before signing out cleanly back into Guest Preview — ideal for shared cooperative, extension office, or SALCC college computers.", cards: ["Active Profile & Sponsored/Pro Tier Card", "Cloud Sync Verification Banner", "Confirm Sign Out → Guest Preview CTA", "Stay Signed In Cancel Control"], action: "openOverlay('signoff')" },
+        { id: "modals", badge: "Global Tools", title: "Global Modals · Voice/Vision Accessibility, QR/WhatsApp Share & Post Harvest", desc: "Accessible from the persistent topbar on any screen: 100–160% text scale, live hearing captions, QR/WhatsApp/Gmail/Meet/Teams sharing, and Post Harvest with Firebase Product Dropdown.", cards: ["♿ Voice, Captions & Vision Studio", "📲 QR Code + WhatsApp/Gmail/Meet/Teams", "🌾 Post Harvest Modal + Firebase Dropdown"], action: "openOverlay('share')" },
+      ];
+
+      const allItems = [
+        ...TABS.map((t) => ({
+          badge: `Tab · ${t.icon}`,
+          title: VIEW_SPECS[t.id].title,
+          desc: VIEW_SPECS[t.id].desc,
+          cards: VIEW_SPECS[t.id].cards,
+          action: `setMode('interactive');selectTab('${t.id}')`,
+        })),
+        ...extras.map((e) => ({
+          badge: e.badge,
+          title: e.title,
+          desc: e.desc,
+          cards: e.cards,
+          action: `setMode('interactive');${e.action}`,
+        })),
+      ];
+
+      document.getElementById("matrixGrid").innerHTML = allItems
+        .map(
+          (item) => `<article class="avoid-break rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-3 text-xs">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#eef6e8] text-[#124838] font-bold">${item.badge}</span>
+                <button type="button" onclick="${item.action}" class="no-print px-2.5 py-1 rounded-lg bg-[#124838] text-white font-bold cursor-pointer">Open Live →</button>
+              </div>
+              <h3 class="font-editorial text-base font-bold">${item.title}</h3>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${item.desc}</p>
+              <ul class="space-y-1 pt-1 text-[var(--foreground)]">
+                ${item.cards.map((c) => `<li>• ${c}</li>`).join("")}
+              </ul>
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    function setMode(mode) {
+      const inter = document.getElementById("interactiveSection");
+      const mat = document.getElementById("matrixSection");
+      const bI = document.getElementById("btnInteractive");
+      const bM = document.getElementById("btnMatrix");
+      if (mode === "matrix") {
+        inter.classList.add("hidden");
+        mat.classList.remove("hidden");
+        bM.classList.add("active");
+        bM.classList.remove("text-[var(--muted-foreground)]");
+        bI.classList.remove("active");
+        bI.classList.add("text-[var(--muted-foreground)]");
+        renderMatrix();
+      } else {
+        mat.classList.add("hidden");
+        inter.classList.remove("hidden");
+        bI.classList.add("active");
+        bI.classList.remove("text-[var(--muted-foreground)]");
+        bM.classList.remove("active");
+        bM.classList.add("text-[var(--muted-foreground)]");
+      }
+    }
+
+    renderWorkspace();
+  </script>
+</body>
+</html>

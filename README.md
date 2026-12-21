@@ -1,23 +1,29 @@
-# AskFordy
+# AskFordy · Caribbean Farm Companion (SaaS)
 
-[Open the public pilot](https://oecstrading.github.io/AskFordy/)
+Agricultural extension AI and seasonal farm accounting for OECS and CARICOM growers, built by **The OECS AI Institute · OECS Trading & Investment Company LLC**.  
+Knowledge lead: **Leandre “Fordy” Rufus**, former Chief Agricultural Extension Officer, Saint Lucia.
 
-Agricultural extension and seasonal farm accounts for Caribbean growers. Knowledge lead credited in the supplied materials — Leandre “Fordy” Rufus.
+## Architecture
 
-## Try it
+- **Frontend (`public/`)**: Responsive modular ES web app hosted on **Firebase Hosting**, preserving AskFordy's Caribbean botanical design aesthetic while adding:
+  - **Firebase Authentication** (Email/Password, Google Sign-In, and Guest Preview mode) with full grower profiles (`users/{userId}`).
+  - **Cloud Firestore** real-time sync (`onSnapshot`) with **IndexedDB offline persistence** (`enableIndexedDbPersistence`) for low-connectivity rural plots.
+  - **One-click Legacy Migration** (`Migrate Local Data`) to move existing `askfordy-v1` `localStorage` records into Cloud Firestore without data loss.
+  - **Monetization & Sponsorship UI**: *Upgrade to AskFordy Pro* modal with Free, Pro Farmer (WiPay Caribbean XCD/USD & Stripe USD), and Ministry/Co-op Sponsored voucher redemption.
+- **Cloud Functions (`functions/src/`)**: TypeScript Firebase Functions v2:
+  - `POST /askFordy` — Server-side Gemini API extension agent grounded in Leandre "Fordy" Rufus's OECS/CARICOM agronomy expertise, reading `GEMINI_API_KEY` from Firebase Secrets and enforcing daily quotas (3 free questions/day for `free` tier; unlimited for `pro` and `sponsored`).
+  - `POST /createCheckoutSession` — Structured WiPay Caribbean (XCD/USD) and Stripe (USD) checkout session creator.
+  - `POST /paymentWebhook` — Verified WiPay MD5 & Stripe HMAC-SHA256 webhook handler with idempotency tracking.
+  - `POST /redeemVoucher` — Transactional Ministry/Cooperative sponsorship voucher validator (`vouchers/{code}`).
+- **Security Rules (`firestore.rules`)**: Strict per-user isolation for profiles, farms, crop cycles, ledger entries, and consultations, with server-protected `subscription`, `aiUsage`, and `vouchers`.
 
-1. Select a territory and role. Ask about solar drip or season profit. Turn a response into a field task and record its cost.
-2. Farm ledger starts with ten demonstration entries from Dennery. Create a separate season for your own plot. Select its base currency on creation. Enter opening balances, actual costs and receipts. Use Invoice then Collection for credit sales. Void errors before closing.
-3. Check the proposed reserve before closing. Only that amount opens the next crop budget. Keep separate full business accounts. Bank CSV is a mapping aid for QuickBooks. Review dates, signs and duplicates first.
-4. Print field sheets, record learning progress or prepare an email enquiry. Review proposed prices before sending.
-5. Download a JSON snapshot regularly. Keep it private. There is no cloud recovery or automatic sync.
+## Quick Start & Deployment
 
-## Scope
+See [`SETUP_GUIDE.md`](SETUP_GUIDE.md) for the complete Firebase CLI setup, `GEMINI_API_KEY` secret configuration, Firestore rules deployment, and Hosting/Functions rollout instructions.
 
-Static browser pilot. No sign-in, remote farm database, payment processing, voucher validation, official certification, hosted course videos, live government feeds or verified eligibility. Profiles are supplied planning references. Verify current contacts and requirements independently. Use a private browser profile and avoid confidential records. Browser storage is editable and may be erased. This is not a tamper-evident audit system.
+## Running Tests
 
-Default guide matches topics. Optional local inference requires browser LanguageModel support or WebGPU and third-party downloads via WebLLM. Review external dependencies and model licences before organisational rollout. Confirm agricultural decisions with a qualified local officer.
-
-## Development
-
-Serve index.html over HTTPS or localhost. No build required. Run node test.cjs for the calculation and view smoke tests. GitHub Pages serves the root of main.
+```bash
+npm --prefix functions install
+npm test
+```

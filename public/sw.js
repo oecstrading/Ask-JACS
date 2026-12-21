@@ -1,0 +1,102 @@
+const CACHE_NAME = "askfordy-shell-v21";
+const APP_SHELL = [
+  "/",
+  "/index.html",
+  "/styles.css",
+  "/manifest.webmanifest",
+  "/icons/icon.svg",
+  "/js/app.js",
+  "/js/i18n.js",
+  "/js/encyclopedia-data.js",
+  "/js/knowledgeRepositories.js",
+  "/js/knowledge-hub-data.js",
+  "/js/knowledge-seeder-data.js",
+  "/js/contributor-portal.js",
+  "/js/precision-ag.js",
+  "/js/tele-consult.js",
+  "/js/voiceCommandRouter.js",
+  "/js/marketplace-data.js",
+  "/js/data.js",
+  "/js/ledger.js",
+  "/js/migration.js",
+  "/js/gis.js",
+  "/js/workflow.js",
+  "/js/accessibility-voice.js",
+  "/js/qr-share.js",
+  "/js/academy-data.js",
+  "/js/livestock-salcc-data.js",
+  "/js/national-garden-data.js",
+  "/js/firebase-config.js",
+  "/js/firebase-service.js",
+  "/js/api-service.js",
+  "/images/produce/breadfruit.jpg",
+  "/images/produce/broiler_chicken.jpg",
+  "/images/produce/brown_eggs.jpg",
+  "/images/produce/carrots_onions.jpg",
+  "/images/produce/cocoa_nutmeg_seamoss.jpg",
+  "/images/produce/cucumbers_avocado.jpg",
+  "/images/produce/dasheen_taro.jpg",
+  "/images/produce/ginger_herbs.jpg",
+  "/images/produce/green_cabbage.jpg",
+  "/images/produce/irish_potato.jpg",
+  "/images/produce/lamb_goat_meat.jpg",
+  "/images/produce/lettuce_greens.jpg",
+  "/images/produce/pineapple_melon.jpg",
+  "/images/produce/plantains_bananas.jpg",
+  "/images/produce/pumpkin_christophene.jpg",
+  "/images/produce/red_onions.jpg",
+  "/images/produce/roma_tomatoes.jpg",
+  "/images/produce/scotch_bonnet.jpg",
+  "/images/produce/sweet_peppers.jpg",
+  "/images/produce/sweet_potato.jpg",
+  "/images/produce/yellow_yam.jpg",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+// Network-first with ETag revalidation for same-origin shell assets so deployed
+// updates appear immediately, falling back seamlessly to offline cache in rural areas.
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (
+    url.pathname.startsWith("/askFordy") ||
+    url.pathname.startsWith("/createCheckout") ||
+    url.pathname.startsWith("/redeemVoucher") ||
+    url.pathname.startsWith("/discoverSupermarketProducts")
+  ) {
+    return;
+  }
+
+  event.respondWith(
+    fetch(req, { cache: "no-cache" })
+      .then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((hit) => hit || caches.match("/index.html")))
+  );
+});

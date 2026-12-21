@@ -1,5 +1,1220 @@
-const assert=require('node:assert'),fs=require('node:fs')
-const el={},get=k=>el[k]??={};const document={getElementById:get,querySelector:get},localStorage={getItem(){},setItem(){}},scrollTo=()=>{},confirm=()=>true,prompt=()=>'next',alert=x=>{throw Error(x)}
-get('modelForm').elements=[6,1500,300,45000,18,0].map(value=>({value}));get('modelForm').checkValidity=()=>true
-eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+`
-tabs.forEach((_,i)=>go(i));console.log(m);assert.equal(m.sales,12075);assert.equal(m.cost,6420);assert.equal(m.reserve,1413.75);assert.equal(m.cash,95);assert(get('projection').innerHTML.includes('540,000'));go(1);roll();assert.equal(m.bank,1413.75);assert.equal(m.net,0);assert(db.farms[0].closed);let push=(type,amount)=>f.rows.push({type,amount,account:'Bank Account'});push('Loan',300);push('Invoice',150);push('Collection',100);push('Expense',60);draw();assert.equal(m.net,90);assert.equal(m.due,50);assert.equal(m.debt,300);assert.equal(m.bank,1753.75);voidRow(4);assert.equal(m.net,150);oecsCountries.forEach((x,i)=>{db.loc=i;go(3);assert(hub().includes(x.ministry));assert(guide('ministry').includes(x.systems))});console.log('passed')`)
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+(async () => {
+  const dataMod = await import(pathToFileURL(path.resolve("public/js/data.js")).href);
+  const ledgerMod = await import(pathToFileURL(path.resolve("public/js/ledger.js")).href);
+  const migrationMod = await import(pathToFileURL(path.resolve("public/js/migration.js")).href);
+
+  // 1. Verify Dennery demo totals match original AskFordy accounting engine exactly
+  const demoTotals = ledgerMod.computeCycleTotals(dataMod.DEMO_ENTRIES, 25);
+  assert.equal(demoTotals.sales, 12075);
+  assert.equal(demoTotals.cost, 6420);
+  assert.equal(demoTotals.net, 5655);
+  assert.equal(demoTotals.reserve, 1413.75);
+  assert.equal(demoTotals.cash, 95);
+  assert.equal(demoTotals.bank, 5560);
+  assert.equal(demoTotals.voucher, 1200);
+
+  // 2. Verify rollover entries & post-rollover accounting (Loan, Invoice, Collection, Expense, Void)
+  const rolloverEntries = ledgerMod.buildRolloverEntries(
+    demoTotals,
+    "Demo · Dennery A-01",
+    "XCD",
+    "2026-06-01"
+  );
+  assert.equal(rolloverEntries.length, 1);
+  assert.equal(rolloverEntries[0].stage, "replanting_reserve");
+  assert.equal(rolloverEntries[0].type, "reserve");
+  assert.equal(rolloverEntries[0].amountXCD, 1413.75);
+
+  const nextEntries = [
+    ...rolloverEntries,
+    { entryType: "Loan", type: "revenue", stage: "banking", account: "Bank Account", amount: 300, amountXCD: 300, date: "2026-06-02" },
+    { entryType: "Invoice", type: "revenue", stage: "sales", account: "Receivable", amount: 150, amountXCD: 150, date: "2026-06-03" },
+    { entryType: "Collection", type: "revenue", stage: "sales", account: "Bank Account", amount: 100, amountXCD: 100, date: "2026-06-04" },
+    { entryType: "Expense", type: "expense", stage: "cultivation", account: "Bank Account", amount: 60, amountXCD: 60, date: "2026-06-05" },
+  ];
+  const m2 = ledgerMod.computeCycleTotals(nextEntries, 25);
+  assert.equal(m2.net, 90);
+  assert.equal(m2.due, 50);
+  assert.equal(m2.debt, 300);
+  assert.equal(m2.bank, 1753.75);
+
+  // Voiding the expense increases net income back to 150
+  nextEntries[4].voidedAt = new Date().toISOString();
+  const m3 = ledgerMod.computeCycleTotals(nextEntries, 25);
+  assert.equal(m3.net, 150);
+
+  // 3. Verify CSV export & formula injection protection
+  const csv = ledgerMod.buildLedgerCsv(
+    [{ date: "2026-06-01", stage: "sales", type: "revenue", entryType: "Sale", account: "Bank Account", notes: "=CMD()", amount: 100, amountXCD: 100 }],
+    "XCD",
+    true
+  );
+  assert.ok(csv.includes("\"'=CMD()\""), "CSV must neutralize leading '=' formula cells");
+
+  // 4. Verify legacy localStorage migration mapper produces strict Firestore schema
+  const legacyPayload = {
+    loc: 0,
+    role: "Grower",
+    idx: 0,
+    farms: [
+      {
+        name: "Demo · Dennery A-01",
+        crop: "Dasheen & sweet pepper",
+        area: 2,
+        unit: "XCD",
+        pct: 25,
+        loc: 0,
+        rows: [
+          { date: "2026-01-12", stage: "1. Land Prep", type: "Expense", desc: "Plowing", account: "Bank Account", amount: 1450 },
+          { date: "2026-05-14", stage: "5. Sales & Receivables", type: "Sale", desc: "SLMB", account: "Bank Account", amount: 7000 },
+        ],
+        tasks: [{ note: "Inspect drip lines", date: "2026-02-10", done: false }],
+        chat: [["Banana leaf spots", "Photograph both sides", "Saint Lucia · Grower"]],
+      },
+    ],
+    done: { "0-0": true },
+  };
+  const migrated = migrationMod.transformLegacyDataForFirestore(legacyPayload, "uid_farmer_1");
+  assert.equal(migrated.farms.length, 1);
+  assert.equal(migrated.farms[0].farmDoc.ownerId, "uid_farmer_1");
+  assert.equal(migrated.farms[0].cycleDoc.status, "active");
+  assert.equal(migrated.farms[0].ledgerEntries[0].stage, "land_prep");
+  assert.equal(migrated.farms[0].ledgerEntries[0].type, "expense");
+  assert.equal(migrated.farms[0].ledgerEntries[1].stage, "sales");
+  assert.equal(migrated.farms[0].ledgerEntries[1].type, "revenue");
+  assert.equal(migrated.farms[0].consultations[0].messages.length, 2);
+  assert.equal(migrated.academyProgress["0-0"], true);
+
+  // 5. Verify all 11 OECS territory profiles and offline guide coverage
+  assert.equal(dataMod.OECS_COUNTRIES.length, 11);
+  for (const country of dataMod.OECS_COUNTRIES) {
+    const out = dataMod.offlineFieldGuide("ministry subsidy", country, "Smallholder Farmer");
+    assert.ok(out.includes(country.ministry));
+    assert.ok(out.includes(country.systems));
+  }
+
+  // 6. Verify all 11 OECS islands have GIS coordinates, farming zones, local portals, and Google Maps/Earth/Street View URLs
+  const gisMod = await import(pathToFileURL(path.resolve("public/js/gis.js")).href);
+  for (const country of dataMod.OECS_COUNTRIES) {
+    const geo = gisMod.getIslandGeo(country.id);
+    assert.ok(geo.center && Number.isFinite(geo.center.lat) && Number.isFinite(geo.center.lng));
+    assert.ok(geo.zones.length >= 3, `${country.name} should have at least 3 farming zones`);
+    assert.ok(geo.localPortals.length >= 2, `${country.name} should have island GIS/weather portals`);
+    const embed = gisMod.buildGoogleMapsEmbedUrl(geo.zones[0].lat, geo.zones[0].lng, "k", 16);
+    assert.ok(embed.includes("maps.google.com/maps") && embed.includes("t=k") && embed.includes("output=embed"));
+    const earth = gisMod.buildGoogleEarthUrl(geo.zones[0].lat, geo.zones[0].lng);
+    assert.ok(earth.startsWith("https://earth.google.com/web/@"));
+    const street = gisMod.buildGoogleStreetViewUrl(geo.zones[0].lat, geo.zones[0].lng);
+    assert.ok(street.includes("map_action=pano"));
+  }
+  assert.ok(gisMod.REGIONAL_AND_GLOBAL_GIS_PORTALS.length >= 8);
+  assert.equal(
+    gisMod.buildAgroWeatherAdvisory({ rain7dMm: 82, et07dMm: 28, windKmh: 15, humidityPct: 86 }).level,
+    "warn"
+  );
+  assert.equal(
+    gisMod.buildAgroWeatherAdvisory({ rain7dMm: 4, et07dMm: 34, windKmh: 12, humidityPct: 68 }).title,
+    "High Irrigation Demand"
+  );
+
+  // 7. Verify Academy Capacity Development Platform integration & deduplication
+  const academyMod = await import(pathToFileURL(path.resolve("public/js/academy-data.js")).href);
+  const ap = academyMod.ACADEMY_PLATFORM;
+  assert.equal(ap.modules.length, 14);
+  assert.equal(ap.pathways.length, 4);
+  assert.equal(ap.labs.length, 4);
+  assert.equal(ap.totalHours, 49);
+  for (const mod of ap.modules) {
+    assert.ok(mod.id && mod.title && mod.prompt && Array.isArray(mod.options) && mod.options.length >= 3);
+  }
+  // Confirm every downloadable workshop artifact exists under public/
+  assert.ok(fs.existsSync(path.join("public", ap.fullZipPath)), "Workshop_Materials.zip must exist");
+  for (const pack of ap.workshopPacks) {
+    for (const file of pack.files) {
+      assert.ok(fs.existsSync(path.join("public", file.path)), `Missing workshop file ${file.path}`);
+    }
+  }
+  // Confirm deduplication: CIMH and CAHFSA are not duplicated in Academy externalCourses, and all URLs are unique
+  const seenUrls = new Set();
+  for (const ec of ap.externalCourses) {
+    assert.ok(!ec.url.includes("cimh.edu.bb"), "CIMH should live in Farm Map & GIS, not duplicated in Academy");
+    assert.ok(!ec.url.includes("cahfsa.org"), "CAHFSA should live in Standards, not duplicated in Academy");
+    assert.ok(!seenUrls.has(ec.url), `Duplicate externalCourse URL: ${ec.url}`);
+    seenUrls.add(ec.url);
+  }
+
+  // 8. Verify modernized AI Livestock Keynote (12 slides) & SALCC 75-hour 5-unit syllabus
+  const lsMod = await import(pathToFileURL(path.resolve("public/js/livestock-salcc-data.js")).href);
+  assert.equal(lsMod.LIVESTOCK_KEYNOTE.slides.length, 12);
+  for (const sl of lsMod.LIVESTOCK_KEYNOTE.slides) {
+    assert.ok(sl.num && sl.title && sl.aiUpgrade && sl.prompt && sl.classicPoints.length >= 3);
+  }
+  assert.equal(lsMod.SALCC_SYLLABUS.totalHours, 75);
+  assert.equal(lsMod.SALCC_SYLLABUS.units.length, 5);
+  const unitHoursSum = lsMod.SALCC_SYLLABUS.units.reduce((s, u) => s + u.hours, 0);
+  assert.equal(unitHoursSum, 75, "SALCC unit hours must sum to 75");
+  for (const u of lsMod.SALCC_SYLLABUS.units) {
+    assert.ok(u.outcomes.length >= 3 && u.outline.length >= 4 && u.aiActivity, `${u.num} must be complete`);
+  }
+
+  // 9. Verify National Backyard Gardening & Climate-Smart Greenhouse Project data & calculator
+  const ngMod = await import(pathToFileURL(path.resolve("public/js/national-garden-data.js")).href);
+  assert.equal(ngMod.NATIONAL_GARDEN_PROJECT.backyardMethods.length, 4);
+  assert.equal(ngMod.NATIONAL_GARDEN_PROJECT.greenhouseMethods.length, 4);
+  assert.equal(ngMod.NATIONAL_GARDEN_PROJECT.crops.length, 6);
+  assert.equal(ngMod.NATIONAL_GARDEN_PROJECT.rolloutPhases.length, 4);
+  const imp = ngMod.calculateNationalProjectImpact({
+    backyardKits: 1000,
+    greenhouses: 60,
+    schoolGardens: 20,
+  });
+  assert.equal(imp.totalBeneficiaries, 1080);
+  assert.equal(imp.totalBudgetXcd, 1000 * 350 + 60 * 22000 + 20 * 4500 + 1080 * 85);
+  assert.equal(imp.totalAnnualFoodValueXcd, 1000 * 1800 + 60 * 28000 + 20 * 6000);
+  assert.ok(imp.paybackMonths > 0 && imp.paybackMonths < 12);
+
+  // 10. Verify Mobile Seed-to-Bank Workflow, Digital Scale POS, Cash Reconciliation, Nutrition/Import Impact & PWA files
+  const wfMod = await import(pathToFileURL(path.resolve("public/js/workflow.js")).href);
+  assert.equal(wfMod.WORKFLOW_STEPS.length, 8);
+  assert.equal(wfMod.CROP_NUTRITION_CATALOG.length, 9);
+  assert.ok(wfMod.BUYER_CHANNELS.length >= 5);
+
+  // Test BLE 0x2A9D Weight Scale Measurement parsing (SI kg & Imperial lb)
+  const siBuf = new ArrayBuffer(3);
+  const siView = new DataView(siBuf);
+  siView.setUint8(0, 0x00); // SI kg (0.005 kg units)
+  siView.setUint16(1, 2000, true); // 10.000 kg
+  assert.deepEqual(wfMod.parseBleWeightMeasurement(siView), { weight: 10, unit: "kg" });
+
+  const impBuf = new ArrayBuffer(3);
+  const impView = new DataView(impBuf);
+  impView.setUint8(0, 0x01); // Imperial lb (0.01 lb units)
+  impView.setUint16(1, 4250, true); // 42.50 lb
+  assert.deepEqual(wfMod.parseBleWeightMeasurement(impView), { weight: 42.5, unit: "lb" });
+
+  // Test USB / Serial ASCII bench scale line parsing
+  assert.deepEqual(wfMod.parseSerialWeightLine("ST,GS,+  18.45 lb"), { weight: 18.45, unit: "lb" });
+  assert.deepEqual(wfMod.parseSerialWeightLine("WT: 6.50 kg"), { weight: 6.5, unit: "kg" });
+
+  // Test scale POS tare, lb/kg conversion, pricing, nutrition servings & import replacement
+  const saleLb = wfMod.computeScaleSale({
+    grossWeight: 42.5,
+    tareWeight: 4.5,
+    inputUnit: "lb",
+    pricePerLb: 4.5,
+    cropId: "sweet_pepper",
+  });
+  assert.equal(saleLb.netLbs, 38);
+  assert.equal(saleLb.totalAmount, 171);
+  assert.equal(saleLb.nutritionServings, Math.round(38 * 4.5));
+  assert.equal(saleLb.importReplacementXcd, 171);
+
+  const saleKg = wfMod.computeScaleSale({
+    grossWeight: 12,
+    tareWeight: 2,
+    inputUnit: "kg",
+    pricePerLb: 2.5,
+    cropId: "dasheen",
+  });
+  assert.equal(saleKg.netKg, 10);
+  assert.equal(saleKg.netLbs, 22.05);
+
+  // Test cash reconciliation (balanced, over, short)
+  assert.equal(wfMod.evaluateCashReconciliation(95, 95).status, "balanced");
+  assert.equal(wfMod.evaluateCashReconciliation(95, 110).status, "over");
+  assert.equal(wfMod.evaluateCashReconciliation(95, 80).status, "short");
+
+  // Test Nutrition & Food Import Bill impact on Dennery demo entries (2,800 + 1,450 = 4,250 lbs)
+  const nutImp = wfMod.computeNutritionAndImportImpact(dataMod.DEMO_ENTRIES, "Dasheen & Sweet Pepper");
+  assert.equal(nutImp.totalLbsProduced, 4250);
+  assert.equal(nutImp.healthyServingsSupplied, 17000);
+  assert.equal(nutImp.importBillReplacedXcd, 12075);
+  assert.equal(nutImp.importBillReplacedUsd, Number((12075 / 2.7).toFixed(2)));
+
+  // Test farm-gate receipt formatting
+  const receipt = wfMod.formatFarmGateReceipt({
+    farmName: "Demo · Dennery A-01",
+    territoryName: "Saint Lucia",
+    buyer: wfMod.BUYER_CHANNELS[0],
+    paymentMode: "Cash Sale",
+    sale: saleLb,
+    currency: "XCD",
+    dateStr: "2026-12-14",
+  });
+  assert.ok(receipt.includes("ASKFORDY FARM-GATE SALES RECEIPT"));
+  assert.ok(receipt.includes("38.00 lbs"));
+  assert.ok(receipt.includes("Food Import Bill Replaced: EC$171.00"));
+
+  // Test PWA files exist and manifest is valid JSON
+  assert.ok(fs.existsSync("public/manifest.webmanifest"), "manifest.webmanifest must exist");
+  assert.ok(fs.existsSync("public/sw.js"), "sw.js must exist");
+  assert.ok(fs.existsSync("public/icons/icon.svg"), "icons/icon.svg must exist");
+  const manifest = JSON.parse(fs.readFileSync("public/manifest.webmanifest", "utf8"));
+  assert.equal(manifest.display, "standalone");
+  assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 3);
+
+  // 11. Verify Voice Assistant, Low-Vision/Hearing Preferences, Offline QR Code & WhatsApp/Gmail/Meet/Teams Share Hub
+  const a11yMod = await import(pathToFileURL(path.resolve("public/js/accessibility-voice.js")).href);
+  const qrMod = await import(pathToFileURL(path.resolve("public/js/qr-share.js")).href);
+
+  const spoken = a11yMod.formatTextForSpeech("Net EC$12,075 for 38 lbs at pH 6.2 in OECS IPM.");
+  assert.ok(spoken.includes("Eastern Caribbean dollars"), "EC$ should expand clearly for speech");
+  assert.ok(spoken.includes("pounds"), "lbs should expand to pounds");
+  assert.ok(spoken.includes("P H") && spoken.includes("O E C S") && spoken.includes("I P M"));
+
+  assert.equal(a11yMod.parseVoiceCommand("Weigh and sell").target, "scale");
+  assert.equal(a11yMod.parseVoiceCommand("Read my profit and food import bill").type, "read_summary");
+  assert.equal(a11yMod.parseVoiceCommand("Bigger text").action, "increase_text");
+  assert.equal(a11yMod.parseVoiceCommand("High contrast dark mode").patch.contrast, "dark");
+  assert.equal(a11yMod.parseVoiceCommand("Senior easy mode").patch.easyMode, true);
+  assert.equal(a11yMod.parseVoiceCommand("Share on WhatsApp").type, "open_share");
+  assert.equal(a11yMod.parseVoiceCommand("Show QR code").type, "open_share");
+  assert.equal(a11yMod.parseVoiceCommand("Start Microsoft Teams call").channel, "teams");
+  const voiceExp = a11yMod.parseVoiceCommand("Log expense 200 dollars for fertilizer");
+  assert.equal(voiceExp.type, "log_expense");
+  assert.equal(voiceExp.amount, 200);
+  assert.equal(voiceExp.stage, "cultivation");
+  assert.equal(a11yMod.parseVoiceCommand("Why are my tomato leaves yellowing?").type, "ask_fordy");
+
+  // Verify ISO/IEC 18004 QR code matrix & finder patterns
+  const matrix = qrMod.generateQrMatrix("https://askfordy.web.app");
+  assert.ok(matrix.length >= 25 && matrix.length === matrix[0].length, "QR matrix must be square >= 25x25");
+  // Check top-left 7x7 finder outer ring and 3x3 center
+  assert.equal(matrix[0][0], true);
+  assert.equal(matrix[0][6], true);
+  assert.equal(matrix[6][0], true);
+  assert.equal(matrix[3][3], true);
+  assert.equal(matrix[1][1], false);
+  const svg = qrMod.renderQrSvg("https://askfordy.web.app", 210);
+  assert.ok(svg.startsWith("<svg") && svg.includes("</svg>") && svg.includes("<rect"));
+
+  // Verify WhatsApp, Gmail, Google Meet, Google Calendar & Microsoft Teams links
+  const links = qrMod.buildShareLinks({
+    url: "https://askfordy.web.app",
+    subject: "Fresh Dasheen",
+    text: "38 lbs ready today",
+    phone: "+1 (758) 450-1234",
+    email: "buyer@gmail.com",
+  });
+  assert.ok(links.whatsapp.startsWith("https://wa.me/17584501234?text="));
+  assert.ok(links.gmail.startsWith("https://mail.google.com/mail/?view=cm&fs=1&to=buyer%40gmail.com"));
+  assert.equal(links.googleMeet, "https://meet.google.com/new");
+  assert.ok(links.googleCalendar.startsWith("https://calendar.google.com/calendar/render?action=TEMPLATE"));
+  assert.ok(links.msTeams.startsWith("https://teams.microsoft.com/l/meeting/new?subject="));
+
+  for (const kind of ["invite", "harvest_offer", "extension_help", "ministry_bank_report"]) {
+    const d = qrMod.buildSmartDraft(kind, {
+      farmName: "Demo · Dennery A-01",
+      territory: "Saint Lucia",
+      cropName: "Dasheen & Sweet Pepper",
+      totalLbsProduced: 4250,
+      healthyServingsSupplied: 17000,
+      importBillReplacedXcd: 12075,
+    });
+    assert.ok(d.subject.length > 10 && d.text.length > 40, `Smart draft ${kind} must be populated`);
+  }
+
+  // 12. Verify Multilingual Support (English, French, Spanish, St. Lucia Creole / Kwéyòl Sent Lisi)
+  const i18nMod = await import(pathToFileURL(path.resolve("public/js/i18n.js")).href);
+  assert.equal(i18nMod.SUPPORTED_LANGUAGES.length, 4);
+  assert.deepEqual(i18nMod.VALID_LANG_IDS, ["en", "fr", "es", "acf"]);
+  for (const langId of ["en", "fr", "es", "acf"]) {
+    assert.ok(i18nMod.t(langId, "hero_title").length > 5, `${langId} hero_title missing`);
+    assert.ok(i18nMod.t(langId, "tab_workflow").length > 3, `${langId} tab_workflow missing`);
+    assert.ok(i18nMod.t(langId, "voice_test_sample").length > 20, `${langId} voice_test_sample missing`);
+    assert.equal(i18nMod.getQuickPrompts(langId).length, 4, `${langId} must have 4 quick prompts`);
+    const draft = qrMod.buildSmartDraft("invite", {
+      language: langId,
+      farmName: "Demo · Dennery A-01",
+      territory: "Saint Lucia",
+      cropName: "Dasheen & Sweet Pepper",
+      importBillReplacedXcd: 12075,
+    });
+    assert.ok(draft.subject.length > 10 && draft.text.length > 40, `${langId} invite draft missing`);
+  }
+  assert.equal(i18nMod.t("acf", "hero_title"), "Ki sa ou ka planté anlè jaden’w ?");
+  assert.equal(a11yMod.parseVoiceCommand("Switch to St Lucia Creole").langId, "acf");
+  assert.equal(a11yMod.parseVoiceCommand("Palé Kwéyòl").langId, "acf");
+  assert.equal(a11yMod.parseVoiceCommand("Switch to French").langId, "fr");
+  assert.equal(a11yMod.parseVoiceCommand("Habla español").langId, "es");
+  assert.equal(a11yMod.parseVoiceCommand("Pézé épi vann").target, "scale");
+  assert.equal(a11yMod.parseVoiceCommand("Peser et vendre").target, "scale");
+  assert.equal(a11yMod.parseVoiceCommand("Pesar y vender").target, "scale");
+
+  // 13. Verify Disease & Pest Encyclopedia (Crops & Livestock, Filtering, Visual SVGs, Firestore Merge & Rules)
+  const encMod = await import(pathToFileURL(path.resolve("public/js/encyclopedia-data.js")).href);
+  assert.ok(encMod.STARTER_ENCYCLOPEDIA_ENTRIES.length >= 18, "Starter encyclopedia should have >= 18 entries");
+  const cropEntries = encMod.STARTER_ENCYCLOPEDIA_ENTRIES.filter((e) => e.domain === "crops");
+  const livestockEntries = encMod.STARTER_ENCYCLOPEDIA_ENTRIES.filter((e) => e.domain === "livestock");
+  assert.ok(cropEntries.length >= 10, "Should cover at least 10 Caribbean crop diseases/pests");
+  assert.ok(livestockEntries.length >= 8, "Should cover at least 8 Caribbean livestock/poultry diseases");
+
+  const requiredIds = [
+    "black-sigatoka",
+    "moko-disease",
+    "frosty-pod-rot",
+    "cocoa-black-pod",
+    "taro-leaf-blight",
+    "citrus-greening-hlb",
+    "sweet-potato-weevil",
+    "newcastle-disease",
+    "poultry-coccidiosis",
+    "fowl-pox",
+    "foot-and-mouth-awareness",
+    "mastitis",
+    "haemonchus-parasites",
+    "african-swine-fever",
+  ];
+  const entryIds = new Set(encMod.STARTER_ENCYCLOPEDIA_ENTRIES.map((e) => e.id));
+  for (const reqId of requiredIds) {
+    assert.ok(entryIds.has(reqId), `Encyclopedia missing required Caribbean entry: ${reqId}`);
+  }
+
+  for (const cat of encMod.ENCYCLOPEDIA_CATEGORIES) {
+    if (cat.id === "all") continue;
+    const byCat = encMod.filterEncyclopediaEntries(encMod.STARTER_ENCYCLOPEDIA_ENTRIES, { category: cat.id });
+    assert.ok(byCat.length >= 1, `Encyclopedia must have entries in category: ${cat.id}`);
+  }
+
+  // Verify each entry has rich symptoms, management, videos, and verified references
+  for (const entry of encMod.STARTER_ENCYCLOPEDIA_ENTRIES) {
+    assert.ok(entry.commonName && entry.scientificName, `${entry.id} needs common & scientific name`);
+    assert.ok(Array.isArray(entry.affectedSpecies) && entry.affectedSpecies.length >= 1, `${entry.id} needs affectedSpecies`);
+    assert.ok(Array.isArray(entry.symptoms) && entry.symptoms.length >= 3, `${entry.id} needs bulleted symptoms`);
+    assert.ok(Array.isArray(entry.prevention) && entry.prevention.length >= 2, `${entry.id} needs prevention steps`);
+    assert.ok(entry.chemicalVetProtocol && entry.chemicalVetProtocol.length > 20, `${entry.id} needs chemical/vet & Ministry protocol`);
+    assert.ok(Array.isArray(entry.videos) && entry.videos.length >= 1, `${entry.id} needs extension video links`);
+    assert.ok(Array.isArray(entry.references) && entry.references.length >= 2, `${entry.id} needs authority references`);
+    const earlySvg = encMod.renderDiseaseStageSvg(entry, "early");
+    const advSvg = encMod.renderDiseaseStageSvg(entry, "advanced");
+    assert.ok(earlySvg.startsWith("<svg") && earlySvg.includes("</svg>"), `${entry.id} early SVG invalid`);
+    assert.ok(advSvg.startsWith("<svg") && advSvg.includes("</svg>"), `${entry.id} advanced SVG invalid`);
+  }
+
+  // Verify filtering by domain, species, territory, and search query
+  const haemonchusRes = encMod.filterEncyclopediaEntries(encMod.STARTER_ENCYCLOPEDIA_ENTRIES, {
+    domain: "livestock",
+    query: "haemonchus",
+  });
+  assert.equal(haemonchusRes.length, 1);
+  assert.equal(haemonchusRes[0].id, "haemonchus-parasites");
+
+  const slCrops = encMod.filterEncyclopediaEntries(encMod.STARTER_ENCYCLOPEDIA_ENTRIES, {
+    domain: "crops",
+    territory: "Saint Lucia",
+    category: "Fungal",
+  });
+  assert.ok(slCrops.some((e) => e.id === "black-sigatoka"), "Black Sigatoka must match Saint Lucia Fungal Crops");
+
+  // Verify Firestore remote merge overrides/adds entries cleanly
+  const mergedEnc = encMod.mergeEncyclopediaEntries(encMod.STARTER_ENCYCLOPEDIA_ENTRIES, [
+    {
+      ...encMod.STARTER_ENCYCLOPEDIA_ENTRIES[0],
+      commonName: "Black Sigatoka (Ministry Update)",
+    },
+    {
+      ...encMod.STARTER_ENCYCLOPEDIA_ENTRIES[0],
+      id: "custom-oecs-entry",
+      commonName: "Custom OECS Entry",
+    },
+  ]);
+  assert.equal(mergedEnc.length, encMod.STARTER_ENCYCLOPEDIA_ENTRIES.length + 1);
+  assert.equal(
+    mergedEnc.find((e) => e.id === encMod.STARTER_ENCYCLOPEDIA_ENTRIES[0].id).commonName,
+    "Black Sigatoka (Ministry Update)"
+  );
+  assert.ok(mergedEnc.some((e) => e.id === "custom-oecs-entry"));
+
+  // Verify voice commands & i18n keys for Encyclopedia
+  assert.equal(a11yMod.parseVoiceCommand("Open encyclopedia").target, "encyclopedia");
+  assert.equal(a11yMod.parseVoiceCommand("Check Black Sigatoka").target, "encyclopedia");
+  assert.equal(a11yMod.parseVoiceCommand("Ouvrir encyclopédie").target, "encyclopedia");
+  assert.equal(a11yMod.parseVoiceCommand("Gid maladi").target, "encyclopedia");
+  for (const langId of ["en", "fr", "es", "acf"]) {
+    assert.ok(i18nMod.t(langId, "tab_encyclopedia").length >= 4, `${langId} tab_encyclopedia missing`);
+  }
+
+  // Verify firestore.rules contains public read-only encyclopedia/{entryId}
+  const rulesText = fs.readFileSync("firestore.rules", "utf8");
+  assert.ok(rulesText.includes("match /encyclopedia/{entryId}"), "firestore.rules must declare encyclopedia/{entryId}");
+
+  // Verify 5-section offline diagnostic engine, credible sources/videos, Field Note bookmarking & PDF/text exports
+  const diagLivestock = encMod.buildClientDiagnosticResources(
+    "My goats have pale eyelids (FAMACHA 4) and bottle jaw — Haemonchus treatment?",
+    "",
+    "Saint Lucia"
+  );
+  assert.equal(diagLivestock.isDiagnostic, true);
+  assert.equal(diagLivestock.domain, "livestock");
+  assert.ok(diagLivestock.sources.some((s) => s.authority === "WOAH"));
+  assert.ok(diagLivestock.sources.some((s) => s.authority === "Merck Veterinary Manual"));
+  assert.ok(diagLivestock.sources.some((s) => s.authority === "FAO"));
+  assert.ok(diagLivestock.sources.some((s) => s.authority === "CARDI"));
+  assert.ok(diagLivestock.sources.some((s) => s.authority === "USDA Extension"));
+  assert.ok(diagLivestock.videos.every((v) => v.url.startsWith("https://www.youtube.com/results?search_query=")));
+
+  const extDiagAnswer = encMod.buildOfflineDiagnosticAnswer(
+    "My goats have pale eyelids and bottle jaw — Haemonchus contortus differential diagnosis?",
+    dataMod.OECS_COUNTRIES[0],
+    "extension_officer"
+  );
+  assert.ok(extDiagAnswer.includes("1. Likely Condition(s) & Pathogen/Cause"));
+  assert.ok(extDiagAnswer.includes("2. Key Field Symptoms to Confirm"));
+  assert.ok(extDiagAnswer.includes("3. Immediate Biosecurity & Containment Steps"));
+  assert.ok(extDiagAnswer.includes("4. Treatment & Management Options"));
+  assert.ok(extDiagAnswer.includes("5. Credible Reference & Video Links"));
+  assert.ok(extDiagAnswer.includes("Taxonomy & Epidemiology"));
+
+  const noteEntry = encMod.convertTurnToFieldNoteEntry(
+    { q: "Haemonchus in goats?", r: extDiagAnswer, label: "Saint Lucia · Extension Officer" },
+    diagLivestock,
+    "Saint Lucia",
+    "Extension Officer"
+  );
+  assert.equal(noteEntry.source, "field_note");
+  assert.ok(noteEntry.id.startsWith("field-note-"));
+  assert.ok(noteEntry.references.length >= 4);
+  assert.ok(noteEntry.videos.length >= 2);
+
+  const txtSheet = encMod.formatDiagnosticTextSheet(
+    { q: "Haemonchus in goats?", r: extDiagAnswer, label: "Saint Lucia · Extension Officer" },
+    diagLivestock,
+    "Saint Lucia"
+  );
+  assert.ok(txtSheet.includes("ASKFORDY · CARIBBEAN AGRICULTURAL & VETERINARY DIAGNOSTIC SHEET"));
+  assert.ok(txtSheet.includes("Merck Veterinary Manual"));
+
+  const printHtml = encMod.buildDiagnosticPrintHtml(
+    { q: "Haemonchus in goats?", r: extDiagAnswer, label: "Saint Lucia · Extension Officer" },
+    diagLivestock,
+    "Saint Lucia"
+  );
+  assert.ok(printHtml.includes("window.print()"));
+  assert.ok(printHtml.includes("Credible Reference Repositories"));
+
+  // 14. Verify Caribbean Agri-Marketplace (Catalog, Filters, Sorting, Pre-fill, Reservations, Rules, Voice & i18n)
+  const mktMod = await import(pathToFileURL(path.resolve("public/js/marketplace-data.js")).href);
+  assert.ok(mktMod.STARTER_MARKETPLACE_LISTINGS.length >= 10, "Marketplace should have >= 10 Caribbean starter listings");
+  assert.equal(mktMod.MARKETPLACE_CATEGORIES.length, 6);
+  assert.equal(mktMod.xcdToUsd(27), 10);
+  assert.equal(mktMod.xcdToUsd(3.25), 1.2);
+
+  for (const cat of mktMod.MARKETPLACE_CATEGORIES) {
+    const byCat = mktMod.filterAndSortListings(mktMod.STARTER_MARKETPLACE_LISTINGS, { category: cat });
+    assert.ok(byCat.length >= 1, `Marketplace must include listings for category: ${cat}`);
+  }
+  const readyListings = mktMod.filterAndSortListings(mktMod.STARTER_MARKETPLACE_LISTINGS, { status: "ready_now" });
+  const projectedListings = mktMod.filterAndSortListings(mktMod.STARTER_MARKETPLACE_LISTINGS, { status: "projected" });
+  assert.ok(readyListings.length >= 4 && projectedListings.length >= 4, "Must cover both Ready Now and Projected harvests");
+
+  const readyBadge = mktMod.formatReadyBadge(readyListings[0]);
+  assert.equal(readyBadge.text, "READY NOW");
+  assert.equal(readyBadge.kind, "ready");
+  const projBadge = mktMod.formatReadyBadge(projectedListings[0]);
+  assert.ok(projBadge.text.startsWith("READY ") && projBadge.kind === "projected");
+
+  // Territory + Parish + Search filtering and price sorting
+  const sluDennery = mktMod.filterAndSortListings(mktMod.STARTER_MARKETPLACE_LISTINGS, {
+    territory: "Saint Lucia",
+    parish: "Dennery",
+    query: "dasheen",
+  });
+  assert.equal(sluDennery.length, 1);
+  assert.equal(sluDennery[0].id, "mkt-slu-dasheen-dennery");
+
+  const lowToHigh = mktMod.filterAndSortListings(mktMod.STARTER_MARKETPLACE_LISTINGS, { sort: "price_low" });
+  assert.ok(lowToHigh[0].priceXCD <= lowToHigh[lowToHigh.length - 1].priceXCD);
+
+  // Crop Cycle Ledger Pre-fill & Buyer Reservation Draft
+  const prefilled = mktMod.prefillListingFromCropCycle(
+    { name: "Dennery Valley Plot", areaAcres: 2 },
+    { cropName: "Dasheen & Sweet Pepper", variety: "Local", plotSize: 2 },
+    dataMod.OECS_COUNTRIES[0],
+    "commercial_farmer"
+  );
+  assert.equal(prefilled.category, "Root Crops & Ground Provisions");
+  assert.equal(prefilled.sellerType, "Commercial Farm");
+  assert.equal(prefilled.territory, "Saint Lucia");
+  assert.ok(prefilled.quantityAvailable >= 1000);
+
+  const resDraft = mktMod.buildSupplyReservationDraft(sluDennery[0], {
+    buyerName: "Massy Stores",
+    buyerType: "Supermarket / Retail",
+    requestedQty: 100,
+    deliveryPref: "Local Delivery",
+  });
+  assert.equal(resDraft.totalXcd, 325);
+  assert.equal(resDraft.totalUsd, 120.37);
+  assert.ok(resDraft.text.includes("Massy Stores") && resDraft.text.includes("Dasheen"));
+
+  // SVG artwork & Firestore merge
+  const mktSvg = mktMod.renderMarketplacePhotoSvg(sluDennery[0]);
+  assert.ok(mktSvg.startsWith("<svg") && mktSvg.includes("</svg>"));
+  const mergedMkt = mktMod.mergeMarketplaceListings(mktMod.STARTER_MARKETPLACE_LISTINGS, [
+    { ...sluDennery[0], id: "live-firestore-1", productName: "Fresh Pineapples" },
+  ]);
+  assert.equal(mergedMkt.length, mktMod.STARTER_MARKETPLACE_LISTINGS.length + 1);
+  assert.equal(mergedMkt[0].id, "live-firestore-1");
+
+  // Voice, i18n, and Firestore rules checks for Marketplace (Phase 1 + Phase 2 Orders & POS Schema)
+  assert.equal(a11yMod.parseVoiceCommand("Open marketplace").target, "marketplace");
+  assert.equal(a11yMod.parseVoiceCommand("Maché jaden").target, "marketplace");
+  for (const langId of ["en", "fr", "es", "acf"]) {
+    assert.ok(i18nMod.t(langId, "tab_marketplace").length >= 5, `${langId} tab_marketplace missing`);
+  }
+  assert.ok(rulesText.includes("match /marketplaceListings/{listingId}"), "firestore.rules must declare marketplaceListings");
+  assert.ok(rulesText.includes("match /marketplaceOrders/{orderId}"), "firestore.rules must declare marketplaceOrders");
+  assert.ok(rulesText.includes("paymentProvider == null"), "firestore.rules must lock Phase 2 paymentProvider on create");
+
+  // Phase 2 Schema: Buyer Types, SKU/EAN-13 Barcode, Order Payload, and Automatic Stock Decrement
+  assert.equal(mktMod.MARKETPLACE_BUYER_TYPES.length, 4);
+  assert.equal(mktMod.getBuyerTypeLabel("hotel_restaurant"), "Hotel / Restaurant (HoReCa)");
+  const sampleListing = mktMod.STARTER_MARKETPLACE_LISTINGS[0];
+  assert.ok(sampleListing.sellerId && sampleListing.title && sampleListing.sku.startsWith("AF-"));
+  assert.equal(sampleListing.barcode.length, 13, "EAN-13 barcode must be 13 digits");
+  assert.ok(Array.isArray(sampleListing.deliveryOptions) && sampleListing.deliveryOptions.length >= 1);
+  assert.ok(Array.isArray(sampleListing.imageUrls));
+
+  const newOrder = mktMod.createOrderPayload(
+    sampleListing,
+    {
+      buyerName: "Bay Gardens Resorts",
+      buyerType: "hotel_restaurant",
+      requestedQty: 200,
+      fulfillmentType: "delivery",
+      deliveryAddress: "Rodney Bay, Gros Islet",
+      targetDate: "2026-12-18",
+      recurringWeekly: true,
+      buyerNotes: "Weekly standing order in 50 lb crates",
+    },
+    { buyerId: "uid-horeca-1", isAuthenticated: true }
+  );
+  assert.equal(newOrder.status, "inquiry");
+  assert.equal(newOrder.paymentStatus, "unpaid");
+  assert.equal(newOrder.paymentProvider, null);
+  assert.equal(newOrder.fulfillmentType, "delivery");
+  assert.equal(newOrder.recurringWeekly, true);
+  assert.equal(newOrder.items.length, 1);
+  assert.equal(newOrder.items[0].qty, 200);
+  assert.equal(newOrder.totalXCD, 650);
+
+  // Automatic stock decrement on farmer acceptance (partial -> stays ready_now; full -> flips to sold_out)
+  const afterPartial = mktMod.applyOrderAcceptanceToListing(sampleListing, 200);
+  assert.equal(afterPartial.qtyAvailable, sampleListing.qtyAvailable - 200);
+  assert.equal(afterPartial.status, "ready_now");
+  const afterFull = mktMod.applyOrderAcceptanceToListing(sampleListing, sampleListing.qtyAvailable);
+  assert.equal(afterFull.qtyAvailable, 0);
+  assert.equal(afterFull.status, "sold_out");
+  assert.equal(mktMod.formatReadyBadge(afterFull).text, "SOLD OUT");
+
+  // 14b. Verified Caribbean Supermarket Produce Database, AI Discovery & Authentic Real Photos
+  assert.ok(mktMod.CARIBBEAN_SUPERMARKETS.length >= 6, "Should list verified Caribbean supermarkets");
+  const smNames = mktMod.CARIBBEAN_SUPERMARKETS.map((s) => `${s.name} ${(s.aliases || []).join(" ")}`).join(" ");
+  assert.ok(smNames.includes("Massy"), "Should include Massy Stores");
+  assert.ok(smNames.includes("RAM"), "Should include RAM's Supermarkets");
+  assert.ok(smNames.includes("Glace") && smNames.includes("Glass"), "Should include Glace Supermarket with Glass alias");
+  assert.ok(smNames.includes("Foodland"), "Should include Huggins Foodland");
+  assert.ok(smNames.includes("Epicurean"), "Should include Epicurean Fine Foods");
+
+  assert.ok(mktMod.STARTER_SUPERMARKET_CATALOG.length >= 24, "Should have 24+ verified supermarket agricultural products");
+  const potatoItem = mktMod.STARTER_SUPERMARKET_CATALOG.find((p) => p.id === "irish-white-potatoes");
+  assert.ok(potatoItem, "Should include Irish / White Potatoes in supermarket catalog");
+  assert.equal(potatoItem.photoUrl, "/images/produce/irish_potato.jpg");
+
+  // Every starter Marketplace listing & every starter Supermarket Catalog item must point to a real .jpg file on disk
+  for (const listing of mktMod.STARTER_MARKETPLACE_LISTINGS) {
+    assert.ok(listing.photoUrl.startsWith("/images/produce/") && listing.photoUrl.endsWith(".jpg"), `Listing ${listing.id} must use real produce JPEG photo`);
+    const diskPath = `public${listing.photoUrl}`;
+    assert.ok(fs.existsSync(diskPath) && fs.statSync(diskPath).size > 5000, `Photo file ${diskPath} must exist and be non-empty`);
+    assert.ok(Array.isArray(listing.supermarketBuyers) && listing.supermarketBuyers.length >= 1, `Listing ${listing.id} should list supermarket buyers`);
+  }
+  for (const prod of mktMod.STARTER_SUPERMARKET_CATALOG) {
+    assert.ok(prod.photoUrl.startsWith("/images/produce/") && prod.photoUrl.endsWith(".jpg"), `Supermarket product ${prod.id} must use real JPEG photo`);
+    const diskPath = `public${prod.photoUrl}`;
+    assert.ok(fs.existsSync(diskPath) && fs.statSync(diskPath).size > 5000, `Catalog photo ${diskPath} must exist`);
+  }
+
+  // Filter Marketplace by Supermarket (including Glass -> Glace alias)
+  const glaceFiltered = mktMod.filterAndSortListings(mktMod.STARTER_MARKETPLACE_LISTINGS, {
+    supermarket: "Glass",
+  });
+  assert.ok(glaceFiltered.length >= 5, "Searching/filtering 'Glass' should match Glace Supermarket listings");
+
+  // Offline AI supermarket discovery adds new seasonal items and merges cleanly without duplicating IDs
+  const scanned = mktMod.simulateOfflineSupermarketDiscovery(
+    "Massy Stores Saint Lucia",
+    "https://massystoresslu.com/",
+    "Saint Lucia",
+    "All Agricultural Produce",
+    mktMod.STARTER_SUPERMARKET_CATALOG
+  );
+  assert.ok(scanned.length >= 4, "AI supermarket scan should discover 4+ seasonal items");
+  const mergedCatalog = mktMod.mergeSupermarketCatalog(mktMod.STARTER_SUPERMARKET_CATALOG, scanned);
+  assert.ok(
+    mergedCatalog.length > mktMod.STARTER_SUPERMARKET_CATALOG.length,
+    "Merging AI-scanned items should grow the Firebase/IndexedDB supermarket catalog"
+  );
+
+  // Verify Firestore rules & Hosting rewrites include supermarketCatalog and discoverSupermarketProducts
+  const smRulesText = fs.readFileSync("firestore.rules", "utf8");
+  assert.ok(smRulesText.includes("match /supermarketCatalog/{productId}"), "firestore.rules must secure supermarketCatalog");
+  const firebaseJsonText = fs.readFileSync("firebase.json", "utf8");
+  assert.ok(firebaseJsonText.includes("/discoverSupermarketProducts"), "firebase.json must rewrite /discoverSupermarketProducts");
+
+  // 14b. Approved Blueprint Onboarding, Role-Tile Sign-Up, Calibration, Safe Sign-Off & 5-Button Mobile Nav
+  const appSource = fs.readFileSync("public/js/app.js", "utf8");
+  assert.ok(appSource.includes('state.modal.type === "welcome"'), "app.js must implement Welcome & Invite Link Acceptance modal");
+  assert.ok(appSource.includes('state.modal.type === "onboardingReady"'), "app.js must implement Account Ready Voice/Vision Calibration modal");
+  assert.ok(appSource.includes('state.modal.type === "signoff"'), "app.js must implement Safe Sign-Off Confirmation modal");
+  assert.ok(appSource.includes("actions.openWelcome"), "app.js must expose actions.openWelcome");
+  assert.ok(appSource.includes("actions.openSignOff"), "app.js must expose actions.openSignOff");
+  assert.ok(appSource.includes("actions.selectAuthRoleTile"), "app.js must expose actions.selectAuthRoleTile for 2x2 role selector");
+  assert.ok(appSource.includes('params.get("voucher")') && appSource.includes('params.get("invite")'), "boot() must support ?invite=1 and ?voucher= deep links");
+  assert.ok(appSource.includes('tr("mbn_pests"'), "Mobile bottom nav must include Pests/Encyclopedia in slot 4");
+  const i18nSource = fs.readFileSync("public/js/i18n.js", "utf8");
+  assert.ok(i18nSource.includes('mbn_pests: "Pests"') && i18nSource.includes('mbn_pests: "Maladi"'), "i18n.js must localize mbn_pests across languages");
+
+  // 14c. Comprehensive Caribbean & Global Agricultural Encyclopedia (19 Crops, 8 Livestock, 5 Sub-Tabs & 14 Premier Repositories)
+  const repoMod = await import("./public/js/knowledgeRepositories.js");
+  assert.equal(repoMod.KNOWLEDGE_REPOSITORIES.length, 14, "knowledgeRepositories.js must include all 14 premier repositories");
+  for (const host of [
+    "cardi.org",
+    "uwispace.sta.uwi.edu",
+    "repositorio.iica.int",
+    "govt.lc",
+    "plantwiseplusknowledgebank.org",
+    "teca.apps.fao.org",
+    "fao.org",
+    "plantvillage.psu.edu",
+    "cipotato.org",
+    "nal.usda.gov",
+    "woah.org",
+    "merckvetmanual.com",
+    "fao.org/animal-production",
+    "cgspace.cgiar.org",
+  ]) {
+    assert.ok(
+      repoMod.KNOWLEDGE_REPOSITORIES.some((r) => r.domainHost === host),
+      `knowledgeRepositories.js must include ${host}`
+    );
+  }
+  const spRec = repoMod.buildRecommendedLinksForQuestion(
+    "How do I plant sweet potatoes on clay soil in Saint Lucia and prevent sweet potato weevil?",
+    "",
+    "Saint Lucia"
+  );
+  assert.ok(spRec.recommendedLinks.some((l) => l.id === "cip"));
+  assert.ok(spRec.recommendedLinks.some((l) => l.id === "cabi"));
+  assert.ok(spRec.recommendedLinks.some((l) => l.id === "cardi"));
+  assert.ok(spRec.recommendedLinks.some((l) => l.type === "video"));
+
+  const hubMod = await import("./public/js/knowledge-hub-data.js");
+  assert.equal(hubMod.CROP_KNOWLEDGE_CATALOG.length, 19, "Must cover all 19 Caribbean Crops & Root/Tree Systems");
+  assert.equal(hubMod.LIVESTOCK_KNOWLEDGE_CATALOG.length, 8, "Must cover all 8 Caribbean Livestock & Poultry species");
+  assert.equal(hubMod.KNOWLEDGE_HUB_SUBTABS.length, 5, "Must organize every species into 5 interactive sub-tabs");
+  for (const sp of hubMod.ALL_SPECIES_KNOWLEDGE) {
+    assert.ok(sp.overview?.varieties?.length >= 1, `${sp.id} must have Caribbean varieties/breeds`);
+    assert.ok(sp.guide?.landPrepOrHousing?.length >= 1, `${sp.id} must have planting/husbandry steps`);
+    assert.ok(sp.issues?.length >= 1, `${sp.id} must list pests/diseases/disorders`);
+    assert.ok(sp.videos?.length >= 1, `${sp.id} must include extension video links`);
+    const bundle = hubMod.getSpeciesRepositoryBundle(sp, "Saint Lucia");
+    assert.ok(bundle.repositories.length >= 6 && bundle.youtubeLink.url.includes("youtube.com"), `${sp.id} must generate repository & YouTube links`);
+  }
+  const masterAns = hubMod.buildOfflineMasterGuideAnswer(
+    "How do I plant sweet potatoes on clay soil in Saint Lucia and prevent sweet potato weevil?",
+    { name: "Saint Lucia", ministry: "Ministry of Agriculture, Fisheries, Food Security and Rural Development" },
+    "smallholder_farmer"
+  );
+  assert.ok(masterAns && masterAns.reply.includes("1. Direct Practical Answer") && masterAns.speciesId === "sweet-potato");
+  assert.ok(appSource.includes("Save Answer to My Farm Library"), "app.js must expose Save Answer to My Farm Library button");
+
+  // 14d. Admin Bulk Knowledge Seeder (36 Complete Profiles, Top 3-5 Pests/Diseases, Deep Links & Admin Access Guard)
+  const seederMod = await import("./public/js/knowledge-seeder-data.js");
+  const seedCatalog = seederMod.CORE_SEEDER_CATALOG;
+  assert.ok(seedCatalog.length >= 34, `Seeder catalog must include 30+ profiles (got ${seedCatalog.length})`);
+  const uniqueIds = new Set(seedCatalog.map((r) => r.id));
+  assert.equal(uniqueIds.size, seedCatalog.length, "All seeded encyclopedia entry IDs must be unique (zero duplicates)");
+
+  for (const requiredId of [
+    // Root Crops & Staples (6)
+    "sweet-potato", "dasheen-taro", "eddoes", "tannia", "yams", "cassava",
+    // Tree & Export Crops (10)
+    "banana", "plantain", "cocoa", "breadfruit", "citrus", "avocado", "mango", "coconut", "coffee", "nutmeg",
+    // Vegetables & Herbs (10)
+    "tomatoes", "sweet-pepper", "hot-pepper-scotch-bonnet", "cabbage", "lettuce", "cucumber", "watermelon", "pumpkin", "seasoning-peppers", "chive-thyme",
+    // Livestock & Poultry (8)
+    "broiler-poultry", "layer-hens", "cattle-dairy-beef", "hair-sheep", "goats", "pigs", "rabbits", "beekeeping",
+  ]) {
+    assert.ok(uniqueIds.has(requiredId), `Missing required seeder profile: ${requiredId}`);
+  }
+
+  for (const rec of seedCatalog) {
+    assert.ok(rec.commonName && rec.scientificName, `${rec.id} must have common & scientific name`);
+    assert.ok(rec.varietiesOrBreeds.length >= 1, `${rec.id} must have Caribbean varieties/breeds`);
+    assert.ok(rec.climateSoilOrHousing.length > 20, `${rec.id} must include climate/soil or housing specs`);
+    assert.ok(rec.plantingOrHusbandryProtocol?.spacing && rec.plantingOrHusbandryProtocol?.daysToMaturity, `${rec.id} must include spacing & maturity protocol`);
+    assert.ok(
+      rec.pestsAndDiseases.length >= 3 && rec.pestsAndDiseases.length <= 5,
+      `${rec.id} must include Top 3-5 pests & diseases (got ${rec.pestsAndDiseases.length})`
+    );
+    assert.ok(rec.deepLinks.cardi.includes("cardi.org"), `${rec.id} missing CARDI deep link`);
+    assert.ok(rec.deepLinks.cabiPlantwise.includes("plantwiseplusknowledgebank.org"), `${rec.id} missing CABI link`);
+    assert.ok(rec.deepLinks.cip.includes("cipotato.org"), `${rec.id} missing CIP link`);
+    assert.ok(rec.deepLinks.faoTeca.includes("teca.apps.fao.org"), `${rec.id} missing FAO TECA link`);
+    assert.ok(rec.deepLinks.woah.includes("woah.org"), `${rec.id} missing WOAH link`);
+    assert.ok(rec.deepLinks.merckVet.includes("merckvetmanual.com"), `${rec.id} missing Merck Vet link`);
+    assert.ok(rec.deepLinks.youtubeExtension.includes("youtube.com"), `${rec.id} missing YouTube link`);
+  }
+
+  // Strict admin authorization checks
+  assert.equal(seederMod.isAuthorizedEncyclopediaAdmin(null, null).authorized, false, "Guest must not be authorized to seed");
+  assert.equal(
+    seederMod.isAuthorizedEncyclopediaAdmin({ uid: "u1", email: "farmer@example.com" }, { role: "smallholder_farmer" }).authorized,
+    false,
+    "Smallholder farmer must not be authorized to seed"
+  );
+  assert.equal(
+    seederMod.isAuthorizedEncyclopediaAdmin({ uid: "u2", email: "officer@govt.lc" }, { role: "ministry_admin" }).authorized,
+    true,
+    "ministry_admin role must be authorized"
+  );
+  assert.equal(
+    seederMod.isAuthorizedEncyclopediaAdmin({ uid: "u3", email: "admin@oecstrading.com" }, { role: "commercial_farmer" }).authorized,
+    true,
+    "Verified admin email must be authorized"
+  );
+
+  // Duplicate-safe merge check
+  const reMerged = seederMod.mergeSpeciesKnowledgeRecords(seedCatalog, seedCatalog, "firestore");
+  assert.equal(reMerged.length, seedCatalog.length, "Merging existing IDs must never duplicate profiles");
+
+  // Verify Firestore rules & app Admin Tools modal wiring
+  assert.ok(smRulesText.includes("function isEncyclopediaAdmin()"), "firestore.rules must enforce isEncyclopediaAdmin()");
+  assert.ok(appSource.includes('state.modal === "adminTools"') && appSource.includes("Seed / Update Core Encyclopedia"), "app.js must implement Admin Tools modal and Seed button");
+
+  // 14e. Verified Contributor & Extension Portal (Roles, Pending Review Queue, Verified Badges, APA/Harvard Citations & OECS Fact Sheet)
+  const rolesDataMod = await import("./public/js/data.js");
+  const roleIds = rolesDataMod.USER_ROLES.map((r) => r.id);
+  for (const rId of ["farmer", "student", "extension_officer", "scientist", "ministry_admin"]) {
+    assert.ok(roleIds.includes(rId), `USER_ROLES must support ${rId}`);
+  }
+
+  const portalMod = await import("./public/js/contributor-portal.js");
+  assert.ok(portalMod.STARTER_VERIFIED_CONTRIBUTIONS.length >= 3, "Must include starter Fordy/OECS verified contributions");
+  assert.ok(portalMod.STARTER_PENDING_SUBMISSIONS.length >= 1, "Must include starter pending_review submission");
+
+  // Role verification matrix checks
+  assert.equal(portalMod.evaluateContributorAccess(null, null).canSubmit, false, "Guest cannot submit");
+  assert.equal(
+    portalMod.evaluateContributorAccess({ uid: "f1", email: "grower@example.com" }, { role: "farmer" }).canSubmit,
+    false,
+    "Farmer cannot submit encyclopedia entries"
+  );
+  const extAccess = portalMod.evaluateContributorAccess(
+    { uid: "e1", email: "ext@govt.lc" },
+    { role: "extension_officer" }
+  );
+  assert.equal(extAccess.canSubmit, true);
+  assert.equal(extAccess.defaultStatus, "pending_review");
+  assert.equal(extAccess.canApprove, false);
+
+  const studentAccess = portalMod.evaluateContributorAccess(
+    { uid: "s1", email: "student@salcc.edu.lc" },
+    { role: "student" }
+  );
+  assert.equal(studentAccess.canSubmit, true);
+  assert.equal(studentAccess.defaultStatus, "pending_review");
+
+  const sciAccess = portalMod.evaluateContributorAccess(
+    { uid: "sc1", email: "scientist@uwi.edu" },
+    { role: "scientist" }
+  );
+  assert.equal(sciAccess.canSubmit, true);
+
+  const adminPortalAccess = portalMod.evaluateContributorAccess(
+    { uid: "a1", email: "fordy@askfordy.org" },
+    { role: "ministry_admin" }
+  );
+  assert.equal(adminPortalAccess.canSubmit, true);
+  assert.equal(adminPortalAccess.canApprove, true);
+  assert.equal(adminPortalAccess.directPublish, true);
+
+  // APA & Harvard Citation Generator + Field Extension Fact Sheet HTML checks
+  const sampleCite = portalMod.buildEntryCitations(
+    portalMod.STARTER_VERIFIED_CONTRIBUTIONS[0],
+    "https://askfordy.web.app/?view=encyclopedia&contrib=contrib-fordy-sweet-potato-dennery-clay"
+  );
+  assert.ok(sampleCite.apa.includes('Rufus, L. "Fordy"') && sampleCite.apa.includes("The OECS AI Institute"), "APA citation must include author & OECS AI Institute");
+  assert.ok(sampleCite.harvard.includes("Available at:") && sampleCite.harvard.includes("Accessed:"), "Harvard citation must follow standard format");
+  assert.ok(sampleCite.bibtex.startsWith("@misc{"), "BibTeX export must be valid");
+
+  const factHtml = portalMod.buildExtensionFactSheetHtml(
+    portalMod.STARTER_VERIFIED_CONTRIBUTIONS[0],
+    { name: "Saint Lucia", ministry: "Ministry of Agriculture, Fisheries, Food Security and Rural Development" }
+  );
+  assert.ok(factHtml.includes("The OECS AI Institute") && factHtml.includes("Verified by OECS Extension Lead / Official Research"), "Fact sheet must include OECS AI Institute header & Verified seal");
+  assert.ok(factHtml.includes("APA (7th ed.):") && factHtml.includes("Harvard:"), "Fact sheet must include APA & Harvard citations");
+
+  // Verify Firestore rules & UI wiring
+  assert.ok(smRulesText.includes("match /encyclopediaSubmissions/{subId}"), "firestore.rules must secure encyclopediaSubmissions/{subId}");
+  assert.ok(smRulesText.includes("'scientist'") && smRulesText.includes("'student'") && smRulesText.includes("'farmer'"), "firestore.rules isValidRole must include farmer, student, scientist");
+  assert.ok(appSource.includes('state.modal === "contributorStudio"') && appSource.includes('state.modal === "citationModal"'), "app.js must implement contributorStudio and citationModal");
+  assert.ok(appSource.includes("Download Field Extension Fact Sheet (PDF/Print)") && appSource.includes("Cite This Entry"), "app.js must expose Cite This Entry and Fact Sheet buttons");
+
+  // 14f. Precision Agriculture Tools (Field Calculators + Withdrawal Safety, AI Camera Vision Bridge & Territory Agro-Advisory)
+  const precMod = await import("./public/js/precision-ag.js");
+  assert.ok(Object.keys(precMod.CROP_CALC_PARAMS).length >= 25, "Must cover all Caribbean crops in CROP_CALC_PARAMS");
+  assert.ok(Object.keys(precMod.LIVESTOCK_CALC_PARAMS).length >= 8, "Must cover all 8 livestock & poultry species in LIVESTOCK_CALC_PARAMS");
+  assert.ok(precMod.WITHDRAWAL_PROTOCOL_PRESETS.length >= 8, "Must provide veterinary medication/vaccine withdrawal presets");
+
+  // Crop Calculator: Acreage & Dimensions modes
+  const spAcreCalc = precMod.calculateCropPlan({
+    speciesId: "sweet-potato",
+    speciesName: "Sweet Potato",
+    mode: "acreage",
+    acreage: 0.5,
+    plantingDate: "2026-12-15",
+  });
+  assert.equal(spAcreCalc.spacingLabel, "95 cm × 30 cm");
+  assert.ok(spAcreCalc.plantPopulation > 5000 && spAcreCalc.withBufferPopulation > spAcreCalc.plantPopulation, "Sweet potato half-acre population must compute cleanly with 5% buffer");
+  assert.ok(spAcreCalc.npkKg > 0 && spAcreCalc.npkLbs > 0 && spAcreCalc.yieldHighLbs > spAcreCalc.yieldLowLbs, "Must compute NPK fertilizer and yield range");
+  assert.ok(spAcreCalc.ledgerNotes.includes("Sweet Potato"), "Must generate clean ledgerNotes");
+
+  const dimCalc = precMod.calculateCropPlan({
+    speciesId: "dasheen",
+    speciesName: "Dasheen",
+    mode: "dimensions",
+    length: 100,
+    width: 50,
+    lengthUnit: "ft",
+    plantingDate: "2026-12-15",
+  });
+  assert.equal(dimCalc.sqFt, 5000, "100×50 ft plot must equal 5,000 sq ft");
+  assert.ok(dimCalc.plantPopulation > 400, "Dasheen 5,000 sq ft plant population must compute accurately");
+
+  // Livestock Calculator + Withdrawal Safety Date
+  const todayIsoStr = new Date().toISOString().slice(0, 10);
+  const broilerActiveWithdrawal = precMod.calculateLivestockPlan({
+    speciesId: "broiler-poultry",
+    speciesName: "Broiler Chickens",
+    count: 250,
+    drugPresetId: "coccidiostat",
+    adminDate: todayIsoStr,
+  });
+  assert.ok(broilerActiveWithdrawal.dailyFeedLbs > 0 && broilerActiveWithdrawal.cycleFeedLbs > broilerActiveWithdrawal.dailyFeedLbs, "Must compute daily and cycle feed");
+  assert.ok(broilerActiveWithdrawal.heatWaveWaterL > broilerActiveWithdrawal.dailyWaterL, "Must compute tropical heat-wave water surge");
+  assert.ok(broilerActiveWithdrawal.floorSqFt >= 250, "Must compute tropical stocking floor space");
+  assert.equal(broilerActiveWithdrawal.withdrawal.isSafeNow, false, "Active withdrawal administered today must warn DO NOT SELL");
+  assert.ok(broilerActiveWithdrawal.withdrawal.daysRemaining >= 5, "Coccidiostat withdrawal must show remaining days");
+
+  const broilerClearedWithdrawal = precMod.calculateLivestockPlan({
+    speciesId: "broiler-poultry",
+    speciesName: "Broiler Chickens",
+    count: 250,
+    drugPresetId: "coccidiostat",
+    adminDate: "2025-01-01",
+  });
+  assert.equal(broilerClearedWithdrawal.withdrawal.isSafeNow, true, "Past withdrawal must clear safely");
+
+  // AI Camera Vision Offline Triage
+  const encDataMod = await import("./public/js/encyclopedia-data.js");
+  const bananaVision = precMod.buildOfflineVisionDiagnosis(
+    "Dark brown streaks on banana leaves",
+    "banana-leaf.jpg",
+    { name: "Saint Lucia", ministry: "Ministry of Agriculture" },
+    encDataMod.STARTER_ENCYCLOPEDIA_ENTRIES
+  );
+  assert.equal(bananaVision.topDiagnoses.length, 3, "Vision triage must return Top 3 differential diagnoses");
+  assert.equal(bananaVision.matchedEncyclopediaId, "black-sigatoka", "Banana leaf streaks must match black-sigatoka");
+  assert.ok(bananaVision.immediateBiosecurity.length >= 2, "Vision triage must include immediate biosecurity steps");
+
+  // Territory Climate & Pest Early-Warning Advisory (all 4 regimes)
+  const hurricaneAdv = precMod.buildTerritoryAgroAdvisory(
+    { name: "Dominica", crops: "Bananas, Dasheen, Citrus", ministry: "Ministry of Agriculture Dominica" },
+    { tempC: 27, humidityPct: 88, windKmh: 58, rain7dMm: 145, et07dMm: 22, maxTempC: 29 }
+  );
+  assert.equal(hurricaneAdv.regime, "high_wind");
+  assert.equal(hurricaneAdv.severity, "alert");
+  assert.ok(hurricaneAdv.headline.includes("Dominica"), "Advisory headline must reflect selected island");
+
+  const heavyRainAdv = precMod.buildTerritoryAgroAdvisory(
+    { name: "Saint Lucia", crops: "Bananas, Cocoa", ministry: "Ministry of Agriculture" },
+    { tempC: 28, humidityPct: 86, windKmh: 18, rain7dMm: 92, et07dMm: 24, maxTempC: 30 }
+  );
+  assert.equal(heavyRainAdv.regime, "heavy_rain");
+  assert.equal(heavyRainAdv.severity, "watch");
+
+  const dryHeatAdv = precMod.buildTerritoryAgroAdvisory(
+    { name: "Grenada", crops: "Nutmeg, Cocoa, Sweet Potato", ministry: "Ministry of Agriculture" },
+    { tempC: 33, humidityPct: 58, windKmh: 16, rain7dMm: 6, et07dMm: 34, maxTempC: 34 }
+  );
+  assert.equal(dryHeatAdv.regime, "dry_heat");
+  assert.equal(dryHeatAdv.severity, "watch");
+
+  const balancedAdv = precMod.buildTerritoryAgroAdvisory(
+    { name: "Saint Lucia", crops: "Bananas, Sweet Potato", ministry: "Ministry of Agriculture" },
+    { tempC: 29, humidityPct: 72, windKmh: 14, rain7dMm: 30, et07dMm: 28, maxTempC: 30 }
+  );
+  assert.equal(balancedAdv.regime, "balanced");
+  assert.equal(balancedAdv.severity, "advisory");
+
+  // App UI wiring checks for Precision-Ag tools
+  assert.ok(appSource.includes("agro-advisory-banner"), "app.js must render Territory Agro-Advisory Banner on Home");
+  assert.ok(appSource.includes("field-calc-drawer") && appSource.includes("withdrawal-calc-box"), "app.js must embed Field Calculator & Withdrawal Calculator in Encyclopedia");
+  assert.ok(appSource.includes("vision-diag-card") && appSource.includes("analyzeScannerPhotoWithAI") && appSource.includes("handleChatPhotoSelect"), "app.js must wire AI Vision Diagnostic Bridge");
+  assert.ok(appSource.includes("saveCalculationToLedger"), "app.js must support Save Calculation to My Farm Ledger");
+
+  // 14g. Live Tele-Agronomy & Tele-Vet Consultation Room (4 Modes, Framing Guides, 4-Angle Tray, Voice & 3-Vital Guided Triage)
+  const teleMod = await import("./public/js/tele-consult.js");
+  assert.equal(teleMod.MAX_TELE_CONSULT_PHOTOS, 4, "Multi-angle capture tray must support up to 4 photos");
+  assert.equal(teleMod.TELE_CONSULT_SUBJECTS.length, 4, "Must support 4 Subject Modes: Crop, Livestock, Soil/Water, Pest/General");
+  for (const subj of teleMod.TELE_CONSULT_SUBJECTS) {
+    assert.equal(subj.angleSlots.length, 4, `Subject ${subj.id} must define 4 labeled angle slots & framing guides`);
+    assert.equal(subj.triageQuestions.length, 3, `Subject ${subj.id} must define 3 guided clinical triage vitals`);
+    for (const tq of subj.triageQuestions) {
+      assert.ok(tq.options.length >= 3, `Triage question ${tq.id} must offer quick tap-to-answer chips`);
+    }
+  }
+
+  assert.equal(teleMod.inferSubjectModeFromContext({ domain: "livestock", text: "Broiler Poultry" }), "livestock");
+  assert.equal(teleMod.inferSubjectModeFromContext({ domain: "crops", text: "Dasheen" }), "crop");
+  assert.equal(teleMod.inferSubjectModeFromContext({ text: "Heavy clay soil drainage pH" }), "soil");
+  assert.equal(teleMod.inferSubjectModeFromContext({ category: "Pest/Parasite", text: "Diamondback moth caterpillars" }), "pest");
+
+  const cropVitals = {
+    duration: "3–7 days",
+    recent_weather_input: "Heavy rain / wet soil",
+    spread_pattern: "Low wet patch",
+  };
+  assert.deepEqual(teleMod.countAnsweredVitals("crop", cropVitals), { answered: 3, total: 3 });
+
+  const telePrompt = teleMod.buildTeleConsultClinicalPrompt({
+    subjectMode: "crop",
+    triageAnswers: cropVitals,
+    transcript: "Fordy, look at these yellow spots on my dasheen leaves—started after Tuesday's rain",
+    contextLabel: "Dasheen (Colocasia esculenta)",
+    photos: [
+      { angleLabel: "1. Close-Up Lesion" },
+      { angleLabel: "2. Whole Plant" },
+      { angleLabel: "3. Leaf Underside" },
+    ],
+    territoryName: "Dominica",
+    roleLabel: "Smallholder Farmer",
+  });
+  assert.ok(telePrompt.includes("Dominica") && telePrompt.includes("Heavy rain / wet soil") && telePrompt.includes("3/4"), "Clinical prompt must synthesize vitals, voice note, and multi-angle manifest");
+
+  const dasheenExam = teleMod.buildOfflineTeleConsultDiagnosis({
+    subjectMode: "crop",
+    triageAnswers: cropVitals,
+    transcript: "yellow spots on my dasheen leaves after heavy rain",
+    contextLabel: "Dasheen",
+    photos: [{ angleLabel: "1. Close-Up Lesion" }, { angleLabel: "3. Leaf Underside" }],
+    country: { name: "Dominica", ministry: "Ministry of Agriculture Dominica" },
+    encyclopediaEntries: encDataMod.STARTER_ENCYCLOPEDIA_ENTRIES,
+  });
+  assert.equal(dasheenExam.topDiagnoses.length, 3, "Crop tele-consult must return Top 3 differential diagnoses");
+  assert.equal(dasheenExam.matchedEncyclopediaId, "taro-leaf-blight", "Dasheen wet-weather spots must match taro-leaf-blight");
+
+  const soilExam = teleMod.buildOfflineTeleConsultDiagnosis({
+    subjectMode: "soil",
+    triageAnswers: { soil_texture_drainage: "Heavy sticky clay / pooling", soil_amendments: "No lime / untested pH", water_source: "Rainfed only" },
+    transcript: "Water pooling in my clay ridge furrows",
+    photos: [{ angleLabel: "1. Surface & Tilth" }],
+    country: { name: "Saint Lucia", ministry: "Ministry of Agriculture" },
+    encyclopediaEntries: encDataMod.STARTER_ENCYCLOPEDIA_ENTRIES,
+  });
+  assert.equal(soilExam.topDiagnoses.length, 3, "Soil/Water tele-consult must return Top 3 clinical assessments");
+  assert.ok(soilExam.replyText.includes("Soil Health"), "Soil/Water exam reply must include Soil Health guidance");
+
+  const telePrintHtml = teleMod.buildTeleConsultPrintHtml({
+    assessment: { reply: dasheenExam.replyText, visionDiagnosis: dasheenExam },
+    subjectMode: "crop",
+    triageAnswers: cropVitals,
+    transcript: "Yellow spots on dasheen leaves",
+    photos: [],
+    country: { name: "Dominica", ministry: "Ministry of Agriculture Dominica" },
+    roleLabel: "Farmer",
+  });
+  assert.ok(telePrintHtml.includes("The OECS AI Institute") && telePrintHtml.includes("Top 3 Differential Diagnoses"), "Printable clinical sheet must include OECS header and Top 3 differentials");
+
+  // UI wiring checks for Live Tele-Consult Exam Room across nav, Home & Encyclopedia
+  const indexHtmlText = fs.readFileSync("public/index.html", "utf8");
+  assert.ok(indexHtmlText.includes("teleConsultTopBtn") && indexHtmlText.includes("openTeleConsult()"), "index.html topbar must expose Live Field Consult button");
+  assert.ok(appSource.includes('state.modal === "teleConsult"') && appSource.includes("Start Live Field Consult"), "app.js must implement teleConsult Exam Room modal and navigation trigger");
+  assert.ok(appSource.includes("toggleTeleConsultTorch") && appSource.includes("tele-angle-tray") && appSource.includes("tele-triage-chip"), "app.js must wire flashlight toggle, 4-angle capture tray, and guided triage chips");
+  assert.ok(!/onclick="[^"]*JSON\.stringify/.test(appSource), "app.js must never embed unescaped JSON.stringify inside double-quoted onclick attributes");
+  assert.ok(!appSource.includes("formatDiagnosticReply(") && appSource.includes("formatAssistantReplyHtml(assessment.reply)"), "teleAssessmentCard must use existing formatAssistantReplyHtml()");
+
+  // Field Prescription Card, 3-Tier Severity Triage, 7-Day Follow-Up & Pro Specialist Escalation checks
+  assert.ok(dasheenExam.fieldPrescription, "Offline tele-consult must attach structured fieldPrescription");
+  assert.equal(dasheenExam.fieldPrescription.severityLevel, "urgent", "Taro Leaf Blight must classify as Urgent Action Needed");
+  assert.ok(dasheenExam.fieldPrescription.treatmentProtocol.cultural.length >= 1 && dasheenExam.fieldPrescription.treatmentProtocol.biological.length >= 1 && dasheenExam.fieldPrescription.treatmentProtocol.chemicalOrVet.length >= 1, "Treatment protocol must cover Cultural, Biological, and Chemical/Vet options");
+  assert.ok(dasheenExam.fieldPrescription.treatmentProtocol.withdrawalWarning.includes("MANDATORY"), "Field prescription must highlight mandatory withdrawal warning");
+  assert.ok(dasheenExam.fieldPrescription.clarifyingQuestions.length >= 1, "Field prescription must provide interactive clarifying follow-up questions");
+
+  const newcastleRx = teleMod.buildFieldPrescriptionPlan({
+    subjectMode: "livestock",
+    transcript: "Sudden broiler deaths with twisted necks and respiratory distress — suspected Newcastle Disease",
+    photos: [{ angleLabel: "1. Eye / Comb / Lesion" }],
+    visionDiagnosis: { topDiagnoses: [{ rank: 1, condition: "Newcastle Disease", scientificName: "Avian paramyxovirus type 1", confidence: "High", matchedEntryId: "newcastle-disease" }] },
+    country: { name: "Saint Lucia", ministry: "Ministry of Agriculture" },
+  });
+  assert.equal(newcastleRx.severityLevel, "critical", "Suspected Newcastle Disease must trigger Critical Red Biosecurity Alert");
+  assert.equal(newcastleRx.isReportable, true, "Suspected Newcastle Disease must be flagged as reportable");
+
+  const due7 = teleMod.computeFollowUpDateIso(7);
+  assert.match(due7, /^\d{4}-\d{2}-\d{2}$/, "7-Day Follow-Up date must be valid YYYY-MM-DD");
+
+  const escalation = teleMod.buildSpecialistEscalationReport({
+    caseRecord: { id: "case-test-1", subjectMode: "livestock", fieldPrescription: newcastleRx, transcript: "Twisted necks in broilers", status: "escalated" },
+    country: { name: "Saint Lucia", ministry: "Ministry of Agriculture" },
+    roleLabel: "Commercial Farmer",
+    farmName: "Roseau Valley Poultry",
+  });
+  assert.ok(escalation.whatsappUrl.startsWith("https://wa.me/?text="), "Escalation must generate WhatsApp specialist report URL");
+  assert.ok(escalation.mailtoUrl.startsWith("mailto:?subject="), "Escalation must generate specialist email link");
+  assert.ok(escalation.shareUrl.includes("case=case-test-1"), "Escalation must generate shareable clinical summary link");
+
+  assert.ok(smRulesText.includes("match /teleConsultations/{consultId}") && smRulesText.includes("'monitoring', 'resolved', 'escalated'"), "firestore.rules must secure farms/{farmId}/teleConsultations/{consultId} with valid status values");
+  assert.ok(appSource.includes("rx-prescription-card") && appSource.includes("scheduleTeleConsultFollowUp") && appSource.includes("escalateTeleConsultCase") && appSource.includes("submitTeleConsultClarification"), "app.js must wire Field Prescription Card, clarifying questions, 7-Day Follow-Up, and Specialist Escalation");
+
+  // 14h. Tele-Consult Subscription Quota Gating + Vision-First Accessibility UI & Hands-Free Voice OS
+  const {
+    FREE_MONTHLY_TELE_CONSULT_LIMIT,
+    getCaribbeanMonthKey,
+    evaluateClientTeleConsultQuota,
+    PRO_UPGRADE_TRIGGERS,
+  } = await import("./public/js/tele-consult.js");
+
+  assert.strictEqual(FREE_MONTHLY_TELE_CONSULT_LIMIT, 2, "Free plan monthly Tele-Consult limit must be 2");
+  assert.ok(/^\d{4}-\d{2}$/.test(getCaribbeanMonthKey()), "Month key must be YYYY-MM");
+
+  const q0 = evaluateClientTeleConsultQuota("free", { teleConsultCount: 0, activeCaseIds: [] }, null);
+  assert.strictEqual(q0.allowed, true);
+  assert.strictEqual(q0.remainingThisMonth, 2);
+  assert.ok(q0.badgeLabel.includes("2 of 2 Visual Exams Remaining"), "Initial Free pill must show 2 of 2 remaining");
+
+  const q2 = evaluateClientTeleConsultQuota("free", { teleConsultCount: 2, activeCaseIds: ["case-a", "case-b"] }, null);
+  assert.strictEqual(q2.allowed, false, "3rd new visual exam must be blocked on Free plan");
+  assert.strictEqual(q2.remainingThisMonth, 0);
+  assert.strictEqual(q2.code, "QUOTA_EXCEEDED");
+
+  const qFollowUp = evaluateClientTeleConsultQuota("free", { teleConsultCount: 2, activeCaseIds: ["case-a", "case-b"] }, "case-a");
+  assert.strictEqual(qFollowUp.allowed, true, "Follow-up inside an active monthly case must remain free & unlimited");
+  assert.strictEqual(qFollowUp.isFollowUp, true);
+
+  const qPro = evaluateClientTeleConsultQuota("pro", { teleConsultCount: 25, activeCaseIds: [] }, null);
+  assert.strictEqual(qPro.allowed, true);
+  assert.strictEqual(qPro.isUnlimited, true);
+  assert.ok(qPro.badgeLabel.includes("Pro Unlimited"), "Pro user pill must display Pro Unlimited");
+
+  assert.ok(PRO_UPGRADE_TRIGGERS.tele_quota && PRO_UPGRADE_TRIGGERS.specialist_escalation && PRO_UPGRADE_TRIGGERS.clinical_print, "Contextual Pro upgrade triggers must be configured");
+  assert.ok(smRulesText.includes("match /usage/{monthKey}"), "firestore.rules must secure users/{userId}/usage/{monthKey} as owner-read / server-write");
+  assert.ok(appSource.includes("teleQuotaBadge") && appSource.includes("PRO_UPGRADE_TRIGGERS"), "app.js must render Tele-Consult remaining credits pill and contextual Pro upgrade modal");
+
+  const {
+    VISION_TEXT_SCALES,
+    WCAG_AAA_THEMES,
+    DEFAULT_A11Y_PREFS,
+    normalizeContrastTheme,
+  } = await import("./public/js/accessibility-voice.js");
+  assert.deepStrictEqual(VISION_TEXT_SCALES, [100, 125, 150, 175], "Vision-First text scales must be 100%, 125%, 150%, 175%");
+  assert.ok(WCAG_AAA_THEMES.some((t) => t.id === "daylight") && WCAG_AAA_THEMES.some((t) => t.id === "night") && WCAG_AAA_THEMES.some((t) => t.id === "amber"), "WCAG AAA theme switcher must include Daylight, Night, and Amber Low-Glare");
+  assert.strictEqual(DEFAULT_A11Y_PREFS.visionFirstMode, false);
+  assert.strictEqual(normalizeContrastTheme("high"), "daylight");
+  assert.strictEqual(normalizeContrastTheme("dark"), "night");
+  assert.strictEqual(normalizeContrastTheme("amber"), "amber");
+
+  const {
+    detectWakePhrase,
+    parseVoiceLedgerCommand,
+    parseVoiceExpertContribution,
+    routeVoiceCommand,
+  } = await import("./public/js/voiceCommandRouter.js");
+
+  const wake = detectWakePhrase("Hey Fordy, open encyclopedia");
+  assert.strictEqual(wake.triggered, true, "Wake phrase must trigger on Hey Fordy");
+  assert.strictEqual(wake.remainder, "open encyclopedia");
+
+  const vLedger = parseVoiceLedgerCommand("Log expense 150 dollars for fertilizer on sweet potatoes");
+  assert.ok(vLedger, "Voice ledger command must parse expense amount, stage, category, and crop");
+  assert.strictEqual(vLedger.amount, 150);
+  assert.strictEqual(vLedger.stage, "cultivation");
+  assert.ok(vLedger.confirmationSpeech.includes("$150 XCD") && vLedger.confirmationSpeech.includes("Confirm"), "Spoken confirmation must ask user to say Confirm");
+
+  const vNote = parseVoiceExpertContribution(
+    "Dictate field note for dasheen in Dennery. Clear drainage channels after heavy rain and remove infected leaves immediately.",
+    seederMod.CORE_SEEDER_CATALOG,
+    "Saint Lucia"
+  );
+  assert.ok(vNote && !vNote.needsMoreDetail, "Voice Expert Contribution must auto-format into structured field note");
+  assert.ok(String(vNote.targetSpeciesId || "").includes("dasheen"), "Voice Expert Contribution must match Dasheen species profile");
+  assert.strictEqual(vNote.parish, "Dennery");
+
+  const rNav = routeVoiceCommand("Hey Fordy open marketplace", { speciesProfiles: seederMod.CORE_SEEDER_CATALOG, encyclopediaEntries: encMod.STARTER_ENCYCLOPEDIA_ENTRIES });
+  assert.strictEqual(rNav.type, "navigate");
+  assert.strictEqual(rNav.page, 2);
+
+  const rEnc = routeVoiceCommand("Tell me how to plant sweet potato", { speciesProfiles: seederMod.CORE_SEEDER_CATALOG, encyclopediaEntries: encMod.STARTER_ENCYCLOPEDIA_ENTRIES });
+  assert.strictEqual(rEnc.type, "encyclopedia_lookup");
+  assert.strictEqual(rEnc.matchId, "sweet-potato");
+
+  const rConfirm = routeVoiceCommand("Confirm", { hasPendingLedger: true });
+  assert.strictEqual(rConfirm.type, "confirm_ledger");
+
+  const rConsult = routeVoiceCommand("Start Field Consult");
+  assert.strictEqual(rConsult.type, "open_tele_consult");
+
+  const rRepeat = routeVoiceCommand("Read last answer again");
+  assert.strictEqual(rRepeat.type, "read_last_answer");
+
+  const rStop = routeVoiceCommand("Stop speaking");
+  assert.strictEqual(rStop.type, "stop_speaking");
+
+  const rAmber = routeVoiceCommand("Enable amber low glare mode");
+  assert.strictEqual(rAmber.type, "accessibility_theme");
+  assert.strictEqual(rAmber.contrastTheme, "amber");
+
+  const indexHtml = fs.readFileSync("public/index.html", "utf8");
+  assert.ok(indexHtml.includes('id="visionFirstTopBtn"') && indexHtml.includes('id="heyFordyDockRoot"') && indexHtml.includes('id="srAnnouncerPolite"') && indexHtml.includes('id="srAnnouncerAssertive"'), "index.html must include Vision-First toggle, Hey Fordy dock root, and TalkBack/VoiceOver aria-live regions");
+  assert.ok(appSource.includes("toggleVisionFirstMode") && appSource.includes("confirmPendingVoiceLedger") && appSource.includes("confirmPendingVoiceNote") && appSource.includes("startAudioGuidedCameraLoop"), "app.js must wire Vision-First Mode, Voice Ledger/Note confirmations, and Audio-Guided Camera loop");
+
+  // 15. Verify security hygiene: no client-side GEMINI_API_KEY or WebLLM in public/
+  const publicFiles = [
+    "public/index.html",
+    "public/sw.js",
+    "public/js/app.js",
+    "public/js/i18n.js",
+    "public/js/encyclopedia-data.js",
+    "public/js/knowledgeRepositories.js",
+    "public/js/knowledge-hub-data.js",
+    "public/js/knowledge-seeder-data.js",
+    "public/js/contributor-portal.js",
+    "public/js/precision-ag.js",
+    "public/js/tele-consult.js",
+    "public/js/marketplace-data.js",
+    "public/js/api-service.js",
+    "public/js/firebase-service.js",
+    "public/js/firebase-config.js",
+    "public/js/gis.js",
+    "public/js/academy-data.js",
+    "public/js/livestock-salcc-data.js",
+    "public/js/national-garden-data.js",
+    "public/js/workflow.js",
+    "public/js/accessibility-voice.js",
+    "public/js/voiceCommandRouter.js",
+    "public/js/qr-share.js",
+  ];
+  for (const file of publicFiles) {
+    const content = fs.readFileSync(file, "utf8");
+    assert.ok(!content.includes("web-llm"), `${file} should not bundle client-side WebLLM`);
+    assert.ok(!content.includes("generativelanguage.googleapis.com"), `${file} must not call Gemini directly from browser`);
+  }
+
+  console.log("Frontend, Tele-Consult Quota, Vision-First Voice OS, Precision-Ag, Encyclopedia, Marketplace, Supermarket AI Catalog, Real Photos, GIS, Mobile Workflow, 4-Language i18n, QR/Share & migration smoke tests passed!");
+})();

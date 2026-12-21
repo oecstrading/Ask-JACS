@@ -1,0 +1,13 @@
+{
+  "name": "askfordy-saas",
+  "version": "2.0.0",
+  "description": "AskFordy · Caribbean farm companion — Firebase Auth, Cloud Firestore, Cloud Functions (Gemini API), and SaaS monetization.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix functions run build",
+    "test": "node test.cjs && npm --prefix functions test",
+    "emulators": "npm run build && firebase emulators:start",
+    "deploy": "firebase deploy"
+  }
+}
