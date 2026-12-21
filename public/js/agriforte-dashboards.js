@@ -613,8 +613,8 @@ export function renderAgriForteLandingAndDashboard(ctx) {
               Step-by-step operational guide covering PWA install, Autonomous Onboarding, 8 Workspaces, AskJacs AI, Kwéyòl Voice OS, Fisheries/Seamoss ERP, Double-Entry GL, Credit Unions, Co-ops, IoT &amp; Compliance.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:7px;">
-              <a class="go" href="/docs/manual.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:7px 11px;">📖 Open Manual</a>
-              <a class="ghost" href="/docs/manual.html" download="AgriForte-V4-User-Manual.html" style="text-decoration:none;font-size:12.5px;padding:7px 11px;">⬇ Download (.html / PDF)</a>
+              <a class="go" href="/docs/manual.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#103D30;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📖 Open Manual</a>
+              <a class="ghost" href="/docs/manual.html" download="AgriForte-V4-User-Manual.html" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#EEF5F1;color:#103D30;border:1px solid #BDD4C7;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">⬇ Download (.html / PDF)</a>
             </div>
           </div>
         </article>
@@ -631,8 +631,8 @@ export function renderAgriForteLandingAndDashboard(ctx) {
               Complete institutional deck detailing all Green &amp; Blue Economy features, real Caribbean use cases, 50-farm &amp; 1,537-tenant SaaS economics, 10-competitor benchmarks &amp; Saint Lucia pilot roadmap.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:7px;">
-              <a class="go" href="/docs/deck.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:7px 11px;background:#0E4D64;">📽️ Open Presentation</a>
-              <a class="ghost" href="/docs/deck.html" download="AgriForte-V4-Platform-Presentation.html" style="text-decoration:none;font-size:12.5px;padding:7px 11px;">⬇ Download (.html / PDF)</a>
+              <a class="go" href="/docs/deck.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#0E4D64;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📽️ Open Presentation</a>
+              <a class="ghost" href="/docs/deck.html" download="AgriForte-V4-Platform-Presentation.html" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#EBF5F9;color:#0E4D64;border:1px solid #B6D4E0;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">⬇ Download (.html / PDF)</a>
             </div>
           </div>
         </article>
