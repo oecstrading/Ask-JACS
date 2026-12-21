@@ -335,6 +335,18 @@ import {
   SPECIALIST_ADAPTER_REGISTRY,
   switchSpecialistAdapter,
 } from "./agriforte-pilot-interop.js";
+import {
+  AGRIFORTE_SIDEBAR_MODULES,
+  ROLE_DASHBOARD_PROFILES,
+  getActiveSidebarModule,
+  mapAuthRoleToDashboard,
+  renderAgriForteLandingAndDashboard,
+  renderProductionHarvestPage,
+  renderRevenueCostSvgChart,
+  renderParAgingSvgChart,
+  renderSupplyGapSvgChart,
+  renderCreditPillarSvgChart,
+} from "./agriforte-dashboards.js";
 
 const TABS = [
   {
@@ -485,12 +497,16 @@ const state = {
   authReady: false,
   user: null,
   profile: null,
-  page: 0,
+  page: 14,
   locIdx: 0,
   guestRole: "smallholder_farmer",
   stageFilter: "all",
   billingCycle: "monthly",
   sidebarOpen: false,
+  sidebarCollapsed: typeof localStorage !== "undefined" && localStorage.getItem("agriforte_sidebar_collapsed") === "1",
+  toolsPopoverOpen: false,
+  afDashboardRole: "farmer",
+  afDemoMode: true,
   // Geospatial / Map state
   mapType: "k", // k=Satellite, h=Hybrid, p=Terrain, m=Roadmap
   mapZoom: 16,
@@ -931,6 +947,7 @@ function switchToGuestMode() {
   clearAllSubscriptions();
   state.user = null;
   state.profile = null;
+  state.afDemoMode = true;
   state.farms = guestData.farms;
   state.selectedFarmId = guestData.farms[0].id;
   state.cropCycles = guestData.cyclesByFarm[state.selectedFarmId];
@@ -955,6 +972,8 @@ function switchToGuestMode() {
 function bindAuthenticatedUser(user) {
   clearAllSubscriptions();
   state.user = user;
+  state.afDemoMode = false;
+  state.afDashboardRole = mapAuthRoleToDashboard(getActiveRole());
   state.legacyLocal = detectLegacyLocalData();
 
   try {
@@ -1076,15 +1095,15 @@ function renderChrome() {
 
   const crumb = $("topbarTitle");
   if (crumb) {
-    const activeTab = TABS[state.page];
-    crumb.textContent = activeTab ? tr(activeTab.key, activeTab.label) : tr("tab_home");
+    const activeMod = getActiveSidebarModule(state.page);
+    crumb.textContent = activeMod ? activeMod.label : "Dashboard";
   }
 
   const pillEl = $("syncPill");
   if (pillEl) {
-    if (!state.user) {
+    if (!state.user || state.afDemoMode) {
       pillEl.className = "pill guest";
-      pillEl.innerHTML = `<span class="dot"></span>${esc(tr("guest_preview"))}`;
+      pillEl.innerHTML = `<span class="dot"></span>${state.user ? "Demo View" : "Isolated Demo"}`;
     } else if (!state.online) {
       pillEl.className = "pill offline";
       pillEl.innerHTML = `<span class="dot"></span>Offline · IndexedDB`;
@@ -1092,7 +1111,7 @@ function renderChrome() {
       const plan = getEffectivePlan();
       const persist = getPersistenceStatus() === "enabled" ? " · Offline Ready" : "";
       pillEl.className = `pill ${plan === "pro" ? "pro" : plan === "sponsored" ? "sponsored" : ""}`;
-      pillEl.innerHTML = `<span class="dot"></span>${plan === "pro" ? "Pro Sync" : plan === "sponsored" ? "Sponsored Sync" : "Cloud Sync"}${persist}`;
+      pillEl.innerHTML = `<span class="dot"></span>${plan === "pro" ? "Pro Sync" : plan === "sponsored" ? "Sponsored Sync" : "Live Cloud"}${persist}`;
     }
   }
 
@@ -1100,14 +1119,11 @@ function renderChrome() {
   const upgradeBtn = $("upgradeBtn");
   if (upgradeBtn) {
     if (state.user && plan === "pro") {
-      upgradeBtn.textContent = "★ AskFordy Pro";
-      upgradeBtn.className = "";
+      upgradeBtn.textContent = "★ AgriForté Pro Active";
     } else if (state.user && plan === "sponsored") {
-      upgradeBtn.textContent = "★ Sponsored";
-      upgradeBtn.className = "";
+      upgradeBtn.textContent = "★ Ministry Sponsored";
     } else {
-      upgradeBtn.textContent = tr("upgrade_pro");
-      upgradeBtn.className = "btn-upgrade";
+      upgradeBtn.textContent = "★ Upgrade to AgriForté Pro";
     }
   }
 
@@ -1126,52 +1142,66 @@ function renderChrome() {
 
   const teleTop = $("teleConsultTopBtn");
   if (teleTop) {
-    teleTop.className = state.modal === "teleConsult" ? "go" : "accent";
-  }
-
-  const encTop = $("encTopBtn");
-  if (encTop) {
-    encTop.textContent = `📖 ${tr("tab_encyclopedia")}`;
-    encTop.className = state.page === 1 ? "go" : "ghost";
-  }
-
-  const mktTop = $("mktTopBtn");
-  if (mktTop) {
-    mktTop.textContent = `🛒 ${tr("tab_marketplace")}`;
-    mktTop.className = state.page === 2 ? "go" : "ghost";
+    teleTop.className = state.modal === "teleConsult" ? "go" : "af-topbar-accent";
   }
 
   const vfTop = $("visionFirstTopBtn");
   if (vfTop) {
     const vfOn = Boolean(state.a11y.visionFirstMode);
-    vfTop.className = vfOn ? "go" : "ghost";
-    vfTop.textContent = vfOn ? "👁️ Vision-First: ON" : "👁️ Vision-First";
+    vfTop.className = vfOn ? "af-topbar-chip on" : "af-topbar-chip";
+    vfTop.textContent = vfOn ? "👁️ Vision: ON" : "👁️ Vision";
     vfTop.setAttribute("aria-pressed", vfOn ? "true" : "false");
   }
 
-  const a11yTop = $("a11yBtn");
-  if (a11yTop) a11yTop.textContent = tr("voice_vision");
-  const shareTop = $("shareBtn");
-  if (shareTop) shareTop.textContent = tr("share_qr");
+  const demoTop = $("demoModeTopBtn");
+  if (demoTop) {
+    demoTop.className = state.afDemoMode || !state.user ? "af-topbar-chip on" : "af-topbar-chip";
+    demoTop.textContent = state.afDemoMode || !state.user ? "🏛️ Demo: ON" : "🏛️ Demo";
+  }
+
+  const toolsPop = $("afToolsPopover");
+  const toolsBtn = $("toolsMenuBtn");
+  if (toolsPop && toolsBtn) {
+    toolsPop.hidden = !state.toolsPopoverOpen;
+    toolsBtn.setAttribute("aria-expanded", state.toolsPopoverOpen ? "true" : "false");
+  }
 
   const navEl = $("tabsNav");
   if (navEl) {
-    const consultBtn = `<button type="button" class="tele-nav-cta ${state.modal === "teleConsult" ? "on" : ""}" onclick="__AF.openTeleConsult()">
-      <span class="nav-ic" aria-hidden="true">🩺</span>
-      <span>Start Live Field Consult</span>
-    </button>`;
-    navEl.innerHTML =
-      consultBtn +
-      TABS.map(
-        (tab, i) =>
-          `<button type="button" class="${i === state.page ? "on" : ""}" onclick="__AF.go(${i})">
-            <span class="nav-ic" aria-hidden="true">${tab.icon}</span>
-            <span>${esc(tr(tab.key, tab.label))}</span>
-          </button>`
-      ).join("");
+    const activeMod = getActiveSidebarModule(state.page);
+    let lastGroup = "";
+    const parts = [];
+    for (const mod of AGRIFORTE_SIDEBAR_MODULES) {
+      if (mod.group !== lastGroup) {
+        parts.push(`<div class="af-nav-group-label" aria-hidden="true">${esc(mod.group)}</div>`);
+        lastGroup = mod.group;
+      }
+      const isOn = activeMod && activeMod.id === mod.id;
+      parts.push(
+        `<button type="button" class="${isOn ? "on" : ""}" data-module="${esc(mod.id)}" title="${esc(mod.label)}" aria-current="${isOn ? "page" : "false"}" onclick="__AF.go(${mod.page})">
+          <span class="nav-ic" aria-hidden="true">${mod.icon}</span>
+          <span class="af-nav-label">${esc(mod.label)}</span>
+        </button>`
+      );
+    }
+    navEl.innerHTML = parts.join("");
   }
 
-  // Lovable-style bottom-left credits/plan & profile block
+  const shellEl = $("appShell");
+  if (shellEl) {
+    shellEl.classList.toggle("sidebar-collapsed", Boolean(state.sidebarCollapsed));
+  }
+  const collapseBtn = $("sidebarCollapseBtn");
+  if (collapseBtn) {
+    collapseBtn.textContent = state.sidebarCollapsed ? "»" : "«";
+    collapseBtn.setAttribute("aria-expanded", state.sidebarCollapsed ? "false" : "true");
+    collapseBtn.setAttribute(
+      "aria-label",
+      state.sidebarCollapsed ? "Expand sidebar navigation" : "Collapse sidebar navigation"
+    );
+  }
+
+  // Bottom-left credits/plan & profile block inside dark-forest sidebar
   const footerEl = $("sidebarFooter");
   if (footerEl) {
     const used = getUsedQuestionsToday();
@@ -1181,11 +1211,11 @@ function renderChrome() {
         ? 100
         : Math.round(((FREE_DAILY_LIMIT - remaining) / FREE_DAILY_LIMIT) * 100);
     const displayName = state.user
-      ? state.profile?.name || state.user.displayName || "Grower Account"
-      : tr("guest_preview");
+      ? state.profile?.name || state.user.displayName || "AgriForté Member"
+      : "Isolated Demo";
     const subLabel = state.user
       ? `${getRoleLabel(getActiveRole())} · ${plan.toUpperCase()}`
-      : "Sign in for Gemini AI & Cloud Sync";
+      : "50 Fictional Farms · No Real PII";
     const initials = displayName
       .split(" ")
       .map((s) => s[0])
@@ -1194,23 +1224,23 @@ function renderChrome() {
       .toUpperCase();
 
     footerEl.innerHTML = `
-      <div class="row" style="gap:6px;margin-bottom:8px">
-        <button type="button" class="ghost" style="flex:1;padding:7px 8px;font-size:12px" onclick="__AF.openA11y()">${esc(tr("voice_vision"))}</button>
-        <button type="button" class="ghost" style="flex:1;padding:7px 8px;font-size:12px" onclick="__AF.openShare()">${esc(tr("share_qr"))}</button>
+      <div class="row af-sidebar-util-row" style="gap:6px;margin-bottom:8px">
+        <button type="button" class="ghost" style="flex:1;padding:7px 8px;font-size:11.5px" onclick="__AF.openA11y()">♿ Vision</button>
+        <button type="button" class="ghost" style="flex:1;padding:7px 8px;font-size:11.5px" onclick="__AF.openShare()">📲 QR Share</button>
       </div>
       <div class="sidebar-quota-card">
         <div class="sidebar-quota-top">
-          <span>${plan === "pro" ? "Pro Unlimited AI" : plan === "sponsored" ? "Ministry Sponsored" : "Daily AskFordy AI"}</span>
+          <span>${plan === "pro" ? "Pro Unlimited AI" : plan === "sponsored" ? "Ministry Sponsored" : "Daily AskJacs AI"}</span>
           <span>${plan === "pro" || plan === "sponsored" ? "∞" : `${remaining}/${FREE_DAILY_LIMIT} left`}</span>
         </div>
         <div class="meter-track"><div class="meter-fill" style="width:${plan === "pro" || plan === "sponsored" ? 100 : Math.max(8, 100 - pctUsed)}%"></div></div>
         ${
           plan === "free"
-            ? `<button type="button" class="go" style="width:100%;padding:7px 10px;font-size:12.5px" onclick="__AF.openPricing()">${esc(tr("upgrade_pro"))}</button>`
+            ? `<button type="button" class="af-btn-gold" style="width:100%;padding:7px 10px;font-size:12px" onclick="__AF.openPricing()">Upgrade to AgriForté Pro</button>`
             : `<small style="font-size:11.5px">Active via ${(getSubscription().provider || "cloud").toUpperCase()}</small>`
         }
       </div>
-      <button type="button" class="sidebar-user-btn" onclick="${state.user ? "__AF.openProfile()" : "__AF.openAuth('login')"}">
+      <button type="button" class="sidebar-user-btn" title="${esc(displayName)}" onclick="${state.user ? "__AF.openProfile()" : "__AF.openAuth('login')"}">
         <span class="avatar">${esc(initials || "AF")}</span>
         <span class="user-meta">
           <strong>${esc(displayName)}</strong>
@@ -1221,8 +1251,8 @@ function renderChrome() {
         ${
           state.user
             ? `<button type="button" class="ghost" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="__AF.openProfile()">👤 Profile</button>
-               <button type="button" class="ghost danger-soft" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="__AF.openSignOff()">🚪 Sign Out</button>`
-            : `<button type="button" class="ghost" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="__AF.openWelcome()">👋 Welcome &amp; Install</button>
+               <button type="button" class="ghost" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="__AF.openSignOff()">🚪 Sign Out</button>`
+            : `<button type="button" class="ghost" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="__AF.openWelcome()">👋 Install</button>
                <button type="button" class="ghost" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="__AF.openAuth('register')">✨ Sign Up</button>`
         }
       </div>
@@ -1241,25 +1271,25 @@ function renderChrome() {
       window.matchMedia?.("(display-mode: standalone)")?.matches ||
       window.navigator?.standalone === true;
     installBtn.textContent = tr("install_app");
-    installBtn.style.display = standalone || state.pwaInstalled ? "none" : "inline-flex";
+    installBtn.style.display = standalone || state.pwaInstalled ? "none" : "flex";
   }
 
   const mobNav = $("mobileBottomNav");
   if (mobNav) {
-    const isScaleActive = state.page === 3 && state.workflowStep === "weigh_sell";
-    const isMoreActive = state.page >= 4 || (state.page === 3 && state.workflowStep !== "weigh_sell");
+    const isScaleActive = state.page === 3 || state.page === 15;
+    const isMoreActive = state.page === 11 || state.page === 12 || state.page === 13 || state.page === 10 || state.page === 6 || state.page === 9 || state.page === 1 || state.page === 2;
     mobNav.innerHTML = `
+      <button type="button" class="${state.page === 14 ? "on" : ""}" onclick="__AF.go(14)">
+        <span class="mbn-ico" aria-hidden="true">🏛️</span>
+        <span>Dashboard</span>
+      </button>
       <button type="button" class="${state.page === 0 ? "on" : ""}" onclick="__AF.go(0)">
         <span class="mbn-ico" aria-hidden="true">✦</span>
-        <span>${esc(tr("mbn_home"))}</span>
-      </button>
-      <button type="button" class="${state.page === 2 ? "on" : ""}" onclick="__AF.go(2)">
-        <span class="mbn-ico" aria-hidden="true">🛒</span>
-        <span>${esc(tr("tab_marketplace"))}</span>
+        <span>AskJacs</span>
       </button>
       <button type="button" class="scale-cta ${isScaleActive ? "on" : ""}" onclick="__AF.openScalePos()">
         <span class="mbn-ico" aria-hidden="true">⚖️</span>
-        <span>${esc(tr("mbn_scale"))}</span>
+        <span>Farm/Scale</span>
       </button>
       <button type="button" class="${state.page === 1 ? "on" : ""}" onclick="__AF.go(1)">
         <span class="mbn-ico" aria-hidden="true">📖</span>
@@ -1267,7 +1297,7 @@ function renderChrome() {
       </button>
       <button type="button" class="${isMoreActive ? "on" : ""}" onclick="__AF.toggleSidebar(true)">
         <span class="mbn-ico" aria-hidden="true">☰</span>
-        <span>${esc(tr("mbn_more"))}</span>
+        <span>Modules</span>
       </button>
     `;
   }
@@ -1381,56 +1411,58 @@ function renderHeyFordyDock() {
 
 function renderTopBanners() {
   const banners = [];
-  const journeys = [
-    { id: "farmer", label: "🌾 Farmer", page: 4 },
-    { id: "lender", label: "🏦 Lender / Credit Union", page: 12 },
-    { id: "buyer", label: "🛒 Commercial Buyer", page: 2 },
-    { id: "extension", label: "🧑‍🔬 Extension Officer", page: 11 },
-    { id: "investor", label: "📈 Investor", page: 10 },
-    { id: "public_qa", label: "💬 Public Q&A (No Account)", page: 0 },
-  ];
 
-  banners.push(
-    `<div class="af-role-strip" role="navigation" aria-label="AgriForté role-based journeys">
-      <span class="af-role-strip-title">AgriForté · Grow. Finance. Prosper.</span>
-      ${journeys
-        .map(
-          (j) =>
-            `<button type="button" class="af-role-pill ${state.afActiveRoleJourney === j.id ? "on" : ""}" onclick="__AF.startRoleJourney('${j.id}', ${j.page})">${j.label}</button>`
-        )
-        .join("")}
-      <button type="button" class="af-role-pill" onclick="__AF.resetIsolatedDemo()" title="Reset Green Valley Farm & 50 fictional demo farms">↺ Reset Demo</button>
-    </div>`
-  );
-
-  if (state.page === 4 || state.page === 10 || state.page === 11 || state.page === 12) {
-    banners.push(
-      `<div class="af-demo-banner" role="note" aria-label="Isolated fictional demonstration dataset notice">
-        <div>
-          <strong>🏛️ Isolated Sample Demo Workspace (50 Fictional Farms · 5 Fictional Lenders)</strong> —
-          Showing <strong>Green Valley Farm (Demo)</strong> (5 ac · EC$120k sales · EC$85k expenses · EC$35k surplus · EC$50k loan @ 8%/5yr). All sample data is labeled fictional, isolated from production, and uses no real payments or live credit disbursements.
-        </div>
-        <button type="button" class="ghost" style="border-color:#173B56;color:#173B56" onclick="__AF.resetIsolatedDemo()">↺ Reset Sample Data</button>
-      </div>`
-    );
-  }
-
-  if (!state.user) {
-    banners.push(
-      `<div class="banner warn">
-        <div><strong>Public Q&amp;A &amp; Isolated Demo Mode</strong> — Ask agricultural questions with <strong>no account required</strong> (private farm records require authentication; no private data is ever sent to public AI fallback).</div>
-        <div class="row">
-          <button type="button" class="go" onclick="__AF.openAuth('register')">Create Free Account</button>
-          <button type="button" onclick="__AF.openAuth('login')">Sign In</button>
-        </div>
-      </div>`
-    );
-  } else if (state.legacyLocal && !state.legacyLocal.alreadyMigrated) {
+  if (state.user && state.legacyLocal && !state.legacyLocal.alreadyMigrated) {
     banners.push(
       `<div class="banner info">
         <div><strong>Legacy Browser Records Detected</strong> — Found ${state.legacyLocal.farmCount} farm(s) and ${state.legacyLocal.entryCount} ledger entry(ies) in localStorage.</div>
         <button type="button" class="go" ${state.migrating ? "disabled" : ""} onclick="__AF.migrateLocal()">${state.migrating ? "Migrating…" : "Migrate Local Data"}</button>
       </div>`
+    );
+  }
+
+  // Page 14 (AgriForté Dashboard) renders its own dedicated executive hero & Demo/Live strip
+  if (state.page === 14) {
+    return banners.join("");
+  }
+
+  // Clean Demo vs. Live separation strip on sub-modules
+  if (!state.user || state.afDemoMode) {
+    banners.push(
+      `<div class="af-demo-strip" role="note" aria-label="Isolated demonstration dataset notice">
+        <div class="af-demo-strip-text">
+          <span class="af-demo-pill">ISOLATED DEMO · FICTIONAL DATA</span>
+          <span>Green Valley Farm (Saint Lucia) &amp; 50 fictional farms · Public Q&amp;A needs no account; zero real customer data exposed.</span>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <button type="button" class="ghost" style="padding:5px 10px;font-size:12px" onclick="__AF.go(14)">🏛️ Role Dashboards</button>
+          <button type="button" class="ghost" style="padding:5px 10px;font-size:12px" onclick="__AF.resetIsolatedDemo()">↺ Reset Demo</button>
+          ${!state.user ? `<button type="button" class="go" style="padding:5px 10px;font-size:12px" onclick="__AF.openAuth('login')">Sign In</button>` : ""}
+        </div>
+      </div>`
+    );
+  }
+
+  // Contextual Sub-Module Bar for Farm Management (Farm ERP & Scale + Field Tasks)
+  if (state.page === 3 || state.page === 5) {
+    banners.push(
+      `<nav class="af-submod-bar" aria-label="Farm Management sections">
+        <button type="button" class="${state.page === 3 ? "go" : "ghost"}" onclick="__AF.go(3)">🚜 Farm ERP, Assets &amp; Digital Scale</button>
+        <button type="button" class="${state.page === 5 ? "go" : "ghost"}" onclick="__AF.go(5)">✅ Field Tasks &amp; Crew Checklist</button>
+        <button type="button" class="ghost" onclick="__AF.go(15)">🌱 Production &amp; Harvest Budgets →</button>
+      </nav>`
+    );
+  }
+
+  // Contextual Sub-Module Bar for Academy & Extension (Academy + 36-Species Encyclopedia + Standards + OECS Hub)
+  if (state.page === 9 || state.page === 1 || state.page === 7 || state.page === 8) {
+    banners.push(
+      `<nav class="af-submod-bar" aria-label="Academy and Extension sections">
+        <button type="button" class="${state.page === 9 ? "go" : "ghost"}" onclick="__AF.go(9)">🎓 Academy, Role Pathways &amp; Field Visits</button>
+        <button type="button" class="${state.page === 1 ? "go" : "ghost"}" onclick="__AF.go(1)">📖 36-Species Encyclopedia &amp; Calculators</button>
+        <button type="button" class="${state.page === 8 ? "go" : "ghost"}" onclick="__AF.go(8)">🛡️ OECS Standards &amp; Biosecurity</button>
+        <button type="button" class="${state.page === 7 ? "go" : "ghost"}" onclick="__AF.go(7)">🌐 OECS Agricultural Hub</button>
+      </nav>`
     );
   }
 
@@ -5151,6 +5183,10 @@ function renderPlans() {
     </div>
   </section>
 
+  <div style="margin-bottom:16px">
+    ${renderRevenueCostSvgChart(inv.years.map((y) => ({ year: y.year, revenueUsd: y.revenueUsd, operatingCostsUsd: y.costUsd, operatingSurplusUsd: y.surplusUsd })))}
+  </div>
+
   <section>
     <div class="split">
       <article>
@@ -5401,6 +5437,11 @@ function renderCapital() {
       ? `<div class="banner warn"><div><strong>🚫 Lender Passport Consent Revoked:</strong> Green Valley Farm has revoked consent for Piton Community Credit Union. Re-grant consent in <a href="#passport" onclick="event.preventDefault();__AF.go(11)">Digital Farm Passport</a> to resume lender underwriting access.</div></div>`
       : ""
   }
+
+  <div class="af-dash-grid-2">
+    ${renderParAgingSvgChart(filteredLoans)}
+    ${renderCreditPillarSvgChart(cri)}
+  </div>
 
   <div class="split">
     <section>
@@ -8533,6 +8574,96 @@ function renderModal() {
   }
 }
 
+function renderDashboard() {
+  const demo = state.afDemo;
+  const country = getSelectedCountry();
+  const gl = demo.book;
+  const stmts = computeFinancialStatements(gl, { basis: state.afFinanceBasis });
+  const verifiedCount = (demo.passport?.evidenceItems || []).filter((e) =>
+    ["third_party_confirmed", "bank_reconciled", "field_verified", "accountant_reviewed"].includes(e.status)
+  ).length;
+  const totalChecks = Math.max(1, (demo.passport?.evidenceItems || []).length);
+  const assessment = calculateLoanAssessment(demo.loanInput);
+  const cri = calculateCreditReadiness({
+    financial: 82,
+    cashFlow: assessment.dscr >= 1.5 ? 88 : assessment.dscr >= 1.25 ? 76 : 55,
+    production: 80,
+    evidence: Math.round((verifiedCount / totalChecks) * 100),
+    market: demo.buyerCommitmentAccepted ? 86 : 74,
+    climate: 72,
+  });
+  const portfolio = computeLenderPortfolioMetrics(demo.farms || []);
+  const budget = computeProductionBudget(state.afBudgetInput);
+  const climateEval = evaluateClimateResilienceScenario({
+    scenarioId: state.afClimateScenarioId,
+    loanInput: demo.loanInput,
+    acres: 5.0,
+  });
+  const pilotKpis = computePilotImpactKpis();
+  const inv = computeThreeYearInvestmentModel(demo.investmentAssumptions);
+  const po = (state.afErp?.procurementOrders || [])[0] || {};
+
+  return renderAgriForteLandingAndDashboard({
+    isAuthenticated: Boolean(state.user),
+    isDemoMode: Boolean(state.afDemoMode || !state.user),
+    activeDashboardRole: state.afDashboardRole || "farmer",
+    serverRoleLabel: state.user ? getRoleLabel(getActiveRole()) : "Guest / Demo Preview",
+    territoryName: country.name,
+    countryFlag: country.flag,
+    statements: {
+      revenueXcd: Math.round((stmts.incomeStatement?.revenueMinor ?? 12000000) / 100),
+      netIncomeXcd: Math.round((stmts.incomeStatement?.netIncomeMinor ?? 3500000) / 100),
+      cashXcd: Math.round((stmts.balanceSheet?.cashMinor ?? 6000000) / 100),
+    },
+    passportSummary: {
+      verifiedCount,
+      totalChecks,
+      pctComplete: Math.round((verifiedCount / totalChecks) * 100),
+      consentActive: canLenderAccessPassport(demo.passport, "lender-piton-cu"),
+    },
+    readiness: cri,
+    portfolio: {
+      ...portfolio,
+      borrowerCount: (demo.farms || []).length,
+      borrowers: demo.farms || [],
+    },
+    budget,
+    climateEval,
+    pilotKpis,
+    investmentSummary: {
+      pilotEnvelopeUsd: inv.fundingEnvelopeUsd,
+      year3RevenueUsd: inv.year3RevenueUsd,
+      year3SurplusUsd: inv.year3SurplusUsd,
+      years: inv.years.map((y) => ({
+        year: y.year,
+        revenueUsd: y.revenueUsd,
+        operatingCostsUsd: y.costUsd,
+        operatingSurplusUsd: y.surplusUsd,
+      })),
+    },
+    procurementSummary: {
+      orderedQtyLb: po.orderedQty || 600,
+      acceptedQtyLb: po.acceptedQty || 0,
+      rejectedQtyLb: po.rejectedQty || 0,
+    },
+    fieldVisitsCount: (state.afFieldVisits || []).length,
+    marketplaceCount: (state.marketplaceListings || []).length,
+    encyclopediaCount: (state.speciesProfiles || []).length,
+  });
+}
+
+function renderProductionHarvest() {
+  const budget = computeProductionBudget(state.afBudgetInput);
+  const activeFarm = getActiveFarm();
+  return renderProductionHarvestPage({
+    budget,
+    erpState: state.afErp,
+    shocks: state.afBudgetInput,
+    cycles: state.cycles || [],
+    activeFarmName: activeFarm?.name || "Green Valley Farm (Demo)",
+  });
+}
+
 function render() {
   renderChrome();
   const mainEl = $("appMain");
@@ -8553,9 +8684,11 @@ function render() {
     renderPassport,
     renderCapital,
     renderPilotGovernance,
+    renderDashboard,
+    renderProductionHarvest,
   ];
 
-  const viewFn = views[state.page] || renderHome;
+  const viewFn = views[state.page] || renderDashboard;
   mainEl.innerHTML = renderTopBanners() + viewFn();
   if (state.page === 10) actions.forecast();
   renderModal();
@@ -8645,14 +8778,48 @@ actions.toggleSidebar = (open) => {
   renderChrome();
 };
 
+actions.toggleSidebarCollapsed = () => {
+  state.sidebarCollapsed = !state.sidebarCollapsed;
+  try {
+    localStorage.setItem("agriforte_sidebar_collapsed", state.sidebarCollapsed ? "1" : "0");
+  } catch {
+    // ignore storage errors
+  }
+  renderChrome();
+};
+
+actions.toggleToolsPopover = (forceOpen) => {
+  state.toolsPopoverOpen =
+    typeof forceOpen === "boolean" ? forceOpen : !state.toolsPopoverOpen;
+  renderChrome();
+};
+
+actions.setDashboardRole = (roleId) => {
+  if (!ROLE_DASHBOARD_PROFILES.some((p) => p.id === roleId)) return;
+  state.afDashboardRole = roleId;
+  state.afActiveRoleJourney = roleId;
+  state.page = 14;
+  render();
+  announceScreenReader(`Switched dashboard workspace to ${roleId}`, "polite");
+};
+
+actions.launchIsolatedDemo = () => {
+  state.afDemoMode = true;
+  state.page = 14;
+  state.toolsPopoverOpen = false;
+  render();
+  showToast("🏛️ Isolated Demo Workspace active (50 fictional farms · zero real PII).");
+};
+
 actions.go = (idx) => {
   state.page = idx;
   state.stageFilter = "all";
   state.sidebarOpen = false;
+  state.toolsPopoverOpen = false;
   triggerHaptic("tap", state.a11y.hapticsEnabled !== false);
   render();
-  const activeTab = TABS[idx];
-  const label = activeTab ? tr(activeTab.key, activeTab.label) : tr("tab_home");
+  const activeMod = getActiveSidebarModule(idx);
+  const label = activeMod ? activeMod.label : "Dashboard";
   announceScreenReader(`Opened ${label}`, "polite");
   if (state.a11y.visionFirstMode) {
     $("appMain")?.focus?.({ preventScroll: true });
@@ -14578,16 +14745,24 @@ async function boot() {
     showToast("Payment submitted! Your Pro tier activates once confirmed by webhook.");
   }
   const viewParam = params.get("view");
+  const roleParam = (params.get("role") || "").trim().toLowerCase();
+  if (ROLE_DASHBOARD_PROFILES.some((p) => p.id === roleParam)) {
+    state.afDashboardRole = roleParam;
+  }
   const stepParam = params.get("step");
   const diseaseParam = params.get("disease");
   const listingParam = params.get("listing");
-  if (viewParam === "encyclopedia" || diseaseParam) {
+  if (viewParam === "dashboard" || viewParam === "landing") {
+    state.page = 14;
+  } else if (viewParam === "askjacs" || viewParam === "chat" || viewParam === "qa") {
+    state.page = 0;
+  } else if (viewParam === "encyclopedia" || diseaseParam) {
     state.page = 1;
     if (diseaseParam) {
       state.activeEncEntryId = diseaseParam;
       state.modal = "encyclopedia";
     }
-  } else if (viewParam === "marketplace" || listingParam) {
+  } else if (viewParam === "marketplace" || viewParam === "market" || listingParam) {
     state.page = 2;
     const tabParam = params.get("tab");
     if (tabParam === "orders" || tabParam === "commerce" || tabParam === "supermarkets") {
@@ -14597,30 +14772,30 @@ async function boot() {
       state.activeListingId = listingParam;
       state.modal = "listingDetail";
     }
-  } else if (viewParam === "workflow") {
+  } else if (viewParam === "workflow" || viewParam === "farm") {
     state.page = 3;
     if (stepParam === "sales" || stepParam === "weigh_sell") {
       state.workflowStep = "weigh_sell";
     } else if (WORKFLOW_STEPS.some((s) => s.id === stepParam)) {
       state.workflowStep = stepParam;
     }
-  } else if (viewParam === "ledger") {
+  } else if (viewParam === "production" || viewParam === "harvest") {
+    state.page = 15;
+  } else if (viewParam === "ledger" || viewParam === "finance") {
     state.page = 4;
   } else if (viewParam === "tasks") {
     state.page = 5;
-  } else if (viewParam === "gis") {
+  } else if (viewParam === "gis" || viewParam === "climate") {
     state.page = 6;
   } else if (viewParam === "academy") {
     state.page = 9;
-  } else if (viewParam === "investment" || viewParam === "plans") {
+  } else if (viewParam === "investment" || viewParam === "plans" || viewParam === "reports") {
     state.page = 10;
   } else if (viewParam === "passport") {
     state.page = 11;
-  } else if (viewParam === "capital" || viewParam === "lender" || viewParam === "demo") {
+  } else if (viewParam === "capital" || viewParam === "loans" || viewParam === "lender" || viewParam === "demo") {
     state.page = 12;
-  } else if (viewParam === "finance") {
-    state.page = 4;
-  } else if (viewParam === "pilot" || viewParam === "governance" || viewParam === "interop") {
+  } else if (viewParam === "pilot" || viewParam === "governance" || viewParam === "interop" || viewParam === "admin") {
     state.page = 13;
     if (viewParam === "interop") state.afPilotSubTab = "interop";
     if (viewParam === "governance") state.afPilotSubTab = "governance";

@@ -44,4 +44,22 @@
 | **31** | Vendor-neutral specialist integration layer (swappable adapter registry, ledger-independent) | **DONE** | Adapter swap alters zero financial ledger records (`test.cjs` 14j + staging UI) | `public/js/agriforte-pilot-interop.js`, `ARCHITECTURE_ADR.md` | Commercial API keys & OECS module license review |
 | **32** | Institutional pilot impact measurement (reproducible KPIs, denominators, baseline vs actual) | **DONE** | Reproducible KPI calculations & attribution disclaimer verified (`test.cjs` + backend #19) | `public/js/agriforte-pilot-interop.js`, `functions/src/agriforteCore.ts` | Owner approval required before external partner export |
 | **33** | Partner & competitive governance register (10 partners, build/buy/partner, zero logos) | **DONE** | Register verified (`logoPermitted: false` enforced across all entries) | `public/js/agriforte-pilot-interop.js`, `public/js/app.js` | Written partner permission before using any logo |
-| **34** | Final production readiness & publication (checklist, staging preview & rehearsed rollback) | **READY FOR OWNER APPROVAL** | Runbook, rollback tag & release checklist complete; production untouched | `PILOT_ONBOARDING_AND_RUNBOOK.md`, `public/js/agriforte-pilot-interop.js` | **Explicit owner cutover approval required** |
+| **34** | Final production readiness & publication (checklist, staging preview & rehearsed rollback) | **READY FOR OWNER APPROVAL** | Runbook, rollback tag (`pre-agriforte-cutover` @ `01a06d4`), isolated staging preview deployed & verified; production untouched | `PILOT_ONBOARDING_AND_RUNBOOK.md`, `public/js/agriforte-pilot-interop.js` | **Explicit owner cutover approval required** |
+
+---
+
+## UI Acceptance & Isolated Staging Deployment (21 Dec 2026)
+
+- **Isolated Firebase Staging Preview URL:** `https://askfordy--agriforte-staging-lxnac1a5.web.app` (Preview channel `agriforte-staging`, expires `2027-01-20` — completely isolated from production `https://askfordy.web.app/` and Firestore `nam5`).
+- **Executive Identity & Shell Overhaul (compared against `oecstrading.github.io/AgriForte-Executive-Demo`):**
+  - **Responsive Collapsible Dark-Forest Icon Sidebar (`268px` ↔ `74px` icon-rail + mobile drawer):** Exact 12 modules — `Dashboard`, `AskJacs AI`, `Farm Management`, `Production and Harvest`, `Finance and Accounting`, `Digital Farm Passport`, `Loans and Financing`, `Marketplace`, `Climate Intelligence`, `Academy and Extension`, `Reports and Analytics`, `Administration`.
+  - **Public-Facing AgriForté Hero Landing & Isolated Demo Separation:** Bespoke Caribbean farm & shadehouse editorial photography (`public/images/hero-caribbean-farm.jpg`, `public/images/hero-greenhouse-agtech.jpg`), official palette (`#103D30`, `#D5B66B`, `#80AD77`, `#173B56`, `#F4F5EF`), and explicit amber `ISOLATED DEMO MODE · FICTIONAL DATA` vs. emerald `LIVE CLOUD WORKSPACE` separation.
+  - **6 Distinct Role-Based Dashboards + Server-Side Enforcement:** `Farmer`, `Lender`, `Buyer`, `Extension Officer`, `Government Agency`, and `Investor`, each with tailored KPI cards and offline-safe interactive vector SVG charts (`public/js/agriforte-dashboards.js`). Server-side RBAC enforced in `functions/src/agriforteCore.ts` (`authorizeModuleAccess`), `functions/src/workspaceAuth.ts` (`verifyWorkspaceAccess`), and `firestore.rules` (never relying on hidden UI menus).
+- **Automated Test Suite Results (`npm test`):**
+  - `test.cjs` (Prompts 01–34 + UI Acceptance section `14k` + AskFordy Parity + Security Hygiene): **PASSED (exit 0)**
+  - `functions` TypeScript build (`tsc`) + `node --test`: **22 / 22 PASSED, 0 FAILED** (including server-side 6-role dashboard & 12-module authorization negative tests #20–#22).
+- **Live Staging Browser QA (`https://askfordy--agriforte-staging-lxnac1a5.web.app`):**
+  - Desktop (`1280×720`): 12/12 sidebar modules verified, collapse/expand (`268px` ↔ `74px`), Public Landing Hero photo loaded, 6/6 Role-Based Dashboards verified with interactive SVG charts & produce imagery, `0` console errors.
+  - Mobile (`390×844`): `0px` horizontal overflow, clean mobile topbar with direct `☰` slide-over drawer open/close, 5-button mobile bottom bar, `0` console errors.
+- **Production Protection Status:** `https://askfordy.web.app/` and Firestore `(default)` (`nam5`) remain **100% untouched** pending explicit owner UI review and cutover authorization.
+

@@ -4707,6 +4707,914 @@ html[data-vision-first="on"] .hey-fordy-dock {
   background: var(--bg-subtle);
 }
 
+/* ============================================================
+   AGRIFORTÉ EXECUTIVE SHELL — DARK FOREST COLLAPSIBLE SIDEBAR,
+   CLEAN TOPBAR, PUBLIC LANDING HERO, 6 ROLE DASHBOARDS & CHARTS
+   ============================================================ */
+
+.sidebar.af-dark-sidebar {
+  width: 268px;
+  background: linear-gradient(180deg, #0D3429 0%, #103D30 55%, #0A2B22 100%);
+  color: rgba(255, 255, 255, 0.92);
+  border-right: 1px solid rgba(213, 182, 107, 0.18);
+  padding: 16px 12px 14px;
+  transition: width 180ms cubic-bezier(0.2, 0.8, 0.2, 1), padding 180ms ease;
+}
+
+.af-dark-sidebar .brand-mark {
+  color: #ffffff;
+}
+
+.af-dark-sidebar .brand-text {
+  color: #ffffff;
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.af-dark-sidebar .brand-text i {
+  color: #E1C77D;
+  font-style: italic;
+}
+
+.af-dark-sidebar .brand-slogan {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: rgba(225, 199, 125, 0.88);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.af-dark-sidebar .brand-emblem.af-gold-emblem {
+  background: linear-gradient(145deg, #E1C77D 0%, #B8933F 100%);
+  color: #0D3429;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.af-collapse-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E1C77D;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.af-collapse-btn:hover {
+  background: rgba(213, 182, 107, 0.2);
+  color: #ffffff;
+}
+
+.desktop-only {
+  display: inline-flex;
+}
+
+.af-dark-sidebar .af-sidebar-selectors {
+  display: grid;
+  gap: 6px;
+}
+
+.af-dark-sidebar .af-sidebar-selectors select {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 9px;
+}
+
+.af-dark-sidebar .af-sidebar-selectors select option {
+  background: #103D30;
+  color: #ffffff;
+}
+
+.af-nav-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(225, 199, 125, 0.68);
+  padding: 10px 10px 4px;
+  margin: 0;
+}
+
+.af-dark-sidebar .af-side-nav {
+  gap: 2px;
+}
+
+.af-dark-sidebar .af-side-nav button {
+  color: rgba(244, 245, 239, 0.86);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.af-dark-sidebar .af-side-nav button .nav-ic {
+  color: rgba(225, 199, 125, 0.78);
+  width: 20px;
+  height: 20px;
+}
+
+.af-dark-sidebar .af-side-nav button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.af-dark-sidebar .af-side-nav button.on {
+  background: rgba(213, 182, 107, 0.18);
+  color: #ffffff;
+  font-weight: 700;
+  border-color: rgba(213, 182, 107, 0.45);
+  box-shadow: inset 3px 0 0 #D5B66B;
+}
+
+.af-dark-sidebar .af-side-nav button.on .nav-ic {
+  color: #E1C77D;
+}
+
+.af-dark-sidebar .af-sidebar-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 12px;
+}
+
+.af-dark-sidebar .sidebar-quota-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.af-dark-sidebar .sidebar-quota-top,
+.af-dark-sidebar .sidebar-quota-card small {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.af-dark-sidebar .meter-track {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.af-dark-sidebar .meter-fill {
+  background: linear-gradient(90deg, #D5B66B 0%, #80AD77 100%);
+}
+
+.af-dark-sidebar .sidebar-user-btn {
+  color: #ffffff;
+}
+
+.af-dark-sidebar .sidebar-user-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.af-dark-sidebar .sidebar-user-btn .avatar {
+  background: #D5B66B;
+  color: #0D3429;
+  font-weight: 800;
+}
+
+.af-dark-sidebar .sidebar-user-btn strong {
+  color: #ffffff;
+}
+
+.af-dark-sidebar .sidebar-user-btn span {
+  color: rgba(244, 245, 239, 0.72);
+}
+
+.af-dark-sidebar .sidebar-auth-actions button,
+.af-dark-sidebar .af-sidebar-bottom .ghost {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.af-dark-sidebar .sidebar-auth-actions button:hover {
+  background: rgba(213, 182, 107, 0.22);
+}
+
+/* Desktop Collapsed Icon-Rail State */
+.app-shell.sidebar-collapsed .sidebar.af-dark-sidebar {
+  width: 74px;
+  padding: 16px 8px 14px;
+}
+
+.app-shell.sidebar-collapsed .brand-stack,
+.app-shell.sidebar-collapsed .af-sidebar-selectors,
+.app-shell.sidebar-collapsed .af-nav-group-label,
+.app-shell.sidebar-collapsed .af-nav-label,
+.app-shell.sidebar-collapsed .sidebar-quota-card,
+.app-shell.sidebar-collapsed .user-meta,
+.app-shell.sidebar-collapsed .sidebar-auth-actions,
+.app-shell.sidebar-collapsed .af-sidebar-util-row {
+  display: none !important;
+}
+
+.app-shell.sidebar-collapsed .brand-row {
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.app-shell.sidebar-collapsed .af-side-nav button {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.app-shell.sidebar-collapsed .sidebar-user-btn {
+  justify-content: center;
+  padding: 6px 0;
+}
+
+/* Executive Clean Topbar */
+.topbar.af-exec-topbar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(16, 61, 48, 0.1);
+  padding: 10px 22px;
+  min-height: 60px;
+}
+
+.af-topbar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.af-topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.af-topbar-chip {
+  background: #F4F5EF;
+  border: 1px solid rgba(16, 61, 48, 0.14);
+  color: #102B23;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.af-topbar-chip:hover {
+  background: #E8EDE4;
+}
+
+.af-topbar-chip.on {
+  background: #103D30;
+  color: #ffffff;
+  border-color: #103D30;
+}
+
+.af-topbar-accent {
+  background: #103D30;
+  color: #ffffff;
+  border: 1px solid #103D30;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.af-topbar-accent:hover {
+  background: #175443;
+}
+
+.af-tools-menu-wrap {
+  position: relative;
+}
+
+.af-tools-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 242px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 61, 48, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 20px 44px -14px rgba(10, 43, 34, 0.25);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 90;
+}
+
+.af-tools-popover[hidden] {
+  display: none !important;
+}
+
+.af-tools-popover button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #102B23;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.af-tools-popover button:hover {
+  background: #F4F5EF;
+}
+
+.af-tools-popover button.af-popover-gold {
+  background: #FFF6DC;
+  color: #634C16;
+  border-color: #E6CE88;
+}
+
+/* Demo vs. Live Separation Strips */
+.af-demo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #FFF2D3;
+  border: 1px solid #E5C97B;
+  color: #5C4510;
+  padding: 11px 16px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.af-live-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #E6F2EA;
+  border: 1px solid #A8D2B4;
+  color: #103D30;
+  padding: 11px 16px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.af-demo-strip-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.af-demo-pill {
+  background: #634C16;
+  color: #FFF7DF;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.af-live-pill {
+  background: #103D30;
+  color: #E1C77D;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Public-Facing AgriForté Hero Landing Banner with Photography */
+.af-exec-hero {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 290px;
+  margin-bottom: 16px;
+  background: #103D30;
+  box-shadow: 0 20px 44px -22px rgba(10, 43, 34, 0.45);
+  border: 1px solid rgba(213, 182, 107, 0.25);
+  display: flex;
+  align-items: center;
+}
+
+.af-exec-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.af-exec-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.af-exec-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(10, 43, 34, 0.94) 0%, rgba(16, 61, 48, 0.86) 52%, rgba(16, 61, 48, 0.42) 100%);
+}
+
+.af-exec-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 30px 32px;
+  max-width: 760px;
+  color: #ffffff;
+}
+
+.af-exec-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(225, 199, 125, 0.94);
+  margin-bottom: 8px;
+}
+
+.af-exec-pill {
+  background: rgba(225, 199, 125, 0.18);
+  border: 1px solid rgba(225, 199, 125, 0.42);
+  color: #F6E6B4;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+}
+
+.af-exec-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.af-exec-title span {
+  color: #E1C77D;
+  font-style: italic;
+}
+
+.af-exec-tagline {
+  font-size: 19px;
+  font-weight: 700;
+  color: #E1C77D;
+  margin: 6px 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.af-exec-sub {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(244, 245, 239, 0.92);
+  margin: 0 0 18px;
+  max-width: 650px;
+}
+
+.af-exec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.af-btn-gold {
+  background: linear-gradient(135deg, #E1C77D 0%, #C9A64C 100%);
+  color: #0D3429;
+  border: 1px solid #E8D293;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.af-btn-gold:hover {
+  filter: brightness(1.05);
+}
+
+.af-btn-outline-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.af-btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Role-Based Dashboard Switcher */
+.af-role-switcher-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 61, 48, 0.12);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.af-role-switcher-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.af-rbac-badge {
+  background: #EFF4F0;
+  border: 1px solid rgba(16, 61, 48, 0.18);
+  color: #103D30;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+
+.af-role-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.af-role-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 61, 48, 0.14);
+  background: #F8F9F5;
+  color: #102B23;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.af-role-tab strong {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.af-role-tab span {
+  font-size: 11px;
+  color: #536B62;
+}
+
+.af-role-tab:hover {
+  border-color: #103D30;
+  background: #EFF4EC;
+}
+
+button.af-role-tab.on,
+button.af-role-tab.on:hover,
+.af-role-tab.on {
+  background: #103D30 !important;
+  color: #ffffff !important;
+  border-color: #103D30 !important;
+  box-shadow: 0 8px 18px -10px rgba(16, 61, 48, 0.55);
+}
+
+button.af-role-tab.on strong,
+.af-role-tab.on strong {
+  color: #E1C77D !important;
+}
+
+button.af-role-tab.on span,
+.af-role-tab.on span {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Institutional KPI Row */
+.af-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.af-kpi-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 61, 48, 0.12);
+  border-radius: 15px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.af-kpi-card small {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #536B62;
+}
+
+.af-kpi-val {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #103D30;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.af-kpi-meta {
+  font-size: 12px;
+  color: #536B62;
+}
+
+.af-kpi-card.dark {
+  background: linear-gradient(145deg, #103D30 0%, #173B56 100%);
+  border-color: rgba(213, 182, 107, 0.35);
+}
+
+.af-kpi-card.dark small {
+  color: #E1C77D;
+}
+
+.af-kpi-card.dark .af-kpi-val {
+  color: #ffffff;
+}
+
+.af-kpi-card.dark .af-kpi-meta {
+  color: rgba(244, 245, 239, 0.84);
+}
+
+/* Executive Grid & Vector Charts */
+.af-dash-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.af-dash-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.af-chart-box,
+.af-action-card,
+.af-table-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 61, 48, 0.12);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 0;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+}
+
+.af-table-card {
+  margin-bottom: 16px;
+}
+
+.af-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  color: #102B23;
+}
+
+.af-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #536B62;
+  flex-wrap: wrap;
+}
+
+.af-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.af-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.af-chart-footnote {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #536B62;
+}
+
+.af-card-photo {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 130px;
+  margin-bottom: 12px;
+}
+
+.af-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.af-produce-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.af-produce-strip img {
+  width: 100%;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 61, 48, 0.12);
+}
+
+.af-checklist {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #1E3B32;
+}
+
+.af-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.af-module-banner {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  min-height: 168px;
+  display: flex;
+  align-items: center;
+  background: #103D30;
+}
+
+.af-module-banner-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.af-module-banner-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.af-module-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(10, 43, 34, 0.92) 0%, rgba(16, 61, 48, 0.72) 100%);
+}
+
+.af-module-banner-body {
+  position: relative;
+  z-index: 1;
+  padding: 22px 26px;
+}
+
+.af-shock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Sub-module switcher inside Academy / Farm */
+.af-submod-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 61, 48, 0.12);
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+
+@media (max-width: 1080px) {
+  .af-dash-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .af-dash-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .desktop-only {
+    display: none !important;
+  }
+  .app-shell.sidebar-collapsed .sidebar.af-dark-sidebar {
+    width: 268px;
+    padding: 16px 12px 14px;
+  }
+  .af-exec-hero-content {
+    padding: 22px 18px;
+  }
+  .topbar.af-exec-topbar {
+    padding: 8px 12px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .topbar.af-exec-topbar .topbar-left {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  .topbar.af-exec-topbar .topbar-crumb {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar.af-exec-topbar .af-topbar-controls {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 5px;
+    max-width: none;
+  }
+  #demoModeTopBtn,
+  #visionFirstTopBtn,
+  #langSelect,
+  #syncPill,
+  #teleConsultTopBtn {
+    display: none !important;
+  }
+  #voiceMicTopBtn,
+  #toolsMenuBtn,
+  #authBtn {
+    padding: 6px 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .af-role-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af-shock-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
   .sidebar,
   .topbar,

@@ -35,6 +35,7 @@ import {
 import type { UserSubscription } from "../types";
 import {
   assertTenantAccess,
+  authorizeModuleAccess,
   computeCreditReadinessIndex,
   computePilotKpiReport,
   convertCaricomCurrency,
@@ -704,6 +705,104 @@ test("Prompt 32 Pilot Impact KPI calculator computes reproducible targets with e
   assert.equal(report.prepTimeReductionPct, 35.7);
   assert.equal(report.meetsAllCoreTargets, true);
 });
+
+test("Server-side module RBAC allows anonymous public Q&A/marketplace reads while blocking private farm/finance/lender/admin access", () => {
+  assert.equal(authorizeModuleAccess({ membership: null, moduleId: "askjacs", action: "read" }).allowed, true);
+  assert.equal(authorizeModuleAccess({ membership: null, moduleId: "marketplace", action: "read" }).allowed, true);
+  assert.equal(authorizeModuleAccess({ membership: null, moduleId: "academy", action: "read" }).allowed, true);
+
+  const anonFinance = authorizeModuleAccess({ membership: null, moduleId: "finance", action: "read" });
+  assert.equal(anonFinance.allowed, false);
+  assert.equal(anonFinance.reason, "AUTHENTICATION_REQUIRED");
+
+  const anonLenderDash = authorizeModuleAccess({
+    membership: null,
+    moduleId: "dashboard",
+    dashboardRole: "lender",
+    action: "read",
+  });
+  assert.equal(anonLenderDash.allowed, false);
+  assert.equal(anonLenderDash.reason, "AUTHENTICATION_REQUIRED");
+});
+
+test("Server-side 6-role dashboard enforcement blocks farmer/buyer/investor privilege escalation even if client UI is bypassed", () => {
+  const farmer = { uid: "u-f1", organizationId: "org-farm-1", role: "farmer" as const, status: "active" as const };
+  assert.equal(
+    authorizeModuleAccess({ membership: farmer, moduleId: "dashboard", dashboardRole: "farmer", action: "read" }).allowed,
+    true
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: farmer, moduleId: "dashboard", dashboardRole: "lender", action: "read" }).reason,
+    "DASHBOARD_ROLE_FORBIDDEN"
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: farmer, moduleId: "dashboard", dashboardRole: "government", action: "read" }).reason,
+    "DASHBOARD_ROLE_FORBIDDEN"
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: farmer, moduleId: "admin", action: "admin" }).reason,
+    "ADMIN_ROLE_REQUIRED"
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: farmer, moduleId: "passport", action: "approve", targetOrgId: "org-farm-1" }).reason,
+    "INDEPENDENT_VERIFIER_REQUIRED"
+  );
+
+  const investor = { uid: "u-inv", organizationId: "org-inv-1", role: "investor_aggregate" as const, status: "active" as const };
+  assert.equal(
+    authorizeModuleAccess({ membership: investor, moduleId: "dashboard", dashboardRole: "investor", action: "read" }).allowed,
+    true
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: investor, moduleId: "reports", action: "read", targetOrgId: "org-farm-1" }).reason,
+    "INVESTOR_AGGREGATE_ONLY_NO_RAW_TENANT_PII"
+  );
+});
+
+test("Server-side lender, extension verifier, and government controls enforce MFA, consent, and segregation of duties", () => {
+  const lenderNoMfa = {
+    uid: "u-l1",
+    organizationId: "org-lender-1",
+    role: "loan_officer" as const,
+    status: "active" as const,
+    mfaVerified: false,
+  };
+  assert.equal(
+    authorizeModuleAccess({ membership: lenderNoMfa, moduleId: "loans", dashboardRole: "lender", action: "approve", targetOrgId: "org-farm-1", consentActive: true }).reason,
+    "PRIVILEGED_MFA_REQUIRED"
+  );
+
+  const lenderMfa = { ...lenderNoMfa, mfaVerified: true };
+  assert.equal(
+    authorizeModuleAccess({ membership: lenderMfa, moduleId: "loans", dashboardRole: "lender", action: "approve", targetOrgId: "org-farm-1", consentActive: false }).reason,
+    "BORROWER_CONSENT_REQUIRED"
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: lenderMfa, moduleId: "loans", dashboardRole: "lender", action: "approve", targetOrgId: "org-farm-1", consentActive: true }).allowed,
+    true
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: lenderMfa, moduleId: "finance", action: "write", targetOrgId: "org-farm-1" }).reason,
+    "FINANCE_WRITE_FORBIDDEN"
+  );
+
+  const verifier = {
+    uid: "u-v1",
+    organizationId: "org-ext-1",
+    role: "verifier" as const,
+    status: "active" as const,
+    mfaVerified: true,
+  };
+  assert.equal(
+    authorizeModuleAccess({ membership: verifier, moduleId: "passport", action: "approve", targetOrgId: "org-ext-1" }).reason,
+    "SELF_VERIFICATION_FORBIDDEN"
+  );
+  assert.equal(
+    authorizeModuleAccess({ membership: verifier, moduleId: "passport", action: "approve", targetOrgId: "org-farm-1" }).allowed,
+    true
+  );
+});
+
 
 
 

@@ -1,11 +1,14 @@
-const CACHE_NAME = "agriforte-shell-v23";
+const CACHE_NAME = "agriforte-shell-v27";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/styles.css",
   "/manifest.webmanifest",
   "/icons/icon.svg",
+  "/images/hero-caribbean-farm.jpg",
+  "/images/hero-greenhouse-agtech.jpg",
   "/js/app.js",
+  "/js/agriforte-dashboards.js",
   "/js/agriforte-accounting.js",
   "/js/agriforte-finance-passport.js",
   "/js/agriforte-demo.js",

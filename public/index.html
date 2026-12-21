@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>AgriForté · Grow. Finance. Prosper. | Powered by AskJacs AI</title>
-  <meta name="description" content="AgriForté — Grow. Finance. Prosper. Powered by AskJacs AI with Knowledge Lead Leandre 'Fordy' Rufus. Caribbean agricultural ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolio, commercial market, climate resilience, and Academy.">
+  <meta name="description" content="AgriForté — Grow. Finance. Prosper. Caribbean agricultural ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolio, marketplace, climate intelligence, Academy, and AskJacs AI.">
   <meta name="theme-color" content="#103D30">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,62 +15,70 @@
   <link rel="apple-touch-icon" href="/icons/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261220af">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261221af5">
 </head>
 <body>
   <a href="#appMain" class="skip-link">Skip to main workspace</a>
-  <div class="app-shell">
-    <!-- Left Workspace Rail (AgriForté Role-Scoped Navigation) -->
-    <aside class="sidebar" id="sidebar" aria-label="AgriForté workspace navigation">
+  <div class="app-shell" id="appShell">
+    <!-- Collapsible Dark Forest Icon-Based Sidebar (12 AgriForté Modules) -->
+    <aside class="sidebar af-dark-sidebar" id="sidebar" aria-label="AgriForté workspace navigation">
       <div class="sidebar-top">
         <div class="brand-row">
-          <a href="#top" class="brand-mark" aria-label="AgriForté Home — Grow. Finance. Prosper." onclick="event.preventDefault();__AF.go(0)">
-            <span class="brand-emblem" aria-hidden="true">AF</span>
+          <a href="#top" class="brand-mark" aria-label="AgriForté Home — Grow. Finance. Prosper." onclick="event.preventDefault();__AF.go(14)">
+            <span class="brand-emblem af-gold-emblem" aria-hidden="true">AF</span>
             <span class="brand-stack">
               <span class="brand-text">Agri<i>Forté</i></span>
-              <span class="brand-slogan">Grow. Finance. Prosper. · AskJacs AI</span>
+              <span class="brand-slogan">Grow. Finance. Prosper.</span>
             </span>
           </a>
-          <button type="button" class="icon-btn mobile-only" aria-label="Close navigation menu" onclick="__AF.toggleSidebar(false)">✕</button>
+          <button type="button" id="sidebarCollapseBtn" class="icon-btn af-collapse-btn desktop-only" aria-label="Collapse sidebar navigation" aria-expanded="true" title="Collapse or expand sidebar" onclick="__AF.toggleSidebarCollapsed()">«</button>
+          <button type="button" class="icon-btn af-collapse-btn mobile-only" aria-label="Close navigation menu" onclick="__AF.toggleSidebar(false)">✕</button>
         </div>
 
-        <div class="territory-box" style="display:grid;gap:6px">
+        <div class="territory-box af-sidebar-selectors">
           <label class="sr-only" for="place">Territory</label>
           <select id="place" aria-label="Select Caribbean Territory"></select>
           <label class="sr-only" for="sidebarLangSelect">Language</label>
           <select id="sidebarLangSelect" aria-label="Select Language"></select>
         </div>
 
-        <nav id="tabsNav" class="side-nav" aria-label="Primary navigation"></nav>
+        <nav id="tabsNav" class="side-nav af-side-nav" aria-label="AgriForté primary modules"></nav>
       </div>
 
-      <div class="sidebar-bottom" id="sidebarFooter"></div>
+      <div class="sidebar-bottom af-sidebar-bottom" id="sidebarFooter"></div>
     </aside>
 
     <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true" onclick="__AF.toggleSidebar(false)"></div>
 
-    <!-- Main Workspace Area -->
+    <!-- Main Executive Workspace Area -->
     <div class="workspace">
-      <header class="topbar" role="banner">
+      <header class="topbar af-exec-topbar" role="banner">
         <div class="topbar-left">
           <button type="button" class="icon-btn mobile-only" aria-label="Open navigation menu" onclick="__AF.toggleSidebar(true)">☰</button>
-          <div class="topbar-crumb" id="topbarTitle">AskJacs AI</div>
-          <span id="syncPill" class="pill guest" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span>Guest Preview</span>
+          <div class="af-topbar-title-group">
+            <div class="topbar-crumb" id="topbarTitle">Dashboard</div>
+            <span id="syncPill" class="pill guest" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span>Isolated Demo</span>
+          </div>
         </div>
-        <div class="topbar-right">
-          <button id="demoModeTopBtn" class="ghost" type="button" aria-label="Open Isolated AgriForté Public Demo with 50 Fictional Farms" title="Launch isolated no-registration demo (Green Valley Farm & 50 fictional farms)" onclick="__AF.toggleDemoWorkspace()">🏛️ Demo Tour</button>
-          <button id="visionFirstTopBtn" class="ghost" type="button" aria-pressed="false" aria-label="Toggle Vision-First Accessibility Mode in one tap" title="One-tap Vision-First Mode for blind and low-vision smartphone users" onclick="__AF.toggleVisionFirstMode()">👁️ Vision-First</button>
-          <button id="teleConsultTopBtn" class="accent" type="button" aria-label="Start Live Tele-Agronomy and Tele-Vet Field Consultation" title="Open Live Tele-Agronomy & Tele-Vet Consultation Room" onclick="__AF.openTeleConsult()">🩺 Live Field Consult</button>
-          <button id="encTopBtn" class="ghost" type="button" aria-label="Open Caribbean Agricultural Encyclopedia and Academy" title="Open Caribbean Encyclopedia & Knowledge Hub" onclick="__AF.go(1)">📖 Encyclopedia</button>
-          <button id="mktTopBtn" class="ghost" type="button" aria-label="Open AgriForté Market and Buyer Procurement" title="Open AgriForté Market & Procurement" onclick="__AF.go(2)">🛒 Market</button>
+        <div class="topbar-right af-topbar-controls">
+          <button id="demoModeTopBtn" class="af-topbar-chip" type="button" aria-label="Toggle Isolated AgriForté Demo Workspace" title="Switch between Isolated Demo (50 fictional farms) and Live Workspace" onclick="__AF.launchIsolatedDemo()">🏛️ Demo</button>
+          <button id="teleConsultTopBtn" class="af-topbar-accent" type="button" aria-label="Start Live Tele-Agronomy and Tele-Vet Field Consultation" title="Open Live Tele-Agronomy & Tele-Vet Consultation Room" onclick="__AF.openTeleConsult()">🩺 Field Consult</button>
+          <button id="voiceMicTopBtn" class="mic-btn" type="button" aria-label="Speak a voice command or question to AskJacs AI" title="Hands-free voice command" onclick="__AF.toggleVoiceCommand()">🎙️ Speak</button>
+          <button id="visionFirstTopBtn" class="af-topbar-chip" type="button" aria-pressed="false" aria-label="Toggle Vision-First Accessibility Mode in one tap" title="One-tap Vision-First Mode for blind and low-vision users" onclick="__AF.toggleVisionFirstMode()">👁️ Vision</button>
           <label class="sr-only" for="langSelect">Language</label>
           <select id="langSelect" class="lang-select" aria-label="Language"></select>
-          <button id="voiceMicTopBtn" class="mic-btn" type="button" aria-label="Speak a voice command or question to AskJacs / Fordy" title="Speak a command or question" onclick="__AF.toggleVoiceCommand()">🎙️ Speak</button>
-          <button id="a11yBtn" class="ghost" type="button" aria-label="Open Voice and Vision Accessibility Settings" title="Adjust Vision-First Mode, WCAG AAA themes, voice speed, and hearing captions" onclick="__AF.openA11y()">♿ Voice &amp; Vision</button>
-          <button id="shareBtn" class="ghost" type="button" aria-label="Share AgriForté via QR Code, WhatsApp, or Email" title="Share app via QR code, WhatsApp, Gmail, Google Meet or Teams" onclick="__AF.openShare()">📲 Share &amp; QR</button>
-          <button id="installAppBtn" class="ghost" type="button" aria-label="Install AgriForté Mobile App" style="display:none" onclick="__AF.installPwa()">⬇ Install</button>
-          <button id="upgradeBtn" class="btn-upgrade" type="button" aria-label="Upgrade to AgriForté Pro">Upgrade to Pro</button>
+          <div class="af-tools-menu-wrap">
+            <button id="toolsMenuBtn" class="af-topbar-chip" type="button" aria-expanded="false" aria-controls="afToolsPopover" aria-label="More tools, accessibility, share and plans" onclick="__AF.toggleToolsPopover()">⋯ Tools</button>
+            <div id="afToolsPopover" class="af-tools-popover" role="menu" hidden>
+              <button type="button" role="menuitem" id="a11yBtn" onclick="__AF.toggleToolsPopover(false);__AF.openA11y()">♿ Voice &amp; Vision Settings</button>
+              <button type="button" role="menuitem" id="shareBtn" onclick="__AF.toggleToolsPopover(false);__AF.openShare()">📲 Share &amp; QR Code</button>
+              <button type="button" role="menuitem" id="encTopBtn" onclick="__AF.toggleToolsPopover(false);__AF.go(1)">📖 36-Species Encyclopedia</button>
+              <button type="button" role="menuitem" id="mktTopBtn" onclick="__AF.toggleToolsPopover(false);__AF.go(2)">🛒 Caribbean Marketplace</button>
+              <button type="button" role="menuitem" id="installAppBtn" style="display:none" onclick="__AF.toggleToolsPopover(false);__AF.installPwa()">⬇ Install Mobile App</button>
+              <button type="button" role="menuitem" id="upgradeBtn" class="af-popover-gold" onclick="__AF.toggleToolsPopover(false);__AF.openPricing()">★ Upgrade to AgriForté Pro</button>
+            </div>
+          </div>
           <button id="authBtn" class="btn-primary" type="button" aria-label="Sign in or manage profile">Sign in</button>
         </div>
       </header>
@@ -88,7 +96,7 @@
           <span> · Knowledge Lead: <strong>Leandre “Fordy” Rufus</strong>, former Chief Agricultural Extension Officer, Saint Lucia</span>
         </div>
         <div class="footer-note">
-          Installable Caribbean agricultural ERP, double-entry accounting, Digital Farm Passport, Credit Readiness Index, lender portfolio, commercial market, climate resilience, and Academy — with Vision-First Accessibility &amp; offline IndexedDB sync. Statements labeled Unaudited Management Drafts until external accountant review; Credit Readiness Index requires human review.
+          Caribbean agricultural ERP, double-entry accounting, Digital Farm Passport, Credit Readiness Index, lender portfolio, commercial marketplace, climate intelligence, and Academy — with Vision-First Accessibility &amp; offline IndexedDB sync. Unaudited management drafts until external accountant review; Credit Readiness Index requires human credit review.
         </div>
       </footer>
     </div>
@@ -110,6 +118,6 @@
   <div id="modalRoot"></div>
   <div id="toastRoot" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=20261220af"></script>
+  <script type="module" src="/js/app.js?v=20261221af2"></script>
 </body>
 </html>

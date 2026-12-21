@@ -1480,11 +1480,103 @@ const { pathToFileURL } = require("node:url");
   assert.ok(PARTNER_GOVERNANCE_REGISTER.every((p) => p.logoPermitted === false), "No partner logo permitted without written approval");
   assert.ok(PRODUCTION_RELEASE_CHECKLIST.some((r) => r.status === "pending_owner"), "Production cutover must remain gated on explicit owner approval");
 
+  // 14k. AgriForté Executive UI Acceptance (12-Module Collapsible Sidebar, 6 Role Dashboards, Interactive SVG Charts, Hero Imagery & Demo/Live Separation)
+  const {
+    AGRIFORTE_SIDEBAR_MODULES,
+    ROLE_DASHBOARD_PROFILES,
+    renderRevenueCostSvgChart,
+    renderParAgingSvgChart,
+    renderCashFlowSvgChart,
+    renderSupplyGapSvgChart,
+    renderCreditPillarSvgChart,
+    renderPilotProgressSvgChart,
+    renderAgriForteLandingAndDashboard,
+    renderProductionHarvestPage,
+  } = await import("./public/js/agriforte-dashboards.js");
+
+  const expected12 = [
+    "Dashboard",
+    "AskJacs AI",
+    "Farm Management",
+    "Production and Harvest",
+    "Finance and Accounting",
+    "Digital Farm Passport",
+    "Loans and Financing",
+    "Marketplace",
+    "Climate Intelligence",
+    "Academy and Extension",
+    "Reports and Analytics",
+    "Administration",
+  ];
+  assert.deepStrictEqual(
+    AGRIFORTE_SIDEBAR_MODULES.map((m) => m.label),
+    expected12,
+    "Sidebar must expose the exact 12 AgriForté modules in required order"
+  );
+  assert.ok(
+    AGRIFORTE_SIDEBAR_MODULES.every((m) => m.icon.includes("<svg")),
+    "Every sidebar module must have an SVG icon"
+  );
+  assert.deepStrictEqual(
+    ROLE_DASHBOARD_PROFILES.map((p) => p.id),
+    ["farmer", "lender", "buyer", "extension", "government", "investor"],
+    "Must provide all 6 distinct stakeholder dashboards"
+  );
+  assert.ok(fs.existsSync("public/images/hero-caribbean-farm.jpg"), "Caribbean farm hero photo must exist");
+  assert.ok(fs.existsSync("public/images/hero-greenhouse-agtech.jpg"), "Caribbean greenhouse photo must exist");
+
+  // Verify every role dashboard renders cleanly with KPIs, charts, and honest Demo/Live disclosure
+  for (const roleProfile of ROLE_DASHBOARD_PROFILES) {
+    const html = renderAgriForteLandingAndDashboard({
+      isAuthenticated: false,
+      isDemoMode: true,
+      activeDashboardRole: roleProfile.id,
+      serverRoleLabel: "Guest / Demo Preview",
+      territoryName: "Saint Lucia",
+      countryFlag: "🇱🇨",
+      statements: { revenueXcd: 120000, netIncomeXcd: 35000, cashXcd: 60000 },
+      passportSummary: { verifiedCount: 3, totalChecks: 6, pctComplete: 50, consentActive: true },
+      readiness: { score: 78.4, breakdown: { financial: 82, cashFlow: 86, production: 78, evidence: 67, market: 75, climate: 72 } },
+      portfolio: { totalOutstandingXcd: 100000, par30Pct: 24, par90Pct: 10, borrowerCount: 5, borrowers: [] },
+      budget: { peakCashNeedXcd: 23419, breakEvenPricePerLbXcd: 0.88, monthlyCashPlan: [] },
+      climateEval: { stressedDscr: 1.13, scenarioLabel: "El Niño Dry Spell" },
+      pilotKpis: kpiRep,
+      investmentSummary: { pilotEnvelopeUsd: 250000, year3RevenueUsd: 460000, year3SurplusUsd: 140000, years: [] },
+      procurementSummary: { orderedQtyLb: 600, acceptedQtyLb: 0, rejectedQtyLb: 0 },
+      fieldVisitsCount: 1,
+      marketplaceCount: 12,
+      encyclopediaCount: 36,
+    });
+    assert.ok(html.includes("ISOLATED DEMO MODE · FICTIONAL DATA"), `${roleProfile.id} dashboard must clearly flag isolated demo data`);
+    assert.ok(html.includes("af-kpi-card"), `${roleProfile.id} dashboard must render KPI cards`);
+    assert.ok(html.includes("hero-caribbean-farm.jpg"), `${roleProfile.id} dashboard must render agricultural hero imagery`);
+  }
+
+  assert.ok(renderRevenueCostSvgChart([]).includes("<svg"), "Revenue/Cost SVG chart must render");
+  assert.ok(renderParAgingSvgChart([]).includes("<svg"), "PAR Aging SVG chart must render");
+  assert.ok(renderCashFlowSvgChart([]).includes("<svg"), "Cash Flow SVG chart must render");
+  assert.ok(renderSupplyGapSvgChart().includes("<svg"), "Supply Gap SVG chart must render");
+  assert.ok(renderCreditPillarSvgChart({}).includes("<svg"), "Credit Pillar SVG chart must render");
+  assert.ok(renderPilotProgressSvgChart(kpiRep).includes("<svg"), "Pilot Progress SVG chart must render");
+  const prodHtml = renderProductionHarvestPage({
+    budget: { forecastRevenueXcd: 176400, expectedYieldLb: 35280, grossMarginPct: 80.5, grossMarginXcd: 141960, totalDirectCostXcd: 34440, breakEvenPricePerLbXcd: 0.88, effectivePricePerLbXcd: 5, peakCashNeedXcd: 23419, alerts: [], monthlyCashPlan: [] },
+    erpState: { inventory: [] },
+    shocks: { acres: 2.8, yieldShockPct: 0, priceShockPct: 0, costShockPct: 0 },
+    cycles: [],
+    activeFarmName: "Green Valley Farm (Demo)",
+  });
+  assert.ok(prodHtml.includes("Production, Crop Budgets &amp; Harvest Yield Center"), "Production & Harvest module must render");
+
+  const idxHtml = fs.readFileSync("public/index.html", "utf8");
+  assert.ok(idxHtml.includes("sidebarCollapseBtn") && idxHtml.includes("toggleSidebarCollapsed()"), "index.html must include collapsible sidebar button");
+  assert.ok(idxHtml.includes("af-dark-sidebar") && idxHtml.includes("afToolsPopover"), "index.html must use dark-forest sidebar and executive tools popover");
+
   // 15. Verify security hygiene: no client-side GEMINI_API_KEY or WebLLM in public/
   const publicFiles = [
     "public/index.html",
     "public/sw.js",
     "public/js/app.js",
+    "public/js/agriforte-dashboards.js",
     "public/js/agriforte-accounting.js",
     "public/js/agriforte-finance-passport.js",
     "public/js/agriforte-demo.js",
@@ -1518,5 +1610,5 @@ const { pathToFileURL } = require("node:url");
     assert.ok(!content.includes("generativelanguage.googleapis.com"), `${file} must not call Gemini directly from browser`);
   }
 
-  console.log("ALL AgriForté Prompts 01–34 + AskFordy Parity (ERP, Economics, Double-Entry, Statements, AI Drafts, Bank Rec, Passport, Verification, Consent, Capital/DSCR, Credit Readiness, PAR Portfolio, Procurement, Climate, Academy, 12 AI Agents, Onboarding, CARICOM FX, SaaS Billing, Offline/Load, Pilot KPIs, AgriConnect Interop, Partner Governance, Release Gates & Security) smoke tests passed!");
+  console.log("ALL AgriForté Prompts 01–34 + UI Acceptance (12-Module Collapsible Sidebar, 6 Role Dashboards, Vector Charts, Hero Imagery, Server RBAC) + AskFordy Parity smoke tests passed!");
 })();

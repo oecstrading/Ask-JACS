@@ -384,3 +384,139 @@ export function computePilotKpiReport(sample: {
       sample.unresolvedCriticalSecurityDefects === 0,
   };
 }
+
+/**
+ * UI Acceptance Requirement 4: Server-Side Role Dashboard & 12-Module Permission Enforcement.
+ * Enforces permissions on the server across all 12 AgriForté modules and 6 stakeholder dashboards
+ * (never relying on hidden UI menus or client-claimed preview roles).
+ */
+export type AgriForteModuleId =
+  | "dashboard"
+  | "askjacs"
+  | "farm"
+  | "production"
+  | "finance"
+  | "passport"
+  | "loans"
+  | "marketplace"
+  | "climate"
+  | "academy"
+  | "reports"
+  | "admin";
+
+export type RoleDashboardId =
+  | "farmer"
+  | "lender"
+  | "buyer"
+  | "extension"
+  | "government"
+  | "investor";
+
+export const DASHBOARD_ALLOWED_ROLES: Record<RoleDashboardId, ReadonlySet<AgriForteRole>> = {
+  farmer: new Set(["farmer", "employee", "manager", "cooperative", "accountant", "platform_admin"]),
+  lender: new Set(["loan_officer", "committee", "lender_admin", "platform_admin"]),
+  buyer: new Set(["buyer", "cooperative", "platform_admin"]),
+  extension: new Set(["extension_officer", "verifier", "country_admin", "platform_admin"]),
+  government: new Set(["country_admin", "platform_admin"]),
+  investor: new Set(["investor_aggregate", "platform_admin"]),
+};
+
+export const PUBLIC_READONLY_MODULES: ReadonlySet<AgriForteModuleId> = new Set([
+  "dashboard",
+  "askjacs",
+  "marketplace",
+  "climate",
+  "academy",
+]);
+
+export function authorizeModuleAccess(params: {
+  membership: TenantMembership | null;
+  moduleId: AgriForteModuleId;
+  dashboardRole?: RoleDashboardId;
+  action: "read" | "write" | "approve" | "admin";
+  targetOrgId?: string;
+  consentActive?: boolean;
+}): { allowed: boolean; reason?: string } {
+  const { membership, moduleId, dashboardRole, action, targetOrgId, consentActive } = params;
+
+  // Anonymous / unauthenticated callers may only perform public read operations on non-private modules
+  if (!membership) {
+    if (action === "read" && PUBLIC_READONLY_MODULES.has(moduleId) && !dashboardRole) {
+      return { allowed: true };
+    }
+    return { allowed: false, reason: "AUTHENTICATION_REQUIRED" };
+  }
+
+  if (membership.status !== "active") {
+    return { allowed: false, reason: "MEMBERSHIP_INACTIVE" };
+  }
+
+  if (PRIVILEGED_ROLES.has(membership.role) && membership.mfaVerified === false) {
+    return { allowed: false, reason: "PRIVILEGED_MFA_REQUIRED" };
+  }
+
+  // Server-enforced dashboard persona check (live customer data)
+  if (dashboardRole) {
+    const allowedRoles = DASHBOARD_ALLOWED_ROLES[dashboardRole];
+    if (!allowedRoles || !allowedRoles.has(membership.role)) {
+      return { allowed: false, reason: "DASHBOARD_ROLE_FORBIDDEN" };
+    }
+  }
+
+  if (membership.role === "platform_admin") {
+    return { allowed: true };
+  }
+
+  // Strict module-level authorization matrix
+  if (moduleId === "admin") {
+    return membership.role === "country_admin" && action === "read"
+      ? { allowed: true }
+      : { allowed: false, reason: "ADMIN_ROLE_REQUIRED" };
+  }
+
+  if (moduleId === "loans" && (action === "approve" || dashboardRole === "lender")) {
+    const canUnderwrite = ["loan_officer", "committee", "lender_admin"].includes(membership.role);
+    if (!canUnderwrite) {
+      return { allowed: false, reason: "LENDER_ROLE_REQUIRED" };
+    }
+    if (targetOrgId && targetOrgId !== membership.organizationId && !consentActive) {
+      return { allowed: false, reason: "BORROWER_CONSENT_REQUIRED" };
+    }
+    return { allowed: true };
+  }
+
+  if (moduleId === "passport" && action === "approve") {
+    const canVerify = ["verifier", "extension_officer", "accountant", "country_admin"].includes(membership.role);
+    if (!canVerify) {
+      return { allowed: false, reason: "INDEPENDENT_VERIFIER_REQUIRED" };
+    }
+    if (targetOrgId && targetOrgId === membership.organizationId) {
+      return { allowed: false, reason: "SELF_VERIFICATION_FORBIDDEN" };
+    }
+    return { allowed: true };
+  }
+
+  if (moduleId === "finance" && action === "write") {
+    const canPost = ["farmer", "manager", "accountant"].includes(membership.role);
+    if (!canPost) {
+      return { allowed: false, reason: "FINANCE_WRITE_FORBIDDEN" };
+    }
+    if (targetOrgId && targetOrgId !== membership.organizationId) {
+      return { allowed: false, reason: "CROSS_TENANT_DENIED" };
+    }
+    return { allowed: true };
+  }
+
+  if (moduleId === "reports" && membership.role === "investor_aggregate" && targetOrgId) {
+    return { allowed: false, reason: "INVESTOR_AGGREGATE_ONLY_NO_RAW_TENANT_PII" };
+  }
+
+  if (targetOrgId && targetOrgId !== membership.organizationId && !PUBLIC_READONLY_MODULES.has(moduleId)) {
+    if (!consentActive) {
+      return { allowed: false, reason: "CROSS_TENANT_DENIED" };
+    }
+  }
+
+  return { allowed: true };
+}
+
