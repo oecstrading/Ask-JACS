@@ -5577,19 +5577,21 @@ function renderPilotGovernance() {
       </div>`;
   } else if (sub === "interop") {
     bodyHtml = `
-      <div class="split">
+      <div style="display:grid;gap:14px">
         <section>
           <b class="tag">AgriConnect &amp; Marketplace Interoperability (Prompt 30)</b>
           <h3 style="margin:4px 0 8px">🔌 Canonical Sandbox Adapter (UNCDF / TTIFC Vendor-Neutral)</h3>
-          <table class="af-stmt-table" style="margin-bottom:10px">
-            <thead><tr><th>External Platform</th><th>Mode / Status</th></tr></thead>
-            <tbody>
-              ${INTEROP_PARTNER_ADAPTERS.map(
-                (a) =>
-                  `<tr><td><strong>${esc(a.name)}</strong></td><td><small>${esc(a.liveConnectorStatus)}</small></td></tr>`
-              ).join("")}
-            </tbody>
-          </table>
+          <div style="overflow-x:auto;margin-bottom:10px">
+            <table class="af-stmt-table">
+              <thead><tr><th style="white-space:nowrap">External Platform</th><th>Mode / Status</th></tr></thead>
+              <tbody>
+                ${INTEROP_PARTNER_ADAPTERS.map(
+                  (a) =>
+                    `<tr><td style="white-space:nowrap"><strong>${esc(a.name)}</strong></td><td><small>${esc(a.liveConnectorStatus)}</small></td></tr>`
+                ).join("")}
+              </tbody>
+            </table>
+          </div>
           <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
             <button type="button" class="go" onclick="__AF.runAfInteropTest('valid')">✓ Import Canonical Sandbox Event</button>
             <button type="button" class="ghost" onclick="__AF.runAfInteropTest('duplicate')">↺ Replay Duplicate Event</button>
@@ -5601,17 +5603,17 @@ function renderPilotGovernance() {
         <section>
           <b class="tag">Vendor-Neutral Specialist Integration Layer (Prompt 31)</b>
           <h3 style="margin:4px 0 8px">🧩 Swappable Adapter Registry (Ledger-Independent)</h3>
-          <div style="overflow:auto">
+          <div style="overflow-x:auto">
             <table class="af-stmt-table">
-              <thead><tr><th>Domain</th><th>Active Adapter</th><th>Ledger Coupling</th><th>Swap</th></tr></thead>
+              <thead><tr><th style="white-space:nowrap">Domain</th><th style="white-space:nowrap">Active Adapter</th><th style="white-space:nowrap">Ledger Coupling</th><th style="white-space:nowrap">Action</th></tr></thead>
               <tbody>
                 ${state.afAdapterRegistry
                   .map(
                     (r, idx) => `<tr>
-                      <td><strong>${esc(r.domain)}</strong></td>
+                      <td style="white-space:nowrap"><strong>${esc(r.domain)}</strong></td>
                       <td>${esc(r.activeAdapter)}<br><small>${esc(r.circuitBreaker)}</small></td>
                       <td><small>${esc(r.ledgerCoupling)}</small></td>
-                      <td><button type="button" class="ghost" style="padding:3px 7px;font-size:11px" onclick="__AF.swapAfAdapter(${idx})">⇄ Swap</button></td>
+                      <td style="white-space:nowrap"><button type="button" class="ghost" style="padding:4px 10px;font-size:12px" onclick="__AF.swapAfAdapter(${idx})">⇄ Swap</button></td>
                     </tr>`
                   )
                   .join("")}
@@ -5696,19 +5698,19 @@ function renderPilotGovernance() {
       </div>`;
   } else {
     bodyHtml = `
-      <div class="split">
+      <div style="display:grid;gap:14px">
         <section>
           <b class="tag">Partner &amp; Competitive Governance Register (Prompt 33)</b>
           <h3 style="margin:4px 0 8px">🤝 Partner Status (Zero Unauthorized Logos or Commitments)</h3>
-          <div style="overflow:auto;max-height:360px">
+          <div style="overflow-x:auto">
             <table class="af-stmt-table">
-              <thead><tr><th>Organization</th><th>Posture</th><th>Status</th><th>Governance Note</th></tr></thead>
+              <thead><tr><th style="white-space:nowrap">Organization</th><th style="white-space:nowrap">Posture</th><th style="white-space:nowrap">Status</th><th>Governance Note</th></tr></thead>
               <tbody>
                 ${PARTNER_GOVERNANCE_REGISTER.map(
                   (p) => `<tr>
-                    <td><strong>${esc(p.partner)}</strong></td>
-                    <td><small>${esc(p.posture)}</small></td>
-                    <td><span class="af-status-chip pending">${esc(p.status)}</span></td>
+                    <td style="white-space:nowrap"><strong>${esc(p.partner)}</strong></td>
+                    <td style="white-space:nowrap"><small>${esc(p.posture)}</small></td>
+                    <td style="white-space:nowrap"><span class="af-status-chip pending">${esc(p.status)}</span></td>
                     <td><small>${esc(p.riskNote)}</small></td>
                   </tr>`
                 ).join("")}
@@ -5720,17 +5722,19 @@ function renderPilotGovernance() {
         <section>
           <b class="tag">Final Production Readiness &amp; Cutover Gate (Prompt 34)</b>
           <h3 style="margin:4px 0 8px">✅ Release Checklist (Production Untouched Pending Approval)</h3>
-          <table class="af-stmt-table">
-            <thead><tr><th>Release Gate</th><th>Status</th></tr></thead>
-            <tbody>
-              ${PRODUCTION_RELEASE_CHECKLIST.map(
-                (r) => `<tr>
-                  <td>${esc(r.item)}</td>
-                  <td><span class="af-status-chip ${r.status === "done" ? "verified" : "pending"}">${r.status === "done" ? "DONE" : "OWNER SIGN-OFF"}</span></td>
-                </tr>`
-              ).join("")}
-            </tbody>
-          </table>
+          <div style="overflow-x:auto">
+            <table class="af-stmt-table">
+              <thead><tr><th>Release Gate</th><th style="white-space:nowrap">Status</th></tr></thead>
+              <tbody>
+                ${PRODUCTION_RELEASE_CHECKLIST.map(
+                  (r) => `<tr>
+                    <td>${esc(r.item)}</td>
+                    <td style="white-space:nowrap"><span class="af-status-chip ${r.status === "done" ? "verified" : "pending"}">${r.status === "done" ? "DONE" : "OWNER SIGN-OFF"}</span></td>
+                  </tr>`
+                ).join("")}
+              </tbody>
+            </table>
+          </div>
           <div class="banner info" style="margin-top:10px">
             <div><strong>Production Hosting Protected:</strong> <code>https://askfordy.web.app</code> and Firestore <code>nam5</code> remain untouched on <code>main</code> (<code>01a06d4</code>) until explicit owner cutover approval.</div>
           </div>
