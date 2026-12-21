@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgriForté V4.0 — Official Platform User Manual (Green & Blue Economy Commercial Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #103D30;
+      --forest-mid: #1A5C48;
+      --ocean: #0E4D64;
+      --gold: #E1C77D;
+      --gold-ink: #6D5008;
+      --cream: #F7F5EF;
+      --surface: #FFFFFF;
+      --ink: #17231E;
+      --muted: #52635B;
+      --border: #DCE4DF;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+    h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 61, 48, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(225, 199, 125, 0.25);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .emblem {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #C8A550);
+      color: var(--forest); font-weight: 800; display: grid; place-items: center;
+      font-size: 14px; letter-spacing: .04em;
+    }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      font-family: inherit;
+    }
+    .btn-gold { background: var(--gold); color: var(--forest); }
+    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-dark { background: var(--forest); color: #fff; }
+    .btn-soft { background: #EEF5F1; color: var(--forest); border-color: #CFE0D6; }
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    .toc h2 { margin: 0 0 8px; font-size: 16px; color: var(--forest); }
+    .toc input {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 12.5px; margin-bottom: 10px; font-family: inherit;
+    }
+    .toc a {
+      display: block; padding: 6px 8px; border-radius: 7px; text-decoration: none;
+      color: var(--ink); font-size: 12.5px; font-weight: 600; margin-bottom: 2px;
+    }
+    .toc a:hover { background: #EEF5F1; color: var(--forest); }
+    .cover {
+      background: linear-gradient(135deg, #0B2A21 0%, var(--forest) 52%, var(--ocean) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(225, 199, 125, 0.2); color: var(--gold);
+      font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .cover h1 { margin: 12px 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; }
+    .cover p { margin: 0 0 16px; color: rgba(255,255,255,0.9); max-width: 760px; font-size: 15px; }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 16px;
+    }
+    .meta-box {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 10px 12px; font-size: 12px;
+    }
+    .meta-box strong { display: block; color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      scroll-margin-top: 84px;
+    }
+    .chapter-num {
+      font-size: 11px; font-weight: 800; color: var(--ocean); text-transform: uppercase; letter-spacing: .07em;
+    }
+    .chapter h2 { margin: 4px 0 10px; font-size: 23px; color: var(--forest); }
+    .chapter h3 { margin: 16px 0 6px; font-size: 16px; color: var(--forest-mid); }
+    .steps { counter-reset: stp; list-style: none; padding: 0; margin: 10px 0; }
+    .steps li {
+      counter-increment: stp; position: relative; padding: 8px 12px 8px 42px;
+      background: #F8FAF9; border: 1px solid #E5ECE8; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px;
+    }
+    .steps li::before {
+      content: counter(stp); position: absolute; left: 10px; top: 8px;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--forest); color: #fff;
+      font-weight: 800; font-size: 12px; display: grid; place-items: center;
+    }
+    .callout {
+      border-left: 4px solid var(--gold); background: #FFFBF0; border-radius: 0 10px 10px 0;
+      padding: 12px 14px; margin: 12px 0; font-size: 13px; color: #4A3908;
+    }
+    .callout.teal { border-left-color: var(--ocean); background: #EEF7FA; color: #0B3849; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+    .mini-card {
+      border: 1px solid var(--border); border-radius: 11px; padding: 13px; background: #FAFBF9; font-size: 13px;
+    }
+    .mini-card strong { color: var(--forest); display: block; margin-bottom: 4px; }
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E8EEEA; vertical-align: top; }
+    th { background: #F2F7F4; color: var(--forest); font-weight: 800; }
+    code { background: #EEF3F0; padding: 2px 6px; border-radius: 5px; font-size: 12px; color: var(--forest); }
+    .footer {
+      text-align: center; font-size: 12.5px; color: var(--muted); padding: 24px 12px;
+      border-top: 1px solid var(--border); margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+    }
+    @media print {
+      .topbar, .toc { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .chapter { break-inside: avoid; border: 1px solid #ccc; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../">
+      <span class="emblem">AF</span>
+      <div>
+        <strong style="display:block;font-size:15px;">AgriForté V4.0 · Official User Manual</strong>
+        <span style="font-size:11.5px;color:var(--gold);">Grow. Finance. Prosper. · Powered by AskJacs AI</span>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-outline" href="../">← Back to Platform</a>
+      <a class="btn btn-outline" href="./deck.html">📽️ Platform Presentation</a>
+      <button type="button" class="btn btn-outline" onclick="downloadSelf()">⬇ Download Manual (.html)</button>
+      <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Manual Table of Contents">
+      <h2>Table of Contents</h2>
+      <input id="manualSearch" type="search" placeholder="Filter chapters (e.g. Kwéyòl, IoT, Loan)..." oninput="filterChapters(this.value)">
+      <nav>
+        <a href="#ch1">1. Quick Start &amp; Mobile PWA Install</a>
+        <a href="#ch2">2. Autonomous AI Onboarding (17 Types)</a>
+        <a href="#ch3">3. 12-Module Sidebar &amp; 8 Workspaces</a>
+        <a href="#ch4">4. AskJacs AI, Encyclopedia &amp; Tele-Consult</a>
+        <a href="#ch5">5. Vision-First Accessibility &amp; 4 Languages</a>
+        <a href="#ch6">6. AgriForté Green (Crops &amp; Livestock)</a>
+        <a href="#ch7">7. AgriForté Blue (Fisheries &amp; Seamoss)</a>
+        <a href="#ch8">8. Double-Entry GL &amp; Document Migration</a>
+        <a href="#ch9">9. Digital Passport &amp; Credit Union Edition</a>
+        <a href="#ch10">10. Co-ops, Marketplace, Equipment &amp; Pay</a>
+        <a href="#ch11">11. Compliance, IoT, Climate, Support &amp; SaaS</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="cover">
+        <span class="eyebrow">Official Operational Guide · Version 4.0 · Prompts 01–65</span>
+        <h1>AgriForté Platform User Manual</h1>
+        <p>
+          Complete step-by-step guide for Farmers, Fisherfolk, Aquaculture &amp; Seamoss Producers, Cooperatives, Hotels &amp; Supermarkets, Credit Unions, Extension Officers, and Ministries of Agriculture &amp; Fisheries across Saint Lucia, the OECS, CARICOM, and Small Island Developing States.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>Developer</strong>The OECS Trading &amp; Investment Company LLC</div>
+          <div class="meta-box"><strong>Training Partner</strong>The OECS AI Institute</div>
+          <div class="meta-box"><strong>Knowledge Lead</strong>Leandre “Fordy” Rufus (Former Chief Extension Officer, SLU)</div>
+          <div class="meta-box"><strong>Languages &amp; Access</strong>EN · Saint Lucian Kwéyòl · FR · ES · WCAG AAA Vision-First</div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <article class="chapter" id="ch1">
+        <div class="chapter-num">Chapter 1</div>
+        <h2>Quick Start, Guest Preview &amp; Mobile PWA Installation</h2>
+        <p>AgriForté runs in any modern smartphone or desktop browser and installs as an offline-ready Progressive Web App (PWA) so rural farmers and coastal fishers can keep working without continuous mobile data.</p>
+        <h3>Installing AgriForté on Your Smartphone</h3>
+        <ol class="steps">
+          <li><strong>Android (Chrome):</strong> Open the AgriForté URL, tap <strong>⋯ Tools → ⬇ Install Mobile App</strong> (or Chrome menu → <em>Add to Home screen</em>). Confirm installation to place the AgriForté forest-green icon on your home screen.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Open the AgriForté URL in Safari, tap the <strong>Share</strong> icon (square with upward arrow), and select <strong>Add to Home Screen</strong>.</li>
+          <li><strong>Offline Sync Guarantee:</strong> Service Worker (<code>agriforte-shell-v31</code>) caches the interface and queues offline farm logs, fishing trips, expenses, and customer orders in an encrypted local vault with idempotency keys so reconnecting never creates duplicate journal entries.</li>
+        </ol>
+        <div class="callout">
+          <strong>Guest Preview vs. Signed-In Workspace:</strong> Visitors can immediately explore public AskJacs AI advisory, the 36-species Encyclopedia, the isolated 50-farm demo, and all 8 Commercial Workspaces without creating an account. Sign in with Email/Password or Google Sign-In to sync your own enterprise records privately in Cloud Firestore.
+        </div>
+      </article>
+
+      <!-- CHAPTER 2 -->
+      <article class="chapter" id="ch2">
+        <div class="chapter-num">Chapter 2</div>
+        <h2>Autonomous AI Customer Onboarding (Prompt 56)</h2>
+        <p>Open <strong>Commercial V4 · 8 Workspaces → 🤖 Onboarding &amp; Ingestion</strong> (<code>?view=onboarding</code>) to configure a new enterprise in under <strong>10 minutes</strong> across 7 intake channels (Smartphone, Web, Voice, Authorized WhatsApp, Excel/CSV, Document Upload, or Institutional Bulk Import).</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>17 Supported Enterprise Types</strong>
+            Individual Farmer, Commercial Farm, Livestock Enterprise, Fishing Enterprise, Vessel Owner, Aquaculture Operator, Seaweed/Seamoss Producer, Seafood Processor, Agricultural Co-op, Fishing Co-op, Hotel/Restaurant, Supermarket, Exporter, Credit Union, Insurer, Government Dept, and Development Programme.
+          </div>
+          <div class="mini-card">
+            <strong>Automated Configuration &amp; Human Gate</strong>
+            AgriForté automatically prepares an enterprise-specific Chart of Accounts, jurisdiction tax profile, enabled modules, inventory categories, roles, Digital Enterprise Passport template, and training track. You always review and confirm before activation; every activation stores a reversible rollback snapshot.
+          </div>
+        </div>
+        <h3>Institutional 50-Member Bulk Onboarding (Credit Unions &amp; Co-ops)</h3>
+        <ol class="steps">
+          <li>Select <strong>🏦 Bulk Import 50 Credit Union Members</strong> (or upload your cooperative member register CSV).</li>
+          <li>The onboarding agent automatically validates tenant isolation, flags duplicate national IDs, phone numbers, or parish names, and blocks duplicate rows cleanly.</li>
+          <li>Confirm activation. <em>Safety Guarantee:</em> Onboarding never creates live bank accounts, submits official government filings, or executes payments without explicit authorization.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 3 -->
+      <article class="chapter" id="ch3">
+        <div class="chapter-num">Chapter 3</div>
+        <h2>Navigating the 12-Module Sidebar &amp; 8 Commercial Workspaces</h2>
+        <p>Desktop users navigate via the collapsible dark-forest sidebar (click <code>«</code> to toggle compact icon mode). Mobile users access quick tabs along the bottom bar plus the <code>☰</code> drawer. AgriForté organizes commercial deployments into <strong>8 dedicated workspaces</strong> operating on one shared accounting and security engine:</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Commercial Workspace</th><th>Primary Users</th><th>Direct URL Route</th><th>Key Capabilities</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>🌿 AgriForté Green</strong></td><td>Farmers &amp; Livestock Producers</td><td><code>?workspace=green</code></td><td>Crop budgets, greenhouse &amp; backyard guides, livestock FCR, farm ledger</td></tr>
+              <tr><td><strong>⚓ AgriForté Blue</strong></td><td>Fishers, Vessel Owners, Seamoss &amp; Aqua</td><td><code>?workspace=blue</code></td><td>Trip ERP, crew shares, vessel reserves, seamoss/tilapia economics, marine safety</td></tr>
+              <tr><td><strong>🏦 AgriForté Finance</strong></td><td>Credit Unions, Lenders &amp; Insurers</td><td><code>?workspace=finance</code></td><td>Laborie CU pilot, Maker-Checker credit committee, stress DSCR, Mock Emortelle</td></tr>
+              <tr><td><strong>🤝 AgriForté Cooperative</strong></td><td>Agro &amp; Fishing Cooperatives</td><td><code>?workspace=cooperative</code></td><td>Member aggregation, 6% common-cost settlements, shared machinery &amp; group insurance</td></tr>
+              <tr><td><strong>🛒 AgriForté Market</strong></td><td>Hotels, Supermarkets &amp; Exporters</td><td><code>?workspace=market</code></td><td>Farm-to-Hotel &amp; Boat-to-Hotel POs, cold-chain QR traceability, 8-channel payments</td></tr>
+              <tr><td><strong>🏛️ AgriForté Government</strong></td><td>Ministries &amp; Extension Officers</td><td><code>?workspace=government</code></td><td>10-parish telemetry, consent-gated producer views, 12-island regulatory rules</td></tr>
+              <tr><td><strong>🌦️ AgriForté Climate</strong></td><td>Development Programmes &amp; Resilience</td><td><code>?workspace=climate</code></td><td>Precision IoT alerts, masked-GPS disaster loss packages, grant intel, pre-audit MRV</td></tr>
+              <tr><td><strong>🎓 AgriForté Academy</strong></td><td>Farmers, Students &amp; Scientists</td><td><code>?workspace=academy</code></td><td>AskJacs AI, 36-species Encyclopedia, 14 global repositories, SALCC curriculum</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- CHAPTER 4 -->
+      <article class="chapter" id="ch4">
+        <div class="chapter-num">Chapter 4</div>
+        <h2>AskJacs AI, 36-Species Encyclopedia &amp; Live Tele-Consultation</h2>
+        <h3>1. AskJacs AI Extension Advisory</h3>
+        <p>Select your Caribbean territory and user role (Farmer, Extension Officer, Scientist, or Student). Ask any question in text or voice—responses are grounded in Leandre “Fordy” Rufus’s extension methodology and include clickable cards pointing directly to <strong>14 global and regional repositories</strong> (CARDI, CABI PlantwisePlus, FAO TECA, CIP, UWI Space, IICA, WOAH, Merck Veterinary Manual, USDA, ILRI, PlantVillage, and YouTube extension videos).</p>
+        <h3>2. Live Tele-Agronomy &amp; Tele-Vet Camera Consultation Room</h3>
+        <ol class="steps">
+          <li>Tap <strong>🩺 Field Consult</strong> in the top header (or inside any Encyclopedia entry).</li>
+          <li>Choose Subject Mode (<em>Crop/Leaf/Root</em>, <em>Livestock/Poultry</em>, <em>Soil/Water</em>, or <em>Pest/Issue</em>) and capture up to <strong>4 multi-angle photos</strong> using on-screen framing guides and the flashlight toggle.</li>
+          <li>Tap 3 quick clinical triage chips (duration, weather/inputs, spread or vaccination status) and speak or type symptoms.</li>
+          <li>Receive a structured <strong>Field Prescription Card</strong> with Severity Triage (Routine Green / Urgent Amber / Reportable Red), biosecurity steps, cultural/biological/approved chemical options, mandatory withdrawal periods, 7-day follow-up reminder, and Pro/Sponsored escalation to a human extension officer or veterinarian.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 5 -->
+      <article class="chapter" id="ch5">
+        <div class="chapter-num">Chapter 5</div>
+        <h2>Vision-First Accessibility, Hands-Free Voice OS &amp; 4 Languages</h2>
+        <p>Designed directly with Knowledge Lead Leandre “Fordy” Rufus for blind, low-vision, and older smartphone users operating in bright tropical sunlight or shaded pens without a keyboard.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>One-Tap Vision-First Mode (👁️ Vision)</strong>
+            Switches instantly to a single-column layout with 20–22px base typography (scalable 100%–175%), WCAG AAA 7:1+ contrast themes (Daylight, Night Yellow-on-Black, Amber Low-Glare), 56–64px touch targets, haptic vibration, and zero-keyboard <code>+/-</code> steppers &amp; preset chips.
+          </div>
+          <div class="mini-card">
+            <strong>“Hey Fordy” Voice Command Router &amp; 4 Languages</strong>
+            Tap <strong>🎙️ Speak</strong> or use the bottom voice dock to say: <em>“Open Marketplace”</em>, <em>“Start Field Consult”</em>, <em>“Log expense 150 dollars for fertilizer on sweet potatoes”</em>, or speak in <strong>English, Saint Lucian Kwéyòl, French, or Spanish</strong>. Accessibility is <strong>never</strong> degraded when AI quotas are reached.
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 6 -->
+      <article class="chapter" id="ch6">
+        <div class="chapter-num">Chapter 6</div>
+        <h2>AgriForté Green — Complete Farm Workflow &amp; Precision Tools</h2>
+        <p>Manage the entire seasonal cycle: <strong>Land Preparation → Purchasing Plants/Inputs → Cultivation → Reaping → Scale Weighing → Marketing &amp; Sales → Cash &amp; Bank Reconciliation → Loan Repayment &amp; Replanting Reserve</strong>.</p>
+        <ul>
+          <li><strong>Species-Aware Field Calculators:</strong> Open any of the 36 crops or livestock profiles in the Encyclopedia to compute plant populations, row spacing, NPK fertilizer weights, broiler/layer daily feed &amp; water demand, and <strong>Medication/Vaccine Withdrawal Safe-Sale Dates</strong>.</li>
+          <li><strong>Island GIS &amp; Climate Intelligence:</strong> Inspect land plots via satellite/street view and open regional Caribbean weather, soil, and hurricane checklists tailored to your selected OECS/CARICOM territory.</li>
+          <li><strong>National Backyard Gardening &amp; Greenhouse Initiative:</strong> Built-in Academy curriculum guiding smallholders and ministries on drip irrigation, shade-house structures, nutrition density, and food import bill reduction.</li>
+        </ul>
+      </article>
+
+      <!-- CHAPTER 7 -->
+      <article class="chapter" id="ch7">
+        <div class="chapter-num">Chapter 7</div>
+        <h2>AgriForté Blue — Fisheries ERP, Seamoss, Aquaculture &amp; Marine Safety</h2>
+        <p>Open <strong>🌊 Blue &amp; Green Hub</strong> (<code>?view=blue</code>) to manage marine and freshwater enterprises on the same authoritative financial engine:</p>
+        <ul>
+          <li><strong>Fisheries Trip Logs &amp; Crew Settlements:</strong> Record departure/return, landing site, species (e.g., Mahi-Mahi, Red Snapper), catch sold, unsold inventory, spoilage, fuel/ice/bait, and configurable crew splits (e.g., 40% Captain / 20% Crew / 30% Vessel Owner / 10% Maintenance Reserve). Each confirmed trip automatically posts a balanced double-entry journal to the GL.</li>
+          <li><strong>Aquaculture &amp; Saint Lucia Seamoss:</strong> Track stocking density, feed consumed, mortality, water quality, dry-weight seamoss yields (e.g., <em>Eucheuma cottonii</em> 14% dry ratio, FCR N/A), and Tilapia Feed Conversion Ratios (e.g., <code>1.6:1 FCR</code>) with cost-per-kg profitability.</li>
+          <li><strong>Marine Weather &amp; Float Plans:</strong> Official Met Office warnings are visually separated from AI summaries. Optional shore-contact float plans alert designated contacts if a vessel is overdue. <em>Disclaimer: AgriForté is not a marine navigation or emergency rescue service.</em></li>
+        </ul>
+      </article>
+
+      <!-- CHAPTER 8 -->
+      <article class="chapter" id="ch8">
+        <div class="chapter-num">Chapter 8</div>
+        <h2>Single Authoritative Double-Entry Accounting &amp; Document Migration</h2>
+        <p>AgriForté enforces strict chartered-accounting discipline behind an intuitive farmer/fisher interface: integer minor-unit precision, mandatory idempotency keys, period locks, non-destructive reversals, and automatic Balance Sheet CoA prefix rollups.</p>
+        <ol class="steps">
+          <li><strong>Conversational Bookkeeping (Kwéyòl / EN / FR / ES):</strong> Speak or type <em>“Mwen vann 80 liv mahi-mahi pou 960 dola”</em> — AskJacs prepares a balanced draft journal and asks for explicit human confirmation before posting.</li>
+          <li><strong>Document Ingestion &amp; QuickBooks/Sage/CSV Migration (Prompt 57):</strong> Upload photographed fishing fuel receipts, supplier invoices, bank statements, or QuickBooks/Sage opening Trial Balances. Unbalanced opening balances and duplicate invoices are strictly rejected; every posted migration preserves source-document lineage and supports one-click reversal rollback.</li>
+          <li><strong>Household Financial Resilience (Prompt 49):</strong> Personal household drawings are strictly routed to <strong>Account 3100 (Owner Drawings)</strong> — never mixed into business operating expenses — alongside voluntary NIC social insurance tracking.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 9 -->
+      <article class="chapter" id="ch9">
+        <div class="chapter-num">Chapter 9</div>
+        <h2>Digital Enterprise Passport &amp; Credit Union Edition (Laborie Pilot)</h2>
+        <p>Open <strong>🏦 Laborie CU Demo</strong> (<code>?view=credit-union&amp;tenant=laborie-demo</code>) to walk through the complete lender-grade workflow:</p>
+        <ul>
+          <li><strong>Zero-PII Digital Enterprise Passport:</strong> Bundles farm/vessel registration, licences, insurance, independent valuations, and financial history, distinguishing <em>Verified</em>, <em>Self-Declared</em>, <em>Pending</em>, and <em>Expired</em> documents. Public verification QR codes strictly omit personal PII (<code>containsPersonalPii: false</code>).</li>
+          <li><strong>Revocable Consent &amp; Maker-Checker Credit Committee:</strong> Producers grant time-bound passport access to a credit union and can revoke it at any moment. A Credit Officer prepares the loan package (including drought/seasonal DSCR stress tests); an <em>independent</em> Approver must authorize disbursement (self-approval is blocked on the server).</li>
+          <li><strong>Mock Emortelle Core Banking Adapter:</strong> Documented OpenAPI 3.1 interface (<code>docs/MOCK_EMORTELLE_OPENAPI.yaml</code>) reconciles disbursements, repayments, and PAR 30/90 aging without connecting to live credit union servers until formally authorized.</li>
+        </ul>
+      </article>
+
+      <!-- CHAPTER 10 -->
+      <article class="chapter" id="ch10">
+        <div class="chapter-num">Chapter 10</div>
+        <h2>Cooperatives, Farm/Boat-to-Hotel Market, Equipment Sharing &amp; Payments</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>Cooperative ERP (Prompt 44)</strong>
+            Manage member contributions, collective input buying, produce &amp; catch aggregation, transparent common-cost allocations (e.g., 6% marketing/handling fee), segregation of duties, and automated member settlement statements.
+          </div>
+          <div class="mini-card">
+            <strong>Farm-to-Hotel &amp; Boat-to-Hotel Traceability (Prompts 45–46)</strong>
+            Connect producers directly with hotels, supermarkets, and exporters using standing POs, Grade A/B specs, cold-chain temperature thresholds (<code>≤4°C</code> seafood, <code>≤12°C</code> produce), recall alerts, and zero-PII batch QR labels.
+          </div>
+          <div class="mini-card">
+            <strong>Equipment Sharing Marketplace (Prompt 58)</strong>
+            Rent tractors, ploughs, fishing pot haulers, spare outboards, drones, and solar cold storage bays by hour, day, or usage. Handover is blocked automatically if insurance, safety inspection, or operator licence verification is missing.
+          </div>
+          <div class="mini-card">
+            <strong>8-Channel Vendor-Neutral Payments (Prompt 59)</strong>
+            Reconcile cash, bank/credit union transfers, cards, mobile wallets, QR links, partial settlements, and Maker-Checker refunds via provider-hosted checkouts (zero card PAN storage; AgriForté never acts as an unlicensed bank or escrow custodian).
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 11 -->
+      <article class="chapter" id="ch11">
+        <div class="chapter-num">Chapter 11</div>
+        <h2>Regulatory Compliance, IoT, Climate Resilience, Support &amp; SaaS Plans</h2>
+        <ul>
+          <li><strong>12-Jurisdiction Caribbean Compliance Engine (Prompt 60):</strong> Configurable rules for Saint Lucia, Grenada, Dominica, SVG, Antigua &amp; Barbuda, St. Kitts &amp; Nevis, Montserrat, Barbados, Trinidad &amp; Tobago, Jamaica, Guyana, and Belize—pinning VAT, agri-exemptions, closed fishing seasons, and Caribbean Payroll NIC exports by effective date so historical records never silently change.</li>
+          <li><strong>Precision Ag &amp; Marine IoT (Prompt 61):</strong> Monitors 19 sensor types (soil moisture, pond dissolved oxygen, seafood chillers, weighing scales) via MQTT/HTTPS with device token authentication, private GPS masking, and a strict prohibition on autonomous marine vessel control.</li>
+          <li><strong>Disaster Recovery, Grants &amp; Pre-Audit MRV (Prompts 51–53):</strong> Pre-disaster asset inventories with masked-GPS loss packages, curated grant intelligence (CBF, GEF, CDB, FAO, GCF—blocking expired drafts and fake approvals), and pre-audit emissions estimates (<code>0</code> carbon credits issued without accredited third-party validation).</li>
+          <li><strong>Multilingual AI Support, 6 Growth Agents &amp; SaaS Plans (Prompts 62–64):</strong> 24/7 EN/Kwéyòl/FR/ES support desk with strict cross-tenant isolation and human escalation for financial/security tickets; 6 governed marketing/sales/partnership agents requiring human approval before outreach or spend; and transparent subscription tiers: <strong>Community (Free)</strong>, <strong>Producer (US$5/mo)</strong>, <strong>Professional (US$15/mo)</strong>, and <strong>Institutional (Negotiated)</strong>.</li>
+        </ul>
+        <div class="callout teal">
+          <strong>Need Help or Live Training?</strong> Open <strong>Commercial V4 → 💬 Support, 6 Agents &amp; SaaS</strong> inside the app, speak <em>“Hey Fordy, help”</em>, or contact <strong>The OECS AI Institute · The OECS Trading &amp; Investment Company LLC</strong>.
+        </div>
+      </article>
+
+      <footer class="footer">
+        <strong>AgriForté V4.0 · Grow. Finance. Prosper.</strong> · The OECS Trading &amp; Investment Company LLC &amp; The OECS AI Institute · Initial Pilot Jurisdiction: Saint Lucia · Staging Preview Only (Fictional Demo Data; Production Untouched).
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function filterChapters(query) {
+      const q = String(query || "").trim().toLowerCase();
+      document.querySelectorAll(".chapter").forEach((el) => {
+        el.style.display = !q || el.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    }
+    function downloadSelf() {
+      const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "AgriForte-V4-User-Manual.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+  </script>
+</body>
+</html>

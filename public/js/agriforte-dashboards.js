@@ -6,6 +6,8 @@
  * ZERO Firebase SDK dependency — 100% deterministic, offline-safe, and portable.
  */
 
+import { renderQrSvg } from "./qr-share.js";
+
 export const AGRIFORTE_SIDEBAR_MODULES = [
   {
     id: "dashboard",
@@ -569,12 +571,71 @@ export function renderAgriForteLandingAndDashboard(ctx) {
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(16)">🏦 Laborie Credit Union Pilot Demo</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(0)">✦ Ask AskJacs AI (Public Q&amp;A)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.openTeleConsult()">🩺 Live Field Consult</button>
+          <a class="af-btn-outline-light" href="#afDocsQrHub" style="text-decoration:none;display:inline-flex;align-items:center;">📚 User Manual &amp; Deck (QR)</a>
           ${
             !isAuthenticated
               ? `<button type="button" class="af-btn-outline-light" onclick="__AF.openAuth('register')">✨ Create Free Account</button>`
               : `<button type="button" class="af-btn-outline-light" onclick="__AF.go(4)">📒 Open Double-Entry Ledger</button>`
           }
         </div>
+      </div>
+    </section>`;
+
+  // Downloadable User Manual & 18-Slide Executive Presentation with Offline ISO/IEC 18004 QR Codes
+  const docOrigin =
+    typeof window !== "undefined" && window.location && window.location.origin && window.location.origin.startsWith("http")
+      ? window.location.origin
+      : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+  const manualFullUrl = `${docOrigin}/docs/manual.html`;
+  const deckFullUrl = `${docOrigin}/docs/deck.html`;
+  const manualQrSvg = renderQrSvg(manualFullUrl, 128, "#103D30");
+  const deckQrSvg = renderQrSvg(deckFullUrl, 128, "#0E4D64");
+
+  const docsDownloadHub = `
+    <section id="afDocsQrHub" class="surface-card" aria-label="AgriForté User Manual and Platform Presentation Downloads and QR Codes" style="margin:14px 0;padding:18px;border:1px solid #D5E2DA;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAF8 100%);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
+        <div>
+          <span class="tag" style="background:#EEF5F1;color:#103D30;">Official Launch &amp; Training Kit · V4.0 (Prompts 01–65)</span>
+          <h2 style="margin:5px 0 2px;font-size:19px;color:#103D30;">📚 Platform User Manual &amp; Executive Feature Presentation</h2>
+          <small style="color:var(--muted);">Open online, download offline copies (Print / Save as PDF), or scan the QR codes on any phone to share with farmers, fishers, credit unions &amp; ministries.</small>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+        <article style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid #DCE5DF;border-radius:14px;padding:14px;background:#fff;">
+          <div style="flex:0 0 auto;background:#fff;border:1px solid #DCE5DF;border-radius:12px;padding:6px;text-align:center;">
+            ${manualQrSvg}
+            <div style="font-size:10px;font-weight:800;color:#103D30;margin-top:3px;letter-spacing:.03em;">SCAN USER MANUAL</div>
+          </div>
+          <div style="flex:1 1 175px;min-width:0;">
+            <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#E8F4EE;color:#103D30;padding:2px 8px;border-radius:999px;margin-bottom:5px;">11 CHAPTERS · MOBILE &amp; DESKTOP</span>
+            <h3 style="margin:0 0 5px;font-size:16px;color:#103D30;">📖 AgriForté V4.0 User Manual</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
+              Step-by-step operational guide covering PWA install, Autonomous Onboarding, 8 Workspaces, AskJacs AI, Kwéyòl Voice OS, Fisheries/Seamoss ERP, Double-Entry GL, Credit Unions, Co-ops, IoT &amp; Compliance.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              <a class="go" href="/docs/manual.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:7px 11px;">📖 Open Manual</a>
+              <a class="ghost" href="/docs/manual.html" download="AgriForte-V4-User-Manual.html" style="text-decoration:none;font-size:12.5px;padding:7px 11px;">⬇ Download (.html / PDF)</a>
+            </div>
+          </div>
+        </article>
+
+        <article style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid #D3E4EC;border-radius:14px;padding:14px;background:#fff;">
+          <div style="flex:0 0 auto;background:#fff;border:1px solid #D3E4EC;border-radius:12px;padding:6px;text-align:center;">
+            ${deckQrSvg}
+            <div style="font-size:10px;font-weight:800;color:#0E4D64;margin-top:3px;letter-spacing:.03em;">SCAN PRESENTATION</div>
+          </div>
+          <div style="flex:1 1 175px;min-width:0;">
+            <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#E6F3F8;color:#0E4D64;padding:2px 8px;border-radius:999px;margin-bottom:5px;">18 INTERACTIVE SLIDES · BOARDROOM READY</span>
+            <h3 style="margin:0 0 5px;font-size:16px;color:#0E4D64;">📽️ Executive Platform Presentation</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
+              Complete institutional deck detailing all Green &amp; Blue Economy features, real Caribbean use cases, 50-farm &amp; 1,537-tenant SaaS economics, 10-competitor benchmarks &amp; Saint Lucia pilot roadmap.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              <a class="go" href="/docs/deck.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:7px 11px;background:#0E4D64;">📽️ Open Presentation</a>
+              <a class="ghost" href="/docs/deck.html" download="AgriForte-V4-Platform-Presentation.html" style="text-decoration:none;font-size:12.5px;padding:7px 11px;">⬇ Download (.html / PDF)</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>`;
 
@@ -916,7 +977,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
       </div>`;
   }
 
-  return `${modeBanner}${heroLanding}${roleSwitcher}${roleBody}`;
+  return `${modeBanner}${heroLanding}${docsDownloadHub}${roleSwitcher}${roleBody}`;
 }
 
 /**
