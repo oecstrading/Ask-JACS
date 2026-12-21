@@ -5703,15 +5703,15 @@ function renderPilotGovernance() {
           <b class="tag">Partner &amp; Competitive Governance Register (Prompt 33)</b>
           <h3 style="margin:4px 0 8px">🤝 Partner Status (Zero Unauthorized Logos or Commitments)</h3>
           <div style="overflow-x:auto">
-            <table class="af-stmt-table">
-              <thead><tr><th style="white-space:nowrap">Organization</th><th style="white-space:nowrap">Posture</th><th style="white-space:nowrap">Status</th><th>Governance Note</th></tr></thead>
+            <table class="af-stmt-table" style="width:100%;table-layout:fixed">
+              <thead><tr><th style="width:24%">Organization</th><th style="width:18%">Posture</th><th style="width:20%">Status</th><th style="width:38%">Governance Note</th></tr></thead>
               <tbody>
                 ${PARTNER_GOVERNANCE_REGISTER.map(
                   (p) => `<tr>
-                    <td style="white-space:nowrap"><strong>${esc(p.partner)}</strong></td>
-                    <td style="white-space:nowrap"><small>${esc(p.posture)}</small></td>
-                    <td style="white-space:nowrap"><span class="af-status-chip pending">${esc(p.status)}</span></td>
-                    <td><small>${esc(p.riskNote)}</small></td>
+                    <td style="white-space:normal;word-break:break-word"><strong>${esc(p.partner)}</strong></td>
+                    <td style="white-space:normal"><small>${esc(p.posture)}</small></td>
+                    <td style="white-space:normal"><span class="af-status-chip pending" style="white-space:normal;display:inline-block;line-height:1.25">${esc(p.status)}</span></td>
+                    <td style="white-space:normal"><small>${esc(p.riskNote)}</small></td>
                   </tr>`
                 ).join("")}
               </tbody>
