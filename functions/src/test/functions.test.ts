@@ -941,6 +941,92 @@ test("Checkpoint 36.5 Mock Emortelle server transfer validator enforces idempote
   );
 });
 
+import {
+  authorizeGovernmentPortalRead,
+  authorizeInsuranceAction,
+  validateGrantAndMrvClaim,
+  validateHouseholdDrawingEntry,
+  validatePublicQrPayload,
+} from "../greenBlueCore";
+
+test("Prompts 39 & 46 Server QR guard blocks any public Enterprise Passport or Traceability QR leaking personal PII", () => {
+  const safeQr = validatePublicQrPayload({
+    passportId: "PAS-SLU-BLU-01",
+    enterpriseName: "MV Piton Star Fisheries",
+    verificationSummary: "4/6 externally verified",
+    containsPersonalPii: false,
+  });
+  assert.equal(safeQr.safe, true);
+
+  const leakyQr = validatePublicQrPayload({
+    passportId: "PAS-SLU-BLU-01",
+    phone: "+1-758-555-0192",
+    homeGps: "13.719,-60.953",
+    bankBalanceMinor: 2840000,
+  });
+  assert.equal(leakyQr.safe, false);
+  assert.deepEqual(leakyQr.leakedKeys.sort(), ["bankBalanceMinor", "homeGps", "phone"]);
+});
+
+test("Prompt 42 Server Insurance guard allows referral quotes while blocking unlicensed coverage binding or premium collection", () => {
+  assert.equal(authorizeInsuranceAction({ action: "referral_quote", authorizedInsurerLicense: false }).allowed, true);
+  assert.equal(
+    authorizeInsuranceAction({ action: "bind_coverage", authorizedInsurerLicense: false }).code,
+    "INSURANCE_LICENSE_REQUIRED_REFERRAL_ONLY"
+  );
+  assert.equal(
+    authorizeInsuranceAction({ action: "collect_premium", authorizedInsurerLicense: false }).code,
+    "INSURANCE_LICENSE_REQUIRED_REFERRAL_ONLY"
+  );
+});
+
+test("Prompt 49 Server Household Financial Resilience guard enforces Drawings (3100) vs Expense separation and blocks auto fund transfer", () => {
+  assert.equal(validateHouseholdDrawingEntry({ isHouseholdDrawing: true, debitAccountCode: "3100" }).valid, true);
+  assert.equal(
+    validateHouseholdDrawingEntry({ isHouseholdDrawing: true, debitAccountCode: "5000" }).code,
+    "HOUSEHOLD_DRAWING_MUST_NOT_HIT_BUSINESS_EXPENSE"
+  );
+  assert.equal(
+    validateHouseholdDrawingEntry({ isHouseholdDrawing: true, debitAccountCode: "3100", autoMoveFunds: true }).code,
+    "AUTO_FUND_MOVEMENT_FORBIDDEN"
+  );
+});
+
+test("Prompt 50 Server Government & Fisheries Officer Portal enforces consent for individual records while allowing parish aggregates", () => {
+  assert.equal(
+    authorizeGovernmentPortalRead({ officerRole: "fisheries_officer", scope: "parish_aggregate" }).allowed,
+    true
+  );
+  assert.equal(
+    authorizeGovernmentPortalRead({ officerRole: "fisheries_officer", scope: "individual_record", producerConsentActive: false }).code,
+    "INDIVIDUAL_PRODUCER_CONSENT_REQUIRED"
+  );
+  assert.equal(
+    authorizeGovernmentPortalRead({ officerRole: "fisheries_officer", scope: "individual_record", producerConsentActive: true }).allowed,
+    true
+  );
+  assert.equal(
+    authorizeGovernmentPortalRead({ officerRole: "farmer", scope: "parish_aggregate" }).code,
+    "OFFICER_ROLE_REQUIRED"
+  );
+});
+
+test("Prompts 52 & 53 Server Grant & Sustainability MRV guard blocks unverified approved grants and unvalidated carbon credit issuance", () => {
+  assert.equal(
+    validateGrantAndMrvClaim({ kind: "grant_status", claimedApprovedOrIssued: true, externalRegistryVerified: false }).code,
+    "UNVERIFIED_GRANT_CANNOT_BE_MARKED_APPROVED"
+  );
+  assert.equal(
+    validateGrantAndMrvClaim({ kind: "carbon_credit_issuance", claimedApprovedOrIssued: true, externalRegistryVerified: false }).code,
+    "CARBON_CREDIT_ISSUANCE_REQUIRES_EXTERNAL_VALIDATION"
+  );
+  assert.equal(
+    validateGrantAndMrvClaim({ kind: "carbon_credit_issuance", claimedApprovedOrIssued: false, externalRegistryVerified: false }).allowed,
+    true
+  );
+});
+
+
 
 
 

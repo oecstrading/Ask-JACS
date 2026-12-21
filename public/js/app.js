@@ -362,6 +362,29 @@ import {
   submitCuLoanApplication,
   verifyAuditHashChain,
 } from "./agriforte-credit-union.js";
+import {
+  createBlueEnterprisePassport,
+  createInitialAquacultureCycles,
+  createInitialFisheriesState,
+  createMarineSafetyState,
+  createSaintLuciaGreenBluePilotDataset,
+  recordFisheriesTripAtomic,
+} from "./agriforte-blue-core.js";
+import {
+  createHotelBuyerMarketplaceState,
+  createInitialCooperativeState,
+  createInitialTraceabilityBatches,
+  createInsuranceReferralRequest,
+  createOfflineSyncVault,
+  enqueueEncryptedOfflineRecord,
+  flushEncryptedOfflineVault,
+  parseMultilingualConversationTransaction,
+} from "./agriforte-greenblue-finance.js";
+import {
+  createDisasterRecoveryState,
+  generateDraftGrantConceptNote,
+  renderGreenBlueWorkspacePage,
+} from "./agriforte-greenblue-ecosystem.js";
 
 const TABS = [
   {
@@ -600,6 +623,20 @@ const state = {
   afPilotSubTab: "pilot", // pilot | interop | onboarding_fx | governance
   afLaborie: createLaborieDemoTenant({ targetPortfolioXcd: 1250000 }),
   afLaborieRole: "farmer", // farmer | credit_officer | approver | admin | auditor
+  afGbSubTab: "blue_erp", // blue_erp | coop_market | finance_advisor | gov_grants | mrv_portal
+  afGbPilot: createSaintLuciaGreenBluePilotDataset(),
+  afGbFisheries: createInitialFisheriesState(),
+  afGbAquaculture: createInitialAquacultureCycles(),
+  afGbBluePassport: null,
+  afGbMarineSafety: createMarineSafetyState(),
+  afGbCoop: createInitialCooperativeState(),
+  afGbHotelMarket: createHotelBuyerMarketplaceState(),
+  afGbTraceBatches: createInitialTraceabilityBatches(),
+  afGbDisaster: createDisasterRecoveryState(),
+  afGbOfflineVault: createOfflineSyncVault(),
+  afGbLastConv: null,
+  afGbLastInsurance: null,
+  afGbLastGrant: null,
   // QR Code, WhatsApp, Gmail, Google Meet & Teams Share Hub state
   shareQrRoute: "home", // home | scale | ledger | academy
   shareDraftKind: "invite", // invite | harvest_offer | extension_help | ministry_bank_report
@@ -1453,6 +1490,20 @@ function renderTopBanners() {
       </nav>`
     );
     if (state.page === 16) {
+      return banners.join("");
+    }
+  }
+
+  // Contextual Sub-Module Bar for Production & Harvest (Green) + AgriForté Blue & Green Economy Hub (17)
+  if (state.page === 15 || state.page === 17) {
+    banners.push(
+      `<nav class="af-submod-bar" aria-label="Green and Blue Economy workspaces">
+        <button type="button" class="${state.page === 15 ? "go" : "ghost"}" onclick="__AF.go(15)">🌿 AgriForté Green · Crop Budgets &amp; Harvest</button>
+        <button type="button" class="${state.page === 17 ? "go" : "ghost"}" onclick="__AF.go(17)">🌊 AgriForté Blue &amp; Green Hub (Prompts 36–55)</button>
+        <button type="button" class="ghost" onclick="__AF.go(16)">🏦 Laborie Credit Union Demo →</button>
+      </nav>`
+    );
+    if (state.page === 17) {
       return banners.join("");
     }
   }
@@ -8700,6 +8751,28 @@ function renderCreditUnionLaborie() {
   return renderCreditUnionLaboriePage(state.afLaborie, state.afLaborieRole, parChartHtml);
 }
 
+function renderGreenBlueHub() {
+  if (!state.afGbBluePassport) {
+    state.afGbBluePassport = createBlueEnterprisePassport(state.afGbFisheries);
+  }
+  return renderGreenBlueWorkspacePage({
+    subTab: state.afGbSubTab,
+    pilotDataset: state.afGbPilot,
+    fisheries: state.afGbFisheries,
+    aquacultureCycles: state.afGbAquaculture,
+    bluePassport: state.afGbBluePassport,
+    marineSafety: state.afGbMarineSafety,
+    cooperative: state.afGbCoop,
+    hotelMarket: state.afGbHotelMarket,
+    traceBatches: state.afGbTraceBatches,
+    disasterState: state.afGbDisaster,
+    offlineVault: state.afGbOfflineVault,
+    lastConvResult: state.afGbLastConv,
+    lastInsuranceReferral: state.afGbLastInsurance,
+    lastGrantConcept: state.afGbLastGrant,
+  });
+}
+
 function render() {
   renderChrome();
   const mainEl = $("appMain");
@@ -8723,6 +8796,7 @@ function render() {
     renderDashboard,
     renderProductionHarvest,
     renderCreditUnionLaborie,
+    renderGreenBlueHub,
   ];
 
   const viewFn = views[state.page] || renderDashboard;
@@ -9042,6 +9116,98 @@ actions.testAuditorWriteBlock = () => {
   });
   render();
   showToast(`🛡️ Read-Only Auditor Guard Verified: ${res.code}`);
+};
+
+actions.setGbSubTab = (tabId) => {
+  state.afGbSubTab = tabId;
+  render();
+};
+
+actions.logDemoFisheriesTrip = () => {
+  const res = recordFisheriesTripAtomic(state.afGbFisheries, state.afDemo.book, {
+    idempotencyKey: `trip-demo-${Date.now()}`,
+    vesselId: "VES-SLU-01",
+    landingSite: "Vieux Fort Fisheries Complex",
+    species: "Dolphinfish (Mahi-Mahi)",
+    catchSoldLb: 150,
+    unsoldInventoryLb: 20,
+    spoilageLb: 2,
+    pricePerLbXcd: 12.0,
+    fuelXcd: 380,
+    iceBaitXcd: 140,
+  });
+  render();
+  showToast(
+    res.ok
+      ? `🚤 Logged ${res.trip.id} (150 lb Mahi-Mahi) & posted balanced double-entry journal ${res.trip.journalId}!`
+      : `Blocked: ${res.code}`,
+    !res.ok
+  );
+};
+
+actions.queueOfflineBlueTrip = () => {
+  const res = enqueueEncryptedOfflineRecord(state.afGbOfflineVault, {
+    idempotencyKey: `off-trip-${Date.now()}`,
+    kind: "fishing_trip",
+    payload: {
+      entryDate: new Date().toISOString().slice(0, 10),
+      description: "Offline Fisheries Catch Sale (60 lb Red Snapper @ Laborie Bay)",
+      party: "Laborie Bay Landing Site",
+      lines: [
+        { accountCode: "1010", debitMinor: toMinor(900), creditMinor: 0, memo: "Offline cash fish sale" },
+        { accountCode: "4000", debitMinor: 0, creditMinor: toMinor(900), memo: "Fisheries landing revenue" },
+      ],
+    },
+  });
+  render();
+  showToast(res.ok ? `📡 Encrypted offline trip queued (${res.queueDepth} pending sync).` : `Queue: ${res.code}`);
+};
+
+actions.flushOfflineBlueVault = () => {
+  const res = flushEncryptedOfflineVault(state.afGbOfflineVault, state.afDemo.book);
+  render();
+  showToast(`🔄 Synced ${res.posted} encrypted offline record(s) to GL (${res.duplicatesSkipped} duplicates skipped).`);
+};
+
+actions.requestDemoInsuranceQuote = () => {
+  state.afGbLastInsurance = createInsuranceReferralRequest({
+    enterpriseId: state.afGbFisheries.enterpriseId,
+    productId: "INS-PARAM",
+    sumInsuredXcd: 35000,
+    cooperativeGroupCount: 12,
+    action: "referral_quote",
+  });
+  render();
+  showToast(`📋 Mock insurance referral ${state.afGbLastInsurance.referralId} estimated (not bound).`);
+};
+
+actions.testInsuranceBindBlock = () => {
+  state.afGbLastInsurance = createInsuranceReferralRequest({
+    enterpriseId: state.afGbFisheries.enterpriseId,
+    productId: "INS-HULL",
+    sumInsuredXcd: 62000,
+    authorizedInsurerLicense: false,
+    action: "bind_coverage",
+  });
+  render();
+  showToast(`🛡️ Compliance Guard Verified: ${state.afGbLastInsurance.code}`);
+};
+
+actions.parseGbConversation = () => {
+  const text = $("gbConvInput")?.value || "Mwen vann 80 liv mahi-mahi pou 960 dola";
+  state.afGbLastConv = parseMultilingualConversationTransaction(text, { channel: "whatsapp_sandbox" });
+  render();
+  showToast(`💬 Parsed (${state.afGbLastConv.detectedLanguage.toUpperCase()}) — confirmation required before posting.`);
+};
+
+actions.draftGbGrantConcept = (grantId) => {
+  state.afGbLastGrant = generateDraftGrantConceptNote(grantId);
+  render();
+  showToast(
+    state.afGbLastGrant.ok
+      ? `📄 Draft concept note generated for ${state.afGbLastGrant.institution} (not an approved grant).`
+      : `🛡️ Guard Verified: ${state.afGbLastGrant.code}`
+  );
 };
 
 actions.go = (idx) => {
@@ -15026,6 +15192,23 @@ async function boot() {
     state.page = 10;
   } else if (viewParam === "passport") {
     state.page = 11;
+  } else if (
+    viewParam === "blue" ||
+    viewParam === "greenblue" ||
+    viewParam === "cooperatives" ||
+    viewParam === "traceability" ||
+    viewParam === "insurance" ||
+    viewParam === "grants" ||
+    viewParam === "disaster" ||
+    viewParam === "mrv" ||
+    viewParam === "portal"
+  ) {
+    state.page = 17;
+    if (viewParam === "cooperatives" || viewParam === "traceability") state.afGbSubTab = "coop_market";
+    else if (viewParam === "insurance") state.afGbSubTab = "finance_advisor";
+    else if (viewParam === "grants" || viewParam === "disaster") state.afGbSubTab = "gov_grants";
+    else if (viewParam === "mrv" || viewParam === "portal") state.afGbSubTab = "mrv_portal";
+    else state.afGbSubTab = "blue_erp";
   } else if (
     viewParam === "credit-union" ||
     viewParam === "laborie" ||

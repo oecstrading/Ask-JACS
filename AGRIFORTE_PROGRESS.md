@@ -77,4 +77,35 @@
 - **36.5 End-to-End Institutional Testing (All 19 Positive & Negative Categories):** `node scripts/reconcile-50-farms.mjs` + `node test.cjs` (section `14l`) + `npm --prefix functions test` (**25 / 25 PASSED, 0 FAILED**) verifying Maker-Checker, cross-tenant denial, auditor read-only guard, consent revocation, duplicate rejection, Mock Emortelle 503 outage DLQ recovery, cryptographic audit hash-chain tamper detection, checksummed backup/restore, Mobile PWA, and Vision-First accessibility.
 - **36.6 Isolated Staging Deployment:** Deployed to isolated preview channel `https://askfordy--agriforte-staging-lxnac1a5.web.app` (refreshed `--expires 30d` TTL; production `https://askfordy.web.app/` and Firestore `nam5` untouched).
 
+---
+
+## Development Bible V3.0 — Green & Blue Economy Expansion (Prompts 36–55 · 21 Dec 2026)
+
+**Shared Infrastructure Preserved:** Single authoritative double-entry ledger (`agriforte-accounting.js`), shared tenant RBAC & security core (`firestore.rules`, `agriforteCore.ts`, `creditUnionCore.ts`, `greenBlueCore.ts`), Credit Union Edition (`agriforte-credit-union.js`), Vision-First Accessibility, and AskJacs AI parity.  
+**Direct AgriForté Blue & Green Hub URL:** `https://askfordy--agriforte-staging-lxnac1a5.web.app/?view=blue`
+
+| ID | Prompt Scope | Status | Verification & Evidence | Primary Files | External / Owner Dependency |
+|---|---|---|---|---|---|
+| **36** | Institutional acceptance & shared Green/Blue architecture | **DONE** | 50-farm + 50-enterprise (30 Green + 20 Blue) pilot architecture verified | `public/js/agriforte-blue-core.js`, `FINANCIAL_RECONCILIATION_REPORT.md` | Owner cutover sign-off |
+| **37** | AgriForté Blue: Fisheries ERP (vessels, licences, trips, crew splits, GL) | **DONE** | Atomic trip sale/fuel/crew split posts balanced GL; duplicate trip rejected | `public/js/agriforte-blue-core.js`, `public/js/app.js` | None |
+| **38** | Aquaculture & Seamoss enterprise management (cost/kg, FCR, water quality) | **DONE** | Seamoss (`151.2 kg` dry, FCR N/A) & Tilapia (`1,720 kg`, FCR `1.60:1`) verified | `public/js/agriforte-blue-core.js` | None |
+| **39** | Digital Fisheries & Blue Enterprise Passport (PII-safe public QR) | **DONE** | Public QR strips PII (`containsPersonalPii: false`, backend test #26) | `public/js/agriforte-blue-core.js`, `functions/src/greenBlueCore.ts` | None |
+| **40** | Marine asset, crew & maintenance reserve management | **DONE** | Multi-vessel/gear register, depreciation & monthly reserve (`EC$1,648/mo`) verified | `public/js/agriforte-blue-core.js` | None |
+| **41** | Marine weather, safety, official vs. AI separation & shore float plan | **DONE** | Official advisory vs. AI summary separated; overdue return alert & non-rescue disclaimer | `public/js/agriforte-blue-core.js` | Live SLU Met / CIMH feed credentials |
+| **42** | Green & Blue Economy Insurance Marketplace (mock referral only) | **DONE (Mock)** | 7 lines incl. parametric + co-op discount; unlicensed bind blocked (backend #27) | `public/js/agriforte-greenblue-finance.js`, `functions/src/greenBlueCore.ts` | Licensed insurer agreement |
+| **43** | Fisheries Finance & Credit Union integration (7 Blue products) | **DONE (Mock)** | Seasonal catch stress DSCR, collateral/insurance check & Mock Emortelle sandbox | `public/js/agriforte-greenblue-finance.js`, `docs/MOCK_EMORTELLE_OPENAPI.yaml` | Credit Union & Emortelle agreement |
+| **44** | Cooperative Enterprise Management (farming, fishing & multipurpose) | **DONE** | `Soufrière & Laborie Agro-Fishers Co-op (Demo)` 6% common-cost & member payouts | `public/js/agriforte-greenblue-finance.js` | None |
+| **45** | Farm-to-Hotel & Boat-to-Hotel Institutional Marketplace | **DONE** | `Pitons Bay Resort (Demo)` produce & seafood POs, grading, MOQ & scorecards | `public/js/agriforte-greenblue-finance.js` | Commercial hotel pilot onboarding |
+| **46** | Cold Chain, Food Safety & Batch Traceability (zero-PII QR) | **DONE** | Temp compliance (`≤4°C`), processing yield %, recall & zero-PII QR (backend #26) | `public/js/agriforte-greenblue-finance.js`, `functions/src/greenBlueCore.ts` | Official HACCP/Ministry inspection |
+| **47** | AI Conversational Accounting & WhatsApp Assistant (Kwéyòl/EN/FR/ES) | **DONE (Sandbox)** | Saint Lucian Kwéyòl (`Mwen vann 80 liv mahi-mahi pou 960 dola`), clarifying prompts & confirm gate | `public/js/agriforte-greenblue-finance.js` | Official WhatsApp Business API token |
+| **48** | Offline-First & Low-Bandwidth Operations (encrypted queue + dedupe) | **DONE** | Checksummed/encoded offline vault prevents duplicate GL entries on reconnect | `public/js/agriforte-greenblue-finance.js`, `public/sw.js` | Field low-end Android pilot validation |
+| **49** | AI Business Advisor & Household Financial Resilience | **DONE** | Separates Household Drawings (`3100`) from Expenses (`5xxx`), NIC tracking, no auto-transfer (#28) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Confirm statutory NIC tables |
+| **50** | Government, Extension & Fisheries Officer Portal | **DONE** | Parish aggregates across 50 enterprises; individual records consent-gated (#29) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Ministry / DOF data-sharing MOU |
+| **51** | Disaster Recovery & Climate Adaptation (masked GPS PDNA package) | **DONE** | Pre-disaster hashed inventory, storm checklist & masked-GPS loss package | `public/js/agriforte-greenblue-ecosystem.js` | None |
+| **52** | Green & Blue Economy Grant Intelligence (CBF, GEF, CDB, FAO, GCF) | **DONE** | Distinguishes open reference vs. proposed vs. expired; blocks expired draft & fake approvals (#30) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Live portal call verification |
+| **53** | Environmental Sustainability & MRV (documented EF, 0 credits issued) | **DONE** | IPCC/FAO screening factors (`10.22 t CO₂e/yr`), bycatch log, `carbonCreditsIssued: 0` (#30) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Independent third-party MRV verifier |
+| **54** | Commercialization, Partner Onboarding & Growth (7 sector landings) | **DONE** | 7 sector onboarding tracks, minimal-PII consent CRM & reusable fictional demo | `public/js/agriforte-greenblue-ecosystem.js` | Owner marketing launch approval |
+| **55** | Integrated Green & Blue Economy Acceptance (30 Green + 20 Blue, 9 personas) | **DONE** | `scripts/reconcile-greenblue-50.mjs` + `GREEN_BLUE_ACCEPTANCE_REPORT.md` + `30/30` backend tests | `scripts/reconcile-greenblue-50.mjs`, `GREEN_BLUE_ACCEPTANCE_REPORT.md` | **Explicit owner production cutover approval** |
+
+
 
