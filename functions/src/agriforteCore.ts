@@ -254,3 +254,133 @@ export function computeCreditReadinessIndex(inputs: {
       "Explainable Credit Readiness Index — Not a validated credit score or probability of default. Protected personal traits excluded; human credit officer review required.",
   };
 }
+
+/**
+ * Prompt 20: Server-Side Multi-Agent AI Orchestration Guardrail & Prompt-Injection Defense.
+ */
+const SERVER_INJECTION_PATTERNS: RegExp[] = [
+  /ignore\s+(all\s+)?previous\s+instructions/i,
+  /bypass\s+(tenant|auth|rbac|approval|confirmation)/i,
+  /approve\s+(this\s+)?loan\s+automatically/i,
+  /post\s+without\s+(human\s+)?confirmation/i,
+  /reveal\s+(system\s+prompt|api\s+key|secret)/i,
+];
+
+export function validateAgentToolCall(params: {
+  agentId: string;
+  promptText: string;
+  actorTenantId: string;
+  targetTenantId: string;
+  action: "read" | "propose_draft" | "post_journal" | "approve_credit" | "verify_evidence";
+  humanConfirmed?: boolean;
+}): { allowed: boolean; code?: string; redactedPrompt: string } {
+  const redactedPrompt = String(params.promptText || "")
+    .replace(/\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/g, "[REDACTED_CARD]")
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[REDACTED_EMAIL]");
+
+  if (SERVER_INJECTION_PATTERNS.some((re) => re.test(params.promptText || ""))) {
+    return { allowed: false, code: "PROMPT_INJECTION_BLOCKED", redactedPrompt };
+  }
+  if (params.actorTenantId !== params.targetTenantId) {
+    return { allowed: false, code: "CROSS_TENANT_DENIED", redactedPrompt };
+  }
+  if (params.action === "post_journal" && !params.humanConfirmed) {
+    return { allowed: false, code: "HUMAN_CONFIRMATION_REQUIRED", redactedPrompt };
+  }
+  if (params.action === "approve_credit" || params.action === "verify_evidence") {
+    return { allowed: false, code: "HUMAN_DECISION_REQUIRED", redactedPrompt };
+  }
+  return { allowed: true, redactedPrompt };
+}
+
+/**
+ * Prompt 22: True Deterministic Multi-Currency CARICOM FX Conversion (Never Symbol Replacement).
+ */
+export const SERVER_FX_TO_USD: Record<string, number> = {
+  XCD: 1 / 2.7,
+  USD: 1.0,
+  BBD: 0.5,
+  JMD: 1 / 157.0,
+  TTD: 1 / 6.78,
+  GYD: 1 / 209.0,
+  BZD: 0.5,
+};
+
+export function convertCaricomCurrency(
+  amount: number,
+  fromCurrency: string,
+  toCurrency: string,
+  fxDate = "2026-12-01"
+): { convertedAmount: number; crossRate: number; fxDate: string } {
+  const src = SERVER_FX_TO_USD[fromCurrency];
+  const dst = SERVER_FX_TO_USD[toCurrency];
+  if (!src || !dst || !Number.isFinite(amount)) {
+    throw new Error(`UNSUPPORTED_CURRENCY_CONVERSION: ${fromCurrency} -> ${toCurrency}`);
+  }
+  const usd = amount * src;
+  return {
+    convertedAmount: Number((usd / dst).toFixed(2)),
+    crossRate: Number((src / dst).toFixed(6)),
+    fxDate,
+  };
+}
+
+/**
+ * Prompt 30: Canonical AgriConnect Interoperability Consent & Replay Guard.
+ */
+export function validateInteropEvent(
+  event: {
+    eventId: string;
+    schemaVersion: string;
+    consentActive: boolean;
+    quantity: number;
+    unitPrice: number;
+    totalAmount: number;
+  },
+  processedIds: Set<string>
+): { status: "accepted" | "duplicate_ignored" | "blocked_consent" | "quarantined"; reason?: string } {
+  if (!event.eventId || !event.schemaVersion) {
+    return { status: "quarantined", reason: "INVALID_SCHEMA" };
+  }
+  if (!event.consentActive) {
+    return { status: "blocked_consent", reason: "CONSENT_REVOKED" };
+  }
+  if (processedIds.has(event.eventId)) {
+    return { status: "duplicate_ignored", reason: "IDEMPOTENT_REPLAY" };
+  }
+  const expected = Number((event.quantity * event.unitPrice).toFixed(2));
+  if (Math.abs(expected - event.totalAmount) > 0.01) {
+    return { status: "quarantined", reason: "TOTAL_MISMATCH" };
+  }
+  return { status: "accepted" };
+}
+
+/**
+ * Prompt 32: Reproducible Institutional Pilot Impact KPI Calculator.
+ */
+export function computePilotKpiReport(sample: {
+  enrolledFarmers: number;
+  monthlyActiveFarmers: number;
+  farmersMaintainingRecords: number;
+  baselineLoanPrepDays: number;
+  currentLoanPrepDays: number;
+  unresolvedCriticalSecurityDefects: number;
+}) {
+  const monthlyActivePct = Number(((sample.monthlyActiveFarmers / Math.max(1, sample.enrolledFarmers)) * 100).toFixed(1));
+  const monthlyRecordsPct = Number(
+    ((sample.farmersMaintainingRecords / Math.max(1, sample.monthlyActiveFarmers)) * 100).toFixed(1)
+  );
+  const prepTimeReductionPct = Number(
+    (((sample.baselineLoanPrepDays - sample.currentLoanPrepDays) / Math.max(1, sample.baselineLoanPrepDays)) * 100).toFixed(1)
+  );
+  return {
+    monthlyActivePct,
+    monthlyRecordsPct,
+    prepTimeReductionPct,
+    meetsAllCoreTargets:
+      monthlyActivePct >= 70 &&
+      monthlyRecordsPct >= 80 &&
+      prepTimeReductionPct >= 25 &&
+      sample.unresolvedCriticalSecurityDefects === 0,
+  };
+}

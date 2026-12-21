@@ -101,6 +101,7 @@ export const TRANSLATIONS = {
     tab_plans: "Investment & Plans",
     tab_passport: "Digital Passport",
     tab_capital: "Capital & Lenders",
+    tab_pilot: "Pilot & Governance",
     // Mobile bottom nav
     mbn_home: "Ask Fordy",
     mbn_workflow: "Workflow",
