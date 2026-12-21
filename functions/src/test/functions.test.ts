@@ -1026,6 +1026,120 @@ test("Prompts 52 & 53 Server Grant & Sustainability MRV guard blocks unverified 
   );
 });
 
+import {
+  authorizeOnboardingActivation,
+  validateOpeningBalanceImport,
+  validateEquipmentRentalCompliance,
+  verifyPaymentWebhookAndGovernance,
+  validateIoTTelemetryIngest,
+  guardCommercialV4Action,
+} from "../commercialV4Core";
+
+test("Prompt 56 Server Onboarding Guard enforces tenant isolation, human confirmation, duplicate blocking and blocks live bank/gov provisioning", () => {
+  assert.equal(
+    authorizeOnboardingActivation({ tenantId: "t1", actorTenantId: "t2", humanConfirmed: true, duplicateDetected: false }).reason,
+    "TENANT_ISOLATION_VIOLATION"
+  );
+  assert.equal(
+    authorizeOnboardingActivation({ tenantId: "t1", actorTenantId: "t1", humanConfirmed: false, duplicateDetected: false }).reason,
+    "HUMAN_CONFIRMATION_REQUIRED"
+  );
+  assert.equal(
+    authorizeOnboardingActivation({ tenantId: "t1", actorTenantId: "t1", humanConfirmed: true, duplicateDetected: true }).reason,
+    "DUPLICATE_ENTERPRISE_BLOCKED"
+  );
+  assert.equal(
+    authorizeOnboardingActivation({ tenantId: "t1", actorTenantId: "t1", humanConfirmed: true, duplicateDetected: false, requestedLiveBankAccount: true }).reason,
+    "LIVE_EXTERNAL_PROVISIONING_PROHIBITED"
+  );
+  assert.equal(
+    authorizeOnboardingActivation({ tenantId: "t1", actorTenantId: "t1", humanConfirmed: true, duplicateDetected: false }).allowed,
+    true
+  );
+});
+
+test("Prompt 57 Server Opening Balance Import Guard rejects unbalanced trial balances, duplicate source hashes and unapproved posts", () => {
+  assert.equal(
+    validateOpeningBalanceImport({ totalDebitMinor: 10000, totalCreditMinor: 9500, humanApproved: true, duplicateSourceHash: false }).reason,
+    "UNBALANCED_OPENING_TRIAL_BALANCE"
+  );
+  assert.equal(
+    validateOpeningBalanceImport({ totalDebitMinor: 10000, totalCreditMinor: 10000, humanApproved: true, duplicateSourceHash: true }).reason,
+    "DUPLICATE_SOURCE_DOCUMENT"
+  );
+  assert.equal(
+    validateOpeningBalanceImport({ totalDebitMinor: 10000, totalCreditMinor: 10000, humanApproved: false, duplicateSourceHash: false }).reason,
+    "HUMAN_APPROVAL_REQUIRED_BEFORE_POSTING"
+  );
+  assert.equal(
+    validateOpeningBalanceImport({ totalDebitMinor: 10000, totalCreditMinor: 10000, humanApproved: true, duplicateSourceHash: false }).allowed,
+    true
+  );
+});
+
+test("Prompt 58 Server Equipment Rental Guard blocks uninsured, uninspected or unlicensed asset rentals", () => {
+  assert.equal(
+    validateEquipmentRentalCompliance({ insuranceActive: false, inspectionPassed: true, operatorRequired: true, operatorLicenceVerified: true }).reason,
+    "UNINSURED_ASSET_RENTAL_PROHIBITED"
+  );
+  assert.equal(
+    validateEquipmentRentalCompliance({ insuranceActive: true, inspectionPassed: false, operatorRequired: true, operatorLicenceVerified: true }).reason,
+    "FAILED_SAFETY_INSPECTION"
+  );
+  assert.equal(
+    validateEquipmentRentalCompliance({ insuranceActive: true, inspectionPassed: true, operatorRequired: true, operatorLicenceVerified: false }).reason,
+    "UNLICENSED_OPERATOR_BLOCKED"
+  );
+  assert.equal(
+    validateEquipmentRentalCompliance({ insuranceActive: true, inspectionPassed: true, operatorRequired: true, operatorLicenceVerified: true }).allowed,
+    true
+  );
+});
+
+test("Prompt 59 Server Payment & Refund Guard blocks raw PAN storage, unlicensed custody, bad HMAC, duplicates and same-user refunds", () => {
+  assert.equal(verifyPaymentWebhookAndGovernance({ signatureValid: true, idempotencyKeySeen: false, storesRawCardPan: true }).reason, "RAW_CARD_PAN_STORAGE_PROHIBITED");
+  assert.equal(verifyPaymentWebhookAndGovernance({ signatureValid: true, idempotencyKeySeen: false, actsAsUnlicensedBankOrEscrow: true }).reason, "UNLICENSED_CUSTODIAN_PROHIBITED");
+  assert.equal(verifyPaymentWebhookAndGovernance({ signatureValid: false, idempotencyKeySeen: false }).reason, "INVALID_WEBHOOK_SIGNATURE");
+  assert.equal(verifyPaymentWebhookAndGovernance({ signatureValid: true, idempotencyKeySeen: true }).reason, "DUPLICATE_PAYMENT_IDEMPOTENCY_KEY");
+  assert.equal(
+    verifyPaymentWebhookAndGovernance({ signatureValid: true, idempotencyKeySeen: false, isRefund: true, requesterUid: "u1", approverUid: "u1" }).reason,
+    "REFUND_SEGREGATION_OF_DUTIES_VIOLATION"
+  );
+  assert.equal(
+    verifyPaymentWebhookAndGovernance({ signatureValid: true, idempotencyKeySeen: false, isRefund: true, requesterUid: "u1", approverUid: "u2" }).allowed,
+    true
+  );
+});
+
+test("Prompt 61 Server IoT Telemetry Guard rejects unauthorized devices, duplicate packets, autonomous marine control and mandates GPS masking", () => {
+  assert.equal(validateIoTTelemetryIngest({ deviceRegistered: false, tokenValid: false, duplicatePacket: false }).reason, "UNAUTHORIZED_IOT_DEVICE");
+  assert.equal(
+    validateIoTTelemetryIngest({ deviceRegistered: true, tokenValid: true, duplicatePacket: false, requestedAutonomousMarineControl: true }).reason,
+    "AUTONOMOUS_MARINE_CONTROL_PROHIBITED"
+  );
+  const ok = validateIoTTelemetryIngest({ deviceRegistered: true, tokenValid: true, duplicatePacket: false, containsRawPrivateGps: true });
+  assert.equal(ok.allowed, true);
+  assert.equal(ok.mustMaskGps, true);
+});
+
+test("Prompts 62-65 Server Commercial Safety Guard blocks cross-tenant reads, unapproved ad spend, unverified marketing claims and protects accessibility", () => {
+  assert.equal(guardCommercialV4Action({ actorTenantId: "t1", targetTenantId: "t2", action: "support_read" }).reason, "CROSS_TENANT_ACCESS_DENIED");
+  assert.equal(
+    guardCommercialV4Action({ actorTenantId: "t1", targetTenantId: "t1", action: "ai_quota_limit", attemptDisableAccessibility: true }).reason,
+    "ACCESSIBILITY_CANNOT_BE_DEGRADED_ON_QUOTA"
+  );
+  assert.equal(guardCommercialV4Action({ actorTenantId: "t1", targetTenantId: "t1", action: "ad_spend", humanApproved: false }).reason, "AD_SPEND_REQUIRES_HUMAN_AUTHORIZATION");
+  assert.equal(
+    guardCommercialV4Action({ actorTenantId: "t1", targetTenantId: "t1", action: "marketing_publish", humanApproved: true, claimReleaseStatus: "Planned" }).reason,
+    "UNVERIFIED_MARKETING_CLAIM_BLOCKED"
+  );
+  assert.equal(
+    guardCommercialV4Action({ actorTenantId: "t1", targetTenantId: "t1", action: "marketing_publish", humanApproved: true, claimReleaseStatus: "Operational and verified" }).allowed,
+    true
+  );
+});
+
+
 
 
 

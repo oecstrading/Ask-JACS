@@ -13,7 +13,7 @@ export const AGRIFORTE_SIDEBAR_MODULES = [
     label: "Dashboard",
     shortLabel: "Dashboard",
     page: 14,
-    matchPages: [14],
+    matchPages: [14, 18],
     access: "public_or_authenticated",
     icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`,
   },
@@ -565,6 +565,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
         <div class="af-exec-actions">
           <button type="button" class="af-btn-gold" onclick="__AF.launchIsolatedDemo()">🏛️ Explore Isolated Demo (50 Farms)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(17)">🌊 AgriForté Blue &amp; Green Hub</button>
+          <button type="button" class="af-btn-outline-light" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(16)">🏦 Laborie Credit Union Pilot Demo</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(0)">✦ Ask AskJacs AI (Public Q&amp;A)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.openTeleConsult()">🩺 Live Field Consult</button>

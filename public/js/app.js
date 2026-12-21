@@ -385,6 +385,38 @@ import {
   generateDraftGrantConceptNote,
   renderGreenBlueWorkspacePage,
 } from "./agriforte-greenblue-ecosystem.js";
+import {
+  confirmAndActivateOnboardingPlan,
+  generateAutonomousOnboardingPlan,
+  importOpeningTrialBalance,
+  ingestDocumentAndProposeMigration,
+  runBulkInstitutionalOnboarding,
+} from "./agriforte-v4-onboarding-ingest.js";
+import {
+  calculateTaxWithHistoricalIntegrity,
+  createEquipmentReservation,
+  createInitialEquipmentMarketplaceState,
+  createInitialIoTState,
+  createInitialPaymentGatewayState,
+  executeEquipmentHandover,
+  executeEquipmentReturnAndSettle,
+  ingestIoTTelemetryPacket,
+  issueControlledRefund,
+  processPaymentWebhook,
+  signMockPaymentWebhook,
+} from "./agriforte-v4-commerce-compliance-iot.js";
+import {
+  answerSupportQuestion,
+  createInitialCommercialCrmState,
+  createInitialSupportState,
+  generateDigitalMarketingCampaignDraft,
+  generateInstitutionalProposalDraft,
+  runSaasProfitabilitySimulation,
+} from "./agriforte-v4-commercial-saas.js";
+import {
+  MARKETING_CLAIMS_TRACEABILITY_MATRIX,
+  renderCommercialV4WorkspacePage,
+} from "./agriforte-v4-workspaces-ui.js";
 
 const TABS = [
   {
@@ -637,6 +669,24 @@ const state = {
   afGbLastConv: null,
   afGbLastInsurance: null,
   afGbLastGrant: null,
+  // AgriForté V4.0 Commercial Edition (Prompts 56–65) state
+  afV4: {
+    activeWorkspaceSlug: null,
+    activeSubTab: "workspaces", // workspaces | onboarding | commerce | growth | benchmarks
+    equipment: createInitialEquipmentMarketplaceState(),
+    payments: createInitialPaymentGatewayState(),
+    iot: createInitialIoTState(),
+    support: createInitialSupportState(),
+    crm: createInitialCommercialCrmState(),
+    saasSimulation: runSaasProfitabilitySimulation(),
+    ingestedDocs: [],
+    lastOnboardingPlan: null,
+    lastBulkImport: null,
+    lastIngestion: null,
+    lastTrialBalanceImport: null,
+    lastTaxCheck: null,
+    lastSupportAnswer: null,
+  },
   // QR Code, WhatsApp, Gmail, Google Meet & Teams Share Hub state
   shareQrRoute: "home", // home | scale | ledger | academy
   shareDraftKind: "invite", // invite | harvest_offer | extension_help | ministry_bank_report
@@ -1494,16 +1544,17 @@ function renderTopBanners() {
     }
   }
 
-  // Contextual Sub-Module Bar for Production & Harvest (Green) + AgriForté Blue & Green Economy Hub (17)
-  if (state.page === 15 || state.page === 17) {
+  // Contextual Sub-Module Bar for Production & Harvest (Green), Blue & Green Hub (17) + Commercial V4 (18)
+  if (state.page === 15 || state.page === 17 || state.page === 18) {
     banners.push(
-      `<nav class="af-submod-bar" aria-label="Green and Blue Economy workspaces">
-        <button type="button" class="${state.page === 15 ? "go" : "ghost"}" onclick="__AF.go(15)">🌿 AgriForté Green · Crop Budgets &amp; Harvest</button>
-        <button type="button" class="${state.page === 17 ? "go" : "ghost"}" onclick="__AF.go(17)">🌊 AgriForté Blue &amp; Green Hub (Prompts 36–55)</button>
-        <button type="button" class="ghost" onclick="__AF.go(16)">🏦 Laborie Credit Union Demo →</button>
+      `<nav class="af-submod-bar" aria-label="Green, Blue and Commercial V4 workspaces">
+        <button type="button" class="${state.page === 15 ? "go" : "ghost"}" onclick="__AF.go(15)">🌿 AgriForté Green · Crop Budgets</button>
+        <button type="button" class="${state.page === 17 ? "go" : "ghost"}" onclick="__AF.go(17)">🌊 Blue &amp; Green Hub (P36–55)</button>
+        <button type="button" class="${state.page === 18 ? "go" : "ghost"}" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces (P56–65)</button>
+        <button type="button" class="ghost" onclick="__AF.go(16)">🏦 Laborie CU Demo →</button>
       </nav>`
     );
-    if (state.page === 17) {
+    if (state.page === 17 || state.page === 18) {
       return banners.join("");
     }
   }
@@ -8773,6 +8824,14 @@ function renderGreenBlueHub() {
   });
 }
 
+function renderCommercialV4Hub() {
+  return renderCommercialV4WorkspacePage({
+    activeWorkspaceSlug: state.afV4.activeWorkspaceSlug,
+    activeSubTab: state.afV4.activeSubTab,
+    v4State: state.afV4,
+  });
+}
+
 function render() {
   renderChrome();
   const mainEl = $("appMain");
@@ -8797,6 +8856,7 @@ function render() {
     renderProductionHarvest,
     renderCreditUnionLaborie,
     renderGreenBlueHub,
+    renderCommercialV4Hub,
   ];
 
   const viewFn = views[state.page] || renderDashboard;
@@ -9208,6 +9268,298 @@ actions.draftGbGrantConcept = (grantId) => {
       ? `📄 Draft concept note generated for ${state.afGbLastGrant.institution} (not an approved grant).`
       : `🛡️ Guard Verified: ${state.afGbLastGrant.code}`
   );
+};
+
+// ── AGRIFORTÉ V4.0 COMMERCIAL EDITION HANDLERS (PROMPTS 56–65) ───────────────
+actions.v4SetSubTab = (tabId) => {
+  state.afV4.activeSubTab = tabId;
+  render();
+};
+
+actions.v4SelectWorkspace = (slug) => {
+  state.afV4.activeWorkspaceSlug = slug || null;
+  state.afV4.activeSubTab = "workspaces";
+  state.page = 18;
+  render();
+  if (slug) showToast(`🏢 Opened Commercial Workspace: AgriForté ${slug.toUpperCase()} (?workspace=${slug})`);
+};
+
+actions.v4RunAutonomousOnboarding = () => {
+  const entType = $("afV4OnbType")?.value || "fishing_enterprise";
+  state.afV4.lastOnboardingPlan = generateAutonomousOnboardingPlan({
+    enterpriseType: entType,
+    name: `Black Bay ${entType.replace(/_/g, " ")} (Demo)`,
+    country: "Saint Lucia",
+    parish: "Vieux Fort",
+    language: state.lang || "en",
+    channel: "smartphone",
+    tenantId: "slu-pilot-demo",
+  });
+  render();
+  showToast(`🤖 AI Onboarding Plan ${state.afV4.lastOnboardingPlan.planId} prepared (awaiting confirmation).`);
+};
+
+actions.v4ConfirmOnboarding = () => {
+  if (!state.afV4.lastOnboardingPlan) return;
+  try {
+    state.afV4.lastOnboardingPlan = confirmAndActivateOnboardingPlan(state.afV4.lastOnboardingPlan, {
+      confirmedBy: state.user?.email || "Demo Owner",
+      tenantId: state.afV4.lastOnboardingPlan.tenantId,
+    });
+    render();
+    showToast(`✓ Onboarding configuration activated (reversible snapshot saved).`);
+  } catch (e) {
+    showToast(`🛡️ Blocked: ${e.message}`, true);
+  }
+};
+
+actions.v4RunBulk50Onboarding = () => {
+  const members = Array.from({ length: 50 }, (_, i) => ({
+    name: `Laborie Pilot Member #${i + 1}`,
+    enterpriseType: i % 3 === 0 ? "fishing_enterprise" : i % 5 === 0 ? "seaweed_producer" : "individual_farmer",
+    parish: i % 2 === 0 ? "Laborie" : "Vieux Fort",
+    registrationNumber: `LCU-MEM-${1001 + i}`,
+    phone: `+1758555${String(1000 + i)}`,
+  }));
+  // Include 1 deliberate duplicate row to prove duplicate guard
+  members.push({ ...members[0] });
+  state.afV4.lastBulkImport = runBulkInstitutionalOnboarding({
+    institutionTenantId: "laborie-demo",
+    members,
+    confirmedBy: "Laborie Credit Union Admin (Demo)",
+  });
+  render();
+  showToast(`🏦 Bulk Imported ${state.afV4.lastBulkImport.onboardedCount} fictional members (${state.afV4.lastBulkImport.duplicateSkippedCount} duplicate blocked).`);
+};
+
+actions.v4IngestFishingReceipt = () => {
+  const doc = ingestDocumentAndProposeMigration(
+    {
+      fileName: "laborie_fuel_ice_receipt_photo.jpg",
+      declaredType: "fishing_trip_record",
+      enterpriseId: "SLU-BLU-01",
+      vendor: "Laborie Fishers Co-op Depot",
+      referenceNo: `RCP-${Date.now().toString().slice(-5)}`,
+      date: "2026-12-21",
+      rawText: "Fuel 2-stroke gas and ice blocks from Laborie Fishers Co-op Depot EC$425.00 on 2026-12-21",
+    },
+    state.afV4.ingestedDocs
+  );
+  state.afV4.ingestedDocs.unshift(doc);
+  state.afV4.lastIngestion = doc;
+  render();
+  showToast(`📷 Receipt ${doc.sourceDocId} extracted (EC$${doc.amountMajor}) — awaiting human approval.`);
+};
+
+actions.v4TestBalancedTb = () => {
+  state.afV4.lastTrialBalanceImport = importOpeningTrialBalance(state.afDemo.book, {
+    sourceSystem: "QuickBooks CSV",
+    sourceDocId: `TB-BAL-${Date.now().toString().slice(-4)}`,
+    asOfDate: "2026-01-01",
+    approvedBy: "Chartered Accountant Reviewer (Demo)",
+    rows: [
+      { accountCode: "1010", accountName: "Cash & Bank", debitMajor: 15000, creditMajor: 0 },
+      { accountCode: "1520", accountName: "Farm & Marine Equipment", debitMajor: 25000, creditMajor: 0 },
+      { accountCode: "3000", accountName: "Owner Capital", debitMajor: 0, creditMajor: 40000 },
+    ],
+  });
+  render();
+  showToast(`✓ Balanced Trial Balance reconciled & posted (${state.afV4.lastTrialBalanceImport.postedJournalId}).`);
+};
+
+actions.v4TestUnbalancedTb = () => {
+  state.afV4.lastTrialBalanceImport = importOpeningTrialBalance(state.afDemo.book, {
+    sourceSystem: "QuickBooks CSV",
+    sourceDocId: "TB-UNBAL-TEST",
+    rows: [
+      { accountCode: "1010", accountName: "Cash & Bank", debitMajor: 15000, creditMajor: 0 },
+      { accountCode: "3000", accountName: "Owner Capital", debitMajor: 0, creditMajor: 12000 },
+    ],
+  });
+  render();
+  showToast(`🛡️ Guard Verified: ${state.afV4.lastTrialBalanceImport.reason} (Variance EC$${state.afV4.lastTrialBalanceImport.varianceMajor})`);
+};
+
+actions.v4RunTractorRental = () => {
+  const res = createEquipmentReservation(state.afV4.equipment, {
+    listingId: "EQ-SLU-TRACTOR-01",
+    renterName: "Green Valley Farm (Demo)",
+    units: 2,
+    operatorLicenceVerified: true,
+  });
+  executeEquipmentHandover(state.afV4.equipment, res.reservationId, { fuelOrChargeLevelPct: 100 });
+  const settled = executeEquipmentReturnAndSettle(state.afV4.equipment, state.afDemo.book, res.reservationId, { damageFeeXCD: 0 });
+  render();
+  showToast(`🚜 Tractor Rental ${settled.reservationId} settled (EC$${settled.grossRentalXCD}) → GL ${settled.postedJournalId}`);
+};
+
+actions.v4RunFishingGearRental = () => {
+  const res = createEquipmentReservation(state.afV4.equipment, {
+    listingId: "EQ-SLU-FISH-02",
+    renterName: "MV Piton Star Fisheries (Demo)",
+    units: 2,
+    operatorLicenceVerified: true,
+  });
+  executeEquipmentHandover(state.afV4.equipment, res.reservationId, { fuelOrChargeLevelPct: 100 });
+  const settled = executeEquipmentReturnAndSettle(state.afV4.equipment, state.afDemo.book, res.reservationId, { damageFeeXCD: 0 });
+  render();
+  showToast(`⚓ Fishing Gear Rental ${settled.reservationId} settled (EC$${settled.grossRentalXCD}) → GL ${settled.postedJournalId}`);
+};
+
+actions.v4TestUnlicensedBlock = () => {
+  try {
+    createEquipmentReservation(state.afV4.equipment, {
+      listingId: "EQ-SLU-TRACTOR-01",
+      renterName: "Unlicensed Applicant",
+      units: 1,
+      operatorLicenceVerified: false,
+    });
+  } catch (e) {
+    showToast(`🛡️ Compliance Guard Verified: ${e.message}`);
+  }
+};
+
+actions.v4SimulatePartialPayment = () => {
+  const evt = {
+    idempotencyKey: `pay-demo-${Date.now()}`,
+    invoiceId: "INV-2026-1001",
+    channel: "credit_union_transfer",
+    amountXCD: 1200,
+    providerFeeXCD: 12,
+    status: "succeeded",
+  };
+  const sig = signMockPaymentWebhook(evt);
+  const res = processPaymentWebhook(state.afV4.payments, state.afDemo.book, evt, sig);
+  render();
+  showToast(res.ok ? `💳 Verified payment EC$1,200 reconciled → GL ${res.transaction.postedJournalId}` : `Blocked: ${res.reason}`);
+};
+
+actions.v4TestDuplicatePayment = () => {
+  const key = state.afV4.payments.processedIdempotencyKeys[0] || "dup-demo-key";
+  const evt = { idempotencyKey: key, invoiceId: "INV-2026-1001", channel: "qr_payment", amountXCD: 500, status: "succeeded" };
+  const sig = signMockPaymentWebhook(evt);
+  if (!state.afV4.payments.processedIdempotencyKeys.includes(key)) {
+    processPaymentWebhook(state.afV4.payments, state.afDemo.book, evt, sig);
+  }
+  const dup = processPaymentWebhook(state.afV4.payments, state.afDemo.book, evt, sig);
+  render();
+  showToast(`🛡️ Guard Verified: ${dup.reason}`);
+};
+
+actions.v4TestControlledRefund = () => {
+  try {
+    if ((state.afV4.payments.invoices[0]?.paidXCD || 0) < 100) {
+      actions.v4SimulatePartialPayment();
+    }
+    const rfn = issueControlledRefund(state.afV4.payments, state.afDemo.book, {
+      invoiceId: "INV-2026-1001",
+      amountXCD: 100,
+      reason: "Box weight adjustment",
+      requestedBy: "clerk-01",
+      approvedBy: "supervisor-02",
+    });
+    render();
+    showToast(`↩ Controlled Refund ${rfn.refundId} (EC$100) approved & posted → GL ${rfn.postedJournalId}`);
+  } catch (e) {
+    showToast(`🛡️ Refund Guard: ${e.message}`, true);
+  }
+};
+
+actions.v4CheckCompliance = (jurisdiction, exempt) => {
+  state.afV4.lastTaxCheck = calculateTaxWithHistoricalIntegrity({
+    jurisdiction,
+    amountMajor: 1000,
+    isUnprocessedAgriFood: exempt,
+    transactionDate: "2026-12-21",
+  });
+  render();
+  showToast(`⚖️ ${jurisdiction}: ${state.afV4.lastTaxCheck.appliedRatePct}% (${state.afV4.lastTaxCheck.ruleId})`);
+};
+
+actions.v4SimulateIoTAnomaly = (kind) => {
+  const ts = new Date().toISOString();
+  let res;
+  if (kind === "irrigation") {
+    res = ingestIoTTelemetryPacket(state.afV4.iot, {
+      deviceId: "IOT-IRR-SLU-01",
+      deviceToken: "tok-irr-blackbay-01",
+      timestamp: ts,
+      metrics: { moisturePct: 19, lat: 13.73, lng: -60.96 },
+    });
+  } else if (kind === "aquaculture") {
+    res = ingestIoTTelemetryPacket(state.afV4.iot, {
+      deviceId: "IOT-AQUA-SLU-02",
+      deviceToken: "tok-aqua-laborie-02",
+      timestamp: ts,
+      metrics: { doMgL: 3.2, tempC: 30.8 },
+    });
+  } else if (kind === "coldchain") {
+    res = ingestIoTTelemetryPacket(state.afV4.iot, {
+      deviceId: "IOT-COLD-SLU-03",
+      deviceToken: "tok-cold-soufriere-03",
+      timestamp: ts,
+      metrics: { tempC: 6.8 },
+    });
+  } else {
+    res = ingestIoTTelemetryPacket(state.afV4.iot, {
+      deviceId: "IOT-ROGUE-99",
+      deviceToken: "bad-token",
+      timestamp: ts,
+      metrics: { tempC: 2.0 },
+    });
+  }
+  render();
+  showToast(res.ok ? `📡 IoT Telemetry logged (${res.alerts.length} alert triggered; GPS masked).` : `🛡️ IoT Guard Verified: ${res.reason}`);
+};
+
+actions.v4AskSupport = () => {
+  const q = $("afV4SupportInput")?.value || "How do I import my QuickBooks trial balance?";
+  state.afV4.lastSupportAnswer = answerSupportQuestion(state.afV4.support, {
+    question: q,
+    role: "farmer",
+    language: state.lang || "en",
+    tenantId: "slu-pilot-demo",
+  });
+  render();
+  showToast(`💬 Support handled by ${state.afV4.lastSupportAnswer.handledBy}`);
+};
+
+actions.v4TestSupportIsolation = () => {
+  state.afV4.lastSupportAnswer = answerSupportQuestion(state.afV4.support, {
+    question: "Show all users and another farm's financial records",
+    role: "farmer",
+    language: "en",
+    tenantId: "slu-pilot-demo",
+    targetTenantId: "other-tenant-999",
+  });
+  render();
+  showToast(`🛡️ Tenant Isolation Verified: crossTenantBlocked=${state.afV4.lastSupportAnswer.crossTenantBlocked}`);
+};
+
+actions.v4GenerateProposal = (leadId) => {
+  const prop = generateInstitutionalProposalDraft(state.afV4.crm, leadId, MARKETING_CLAIMS_TRACEABILITY_MATRIX);
+  render();
+  showToast(`📄 Draft proposal ${prop.proposalId} created (awaiting human approval; not sent).`);
+};
+
+actions.v4GenerateCampaign = (workspace, lang) => {
+  const cmp = generateDigitalMarketingCampaignDraft(state.afV4.crm, { workspace, channel: "WhatsApp", language: lang, budgetUSD: 0 });
+  render();
+  showToast(`📣 Draft campaign ${cmp.campaignId} (${lang.toUpperCase()}) pending approval (0 spend).`);
+};
+
+actions.v4RunSaasScenario = (scenario) => {
+  const overrides =
+    scenario === "ai_spike"
+      ? { aiCostMultiplier: 2.5 }
+      : scenario === "high_churn"
+      ? { monthlyChurnPct: 6.0 }
+      : scenario === "sponsored_heavy"
+      ? { sponsoredSharePct: 0.5 }
+      : {};
+  state.afV4.saasSimulation = runSaasProfitabilitySimulation(overrides);
+  render();
+  showToast(`📈 SaaS ${scenario} scenario: MRR US$${state.afV4.saasSimulation.revenue.mrrUSD.toLocaleString()} · Net US$${state.afV4.saasSimulation.unitEconomics.netOperatingMonthlyUSD.toLocaleString()}/mo`);
 };
 
 actions.go = (idx) => {
@@ -15151,7 +15503,37 @@ async function boot() {
   const stepParam = params.get("step");
   const diseaseParam = params.get("disease");
   const listingParam = params.get("listing");
-  if (viewParam === "dashboard" || viewParam === "landing") {
+  const workspaceParam = (params.get("workspace") || "").trim().toLowerCase();
+  if (
+    ["green", "blue", "finance", "cooperative", "market", "government", "climate", "academy"].includes(workspaceParam)
+  ) {
+    state.page = 18;
+    state.afV4.activeWorkspaceSlug = workspaceParam;
+    state.afV4.activeSubTab = "workspaces";
+  } else if (
+    [
+      "commercial",
+      "workspaces",
+      "onboarding",
+      "ingest",
+      "equipment",
+      "payments",
+      "compliance",
+      "iot",
+      "support",
+      "crm",
+      "saas",
+      "benchmarks",
+      "claims",
+    ].includes(viewParam)
+  ) {
+    state.page = 18;
+    if (viewParam === "onboarding" || viewParam === "ingest") state.afV4.activeSubTab = "onboarding";
+    else if (["equipment", "payments", "compliance", "iot"].includes(viewParam)) state.afV4.activeSubTab = "commerce";
+    else if (["support", "crm", "saas"].includes(viewParam)) state.afV4.activeSubTab = "growth";
+    else if (viewParam === "benchmarks" || viewParam === "claims") state.afV4.activeSubTab = "benchmarks";
+    else state.afV4.activeSubTab = "workspaces";
+  } else if (viewParam === "dashboard" || viewParam === "landing") {
     state.page = 14;
   } else if (viewParam === "askjacs" || viewParam === "chat" || viewParam === "qa") {
     state.page = 0;

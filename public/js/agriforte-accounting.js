@@ -289,16 +289,16 @@ export function computeFinancialStatements(book, { basis = book.basis || "accrua
       if (acc.code === "5500") interestExpenseMinor += dr - cr;
       else operatingExpenseMinor += dr - cr;
     }
-    if (acc.cash) cashMinor += dr - cr;
-    if (acc.code === "1100") arMinor += dr - cr;
-    if (acc.code === "1200") inventoryMinor += dr - cr;
-    if (acc.code === "1500" || acc.code === "1590") fixedAssetsNetMinor += dr - cr;
-    if (acc.code === "2000") apMinor += cr - dr;
-    if (acc.code === "2100") loansPayableMinor += cr - dr;
-    if (acc.code === "2200") taxPayableMinor += cr - dr;
-    if (acc.code === "3000") capitalMinor += cr - dr;
-    if (acc.code === "3100") drawingsMinor += dr - cr;
-    if (acc.code === "3200") grantsMinor += cr - dr;
+    if (acc.cash || acc.code.startsWith("10")) cashMinor += dr - cr;
+    else if (acc.code.startsWith("11")) arMinor += dr - cr;
+    else if (acc.code.startsWith("12") || acc.code.startsWith("13")) inventoryMinor += dr - cr;
+    else if (acc.code.startsWith("15") || acc.type === "asset") fixedAssetsNetMinor += dr - cr;
+    else if (acc.code.startsWith("21")) loansPayableMinor += cr - dr;
+    else if (acc.code.startsWith("22")) taxPayableMinor += cr - dr;
+    else if (acc.type === "liability") apMinor += cr - dr;
+    else if (acc.code.startsWith("31")) drawingsMinor += dr - cr;
+    else if (acc.code.startsWith("32") || acc.code.startsWith("33")) grantsMinor += cr - dr;
+    else if (acc.type === "equity") capitalMinor += cr - dr;
   }
 
   const totalExpenseMinor = operatingExpenseMinor + interestExpenseMinor;

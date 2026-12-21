@@ -103,9 +103,31 @@
 | **50** | Government, Extension & Fisheries Officer Portal | **DONE** | Parish aggregates across 50 enterprises; individual records consent-gated (#29) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Ministry / DOF data-sharing MOU |
 | **51** | Disaster Recovery & Climate Adaptation (masked GPS PDNA package) | **DONE** | Pre-disaster hashed inventory, storm checklist & masked-GPS loss package | `public/js/agriforte-greenblue-ecosystem.js` | None |
 | **52** | Green & Blue Economy Grant Intelligence (CBF, GEF, CDB, FAO, GCF) | **DONE** | Distinguishes open reference vs. proposed vs. expired; blocks expired draft & fake approvals (#30) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Live portal call verification |
-| **53** | Environmental Sustainability & MRV (documented EF, 0 credits issued) | **DONE** | IPCC/FAO screening factors (`10.22 t CO₂e/yr`), bycatch log, `carbonCreditsIssued: 0` (#30) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Independent third-party MRV verifier |
+| **53** | Environmental Sustainability & MRV (documented EF, 0 credits issued) | **DONE** | IPCC/FAO screening factors (`9.81 t CO₂e/yr`), bycatch log, `carbonCreditsIssued: 0` (#30) | `public/js/agriforte-greenblue-ecosystem.js`, `functions/src/greenBlueCore.ts` | Independent third-party MRV verifier |
 | **54** | Commercialization, Partner Onboarding & Growth (7 sector landings) | **DONE** | 7 sector onboarding tracks, minimal-PII consent CRM & reusable fictional demo | `public/js/agriforte-greenblue-ecosystem.js` | Owner marketing launch approval |
 | **55** | Integrated Green & Blue Economy Acceptance (30 Green + 20 Blue, 9 personas) | **DONE** | `scripts/reconcile-greenblue-50.mjs` + `GREEN_BLUE_ACCEPTANCE_REPORT.md` + `30/30` backend tests | `scripts/reconcile-greenblue-50.mjs`, `GREEN_BLUE_ACCEPTANCE_REPORT.md` | **Explicit owner production cutover approval** |
+
+---
+
+## Development Bible V4.0 — Green & Blue Economy Commercial Edition (Prompts 56–65 · 21 Dec 2026)
+
+**Shared Infrastructure Preserved:** Single authoritative double-entry ledger (`agriforte-accounting.js` upgraded with CoA sub-account rollups), AskJacs AI, Vision-First Accessibility (never degraded on AI quota), 4 languages (EN/Kwéyòl/FR/ES), Credit Union Edition, and original 50-farm regression dataset intact.  
+**Direct Commercial V4 Hub URL:** `https://askfordy--agriforte-staging-lxnac1a5.web.app/?view=commercial`  
+**8 Commercial Workspaces:** `?workspace=green`, `?workspace=blue`, `?workspace=finance`, `?workspace=cooperative`, `?workspace=market`, `?workspace=government`, `?workspace=climate`, `?workspace=academy`.
+
+| ID | Prompt Scope | Status | Verification & Evidence | Primary Files | External / Owner Dependency |
+|---|---|---|---|---|---|
+| **56** | Autonomous AI Customer Onboarding Agent (17 enterprise types, 50-member bulk import) | **DONE** | 17/17 types ≤10 min; 50 CU members bulk-imported; 2 duplicates & cross-tenant blocked; rollback & backend #31 PASS | `public/js/agriforte-v4-onboarding-ingest.js`, `functions/src/commercialV4Core.ts` | None for staging |
+| **57** | Intelligent Document Ingestion & Data Migration (17 doc types, QuickBooks/Sage/CSV/OCR) | **DONE** | Balanced TB reconciled (`EC$60,000`); unbalanced TB rejected; fishing receipt (`EC$425`) posted & rolled back; backend #32 PASS | `public/js/agriforte-v4-onboarding-ingest.js`, `functions/src/commercialV4Core.ts` | Direct QuickBooks/Sage OAuth app review |
+| **58** | Green & Blue Equipment Sharing Marketplace (15 asset types, Tractor & Fishing rentals) | **DONE** | Tractor (`EC$960`) & Fishing Gear (`EC$720`) full lifecycle → GL; unlicensed/uninsured blocked (backend #33 PASS) | `public/js/agriforte-v4-commerce-compliance-iot.js`, `functions/src/commercialV4Core.ts` | Co-op rental legal & insurance terms |
+| **59** | Integrated Payments, Collections & Reconciliation (8 channels, HMAC, refunds) | **DONE (Mock)** | Bad HMAC, duplicate, fail, partial, final (`EC$3,292.50`) & Maker-Checker refund (`EC$150`) reconciled; non-custodian / 0 PAN (#34 PASS) | `public/js/agriforte-v4-commerce-compliance-iot.js`, `functions/src/commercialV4Core.ts` | Live WiPay / Stripe merchant onboarding |
+| **60** | Caribbean Regulatory & Statutory Compliance Engine (12 OECS/CARICOM jurisdictions) | **DONE (Demo Config)** | SLU effective-date rule pinning (`LC-VAT-V1`/`V2`), Grenada (`15%`), Barbados (`17.5%`), closed seasons & Caribbean Payroll interface | `public/js/agriforte-v4-commerce-compliance-iot.js` | Local CPA & Ministry rule sign-off per island |
+| **61** | Precision Agriculture & Marine IoT Integration (19 devices, MQTT/HTTPS, masked GPS) | **DONE (Simulated)** | Irrigation, Aquaculture DO & Cold-Chain alerts; raw GPS stripped; rogue device & autonomous helm blocked (#35 PASS) | `public/js/agriforte-v4-commerce-compliance-iot.js`, `functions/src/commercialV4Core.ts` | Field sensor hardware pilot procurement |
+| **62** | Multilingual AI Customer Support & Knowledge Centre + Ticketing & Escalation | **DONE** | 50/50 representative Qs verified (`44` AI-resolved EN/LC/FR/ES, `6` escalated, `3/3` cross-tenant blocked; `$0.52/ticket`) | `public/js/agriforte-v4-commercial-saas.js`, `functions/src/commercialV4Core.ts` | Live helpdesk SLA staffing |
+| **63** | 6 AI Marketing, Sales & Partner Acquisition Agents + Governed CRM | **DONE (Draft-Gated)** | 6 agents + 4-segment SLU pipeline (Laborie CU, Fishers Co-op, Hotel, Ministry); proposals & Kwéyòl campaigns (`0` auto-send/spend) | `public/js/agriforte-v4-commercial-saas.js`, `functions/src/commercialV4Core.ts` | Human marketing & ad-spend approval |
+| **64** | SaaS Subscription, Infrastructure Cost & 3-Year Profitability Engine | **DONE** | 1,537-tenant scale simulation (Base MRR `$34,050`, ARR `$408,600`, Margin `92%`, 4 stress cases, GL deferred rev, a11y protected #36) | `public/js/agriforte-v4-commercial-saas.js`, `functions/src/commercialV4Core.ts` | Final commercial pricing approval |
+| **65** | Competitive Benchmarking (10 Platforms), 8 Workspaces, 9 Scenarios, Claims Matrix & Data Dictionary | **DONE** | `scripts/reconcile-v4-commercial.mjs` (`9/9` scenarios PASS), `V4_COMMERCIAL_ACCEPTANCE_REPORT.md`, `docs/DATABASE_ARCHITECTURE_V4.md`, `36/36` backend tests | `public/js/agriforte-v4-workspaces-ui.js`, `docs/DATABASE_ARCHITECTURE_V4.md`, `V4_COMMERCIAL_ACCEPTANCE_REPORT.md` | **Explicit owner production cutover approval** |
+
 
 
 
