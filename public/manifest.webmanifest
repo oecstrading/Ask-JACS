@@ -1,13 +1,13 @@
 {
-  "name": "AskFordy · Caribbean Farm OS",
-  "short_name": "AskFordy",
-  "description": "AI-powered Caribbean agricultural extension, mobile seed-to-bank farm workflow, digital scale POS, offline ledger, GIS maps, and nutrition/food-security tracker by The OECS AI Institute.",
+  "name": "AgriForté · Grow. Finance. Prosper.",
+  "short_name": "AgriForté",
+  "description": "AgriForté — Grow. Finance. Prosper. Powered by AskJacs AI with Knowledge Lead Leandre 'Fordy' Rufus. Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f8f9f5",
-  "theme_color": "#124838",
+  "background_color": "#F4F5EF",
+  "theme_color": "#103D30",
   "categories": ["business", "finance", "productivity", "education"],
   "icons": [
     {
@@ -19,28 +19,34 @@
   ],
   "shortcuts": [
     {
-      "name": "Weigh & Sell (Scale POS)",
-      "short_name": "Weigh & Sell",
-      "url": "/?view=workflow&step=sales",
-      "description": "Connect Bluetooth/USB scale, weigh harvest, print receipt, and record sale"
-    },
-    {
-      "name": "Ask Fordy AI",
-      "short_name": "Ask Fordy",
+      "name": "AskJacs AI (Public Q&A)",
+      "short_name": "AskJacs AI",
       "url": "/?view=home",
-      "description": "Consult Caribbean agricultural extension AI"
+      "description": "Ask Caribbean agricultural extension questions (no account required)"
     },
     {
-      "name": "Caribbean Agri-Marketplace",
-      "short_name": "Marketplace",
-      "url": "/?view=marketplace",
-      "description": "Browse ready-now and projected harvests or list your farm produce directly to buyers"
-    },
-    {
-      "name": "Farm Ledger",
-      "short_name": "Ledger",
+      "name": "Farm Finance & Double-Entry Ledger",
+      "short_name": "Finance",
       "url": "/?view=ledger",
-      "description": "Track crop costs, cash, bank deposits, loans, and replanting reserve"
+      "description": "Double-entry accounting, AI drafts, financial statements, and bank reconciliation"
+    },
+    {
+      "name": "Digital Farm Passport",
+      "short_name": "Passport",
+      "url": "/?view=passport",
+      "description": "Verified evidence profile, consent grants, and audit trail"
+    },
+    {
+      "name": "Capital & Lender Portfolio",
+      "short_name": "Capital",
+      "url": "/?view=capital",
+      "description": "Loan origination, DSCR stress testing, Credit Readiness Index, and PAR portfolio"
+    },
+    {
+      "name": "AgriForté Market & Procurement",
+      "short_name": "Market",
+      "url": "/?view=marketplace",
+      "description": "Forward harvest listings, buyer demand, and purchase commitments"
     }
   ]
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "askfordy-shell-v21";
+const CACHE_NAME = "agriforte-shell-v22";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -6,6 +6,9 @@ const APP_SHELL = [
   "/manifest.webmanifest",
   "/icons/icon.svg",
   "/js/app.js",
+  "/js/agriforte-accounting.js",
+  "/js/agriforte-finance-passport.js",
+  "/js/agriforte-demo.js",
   "/js/i18n.js",
   "/js/encyclopedia-data.js",
   "/js/knowledgeRepositories.js",

@@ -387,6 +387,21 @@ export function routeVoiceCommand(
     return { type: "accessibility_theme", visionFirstMode: true, contrastTheme: "daylight" };
   }
 
+  // 2b. Financial Statements, Tasks & Loan Balance Read-Aloud (Prompt 04)
+  if (/\b(read|tell me|what is)\s+(?:my\s+|the\s+)?(income statement|balance sheet|trial balance|cash flow|financial statements?)\b/i.test(lower)) {
+    const stmtMatch = lower.match(/(income statement|balance sheet|trial balance|cash flow)/i);
+    return {
+      type: "read_statement",
+      statement: stmtMatch ? stmtMatch[1].toLowerCase() : "income statement",
+    };
+  }
+  if (/\b(read|list|what are)\s+(?:my\s+|the\s+)?(tasks?|reminders?|to.?do)\b/i.test(lower)) {
+    return { type: "read_tasks" };
+  }
+  if (/\b(read|check|what is)\s+(?:my\s+|the\s+)?(loan balance|loan status|debt|repayment|dscr|credit readiness)\b/i.test(lower)) {
+    return { type: "read_loan_balance" };
+  }
+
   // 3. Voice Expert Contribution Dictation (Fordy & Verified Extension Leads)
   const voiceNote = parseVoiceExpertContribution(cleaned, speciesProfiles, country.name);
   if (voiceNote) {
@@ -399,30 +414,39 @@ export function routeVoiceCommand(
     return { type: "voice_ledger_log", entry: ledgerEntry };
   }
 
-  // 5. Direct Navigation Commands
+  // 5. Direct Navigation Commands (AgriForté Modules + AskFordy Parity)
   if (/\b(start field consult|open field consult|live field consult|tele.?consult|open camera|inspect plant|inspect animal|examine leaf|examine crop)\b/i.test(lower)) {
     return { type: "open_tele_consult" };
   }
   if (/\b(open|go to|show)\s+(?:the\s+)?(encyclopedia|knowledge hub|disease guide|pest guide)\b/i.test(lower)) {
     return { type: "navigate", page: 1, label: "Agricultural Encyclopedia" };
   }
-  if (/\b(open|go to|show)\s+(?:the\s+)?(marketplace|market|buyers|supermarket)\b/i.test(lower)) {
-    return { type: "navigate", page: 2, label: "Caribbean Agri-Marketplace" };
+  if (/\b(open|go to|show)\s+(?:the\s+)?(marketplace|market|buyers|supermarket|procurement)\b/i.test(lower)) {
+    return { type: "navigate", page: 2, label: "AgriForté Market" };
   }
-  if (/\b(open|go to|show)\s+(?:the\s+)?(scale|weigh|workflow|sell produce)\b/i.test(lower)) {
-    return { type: "navigate", page: 3, label: "Farm Workflow and Digital Scale" };
+  if (/\b(open|go to|show)\s+(?:the\s+)?(scale|weigh|workflow|sell produce|farm erp)\b/i.test(lower)) {
+    return { type: "navigate", page: 3, label: "Farm ERP and Digital Scale" };
   }
-  if (/\b(open|go to|show)\s+(?:the\s+)?(farm ledger|ledger|accounts?|finances?|cashbook)\b/i.test(lower)) {
-    return { type: "navigate", page: 4, label: "Farm Ledger" };
+  if (/\b(open|go to|show)\s+(?:the\s+)?(farm ledger|ledger|finance|accounting|accounts?|finances?|cashbook)\b/i.test(lower)) {
+    return { type: "navigate", page: 4, label: "Finance and Double-Entry Accounting" };
   }
   if (/\b(open|go to|show)\s+(?:the\s+)?(tasks?|reminders?|follow.?ups?)\b/i.test(lower)) {
     return { type: "navigate", page: 5, label: "Field Tasks" };
   }
-  if (/\b(open|go to|show)\s+(?:the\s+)?(map|gis|weather|plot map)\b/i.test(lower)) {
-    return { type: "navigate", page: 6, label: "Farm Map and GIS Weather" };
+  if (/\b(open|go to|show)\s+(?:the\s+)?(map|gis|weather|plot map|climate)\b/i.test(lower)) {
+    return { type: "navigate", page: 6, label: "Climate and GIS Map" };
   }
-  if (/\b(go home|open home|main screen|home screen|back home)\b/i.test(lower)) {
-    return { type: "navigate", page: 0, label: "Ask Fordy Home" };
+  if (/\b(open|go to|show)\s+(?:the\s+)?(passport|farm passport|verification|evidence)\b/i.test(lower)) {
+    return { type: "navigate", page: 11, label: "Digital Farm Passport" };
+  }
+  if (/\b(open|go to|show)\s+(?:the\s+)?(capital|loans?|lender|credit|portfolio)\b/i.test(lower)) {
+    return { type: "navigate", page: 12, label: "Capital and Lender Portfolio" };
+  }
+  if (/\b(open|go to|show)\s+(?:the\s+)?(investment|financial model|demo|business case)\b/i.test(lower)) {
+    return { type: "navigate", page: 10, label: "Investment and Pricing Model" };
+  }
+  if (/\b(go home|open home|main screen|home screen|back home|askjacs)\b/i.test(lower)) {
+    return { type: "navigate", page: 0, label: "AskJacs AI Home" };
   }
 
   // 6. Encyclopedia & Agronomy Lookup ("Search encyclopedia for sweet potato" / "Tell me how to plant dasheen")

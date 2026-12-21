@@ -1184,11 +1184,170 @@ const { pathToFileURL } = require("node:url");
   assert.ok(indexHtml.includes('id="visionFirstTopBtn"') && indexHtml.includes('id="heyFordyDockRoot"') && indexHtml.includes('id="srAnnouncerPolite"') && indexHtml.includes('id="srAnnouncerAssertive"'), "index.html must include Vision-First toggle, Hey Fordy dock root, and TalkBack/VoiceOver aria-live regions");
   assert.ok(appSource.includes("toggleVisionFirstMode") && appSource.includes("confirmPendingVoiceLedger") && appSource.includes("confirmPendingVoiceNote") && appSource.includes("startAudioGuidedCameraLoop"), "app.js must wire Vision-First Mode, Voice Ledger/Note confirmations, and Audio-Guided Camera loop");
 
+  // 14i. AgriForté Transformation Suite (Prompts 01, 02, 04, 05, 08–16, 24, 25)
+  assert.ok(fs.existsSync("AGRIFORTE_PROGRESS.md") && fs.existsSync("ARCHITECTURE_ADR.md"), "Prompt 01 requires AGRIFORTE_PROGRESS.md and ARCHITECTURE_ADR.md");
+  assert.ok(indexHtml.includes("AgriForté") && indexHtml.includes("Grow. Finance. Prosper.") && indexHtml.includes("AskJacs AI") && indexHtml.includes('class="skip-link"'), "Prompt 02/04 require AgriForté brand, slogan, AskJacs AI, and skip-link");
+  const cssText = fs.readFileSync("public/styles.css", "utf8");
+  assert.ok(cssText.includes("#103D30") && cssText.includes("#D5B66B") && cssText.includes("#80AD77") && cssText.includes("#173B56") && cssText.includes("#F4F5EF"), "Prompt 02 official AgriForté color tokens must be present in styles.css");
+  assert.ok(smRulesText.includes("match /organizations/{orgId}") && smRulesText.includes("match /farms/{farmId}/journals/{journalId}") && smRulesText.includes("match /farms/{farmId}/verifications/{verId}") && smRulesText.includes("match /farms/{farmId}/consents/{consentId}"), "Prompt 05 multi-tenant rules must cover organizations, immutable journals, segregation-of-duties verifications, and revocable consents");
+
+  const rStmt = routeVoiceCommand("Read my income statement");
+  assert.strictEqual(rStmt.type, "read_statement");
+  assert.strictEqual(rStmt.statement, "income statement");
+  assert.strictEqual(routeVoiceCommand("Read my tasks").type, "read_tasks");
+  assert.strictEqual(routeVoiceCommand("What is my loan balance").type, "read_loan_balance");
+  assert.strictEqual(routeVoiceCommand("Open passport").page, 11);
+  assert.strictEqual(routeVoiceCommand("Open capital").page, 12);
+
+  const {
+    createAccountingBook,
+    postJournal,
+    reverseJournal,
+    lockPeriod,
+    computeFinancialStatements,
+    extractAccountingDraftFromText,
+    parseBankStatementCsv,
+    reconcileBankStatement,
+    exportQuickBooksJournalCsv,
+    toMinor,
+  } = await import("./public/js/agriforte-accounting.js");
+
+  const testBook = createAccountingBook({ farmName: "Test Farm", currency: "XCD" });
+  postJournal(testBook, {
+    idempotencyKey: "j-open-1",
+    entryDate: "2026-01-01",
+    description: "Opening capital",
+    lines: [
+      { accountCode: "1010", debitMinor: toMinor(1000), creditMinor: 0 },
+      { accountCode: "3000", debitMinor: 0, creditMinor: toMinor(1000) },
+    ],
+  });
+  assert.throws(() => postJournal(testBook, {
+    idempotencyKey: "j-open-1",
+    entryDate: "2026-01-02",
+    description: "Duplicate key",
+    lines: [
+      { accountCode: "1000", debitMinor: 100, creditMinor: 0 },
+      { accountCode: "4000", debitMinor: 0, creditMinor: 100 },
+    ],
+  }), /DUPLICATE_IDEMPOTENCY_KEY/, "Duplicate idempotency key must be rejected");
+
+  assert.throws(() => postJournal(testBook, {
+    idempotencyKey: "j-unbal",
+    entryDate: "2026-02-01",
+    description: "Unbalanced",
+    lines: [
+      { accountCode: "1000", debitMinor: 500, creditMinor: 0 },
+      { accountCode: "4000", debitMinor: 0, creditMinor: 400 },
+    ],
+  }), /UNBALANCED_JOURNAL/, "Unbalanced journal must be rejected");
+
+  lockPeriod(testBook, "2026-01");
+  assert.throws(() => postJournal(testBook, {
+    idempotencyKey: "j-locked",
+    entryDate: "2026-01-15",
+    description: "Backdated into locked period",
+    lines: [
+      { accountCode: "1000", debitMinor: 500, creditMinor: 0 },
+      { accountCode: "4000", debitMinor: 0, creditMinor: 500 },
+    ],
+  }), /PERIOD_LOCKED/, "Locked period must reject backdated posting");
+
+  // Prompt 10: Tomato partial cash + AR split
+  const aiDraft = extractAccountingDraftFromText("sold 100 lb tomatoes for 450, received 300", { entryDate: "2026-03-10" });
+  assert.strictEqual(aiDraft.valid, true);
+  assert.strictEqual(aiDraft.cashReceivedMinor, 30000);
+  assert.strictEqual(aiDraft.outstandingMinor, 15000);
+  assert.strictEqual(aiDraft.totalMinor, 45000);
+  const postedAi = postJournal(testBook, {
+    idempotencyKey: "j-ai-tomato",
+    entryDate: aiDraft.entryDate,
+    description: aiDraft.description,
+    lines: aiDraft.lines,
+  });
+  const stmts = computeFinancialStatements(testBook);
+  assert.strictEqual(stmts.trialBalance.differenceMinor, 0, "Trial Balance difference must be zero");
+  assert.strictEqual(stmts.balanceSheet.balanced, true, "Balance sheet Assets must equal Liabilities + Equity");
+  assert.strictEqual(stmts.incomeStatement.revenueMinor, 45000);
+  assert.ok(stmts.reviewStatus.includes("Unaudited"), "Financial statements must disclose Unaudited status");
+
+  const revJrn = reverseJournal(testBook, postedAi.id, "Test reversal", "2026-03-11");
+  assert.strictEqual(revJrn.reversesJournalId, postedAi.id);
+  const stmtsAfterRev = computeFinancialStatements(testBook);
+  assert.strictEqual(stmtsAfterRev.incomeStatement.revenueMinor, 0, "Reversal must offset revenue cleanly without mutating original journal");
+  assert.ok(exportQuickBooksJournalCsv(testBook).includes("JournalNo,JournalDate,AccountCode"), "QuickBooks CSV export must include headers");
+
+  // Prompt 11: Bank reconciliation zero-difference + deduplication
+  const csvSample = "Date,Description,Amount,Reference\n2026-01-01,Opening Capital,1000.00,REF1\n2026-01-01,Opening Capital,1000.00,REF1";
+  const parsedBank = parseBankStatementCsv(csvSample);
+  assert.strictEqual(parsedBank.imported.length, 1);
+  assert.strictEqual(parsedBank.duplicatesSkipped, 1);
+  const rec = reconcileBankStatement(testBook, parsedBank.imported, 0);
+  assert.strictEqual(rec.reconciled, true);
+  assert.strictEqual(rec.differenceMinor, 0);
+
+  // Prompts 12–16, 24, 25: Passport, Verification Segregation, Consent Revocation, Loan/DSCR, Credit Readiness, PAR, 3-Yr Model & 50-Farm Demo
+  const {
+    reviewEvidenceItem,
+    revokePassportConsent,
+    canLenderAccessPassport,
+    calculateLoanAssessment,
+    calculateCreditReadiness,
+    computeLenderPortfolioMetrics,
+  } = await import("./public/js/agriforte-finance-passport.js");
+  const {
+    computeThreeYearInvestmentModel,
+    createIsolatedDemoState,
+  } = await import("./public/js/agriforte-demo.js");
+
+  const demo = createIsolatedDemoState();
+  assert.strictEqual(demo.farms.length, 50, "Isolated demo must include 50 fictional farms");
+  assert.strictEqual(demo.lenders.length, 5, "Isolated demo must include 5 fictional lenders");
+  assert.strictEqual(demo.farms[0].acres, 5);
+  assert.strictEqual(demo.farms[0].annualSalesXcd, 120000);
+  assert.strictEqual(demo.farms[0].annualExpensesXcd, 85000);
+  assert.strictEqual(demo.farms[0].annualSurplusXcd, 35000);
+  assert.strictEqual(demo.farms[0].loanPrincipalXcd, 50000);
+
+  assert.throws(() => reviewEvidenceItem(demo.passport, "ev-05", {
+    reviewerUid: demo.passport.farmOwnerId,
+    reviewerRole: "farmer",
+    conflictDeclaredFree: true,
+    status: "field_verified",
+  }), /SELF_VERIFICATION_FORBIDDEN/, "Farmer self-verification must be blocked");
+
+  assert.strictEqual(canLenderAccessPassport(demo.passport, "lender-piton-cu"), true);
+  revokePassportConsent(demo.passport, "CNS-1");
+  assert.strictEqual(canLenderAccessPassport(demo.passport, "lender-piton-cu"), false, "Revoking consent must immediately block new lender access");
+
+  const loanEval = calculateLoanAssessment({ principalXcd: 50000, annualRatePct: 8, termYears: 5, annualNetOperatingIncomeXcd: 35000, annualRevenueXcd: 120000, revenueShockPct: 0 });
+  assert.strictEqual(loanEval.totalPrincipalPaidMinor, 5000000, "Amortization schedule must repay exact principal in minor units");
+  assert.ok(loanEval.dscr > 2.5, "Green Valley unshocked DSCR must exceed 2.5x");
+
+  const criOk = calculateCreditReadiness({ financial: 80, cashFlow: 80, production: 80, evidence: 80, market: 80, climate: 80 });
+  assert.strictEqual(criOk.score, 80);
+  assert.ok(criOk.disclosure.includes("Not a validated credit score"), "Credit Readiness must include required disclosure");
+  const criMissing = calculateCreditReadiness({ financial: 80, cashFlow: null, production: null, evidence: null, market: null, climate: null });
+  assert.strictEqual(criMissing.insufficientHistory, true, "Insufficient history must be handled separately");
+
+  const port = computeLenderPortfolioMetrics(demo.farms);
+  assert.strictEqual(port.borrowerCount, 50);
+  assert.ok(port.par30Pct >= port.par90Pct && port.totalOutstandingMinor > 0, "PAR30 must be >= PAR90 on multi-borrower portfolio");
+
+  const invModel = computeThreeYearInvestmentModel();
+  assert.strictEqual(invModel.year3RevenueUsd, 460000, "Prompt 24 Year 3 base-case revenue must equal US$460,000");
+  assert.strictEqual(invModel.year3SurplusUsd, 140000, "Prompt 24 Year 3 base-case surplus must equal US$140,000");
+  assert.strictEqual(invModel.year3MarginPct, 30.4, "Prompt 24 Year 3 base-case margin must equal 30.4%");
+  assert.strictEqual(invModel.fundingEnvelopeUsd, 250000, "Prompt 24 pilot funding envelope must be US$250,000");
+
   // 15. Verify security hygiene: no client-side GEMINI_API_KEY or WebLLM in public/
   const publicFiles = [
     "public/index.html",
     "public/sw.js",
     "public/js/app.js",
+    "public/js/agriforte-accounting.js",
+    "public/js/agriforte-finance-passport.js",
+    "public/js/agriforte-demo.js",
     "public/js/i18n.js",
     "public/js/encyclopedia-data.js",
     "public/js/knowledgeRepositories.js",
@@ -1216,5 +1375,5 @@ const { pathToFileURL } = require("node:url");
     assert.ok(!content.includes("generativelanguage.googleapis.com"), `${file} must not call Gemini directly from browser`);
   }
 
-  console.log("Frontend, Tele-Consult Quota, Vision-First Voice OS, Precision-Ag, Encyclopedia, Marketplace, Supermarket AI Catalog, Real Photos, GIS, Mobile Workflow, 4-Language i18n, QR/Share & migration smoke tests passed!");
+  console.log("AgriForté + AskFordy Parity (Double-Entry, Statements, AI Drafts, Bank Rec, Passport, Verification, Consent, Capital/DSCR, Credit Readiness, PAR Portfolio, 3-Yr Model, 50-Farm Demo, Vision-First Voice OS, Tele-Consult Quota & Security) smoke tests passed!");
 })();

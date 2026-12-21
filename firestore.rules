@@ -328,6 +328,148 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ============================================================
+    // AGRIFORTÉ MULTI-TENANT ARCHITECTURE & FINANCIAL INTEGRITY RULES (PROMPT 05)
+    // ============================================================
+
+    function hasOrgMembership(orgId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/organizations/$(orgId)/memberships/$(request.auth.uid))
+        && get(/databases/$(database)/documents/organizations/$(orgId)/memberships/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function orgRole(orgId) {
+      return get(/databases/$(database)/documents/organizations/$(orgId)/memberships/$(request.auth.uid)).data.role;
+    }
+
+    // Organizations & Server-Controlled Memberships
+    // Clients can NEVER self-assign privileged roles or alter tenant membership records.
+    match /organizations/{orgId} {
+      allow read: if hasOrgMembership(orgId);
+      allow write: if false; // Managed via Admin SDK / privileged onboarding functions
+
+      match /memberships/{memberUid} {
+        allow read: if isOwner(memberUid)
+          || (hasOrgMembership(orgId) && orgRole(orgId) in ['lender_admin', 'country_admin', 'platform_admin', 'manager']);
+        allow write: if false; // Server-controlled role assignment only (never trust client roles)
+      }
+
+      // Lender Portfolio Snapshots & Tenant-Scoped Loans
+      match /snapshots/{snapshotId} {
+        allow read: if hasOrgMembership(orgId)
+          && orgRole(orgId) in ['loan_officer', 'committee', 'lender_admin', 'investor_aggregate', 'country_admin', 'platform_admin'];
+        allow write: if false; // Server-computed aggregate snapshots only
+      }
+    }
+
+    // Immutable Double-Entry Journals: farms/{farmId}/journals/{journalId}
+    // Clients cannot mutate or delete posted journals; balanced postings enforced server-side.
+    match /farms/{farmId}/journals/{journalId} {
+      allow read: if isFarmOwner(farmId);
+      allow create: if false; // Server-side deterministic atomic posting only
+      allow update, delete: if false; // Strictly immutable ledger; reversals create new linked journals
+    }
+
+    // Chart of Accounts, Accounting Periods, Invoices, Bills, Bank Transactions & Reconciliations
+    match /farms/{farmId}/accounts/{accountId} {
+      allow read: if isFarmOwner(farmId);
+      allow create, update: if isFarmOwner(farmId)
+        && request.resource.data.code is string
+        && request.resource.data.type in ['asset', 'liability', 'equity', 'revenue', 'expense'];
+      allow delete: if false;
+    }
+
+    match /farms/{farmId}/periods/{periodId} {
+      allow read: if isFarmOwner(farmId);
+      allow write: if false; // Period locks enforced server-side / authorized accountant
+    }
+
+    match /farms/{farmId}/bankTransactions/{txId} {
+      allow read: if isFarmOwner(farmId);
+      allow create: if isFarmOwner(farmId)
+        && request.resource.data.amountMinor is int
+        && request.resource.data.dedupeHash is string;
+      allow update: if isFarmOwner(farmId)
+        && request.resource.data.dedupeHash == resource.data.dedupeHash;
+      allow delete: if false;
+    }
+
+    match /farms/{farmId}/reconciliations/{recId} {
+      allow read: if isFarmOwner(farmId);
+      allow write: if false; // Deterministic server-side reconciliation confirmation
+    }
+
+    // Digital Farm Passport, Private Evidence, Independent Verification & Revocable Consents
+    match /farms/{farmId}/evidence/{evidenceId} {
+      allow read: if isFarmOwner(farmId);
+      allow create: if isFarmOwner(farmId)
+        && request.resource.data.sha256 is string
+        && request.resource.data.status == 'self_reported';
+      allow update, delete: if false; // Evidence versions are append-only
+    }
+
+    // Independent Verification: strict Segregation of Duties — farm owner can NEVER verify own evidence
+    match /farms/{farmId}/verifications/{verId} {
+      allow read: if isFarmOwner(farmId)
+        || (isSignedIn() && resource.data.reviewerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && !isFarmOwner(farmId)
+        && request.resource.data.reviewerUid == request.auth.uid
+        && request.resource.data.farmOwnerId != request.auth.uid
+        && request.resource.data.conflictDeclaredFree == true
+        && request.resource.data.status in ['document_supported', 'third_party_confirmed', 'bank_reconciled', 'field_verified', 'accountant_reviewed', 'disputed_rejected_expired'];
+      allow update, delete: if false; // Immutable verification audit trail
+    }
+
+    match /farms/{farmId}/consents/{consentId} {
+      allow read: if isFarmOwner(farmId)
+        || (isSignedIn() && hasOrgMembership(resource.data.recipientOrgId));
+      allow create: if isFarmOwner(farmId)
+        && request.resource.data.recipientOrgId is string
+        && request.resource.data.purpose is string
+        && request.resource.data.status == 'active';
+      allow update: if isFarmOwner(farmId)
+        && request.resource.data.recipientOrgId == resource.data.recipientOrgId
+        && request.resource.data.status in ['active', 'revoked'];
+      allow delete: if false;
+    }
+
+    match /farms/{farmId}/passports/{passportId} {
+      allow read: if isFarmOwner(farmId);
+      allow write: if false; // Server-assembled authenticated passport snapshots
+    }
+
+    // Loan Origination, Servicing & Repayments (Human Decisions & Audit Logs)
+    match /applications/{appId} {
+      allow read: if isSignedIn()
+        && (resource.data.applicantUid == request.auth.uid
+            || (resource.data.lenderOrgId is string && hasOrgMembership(resource.data.lenderOrgId)));
+      allow create: if isSignedIn()
+        && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.stage == 'onboarding';
+      allow update, delete: if false; // Lifecycle transitions controlled by server/committee workflow
+    }
+
+    match /loans/{loanId} {
+      allow read: if isSignedIn()
+        && (resource.data.borrowerUid == request.auth.uid
+            || (resource.data.lenderOrgId is string && hasOrgMembership(resource.data.lenderOrgId)));
+      allow write: if false; // Deterministic servicing ledger controlled server-side
+
+      match /repayments/{repayId} {
+        allow read: if isSignedIn()
+          && (get(/databases/$(database)/documents/loans/$(loanId)).data.borrowerUid == request.auth.uid
+              || hasOrgMembership(get(/databases/$(database)/documents/loans/$(loanId)).data.lenderOrgId));
+        allow write: if false;
+      }
+    }
+
+    // Immutable Security & Financial Audit Log
+    match /auditLogs/{logId} {
+      allow read: if false; // Admin SDK / authorized compliance export only
+      allow write: if false;
+    }
+
     // Default deny for everything else
     match /{document=**} {
       allow read, write: if false;

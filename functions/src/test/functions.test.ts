@@ -33,6 +33,13 @@ import {
   sanitizeDiscoveredProducts,
 } from "../supermarketCatalog";
 import type { UserSubscription } from "../types";
+import {
+  assertTenantAccess,
+  computeCreditReadinessIndex,
+  resolveRegistrationRole,
+  validateDoubleEntryJournal,
+  validateVerificationDecision,
+} from "../agriforteCore";
 
 test("free user is limited to 3 questions per Caribbean calendar day", () => {
   const now = new Date("2026-06-15T14:00:00Z"); // 10:00 AM AST (UTC-4)
@@ -450,6 +457,151 @@ test("monthly Tele-Consult quota enforces 2 free visual exams/month, unlimited a
   const rSpon = evaluateMonthlyTeleConsultQuota(sponsoredSub, { month: monthKey, teleConsultCount: 40, activeCaseIds: [] }, "case-41", decNow);
   assert.equal(rSpon.allowed, true);
   assert.equal(rSpon.remainingThisMonth, null);
+});
+
+test("AgriForté RBAC blocks self-assigned privileged role escalation, cross-tenant access, and unverified privileged MFA", () => {
+  const esc = resolveRegistrationRole("platform_admin");
+  assert.equal(esc.assignedRole, "farmer");
+  assert.equal(esc.escalationBlocked, true);
+
+  const lenderEsc = resolveRegistrationRole("lender_admin");
+  assert.equal(lenderEsc.assignedRole, "farmer");
+  assert.equal(lenderEsc.escalationBlocked, true);
+
+  const buyerOk = resolveRegistrationRole("buyer");
+  assert.equal(buyerOk.assignedRole, "buyer");
+  assert.equal(buyerOk.escalationBlocked, false);
+
+  const crossTenant = assertTenantAccess(
+    { uid: "u1", organizationId: "org-a", role: "loan_officer", status: "active", mfaVerified: true },
+    "org-b",
+    ["loan_officer"]
+  );
+  assert.equal(crossTenant.allowed, false);
+  assert.equal(crossTenant.reason, "CROSS_TENANT_DENIED");
+
+  const missingMfa = assertTenantAccess(
+    { uid: "u1", organizationId: "org-a", role: "loan_officer", status: "active", mfaVerified: false },
+    "org-a",
+    ["loan_officer"]
+  );
+  assert.equal(missingMfa.allowed, false);
+  assert.equal(missingMfa.reason, "PRIVILEGED_MFA_REQUIRED");
+
+  const allowed = assertTenantAccess(
+    { uid: "u1", organizationId: "org-a", role: "loan_officer", status: "active", mfaVerified: true },
+    "org-a",
+    ["loan_officer", "committee"]
+  );
+  assert.equal(allowed.allowed, true);
+});
+
+test("AgriForté server journal validator enforces integer minor units, balance, idempotency, and locked periods", () => {
+  const ok = validateDoubleEntryJournal({
+    idempotencyKey: "k-1",
+    entryDate: "2026-03-10",
+    currency: "XCD",
+    lines: [
+      { accountCode: "1000", debitMinor: 30000, creditMinor: 0 },
+      { accountCode: "1100", debitMinor: 15000, creditMinor: 0 },
+      { accountCode: "4000", debitMinor: 0, creditMinor: 45000 },
+    ],
+  });
+  assert.equal(ok.valid, true);
+  assert.equal(ok.totalDebitMinor, 45000);
+
+  const dup = validateDoubleEntryJournal({
+    idempotencyKey: "k-1",
+    entryDate: "2026-03-10",
+    currency: "XCD",
+    existingKeys: new Set(["k-1"]),
+    lines: [
+      { accountCode: "1000", debitMinor: 100, creditMinor: 0 },
+      { accountCode: "4000", debitMinor: 0, creditMinor: 100 },
+    ],
+  });
+  assert.equal(dup.valid, false);
+  assert.equal(dup.error, "DUPLICATE_IDEMPOTENCY_KEY");
+
+  const locked = validateDoubleEntryJournal({
+    idempotencyKey: "k-2",
+    entryDate: "2026-01-15",
+    currency: "XCD",
+    lockedPeriods: ["2026-01"],
+    lines: [
+      { accountCode: "1000", debitMinor: 100, creditMinor: 0 },
+      { accountCode: "4000", debitMinor: 0, creditMinor: 100 },
+    ],
+  });
+  assert.equal(locked.valid, false);
+  assert.equal(locked.error, "PERIOD_LOCKED");
+
+  const unbal = validateDoubleEntryJournal({
+    idempotencyKey: "k-3",
+    entryDate: "2026-03-10",
+    currency: "XCD",
+    lines: [
+      { accountCode: "1000", debitMinor: 500, creditMinor: 0 },
+      { accountCode: "4000", debitMinor: 0, creditMinor: 499 },
+    ],
+  });
+  assert.equal(unbal.valid, false);
+  assert.equal(unbal.error, "UNBALANCED_JOURNAL");
+});
+
+test("AgriForté independent verification blocks self-verification, conflict, and expired evidence, and Credit Readiness handles missing history", () => {
+  const selfVer = validateVerificationDecision({
+    farmOwnerId: "farmer-1",
+    reviewerUid: "farmer-1",
+    reviewerRole: "extension_officer",
+    conflictDeclaredFree: true,
+  });
+  assert.equal(selfVer.allowed, false);
+  assert.equal(selfVer.reason, "SELF_VERIFICATION_FORBIDDEN");
+
+  const expired = validateVerificationDecision({
+    farmOwnerId: "farmer-1",
+    reviewerUid: "verifier-2",
+    reviewerRole: "verifier",
+    conflictDeclaredFree: true,
+    evidenceExpiresAt: "2025-01-01T00:00:00Z",
+    nowIso: "2026-12-20T00:00:00Z",
+  });
+  assert.equal(expired.allowed, false);
+  assert.equal(expired.reason, "EVIDENCE_EXPIRED");
+
+  const validVer = validateVerificationDecision({
+    farmOwnerId: "farmer-1",
+    reviewerUid: "verifier-2",
+    reviewerRole: "verifier",
+    conflictDeclaredFree: true,
+    evidenceExpiresAt: "2027-06-01T00:00:00Z",
+    nowIso: "2026-12-20T00:00:00Z",
+  });
+  assert.equal(validVer.allowed, true);
+
+  const cri = computeCreditReadinessIndex({
+    financial: 80,
+    cashFlow: 90,
+    production: 70,
+    evidence: 80,
+    market: 75,
+    climate: 65,
+  });
+  assert.equal(cri.insufficientHistory, false);
+  assert.equal(cri.score, 79);
+  assert.equal(cri.humanReviewRequired, true);
+
+  const criSparse = computeCreditReadinessIndex({
+    financial: 80,
+    cashFlow: null,
+    production: null,
+    evidence: null,
+    market: null,
+    climate: null,
+  });
+  assert.equal(criSparse.insufficientHistory, true);
+  assert.equal(criSparse.score, null);
 });
 
 

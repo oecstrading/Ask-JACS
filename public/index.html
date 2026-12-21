@@ -3,30 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>AskFordy · Caribbean Farm OS</title>
-  <meta name="description" content="AskFordy — Mobile-first Caribbean AI agricultural extension, seed-to-bank farm workflow, digital scale sales, offline ledger, GIS maps, and food-security platform by The OECS AI Institute.">
-  <meta name="theme-color" content="#124838">
+  <title>AgriForté · Grow. Finance. Prosper. | Powered by AskJacs AI</title>
+  <meta name="description" content="AgriForté — Grow. Finance. Prosper. Powered by AskJacs AI with Knowledge Lead Leandre 'Fordy' Rufus. Caribbean agricultural ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolio, commercial market, climate resilience, and Academy.">
+  <meta name="theme-color" content="#103D30">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="AskFordy">
+  <meta name="apple-mobile-web-app-title" content="AgriForté">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" href="/icons/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261216a">
+  <link rel="stylesheet" href="/styles.css?v=20261220af">
 </head>
 <body>
+  <a href="#appMain" class="skip-link">Skip to main workspace</a>
   <div class="app-shell">
-    <!-- Left Workspace Rail (Lovable-inspired SaaS Navigation) -->
-    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <!-- Left Workspace Rail (AgriForté Role-Scoped Navigation) -->
+    <aside class="sidebar" id="sidebar" aria-label="AgriForté workspace navigation">
       <div class="sidebar-top">
         <div class="brand-row">
-          <a href="#top" class="brand-mark" aria-label="AskFordy Home" onclick="event.preventDefault();__AF.go(0)">
-            <span class="brand-emblem" aria-hidden="true">❧</span>
-            <span class="brand-text">Ask<i>Fordy</i></span>
+          <a href="#top" class="brand-mark" aria-label="AgriForté Home — Grow. Finance. Prosper." onclick="event.preventDefault();__AF.go(0)">
+            <span class="brand-emblem" aria-hidden="true">AF</span>
+            <span class="brand-stack">
+              <span class="brand-text">Agri<i>Forté</i></span>
+              <span class="brand-slogan">Grow. Finance. Prosper. · AskJacs AI</span>
+            </span>
           </a>
           <button type="button" class="icon-btn mobile-only" aria-label="Close navigation menu" onclick="__AF.toggleSidebar(false)">✕</button>
         </div>
@@ -51,38 +55,40 @@
       <header class="topbar" role="banner">
         <div class="topbar-left">
           <button type="button" class="icon-btn mobile-only" aria-label="Open navigation menu" onclick="__AF.toggleSidebar(true)">☰</button>
-          <div class="topbar-crumb" id="topbarTitle">Ask Fordy</div>
+          <div class="topbar-crumb" id="topbarTitle">AskJacs AI</div>
           <span id="syncPill" class="pill guest" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span>Guest Preview</span>
         </div>
         <div class="topbar-right">
+          <button id="demoModeTopBtn" class="ghost" type="button" aria-label="Open Isolated AgriForté Public Demo with 50 Fictional Farms" title="Launch isolated no-registration demo (Green Valley Farm & 50 fictional farms)" onclick="__AF.toggleDemoWorkspace()">🏛️ Demo Tour</button>
           <button id="visionFirstTopBtn" class="ghost" type="button" aria-pressed="false" aria-label="Toggle Vision-First Accessibility Mode in one tap" title="One-tap Vision-First Mode for blind and low-vision smartphone users" onclick="__AF.toggleVisionFirstMode()">👁️ Vision-First</button>
           <button id="teleConsultTopBtn" class="accent" type="button" aria-label="Start Live Tele-Agronomy and Tele-Vet Field Consultation" title="Open Live Tele-Agronomy & Tele-Vet Consultation Room" onclick="__AF.openTeleConsult()">🩺 Live Field Consult</button>
-          <button id="encTopBtn" class="ghost" type="button" aria-label="Open Caribbean Agricultural Encyclopedia" title="Open Caribbean Disease & Pest Encyclopedia" onclick="__AF.go(1)">📖 Encyclopedia</button>
-          <button id="mktTopBtn" class="ghost" type="button" aria-label="Open Caribbean Agri-Marketplace" title="Open Caribbean Agri-Marketplace" onclick="__AF.go(2)">🛒 Marketplace</button>
+          <button id="encTopBtn" class="ghost" type="button" aria-label="Open Caribbean Agricultural Encyclopedia and Academy" title="Open Caribbean Encyclopedia & Knowledge Hub" onclick="__AF.go(1)">📖 Encyclopedia</button>
+          <button id="mktTopBtn" class="ghost" type="button" aria-label="Open AgriForté Market and Buyer Procurement" title="Open AgriForté Market & Procurement" onclick="__AF.go(2)">🛒 Market</button>
           <label class="sr-only" for="langSelect">Language</label>
           <select id="langSelect" class="lang-select" aria-label="Language"></select>
-          <button id="voiceMicTopBtn" class="mic-btn" type="button" aria-label="Speak a voice command or question to Fordy" title="Speak a command or question to Fordy" onclick="__AF.toggleVoiceCommand()">🎙️ Speak</button>
+          <button id="voiceMicTopBtn" class="mic-btn" type="button" aria-label="Speak a voice command or question to AskJacs / Fordy" title="Speak a command or question" onclick="__AF.toggleVoiceCommand()">🎙️ Speak</button>
           <button id="a11yBtn" class="ghost" type="button" aria-label="Open Voice and Vision Accessibility Settings" title="Adjust Vision-First Mode, WCAG AAA themes, voice speed, and hearing captions" onclick="__AF.openA11y()">♿ Voice &amp; Vision</button>
-          <button id="shareBtn" class="ghost" type="button" aria-label="Share AskFordy via QR Code, WhatsApp, or Email" title="Share app via QR code, WhatsApp, Gmail, Google Meet or Teams" onclick="__AF.openShare()">📲 Share &amp; QR</button>
-          <button id="installAppBtn" class="ghost" type="button" aria-label="Install AskFordy Mobile App" style="display:none" onclick="__AF.installPwa()">⬇ Install</button>
-          <button id="upgradeBtn" class="btn-upgrade" type="button" aria-label="Upgrade to AskFordy Pro">Upgrade to Pro</button>
+          <button id="shareBtn" class="ghost" type="button" aria-label="Share AgriForté via QR Code, WhatsApp, or Email" title="Share app via QR code, WhatsApp, Gmail, Google Meet or Teams" onclick="__AF.openShare()">📲 Share &amp; QR</button>
+          <button id="installAppBtn" class="ghost" type="button" aria-label="Install AgriForté Mobile App" style="display:none" onclick="__AF.installPwa()">⬇ Install</button>
+          <button id="upgradeBtn" class="btn-upgrade" type="button" aria-label="Upgrade to AgriForté Pro">Upgrade to Pro</button>
           <button id="authBtn" class="btn-primary" type="button" aria-label="Sign in or manage profile">Sign in</button>
         </div>
       </header>
 
       <main id="appMain" class="workspace-main" role="main" tabindex="-1">
         <section class="surface-card">
-          <p>Loading AskFordy…</p>
+          <p>Loading AgriForté · Grow. Finance. Prosper.…</p>
         </section>
       </main>
 
       <footer class="workspace-footer" role="contentinfo">
         <div>
-          <strong>The OECS AI Institute · OECS Trading &amp; Investment Company LLC</strong>
-          <span> · Knowledge lead: Leandre “Fordy” Rufus, former Chief Agricultural Extension Officer, Saint Lucia</span>
+          <strong>AgriForté · Grow. Finance. Prosper.</strong>
+          <span> · Powered by <strong>AskJacs AI</strong> · The OECS AI Institute · OECS Trading &amp; Investment Company LLC</span>
+          <span> · Knowledge Lead: <strong>Leandre “Fordy” Rufus</strong>, former Chief Agricultural Extension Officer, Saint Lucia</span>
         </div>
         <div class="footer-note">
-          Installable mobile Farm OS with Vision-First Accessibility, Hands-Free Voice OS, Live Tele-Agronomy &amp; Tele-Vet Consultations, Caribbean Agri-Marketplace, offline Encyclopedia, and IndexedDB sync. Advancing Caribbean nutrition security &amp; CARICOM 25-by-25 food import-bill reduction.
+          Installable Caribbean agricultural ERP, double-entry accounting, Digital Farm Passport, Credit Readiness Index, lender portfolio, commercial market, climate resilience, and Academy — with Vision-First Accessibility &amp; offline IndexedDB sync. Statements labeled Unaudited Management Drafts until external accountant review; Credit Readiness Index requires human review.
         </div>
       </footer>
     </div>
@@ -104,6 +110,6 @@
   <div id="modalRoot"></div>
   <div id="toastRoot" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=20261216a"></script>
+  <script type="module" src="/js/app.js?v=20261220af"></script>
 </body>
 </html>

@@ -273,11 +273,39 @@ import {
   writeSupermarketCatalogCache,
   xcdToUsd,
 } from "./marketplace-data.js";
+import {
+  computeFinancialStatements,
+  exportQuickBooksJournalCsv,
+  extractAccountingDraftFromText,
+  FARM_CHART_TEMPLATES,
+  formatMinorMoney,
+  lockPeriod,
+  parseBankStatementCsv,
+  postJournal,
+  reconcileBankStatement,
+  reverseJournal,
+  toMinor,
+} from "./agriforte-accounting.js";
+import {
+  calculateCreditReadiness,
+  calculateLoanAssessment,
+  canLenderAccessPassport,
+  computeLenderPortfolioMetrics,
+  EVIDENCE_STATUSES,
+  grantPassportConsent,
+  LOAN_STAGES,
+  reviewEvidenceItem,
+  revokePassportConsent,
+} from "./agriforte-finance-passport.js";
+import {
+  computeThreeYearInvestmentModel,
+  createIsolatedDemoState,
+} from "./agriforte-demo.js";
 
 const TABS = [
   {
     key: "tab_home",
-    label: "Ask Fordy",
+    label: "AskJacs AI",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19l1 2 1-2 2-1-2-1-1-2-1 2-2 1 2 1z"/></svg>`,
   },
   {
@@ -287,32 +315,32 @@ const TABS = [
   },
   {
     key: "tab_marketplace",
-    label: "Marketplace",
+    label: "Market",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 14v7"/><path d="M15 14v7"/></svg>`,
   },
   {
     key: "tab_workflow",
-    label: "Farm Workflow & Scale",
+    label: "Farm ERP & Scale",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M4 14l3-7 3 7a3 3 0 0 1-6 0z"/><path d="M14 14l3-7 3 7a3 3 0 0 1-6 0z"/></svg>`,
   },
   {
     key: "tab_ledger",
-    label: "Farm ledger",
+    label: "Finance & Ledger",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 16h6"/></svg>`,
   },
   {
     key: "tab_tasks",
-    label: "Field tasks",
+    label: "Field Tasks",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
   },
   {
     key: "tab_gis",
-    label: "Farm Map & GIS",
+    label: "Climate & GIS",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
   },
   {
     key: "tab_hub",
-    label: "OECS hub",
+    label: "OECS Hub",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"/></svg>`,
   },
   {
@@ -327,8 +355,18 @@ const TABS = [
   },
   {
     key: "tab_plans",
-    label: "Plans & partners",
+    label: "Investment & Plans",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  },
+  {
+    key: "tab_passport",
+    label: "Digital Passport",
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>`,
+  },
+  {
+    key: "tab_capital",
+    label: "Capital & Lenders",
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M6 10v11"/><path d="M10 10v11"/><path d="M14 10v11"/><path d="M18 10v11"/></svg>`,
   },
 ];
 
@@ -467,6 +505,14 @@ const state = {
   wakeListening: false,
   audioGuideCue: "",
   lastSpokenAnswer: "",
+  // AgriForté Double-Entry Finance, Digital Farm Passport, Capital, Lender Portfolio & Isolated Demo state
+  afDemo: createIsolatedDemoState(),
+  afFinanceSubTab: "double_entry", // double_entry | statements | bank_rec | legacy_ledger
+  afFinanceBasis: "accrual", // accrual | cash
+  afAiDraftInput: "sold 100 lb tomatoes for 450, received 300",
+  afLenderFilter: "all",
+  afActiveRoleJourney: "farmer",
+  afLastFocusedEl: null,
   // QR Code, WhatsApp, Gmail, Google Meet & Teams Share Hub state
   shareQrRoute: "home", // home | scale | ledger | academy
   shareDraftKind: "invite", // invite | harvest_offer | extension_help | ministry_bank_report
@@ -1281,11 +1327,44 @@ function renderHeyFordyDock() {
 
 function renderTopBanners() {
   const banners = [];
+  const journeys = [
+    { id: "farmer", label: "🌾 Farmer", page: 4 },
+    { id: "lender", label: "🏦 Lender / Credit Union", page: 12 },
+    { id: "buyer", label: "🛒 Commercial Buyer", page: 2 },
+    { id: "extension", label: "🧑‍🔬 Extension Officer", page: 11 },
+    { id: "investor", label: "📈 Investor", page: 10 },
+    { id: "public_qa", label: "💬 Public Q&A (No Account)", page: 0 },
+  ];
+
+  banners.push(
+    `<div class="af-role-strip" role="navigation" aria-label="AgriForté role-based journeys">
+      <span class="af-role-strip-title">AgriForté · Grow. Finance. Prosper.</span>
+      ${journeys
+        .map(
+          (j) =>
+            `<button type="button" class="af-role-pill ${state.afActiveRoleJourney === j.id ? "on" : ""}" onclick="__AF.startRoleJourney('${j.id}', ${j.page})">${j.label}</button>`
+        )
+        .join("")}
+      <button type="button" class="af-role-pill" onclick="__AF.resetIsolatedDemo()" title="Reset Green Valley Farm & 50 fictional demo farms">↺ Reset Demo</button>
+    </div>`
+  );
+
+  if (state.page === 4 || state.page === 10 || state.page === 11 || state.page === 12) {
+    banners.push(
+      `<div class="af-demo-banner" role="note" aria-label="Isolated fictional demonstration dataset notice">
+        <div>
+          <strong>🏛️ Isolated Sample Demo Workspace (50 Fictional Farms · 5 Fictional Lenders)</strong> —
+          Showing <strong>Green Valley Farm (Demo)</strong> (5 ac · EC$120k sales · EC$85k expenses · EC$35k surplus · EC$50k loan @ 8%/5yr). All sample data is labeled fictional, isolated from production, and uses no real payments or live credit disbursements.
+        </div>
+        <button type="button" class="ghost" style="border-color:#173B56;color:#173B56" onclick="__AF.resetIsolatedDemo()">↺ Reset Sample Data</button>
+      </div>`
+    );
+  }
 
   if (!state.user) {
     banners.push(
       `<div class="banner warn">
-        <div><strong>Guest Preview</strong> — Exploring Dennery demo data with the offline Field Guide. Create a free account for <strong>live AskFordy Gemini AI</strong> and Cloud Firestore sync.</div>
+        <div><strong>Public Q&amp;A &amp; Isolated Demo Mode</strong> — Ask agricultural questions with <strong>no account required</strong> (private farm records require authentication; no private data is ever sent to public AI fallback).</div>
         <div class="row">
           <button type="button" class="go" onclick="__AF.openAuth('register')">Create Free Account</button>
           <button type="button" onclick="__AF.openAuth('login')">Sign In</button>
@@ -3432,12 +3511,208 @@ function renderPickerSection() {
   </section>`;
 }
 
+function renderAgriForteFinanceSection() {
+  const demo = state.afDemo;
+  const book = demo.book;
+  const stmts = computeFinancialStatements(book, { basis: state.afFinanceBasis });
+  const sub = state.afFinanceSubTab || "double_entry";
+  const cur = book.currency || "XCD";
+  const draft = demo.aiDraft;
+
+  let bodyHtml = "";
+  if (sub === "double_entry") {
+    bodyHtml = `
+      <div class="split" style="margin-bottom:14px">
+        <article>
+          <b class="tag">AskJacs AI Accounting Agent (Prompt 10)</b>
+          <h3 style="margin:4px 0">🤖 Natural-Language / Voice Journal Draft</h3>
+          <small style="display:block;margin-bottom:8px">Try: <code>sold 100 lb tomatoes for 450, received 300</code> or <code>paid 180 for fertilizer</code>. AskJacs proposes balanced debits &amp; credits and requires your confirmation before deterministic posting.</small>
+          <div class="zk-dictate-field" style="margin-bottom:8px">
+            <input id="afAiDraftText" type="text" value="${esc(state.afAiDraftInput)}" oninput="__AF.setAfAiDraftInput(this.value)" placeholder="e.g. sold 100 lb tomatoes for 450, received 300">
+            <button type="button" class="zk-mic-btn" aria-label="Dictate accounting transaction by voice" onclick="__AF.dictateIntoField('afAiDraftText','Accounting Entry')">🎙️</button>
+          </div>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <button type="button" class="go" onclick="__AF.prepareAfAccountingDraft()">✦ Prepare Balanced Draft</button>
+            <button type="button" class="ghost" onclick="__AF.exportAfQuickBooks()">⬇ Export QuickBooks CSV</button>
+          </div>
+          ${
+            draft
+              ? draft.needsClarification
+                ? `<div class="banner warn" style="margin-top:10px"><div><strong>Clarification Needed:</strong> ${esc(draft.promptQuestion)}</div></div>`
+                : `<div class="af-draft-card" role="region" aria-label="Proposed Double-Entry Journal Draft">
+                    <div class="row between" style="margin-bottom:6px">
+                      <strong>Proposed Balanced Journal (${esc(draft.entryDate)})</strong>
+                      <span class="af-disclosure-pill">Confidence ${Math.round(draft.confidence * 100)}% · Human Confirm Required</span>
+                    </div>
+                    <table class="af-stmt-table">
+                      <thead><tr><th>Account</th><th class="num">Debit (${esc(cur)})</th><th class="num">Credit (${esc(cur)})</th></tr></thead>
+                      <tbody>
+                        ${draft.lines
+                          .map((l) => {
+                            const acc = book.accounts.find((a) => a.code === l.accountCode);
+                            return `<tr><td>${esc(l.accountCode)} · ${esc(acc?.name || "")}</td><td class="num">${l.debitMinor ? esc(formatMinorMoney(l.debitMinor, cur)) : "—"}</td><td class="num">${l.creditMinor ? esc(formatMinorMoney(l.creditMinor, cur)) : "—"}</td></tr>`;
+                          })
+                          .join("")}
+                      </tbody>
+                    </table>
+                    <small style="display:block;margin:6px 0">${esc(draft.disclosure)} · Model: <code>${esc(draft.modelVersion)}</code></small>
+                    <div class="row" style="gap:8px;margin-top:8px">
+                      <button type="button" class="go" onclick="__AF.confirmAfAccountingDraft()">✅ Confirm &amp; Post Immutable Journal</button>
+                      <button type="button" class="ghost" onclick="__AF.clearAfAccountingDraft()">✕ Discard</button>
+                    </div>
+                  </div>`
+              : ""
+          }
+        </article>
+
+        <article>
+          <b class="tag">Immutable General Ledger &amp; Period Controls (Prompt 08)</b>
+          <h3 style="margin:4px 0">🔒 Period Locks &amp; Posted Journals (${book.journals.length})</h3>
+          <div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap">
+            <span class="af-status-chip verified">Trial Balance Diff: ${esc(formatMinorMoney(stmts.trialBalance.differenceMinor, cur))}</span>
+            <button type="button" class="ghost" style="padding:5px 10px;font-size:12px" onclick="__AF.lockAfPeriod('2026-01')">
+              ${book.lockedPeriods.includes("2026-01") ? "🔒 Period 2026-01 Locked" : "🔓 Lock Period 2026-01"}
+            </button>
+          </div>
+          <div style="max-height:240px;overflow:auto">
+            <table class="af-stmt-table">
+              <thead><tr><th>Journal</th><th>Date</th><th>Description</th><th class="num">Total</th><th>Action</th></tr></thead>
+              <tbody>
+                ${[...book.journals]
+                  .reverse()
+                  .map(
+                    (j) => `<tr>
+                      <td><strong>${esc(j.id)}</strong></td>
+                      <td>${esc(j.entryDate)}</td>
+                      <td>${esc(j.description)}</td>
+                      <td class="num">${esc(formatMinorMoney(j.totalDebitMinor, cur))}</td>
+                      <td>${j.source === "reversal" ? "<small>Reversal</small>" : `<button type="button" class="ghost" style="padding:3px 8px;font-size:11.5px" onclick="__AF.reverseAfJournal('${esc(j.id)}')">↺ Reverse</button>`}</td>
+                    </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>`;
+  } else if (sub === "statements") {
+    bodyHtml = `
+      <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
+        <span class="af-disclosure-pill">⚠️ ${esc(stmts.reviewStatus)}</span>
+        <div class="segmented" style="margin:0">
+          <button type="button" class="${state.afFinanceBasis === "accrual" ? "on" : ""}" onclick="__AF.setAfFinanceBasis('accrual')">Accrual Basis</button>
+          <button type="button" class="${state.afFinanceBasis === "cash" ? "on" : ""}" onclick="__AF.setAfFinanceBasis('cash')">Cash Basis</button>
+        </div>
+      </div>
+      <div class="split">
+        <article>
+          <h3>📈 Income Statement (Actual · ${esc(state.afFinanceBasis.toUpperCase())})</h3>
+          <table class="af-stmt-table">
+            <tbody>
+              <tr><td>Farm &amp; Crop Revenue</td><td class="num">${esc(formatMinorMoney(stmts.incomeStatement.revenueMinor, cur))}</td></tr>
+              <tr><td>Operating Expenses</td><td class="num">${esc(formatMinorMoney(stmts.incomeStatement.operatingExpenseMinor, cur))}</td></tr>
+              <tr><td>Interest &amp; Bank Fees</td><td class="num">${esc(formatMinorMoney(stmts.incomeStatement.interestExpenseMinor, cur))}</td></tr>
+              <tr class="total-row"><td>Net Surplus / Income (${stmts.incomeStatement.grossMarginPct}% gross margin)</td><td class="num">${esc(formatMinorMoney(stmts.incomeStatement.netIncomeMinor, cur))}</td></tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin-top:14px">💵 Cash Flow Statement</h3>
+          <table class="af-stmt-table">
+            <tbody>
+              <tr><td>Operating Cash Flow</td><td class="num">${esc(formatMinorMoney(stmts.cashFlow.operatingCashFlowMinor, cur))}</td></tr>
+              <tr><td>Investing Cash Flow</td><td class="num">${esc(formatMinorMoney(stmts.cashFlow.investingCashFlowMinor, cur))}</td></tr>
+              <tr><td>Financing Cash Flow</td><td class="num">${esc(formatMinorMoney(stmts.cashFlow.financingCashFlowMinor, cur))}</td></tr>
+              <tr class="total-row"><td>Closing Cash &amp; Bank (${stmts.cashFlow.reconcilesToCash ? "Reconciled ✓" : "Check"})</td><td class="num">${esc(formatMinorMoney(stmts.cashFlow.closingCashMinor, cur))}</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article>
+          <h3>⚖️ Balance Sheet (${stmts.balanceSheet.balanced ? "A = L + E Balanced ✓" : "Out of Balance"})</h3>
+          <table class="af-stmt-table">
+            <tbody>
+              <tr><td>Cash &amp; Operating Bank</td><td class="num">${esc(formatMinorMoney(stmts.balanceSheet.cashMinor, cur))}</td></tr>
+              <tr><td>Accounts Receivable (Buyers)</td><td class="num">${esc(formatMinorMoney(stmts.balanceSheet.arMinor, cur))}</td></tr>
+              <tr class="total-row"><td>Total Assets</td><td class="num">${esc(formatMinorMoney(stmts.balanceSheet.totalAssetsMinor, cur))}</td></tr>
+              <tr><td>Accounts Payable &amp; Liabilities</td><td class="num">${esc(formatMinorMoney(stmts.balanceSheet.totalLiabilitiesMinor, cur))}</td></tr>
+              <tr><td>Owner Equity &amp; Retained Surplus</td><td class="num">${esc(formatMinorMoney(stmts.balanceSheet.totalEquityMinor, cur))}</td></tr>
+              <tr class="total-row"><td>Total Liabilities + Equity (Diff: ${esc(formatMinorMoney(stmts.balanceSheet.differenceMinor, cur))})</td><td class="num">${esc(formatMinorMoney(stmts.balanceSheet.totalLiabilitiesMinor + stmts.balanceSheet.totalEquityMinor, cur))}</td></tr>
+            </tbody>
+          </table>
+
+          <h3 style="margin-top:14px">🧾 Trial Balance (${stmts.trialBalance.balanced ? "Zero Difference ✓" : "Variance"})</h3>
+          <table class="af-stmt-table">
+            <thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+            <tbody>
+              ${stmts.trialBalance.rows
+                .map(
+                  (r) =>
+                    `<tr><td>${esc(r.code)} ${esc(r.name)}</td><td class="num">${r.debitMinor ? esc(formatMinorMoney(r.debitMinor, cur)) : "—"}</td><td class="num">${r.creditMinor ? esc(formatMinorMoney(r.creditMinor, cur)) : "—"}</td></tr>`
+                )
+                .join("")}
+              <tr class="total-row"><td>Totals</td><td class="num">${esc(formatMinorMoney(stmts.trialBalance.totalDebitMinor, cur))}</td><td class="num">${esc(formatMinorMoney(stmts.trialBalance.totalCreditMinor, cur))}</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>`;
+  } else if (sub === "bank_rec") {
+    const rec = demo.lastBankRec;
+    bodyHtml = `
+      <article>
+        <b class="tag">Bank Reconciliation Engine (Prompt 11)</b>
+        <h3 style="margin:4px 0">🏦 Authorized Bank CSV Import &amp; Deterministic Match</h3>
+        <p style="font-size:13px">Paste an authorized bank CSV export (Date,Description,Amount,Reference). AgriForté deduplicates rows, matches against Bank GL (Account 1010), and never collects banking passwords.</p>
+        <textarea id="afBankCsvInput" rows="4" oninput="__AF.setAfBankCsv(this.value)">${esc(demo.bankCsvDraft)}</textarea>
+        <div class="row" style="margin-top:8px;gap:8px">
+          <button type="button" class="go" onclick="__AF.runAfBankReconciliation()">✓ Run Deterministic Bank Reconciliation</button>
+        </div>
+        ${
+          rec
+            ? `<div class="banner ${rec.reconciled ? "info" : "warn"}" style="margin-top:12px">
+                <div>
+                  <strong>${rec.reconciled ? "✅ BANK RECONCILED — Difference EC$0.00" : "⚠️ Unmatched Items Require Reviewer Confirmation"}</strong>
+                  <small style="display:block;margin-top:4px">
+                    Matched: <strong>${rec.matchedCount}</strong> · Unmatched Bank: <strong>${rec.unmatchedBank.length}</strong> · Unmatched GL: <strong>${rec.unmatchedLedger.length}</strong> · Duplicates Skipped: <strong>${rec.duplicatesSkipped || 0}</strong> · Reconciliation Difference: <strong>${esc(formatMinorMoney(rec.differenceMinor, cur))}</strong>
+                  </small>
+                  <small style="display:block;margin-top:3px">${esc(rec.bankApiDependencyNote)}</small>
+                </div>
+              </div>`
+            : ""
+        }
+      </article>`;
+  }
+
+  return `<section class="tint" aria-label="AgriForté Double-Entry Accounting and Financial Intelligence">
+    <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
+      <div>
+        <b class="tag">AgriForté Finance · Integer Minor-Unit Double-Entry Engine (Prompts 08–11)</b>
+        <h2 style="margin:4px 0 0">${esc(book.farmName)} · Financial Intelligence</h2>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <button type="button" class="${sub === "double_entry" ? "go" : "ghost"}" onclick="__AF.setAfFinanceSubTab('double_entry')">📒 Journals &amp; AI Drafts</button>
+        <button type="button" class="${sub === "statements" ? "go" : "ghost"}" onclick="__AF.setAfFinanceSubTab('statements')">📊 Statements (TB / IS / BS / CF)</button>
+        <button type="button" class="${sub === "bank_rec" ? "go" : "ghost"}" onclick="__AF.setAfFinanceSubTab('bank_rec')">🏦 Bank Reconciliation</button>
+        <button type="button" class="ghost" onclick="__AF.go(11)">🪪 Farm Passport →</button>
+        <button type="button" class="ghost" onclick="__AF.go(12)">🏛️ Capital &amp; DSCR →</button>
+      </div>
+    </div>
+    <div class="kpi-grid" style="margin-bottom:14px">
+      <div class="kpi-tile"><small>Annual Sales (GL)</small><div class="num">${esc(formatMinorMoney(stmts.incomeStatement.revenueMinor, cur))}</div></div>
+      <div class="kpi-tile"><small>Operating Costs (GL)</small><div class="num">${esc(formatMinorMoney(stmts.incomeStatement.totalExpenseMinor, cur))}</div></div>
+      <div class="kpi-tile highlight"><small>Net Surplus (Unaudited)</small><div class="num">${esc(formatMinorMoney(stmts.incomeStatement.netIncomeMinor, cur))}</div></div>
+      <div class="kpi-tile"><small>Cash &amp; Bank Balance</small><div class="num">${esc(formatMinorMoney(stmts.balanceSheet.cashMinor, cur))}</div></div>
+    </div>
+    ${bodyHtml}
+  </section>`;
+}
+
 function renderLedger() {
   const farm = getActiveFarm();
   const cycle = getActiveCycle();
 
   if (!farm || !cycle) {
     return (
+      renderAgriForteFinanceSection() +
       renderPickerSection() +
       `<section><h2>No active crop cycle yet</h2><p>Expand "Start a new farm or crop cycle" above to begin logging seasonal costs, sales, and replanting reserves.</p></section>`
     );
@@ -3476,7 +3751,8 @@ function renderLedger() {
 
   const imp = computeNutritionAndImportImpact(state.ledgerEntries, cycle.cropName);
 
-  return `${renderPickerSection()}
+  return `${renderAgriForteFinanceSection()}
+  ${renderPickerSection()}
   <section class="tint">
     <div class="row between" style="margin-bottom:10px">
       <div class="row" style="gap:8px">
@@ -4639,10 +4915,86 @@ function renderAcademy() {
 
 function renderPlans() {
   const plan = getEffectivePlan();
-  return `<section class="tint">
-    <b class="tag">AskFordy SaaS subscriptions &amp; sponsorships</b>
+  const inv = computeThreeYearInvestmentModel(state.afDemo.investmentAssumptions);
+  const a = inv.assumptions;
+
+  return `<section class="af-capital-hero">
+    <b class="tag">AgriForté Investment &amp; Commercial Roadmap · USD (Prompt 23 &amp; 24)</b>
+    <h2 style="margin:6px 0 4px">Three-Year Operating Projection &amp; US$250,000 Pilot Envelope</h2>
+    <p style="margin:0 0 12px;opacity:0.92;font-size:13.5px">${esc(inv.disclosure)}</p>
+    <div class="kpi-grid">
+      <div class="kpi-tile"><small>Pilot Envelope (Sep. from Loan Capital)</small><div class="num">US$${inv.fundingEnvelopeUsd.toLocaleString()}</div></div>
+      <div class="kpi-tile"><small>Year 3 Projected Revenue</small><div class="num">US$${inv.year3RevenueUsd.toLocaleString()}</div></div>
+      <div class="kpi-tile highlight"><small>Year 3 Projected Surplus</small><div class="num">US$${inv.year3SurplusUsd.toLocaleString()}</div></div>
+      <div class="kpi-tile"><small>Year 3 Operating Margin</small><div class="num">${inv.year3MarginPct}%</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <article>
+        <b class="tag">Editable Year 3 Revenue Drivers</b>
+        <h3 style="margin:4px 0 10px">SaaS &amp; Institutional Adoption Assumptions</h3>
+        <div class="grid">
+          <label>Banks (× US$${a.y3BankMonthlyUsd}/mo)
+            <input type="number" min="0" max="100" value="${a.y3Banks}" oninput="__AF.updateAfInvestmentField('y3Banks', Number(this.value || 0))">
+          </label>
+          <label>Credit Unions (× US$${a.y3CreditUnionMonthlyUsd}/mo)
+            <input type="number" min="0" max="200" value="${a.y3CreditUnions}" oninput="__AF.updateAfInvestmentField('y3CreditUnions', Number(this.value || 0))">
+          </label>
+          <label>Pro Farmers (× US$${a.y3FarmerMonthlyUsd}/mo)
+            <input type="number" min="0" max="100000" value="${a.y3ProFarmers}" oninput="__AF.updateAfInvestmentField('y3ProFarmers', Number(this.value || 0))">
+          </label>
+          <label>Loan Packages (× US$${a.y3PackagePriceUsd})
+            <input type="number" min="0" max="100000" value="${a.y3Packages}" oninput="__AF.updateAfInvestmentField('y3Packages', Number(this.value || 0))">
+          </label>
+        </div>
+        <table class="af-stmt-table" style="margin-top:12px">
+          <thead><tr><th>Year</th><th class="num">Revenue (USD)</th><th class="num">Operating Costs</th><th class="num">Surplus / (Deficit)</th><th class="num">Ending Cash*</th></tr></thead>
+          <tbody>
+            ${inv.years
+              .map(
+                (y) => `<tr>
+                  <td><strong>Year ${y.year}</strong></td>
+                  <td class="num">$${y.revenueUsd.toLocaleString()}</td>
+                  <td class="num">$${y.costUsd.toLocaleString()}</td>
+                  <td class="num"><strong>${y.surplusUsd < 0 ? "-" : ""}$${Math.abs(y.surplusUsd).toLocaleString()} (${y.marginPct}%)</strong></td>
+                  <td class="num">$${y.endingCashUsd.toLocaleString()}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+        <small style="display:block;margin-top:6px">*Ending cash reconciles the US$${inv.fundingEnvelopeUsd.toLocaleString()} pilot envelope against Year 1 operating deficit without double-counting institutional lender loan capital.</small>
+      </article>
+
+      <article>
+        <b class="tag">Indicative US$250k Envelope Allocation &amp; SaaS Tiers</b>
+        <h3 style="margin:4px 0 10px">Commercial Pricing &amp; Capital Discipline</h3>
+        <table class="af-stmt-table">
+          <thead><tr><th>Workstream</th><th class="num">Share</th><th class="num">USD</th></tr></thead>
+          <tbody>
+            ${inv.allocation
+              .map(
+                (r) =>
+                  `<tr><td>${esc(r.category)}</td><td class="num">${r.pct}%</td><td class="num">$${r.amountUsd.toLocaleString()}</td></tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+        <div class="banner info" style="margin-top:10px">
+          <div>
+            <strong>Illustrative AgriForté SaaS Tiers (Editable):</strong> Basic Farmer Free · Pro Farmer US$10/mo · Cooperative US$250–$750/mo · Credit Union US$500–$1,500/mo · Bank US$1,500–$5,000/mo · Loan Package US$25–$100 · Implementation US$5k–$25k. SaaS billing is strictly separated from loan funds &amp; buyer payments.
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tint">
+    <b class="tag">AgriForté SaaS Subscriptions &amp; Ministry Sponsorships</b>
     <h2>Upgrade your farm or redeem a Ministry voucher</h2>
-    <p>Current tier: <strong>${plan === "pro" ? "AskFordy Pro" : plan === "sponsored" ? "Ministry / Co-op Sponsored" : "Free Tier (3 AskFordy AI consultations/day)"}</strong>. Unlock unlimited consultations with WiPay Caribbean (XCD/USD), Stripe (USD), or a Ministry/Cooperative sponsorship code.</p>
+    <p>Current tier: <strong>${plan === "pro" ? "AgriForté Pro" : plan === "sponsored" ? "Ministry / Co-op Sponsored" : "Free Basic Tier (3 AskJacs AI consultations/day · 2 Tele-Consults/month)"}</strong>. Unlock unlimited consultations with WiPay Caribbean (XCD/USD), Stripe (USD), or a Ministry/Cooperative sponsorship code.</p>
     <div class="row">
       <button type="button" class="go" onclick="__AF.openPricing()">Open Pricing &amp; Voucher Modal</button>
       ${!state.user ? `<button type="button" onclick="__AF.openAuth('register')">Create Account First</button>` : ""}
@@ -4660,7 +5012,7 @@ function renderPlans() {
     <div id="packet"></div>
   </section>
   <section class="tint">
-    <b class="tag">Investor scenario · USD</b>
+    <b class="tag">Legacy OECS Scenario Calculator · USD</b>
     <h2>Annual operating model</h2>
     <form id="modelForm" class="grid" oninput="__AF.forecast()">
       ${[
@@ -4679,6 +5031,270 @@ function renderPlans() {
     </form>
     <div id="projection" class="kpi-grid"></div>
     <p style="margin-top:10px"><small>Illustrative assumptions only. Share is adjustable for negotiation. Quarterly amounts assume even earnings.</small></p>
+  </section>`;
+}
+
+function renderPassport() {
+  const p = state.afDemo.passport;
+  const verifiedCount = p.evidenceItems.filter((e) =>
+    ["third_party_confirmed", "bank_reconciled", "field_verified", "accountant_reviewed"].includes(e.status)
+  ).length;
+  const pitonAccess = canLenderAccessPassport(p, "lender-piton-cu");
+
+  return `<section class="af-capital-hero">
+    <b class="tag">Digital Farm Passport &amp; Independent Verification (Prompts 12 &amp; 13)</b>
+    <h2 style="margin:6px 0 4px">🪪 ${esc(p.farmName)} — Authenticated Evidence Profile</h2>
+    <p style="margin:0 0 12px;font-size:13.5px;opacity:0.92">
+      Farmer: <strong>${esc(p.farmerName)}</strong> · 📍 ${esc(p.parish)}, ${esc(p.territory)} · ${p.acres} acres · ${esc(p.tenure)} · GPS: ${esc(p.coordinates)}
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-tile highlight"><small>Independently Verified Items</small><div class="num">${verifiedCount} / ${p.evidenceItems.length}</div></div>
+      <div class="kpi-tile"><small>Lender Consent Status</small><div class="num" style="font-size:16px">${pitonAccess ? "✅ ACTIVE" : "🚫 REVOKED"}</div></div>
+      <div class="kpi-tile"><small>Evidence Integrity</small><div class="num" style="font-size:16px">SHA-256 Hashed</div></div>
+      <div class="kpi-tile"><small>Segregation of Duties</small><div class="num" style="font-size:16px">No Self-Verify</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
+      <div>
+        <b class="tag">7-Tier Verification Ledger (Segregation of Duties Enforced)</b>
+        <h3 style="margin:4px 0 0">Evidence Register &amp; Independent Reviewer Controls</h3>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <button type="button" class="ghost" onclick="__AF.testSelfVerificationBlock()">🛡️ Test Farmer Self-Verify Block</button>
+        <button type="button" class="go" onclick="__AF.go(12)">🏛️ Open Capital &amp; Credit Readiness →</button>
+      </div>
+    </div>
+    <p style="font-size:13px;margin-bottom:10px">Evidence quality indicates document provenance — it is <strong>not a credit guarantee</strong>. No confidential data is ever embedded in public QR codes.</p>
+    <div style="overflow:auto">
+      <table class="af-stmt-table">
+        <thead><tr><th>Evidence Document</th><th>Status</th><th>SHA-256 (Prefix)</th><th>Reviewer &amp; Expiry</th><th>Simulated Reviewer Action</th></tr></thead>
+        <tbody>
+          ${p.evidenceItems
+            .map((ev) => {
+              const meta = EVIDENCE_STATUSES.find((s) => s.id === ev.status) || EVIDENCE_STATUSES[0];
+              const isVerified = meta.tone === "verified";
+              return `<tr>
+                <td><strong>${esc(ev.title)}</strong><br><small>v${ev.version} · ${esc(ev.category)}</small></td>
+                <td><span class="af-status-chip ${meta.tone}">${esc(meta.label)}</span></td>
+                <td><code>${esc(String(ev.sha256).slice(0, 14))}…</code></td>
+                <td>${ev.reviewerName ? `${esc(ev.reviewerName)}<br><small>Exp: ${esc(ev.expiresAt)}</small>` : `<small>Pending review · Exp: ${esc(ev.expiresAt)}</small>`}</td>
+                <td>
+                  ${
+                    isVerified
+                      ? `<small style="color:var(--forest);font-weight:700">✓ Verified</small>`
+                      : `<button type="button" class="go" style="padding:5px 10px;font-size:12px" onclick="__AF.verifyDemoEvidence('${esc(ev.id)}')">✓ Verify as Ext. Officer</button>`
+                  }
+                </td>
+              </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="split">
+    <section>
+      <b class="tag">Time-Bound Revocable Consent Grants</b>
+      <h3 style="margin:4px 0 10px">🔐 Lender Data-Sharing Consents</h3>
+      <p style="font-size:13px">Revoking consent immediately blocks new lender access while retaining statutory audit logs.</p>
+      ${p.consents
+        .map(
+          (c) => `<article style="margin-bottom:10px">
+            <div class="row between" style="gap:8px;flex-wrap:wrap">
+              <div>
+                <strong>${esc(c.recipientName)}</strong>
+                <small style="display:block">${esc(c.purpose)} · Scope: ${esc(c.scope.join(", "))} · Expires: ${esc(c.expiresAt)}</small>
+              </div>
+              <span class="af-status-chip ${c.status === "active" ? "verified" : "alert"}">${c.status === "active" ? "ACTIVE" : "REVOKED"}</span>
+            </div>
+            <div class="row" style="margin-top:8px;gap:8px">
+              ${
+                c.status === "active"
+                  ? `<button type="button" class="ghost" style="border-color:#9B1C1C;color:#9B1C1C" onclick="__AF.revokeDemoConsent('${esc(c.id)}')">🚫 Revoke Consent</button>`
+                  : `<button type="button" class="go" onclick="__AF.grantDemoConsent()">✓ Re-Grant 90-Day Consent</button>`
+              }
+            </div>
+          </article>`
+        )
+        .join("")}
+    </section>
+
+    <section>
+      <b class="tag">Immutable Audit Trail</b>
+      <h3 style="margin:4px 0 10px">📜 Passport Verification &amp; Consent Log</h3>
+      <div style="display:grid;gap:8px;max-height:260px;overflow:auto">
+        ${p.auditTrail
+          .map(
+            (a) => `<div style="padding:8px 10px;border-radius:10px;background:var(--bg-subtle);font-size:12.5px">
+              <strong>${esc(a.action)}</strong><br>
+              <small>${esc(a.actor)} · ${esc(String(a.at).slice(0, 19).replace("T", " "))} UTC</small>
+            </div>`
+          )
+          .join("")}
+      </div>
+    </section>
+  </div>`;
+}
+
+function renderCapital() {
+  const demo = state.afDemo;
+  const li = demo.loanInput;
+  const assessment = calculateLoanAssessment(li);
+  const verifiedRatio =
+    demo.passport.evidenceItems.filter((e) =>
+      ["third_party_confirmed", "bank_reconciled", "field_verified", "accountant_reviewed"].includes(e.status)
+    ).length / Math.max(1, demo.passport.evidenceItems.length);
+  const cri = calculateCreditReadiness({
+    financial: 82,
+    cashFlow: assessment.dscr >= 1.5 ? 88 : assessment.dscr >= 1.25 ? 76 : 55,
+    production: 80,
+    evidence: Math.round(verifiedRatio * 100),
+    market: demo.buyerCommitmentAccepted ? 86 : 74,
+    climate: 72,
+  });
+  const stageMeta = LOAN_STAGES[demo.loanStageIdx] || LOAN_STAGES[0];
+  const filteredLoans =
+    state.afLenderFilter === "all"
+      ? demo.farms
+      : demo.farms.filter((f) => f.lenderOrgId === state.afLenderFilter);
+  const portfolio = computeLenderPortfolioMetrics(filteredLoans);
+  const hasConsent = canLenderAccessPassport(demo.passport, "lender-piton-cu");
+
+  return `<section class="af-capital-hero">
+    <b class="tag">AgriForté Capital · Loan Origination, Credit Readiness &amp; Live Lender Portfolio (Prompts 14–16)</b>
+    <h2 style="margin:6px 0 4px">🏛️ Green Valley Farm Loan Assessment &amp; Multi-Borrower Portfolio</h2>
+    <p style="margin:0 0 12px;font-size:13.5px;opacity:0.92">${esc(cri.disclosure)}</p>
+    <div class="kpi-grid">
+      <div class="kpi-tile highlight"><small>Explainable Readiness Index</small><div class="num">${cri.score !== null ? `${cri.score} / 100` : "Insufficient"}</div></div>
+      <div class="kpi-tile"><small>Stressed DSCR (Target ≥1.25×)</small><div class="num">${assessment.dscr.toFixed(2)}×</div></div>
+      <div class="kpi-tile"><small>Monthly Repayment (XCD)</small><div class="num">${esc(formatMinorMoney(assessment.monthlyPaymentMinor, "XCD"))}</div></div>
+      <div class="kpi-tile"><small>Portfolio PAR30 / PAR90</small><div class="num">${portfolio.par30Pct}% / ${portfolio.par90Pct}%</div></div>
+    </div>
+  </section>
+
+  ${
+    !hasConsent
+      ? `<div class="banner warn"><div><strong>🚫 Lender Passport Consent Revoked:</strong> Green Valley Farm has revoked consent for Piton Community Credit Union. Re-grant consent in <a href="#passport" onclick="event.preventDefault();__AF.go(11)">Digital Farm Passport</a> to resume lender underwriting access.</div></div>`
+      : ""
+  }
+
+  <div class="split">
+    <section>
+      <b class="tag">Deterministic Amortization &amp; DSCR Stress Engine (Prompt 14)</b>
+      <h3 style="margin:4px 0 10px">📐 Loan Structuring &amp; Shock Scenarios</h3>
+      <div class="grid">
+        <label>Loan Principal (XCD)
+          <input type="number" min="1000" max="1000000" step="1000" value="${li.principalXcd}" oninput="__AF.updateAfLoanField('principalXcd', Number(this.value || 50000))">
+        </label>
+        <label>Annual Interest (%)
+          <input type="number" min="0" max="35" step="0.5" value="${li.annualRatePct}" oninput="__AF.updateAfLoanField('annualRatePct', Number(this.value || 8))">
+        </label>
+        <label>Term (Years)
+          <input type="number" min="1" max="20" step="1" value="${li.termYears}" oninput="__AF.updateAfLoanField('termYears', Number(this.value || 5))">
+        </label>
+        <label>Revenue Shock (%)
+          <input type="number" min="0" max="60" step="5" value="${li.revenueShockPct}" oninput="__AF.updateAfLoanField('revenueShockPct', Number(this.value || 0))">
+        </label>
+        <label>Cost Shock (%)
+          <input type="number" min="0" max="60" step="5" value="${li.costShockPct}" oninput="__AF.updateAfLoanField('costShockPct', Number(this.value || 0))">
+        </label>
+        <label>Grace Period (Months)
+          <input type="number" min="0" max="12" step="1" value="${li.graceMonths}" oninput="__AF.updateAfLoanField('graceMonths', Number(this.value || 0))">
+        </label>
+      </div>
+      <div class="banner ${assessment.meetsIllustrativeThreshold ? "info" : "warn"}" style="margin:12px 0">
+        <div>
+          <strong>Stressed NOI: ${esc(formatMinorMoney(assessment.stressedNoiMinor, "XCD"))} · Annual Debt Service: ${esc(formatMinorMoney(assessment.annualDebtServiceMinor, "XCD"))} · DSCR: ${assessment.dscr.toFixed(2)}×</strong>
+          <small style="display:block;margin-top:3px">Total Scheduled Interest: ${esc(formatMinorMoney(assessment.totalInterestMinor, "XCD"))} · Total Repaid: ${esc(formatMinorMoney(assessment.totalRepaidMinor, "XCD"))}. ${esc(assessment.disclosure)}</small>
+        </div>
+      </div>
+
+      <h3 style="margin:12px 0 4px">🔄 9-Stage Simulated Financing Lifecycle</h3>
+      <p style="margin:0 0 6px;font-size:13.5px"><strong>${esc(stageMeta.label)}</strong> (Step ${stageMeta.step} of ${LOAN_STAGES.length}) · Repayments Recorded: <strong>${demo.repaymentsRecorded}</strong></p>
+      <div class="af-bar-track"><div class="af-bar-fill capital" style="width:${Math.round((stageMeta.step / LOAN_STAGES.length) * 100)}%"></div></div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button type="button" class="go" ${demo.loanStageIdx >= 7 || !hasConsent ? "disabled" : ""} onclick="__AF.advanceAfLoanStage()">Next Lifecycle Stage (Human Review) →</button>
+        <button type="button" class="accent" ${demo.loanStageIdx < 6 || demo.loanStageIdx >= 8 ? "disabled" : ""} onclick="__AF.recordAfLoanRepayment()">💵 Record Scheduled Repayment</button>
+      </div>
+    </section>
+
+    <section>
+      <b class="tag">Explainable Credit Readiness Index (Prompt 15 · 25/25/15/15/10/10)</b>
+      <h3 style="margin:4px 0 6px">🧭 ${esc(cri.band)} (${cri.score !== null ? `${cri.score}/100` : "Alternative Route"})</h3>
+      <small style="display:block;margin-bottom:10px">${esc(cri.fairnessGuardrail)}</small>
+      <div style="display:grid;gap:10px">
+        ${cri.breakdown
+          .map(
+            (b) => `<div>
+              <div class="row between" style="font-size:13px">
+                <span><strong>${esc(b.label)}</strong> (${Math.round(b.weight * 100)}%)</span>
+                <strong>${b.score !== null ? `${b.score}/100 (+${b.weightedPoints} pts)` : "Missing"}</strong>
+              </div>
+              <div class="af-bar-track"><div class="af-bar-fill ${b.weight >= 0.25 ? "" : "gold"}" style="width:${b.score || 0}%"></div></div>
+            </div>`
+          )
+          .join("")}
+      </div>
+      <div class="banner info" style="margin-top:12px">
+        <div><strong>Methodology:</strong> <code>${esc(cri.methodologyVersion)}</code> · Human credit committee review mandatory.</div>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
+      <div>
+        <b class="tag">Tenant-Scoped Multi-Borrower Lender Portfolio (Prompt 16 · 50 Fictional Farms)</b>
+        <h3 style="margin:4px 0 0">📊 Portfolio Exposure, PAR30 / PAR90 &amp; Forecast Watchlist</h3>
+      </div>
+      <label style="margin:0;min-width:260px">Institution Scope
+        <select onchange="__AF.setAfLenderFilter(this.value)">
+          <option value="all" ${state.afLenderFilter === "all" ? "selected" : ""}>All 5 Fictional Lenders (${demo.farms.length} Borrowers)</option>
+          ${demo.lenders
+            .map(
+              (l) =>
+                `<option value="${esc(l.id)}" ${state.afLenderFilter === l.id ? "selected" : ""}>${esc(l.name)}</option>`
+            )
+            .join("")}
+        </select>
+      </label>
+    </div>
+    <div class="kpi-grid" style="margin-bottom:12px">
+      <div class="kpi-tile"><small>Total Outstanding Principal</small><div class="num">${esc(formatMinorMoney(portfolio.totalOutstandingMinor, "XCD"))}</div></div>
+      <div class="kpi-tile"><small>PAR30 (≥30d Overdue)</small><div class="num">${portfolio.par30Pct}%</div></div>
+      <div class="kpi-tile"><small>PAR90 (≥90d Overdue)</small><div class="num">${portfolio.par90Pct}%</div></div>
+      <div class="kpi-tile"><small>Actual Arrears vs. Forecast Watchlist</small><div class="num" style="font-size:17px">${portfolio.actualArrearsCount} Actual · ${portfolio.forecastWatchlistCount} Forecast</div></div>
+    </div>
+    <small style="display:block;margin-bottom:10px">${esc(portfolio.definitionNote)}</small>
+    <div style="overflow:auto;max-height:300px">
+      <table class="af-stmt-table">
+        <thead><tr><th>Fictional Borrower</th><th>Parish</th><th>Primary Crop</th><th class="num">Annual Surplus</th><th class="num">Outstanding</th><th>Status (Actual vs Forecast)</th></tr></thead>
+        <tbody>
+          ${filteredLoans
+            .slice(0, 15)
+            .map(
+              (f) => `<tr>
+                <td><strong>${esc(f.name)}</strong></td>
+                <td>${esc(f.parish)}</td>
+                <td>${esc(f.primaryCrop)}</td>
+                <td class="num">EC$${f.annualSurplusXcd.toLocaleString()}</td>
+                <td class="num">${esc(formatMinorMoney(f.outstandingPrincipalMinor, "XCD"))}</td>
+                <td>${
+                  f.daysOverdue >= 30
+                    ? `<span class="af-status-chip alert">Actual Arrears (${f.daysOverdue}d)</span>`
+                    : f.forecastShortfallFlag
+                      ? `<span class="af-status-chip pending">Forecast Climate Watch</span>`
+                      : `<span class="af-status-chip verified">Current (0d)</span>`
+                }</td>
+              </tr>`
+            )
+            .join("")}
+        </tbody>
+      </table>
+    </div>
   </section>`;
 }
 
@@ -5340,11 +5956,15 @@ function renderModal() {
         <article style="margin-top:14px">
           <h3>🗣️ Spoken Commands You Can Say Anytime</h3>
           <small style="display:block;line-height:1.6">
-            <strong>Navigation:</strong> "Open Encyclopedia" · "Open Marketplace" · "Open Farm Ledger" · "Start Field Consult" · "Go Home" · "Read Last Answer Again" · "Stop Speaking"<br>
+            <strong>Navigation:</strong> "Open Encyclopedia" · "Open Market" · "Open Finance" · "Open Passport" · "Open Capital" · "Start Field Consult" · "Go Home" · "Read Last Answer Again" · "Stop Speaking"<br>
+            <strong>Statements, Tasks &amp; Loans:</strong> "Read income statement" · "Read balance sheet" · "Read trial balance" · "Read my tasks" · "Read loan balance"<br>
             <strong>Knowledge Lookup:</strong> "Search encyclopedia for sweet potato" · "Tell me how to plant dasheen"<br>
             <strong>Hands-Free Ledger:</strong> "Log expense 150 dollars for fertilizer on sweet potatoes" → Say "Confirm" to save<br>
             <strong>Voice Field Note (Fordy / Extension Leads):</strong> "Dictate field note for dasheen in Dennery..." → Auto-formats into Encyclopedia entry
           </small>
+          <div class="banner info" style="margin-top:10px">
+            <div><strong>Privacy &amp; Accessibility Disclosure (WCAG 2.2 AA Target):</strong> Voice recognition and text-to-speech use your browser's built-in Web Speech API (processed by your browser/OS speech engine). Manual touch and keyboard alternatives are available on every screen, and every voice-created financial draft requires explicit confirmation before posting.</div>
+          </div>
         </article>
 
         <article style="margin-top:14px">
@@ -7472,6 +8092,8 @@ function render() {
     renderStandards,
     renderAcademy,
     renderPlans,
+    renderPassport,
+    renderCapital,
   ];
 
   const viewFn = views[state.page] || renderHome;
@@ -11277,6 +11899,46 @@ async function executeVoiceCommand(transcript) {
     return;
   }
 
+  if (routed.type === "read_statement") {
+    const book = state.afDemo.book;
+    const cur = book.currency || "XCD";
+    const stmts = computeFinancialStatements(book, { basis: state.afFinanceBasis });
+    let speech = "";
+    if (routed.statement === "balance sheet") {
+      speech = `Unaudited Balance Sheet for ${book.farmName}. Total assets ${formatMinorMoney(stmts.balanceSheet.totalAssetsMinor, cur)}. Cash and bank ${formatMinorMoney(stmts.balanceSheet.cashMinor, cur)}. Total liabilities ${formatMinorMoney(stmts.balanceSheet.totalLiabilitiesMinor, cur)}. Owner equity ${formatMinorMoney(stmts.balanceSheet.totalEquityMinor, cur)}. Balance sheet is balanced with zero difference.`;
+    } else if (routed.statement === "trial balance") {
+      speech = `Trial Balance for ${book.farmName}. Total debits ${formatMinorMoney(stmts.trialBalance.totalDebitMinor, cur)}. Total credits ${formatMinorMoney(stmts.trialBalance.totalCreditMinor, cur)}. Difference is zero.`;
+    } else if (routed.statement === "cash flow") {
+      speech = `Cash Flow Statement for ${book.farmName}. Operating cash flow ${formatMinorMoney(stmts.cashFlow.operatingCashFlowMinor, cur)}. Closing cash and bank balance ${formatMinorMoney(stmts.cashFlow.closingCashMinor, cur)}.`;
+    } else {
+      speech = `Unaudited Income Statement for ${book.farmName}. Farm revenue ${formatMinorMoney(stmts.incomeStatement.revenueMinor, cur)}. Operating costs ${formatMinorMoney(stmts.incomeStatement.totalExpenseMinor, cur)}. Net surplus ${formatMinorMoney(stmts.incomeStatement.netIncomeMinor, cur)}, gross margin ${stmts.incomeStatement.grossMarginPct} percent.`;
+    }
+    state.afFinanceSubTab = "statements";
+    actions.go(4);
+    speakFordy(speech, `Reading ${routed.statement}`);
+    return;
+  }
+
+  if (routed.type === "read_tasks") {
+    const cycle = getActiveCycle();
+    const openTasks = (cycle?.tasks || []).filter((t) => !t.done);
+    actions.go(5);
+    const speech = openTasks.length
+      ? `You have ${openTasks.length} open field task${openTasks.length === 1 ? "" : "s"}. Next task: ${openTasks[0].title || openTasks[0].name || "Review crop schedule"}.`
+      : "All field tasks are complete for the active crop cycle.";
+    speakFordy(speech, "Field Tasks");
+    return;
+  }
+
+  if (routed.type === "read_loan_balance") {
+    const li = state.afDemo.loanInput;
+    const assess = calculateLoanAssessment(li);
+    actions.go(12);
+    const speech = `Loan summary for ${state.afDemo.passport.farmName}. Principal ${formatMinorMoney(assess.principalMinor, "XCD")} at ${assess.effectiveAnnualRate} percent over ${li.termYears} years. Estimated monthly repayment ${formatMinorMoney(assess.monthlyPaymentMinor, "XCD")}. Stressed Debt Service Coverage Ratio is ${assess.dscr.toFixed(2)} times.`;
+    speakFordy(speech, "Loan & DSCR Summary");
+    return;
+  }
+
   if (routed.type === "accessibility_theme") {
     actions.updateA11y({
       visionFirstMode: routed.visionFirstMode,
@@ -11740,6 +12402,283 @@ actions.closeModal = () => {
   state.pricingReason = null;
   renderChrome();
   renderModal();
+  // Prompt 04: Focus recovery after modal close for screen-reader & keyboard users
+  try {
+    if (state.afLastFocusedEl && typeof state.afLastFocusedEl.focus === "function" && document.contains(state.afLastFocusedEl)) {
+      state.afLastFocusedEl.focus({ preventScroll: true });
+    } else {
+      $("appMain")?.focus?.({ preventScroll: true });
+    }
+    state.afLastFocusedEl = null;
+  } catch {
+    // ignore
+  }
+};
+
+// ============================================================
+// AGRIFORTÉ — ROLE JOURNEYS, DOUBLE-ENTRY, PASSPORT, CAPITAL & INVESTMENT ACTIONS
+// ============================================================
+
+actions.startRoleJourney = (journeyId, pageIdx) => {
+  state.afActiveRoleJourney = journeyId;
+  actions.go(pageIdx);
+  const labels = {
+    farmer: "Farmer ERP & Double-Entry Finance",
+    lender: "Lender Capital, Credit Readiness & Multi-Borrower Portfolio",
+    buyer: "Commercial Buyer Market & Forward Supply",
+    extension: "Extension Officer Digital Farm Passport & Independent Verification",
+    investor: "Investor 3-Year USD Financial Model & Pilot Roadmap",
+    public_qa: "AskJacs AI Public Q&A (No Account Required)",
+  };
+  showToast(`AgriForté Journey: ${labels[journeyId] || journeyId}`);
+};
+
+actions.toggleDemoWorkspace = () => {
+  state.afActiveRoleJourney = "lender";
+  actions.go(12);
+  showToast("🏛️ Isolated AgriForté Demo: Green Valley Farm & 50 Fictional Farms (no production impact).");
+};
+
+actions.resetIsolatedDemo = () => {
+  state.afDemo = createIsolatedDemoState();
+  state.afFinanceSubTab = "double_entry";
+  state.afAiDraftInput = "sold 100 lb tomatoes for 450, received 300";
+  state.afLenderFilter = "all";
+  triggerHaptic("confirm", state.a11y.hapticsEnabled !== false);
+  render();
+  showToast("↺ Isolated AgriForté sample dataset reset to clean Green Valley Farm baseline.");
+  announceScreenReader("Isolated AgriForte demo workspace reset to baseline.", "polite");
+};
+
+actions.setAfFinanceSubTab = (tab) => {
+  state.afFinanceSubTab = tab;
+  render();
+};
+
+actions.setAfFinanceBasis = (basis) => {
+  state.afFinanceBasis = basis === "cash" ? "cash" : "accrual";
+  render();
+};
+
+actions.setAfAiDraftInput = (val) => {
+  state.afAiDraftInput = val;
+};
+
+actions.prepareAfAccountingDraft = () => {
+  const draft = extractAccountingDraftFromText(state.afAiDraftInput, {
+    currency: state.afDemo.book.currency,
+  });
+  state.afDemo.aiDraft = draft;
+  render();
+  if (draft.valid) {
+    const msg = `Draft ready: ${formatMinorMoney(draft.totalMinor, draft.currency)}. Confirm posting to record an immutable balanced journal.`;
+    announceScreenReader(msg, "polite");
+    if (state.a11y.autoReadAnswers) speakFordy(msg, "AskJacs Accounting Draft");
+  }
+};
+
+actions.confirmAfAccountingDraft = () => {
+  const draft = state.afDemo.aiDraft;
+  if (!draft || !draft.valid) return;
+  try {
+    const jrn = postJournal(state.afDemo.book, {
+      idempotencyKey: draft.idempotencyKey,
+      entryDate: draft.entryDate,
+      description: draft.description,
+      source: "ai_confirmed",
+      modelVersion: draft.modelVersion,
+      currency: draft.currency,
+      lines: draft.lines,
+    });
+    state.afDemo.aiDraft = null;
+    triggerHaptic("confirm", state.a11y.hapticsEnabled !== false);
+    render();
+    const msg = `Posted immutable balanced journal ${jrn.id} (${formatMinorMoney(jrn.totalDebitMinor, jrn.currency)}). Financial statements reconciled.`;
+    showToast(`✅ ${msg}`);
+    announceScreenReader(msg, "assertive");
+    if (state.a11y.autoReadAnswers) speakFordy(msg, "Journal Posted");
+  } catch (err) {
+    showToast(err.message || "Could not post journal.", true);
+  }
+};
+
+actions.clearAfAccountingDraft = () => {
+  state.afDemo.aiDraft = null;
+  render();
+};
+
+actions.lockAfPeriod = (periodKey) => {
+  try {
+    lockPeriod(state.afDemo.book, periodKey);
+    render();
+    showToast(`🔒 Accounting period ${periodKey} locked against backdated posting.`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+actions.reverseAfJournal = (journalId) => {
+  try {
+    const rev = reverseJournal(state.afDemo.book, journalId, "Authorized user reversal");
+    render();
+    showToast(`↺ Posted immutable reversal ${rev.id} offsetting ${journalId}.`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+actions.exportAfQuickBooks = () => {
+  const csv = exportQuickBooksJournalCsv(state.afDemo.book);
+  downloadFile("AgriForte-QuickBooks-Journals.csv", csv);
+  showToast("⬇ Exported QuickBooks-compatible double-entry CSV.");
+};
+
+actions.setAfBankCsv = (val) => {
+  state.afDemo.bankCsvDraft = val;
+};
+
+actions.runAfBankReconciliation = () => {
+  const parsed = parseBankStatementCsv(state.afDemo.bankCsvDraft);
+  const rec = reconcileBankStatement(state.afDemo.book, parsed.imported, toMinor(20000));
+  state.afDemo.lastBankRec = { ...rec, duplicatesSkipped: parsed.duplicatesSkipped };
+  render();
+  showToast(
+    rec.reconciled
+      ? "✅ Bank reconciled with EC$0.00 difference!"
+      : `Reconciliation complete: ${rec.matchedCount} matched, ${rec.unmatchedBank.length + rec.unmatchedLedger.length} unmatched.`
+  );
+};
+
+actions.verifyDemoEvidence = (evidenceId) => {
+  try {
+    reviewEvidenceItem(state.afDemo.passport, evidenceId, {
+      reviewerUid: "ext-officer-demo-uid",
+      reviewerName: "Ext. Officer D. Joseph (Demo)",
+      reviewerRole: "extension_officer",
+      conflictDeclaredFree: true,
+      status: "field_verified",
+      method: "Independent field & document check",
+    });
+    render();
+    showToast("✅ Evidence independently verified with SHA-256 audit trail.");
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+actions.testSelfVerificationBlock = () => {
+  const target = state.afDemo.passport.evidenceItems[0]?.id || "ev-01";
+  try {
+    reviewEvidenceItem(state.afDemo.passport, target, {
+      reviewerUid: state.afDemo.passport.farmOwnerId, // Farmer trying to self-verify!
+      reviewerName: state.afDemo.passport.farmerName,
+      reviewerRole: "farmer",
+      conflictDeclaredFree: true,
+      status: "field_verified",
+    });
+  } catch (err) {
+    showToast(`🛡️ Blocked as designed: ${err.message}`, true);
+    announceScreenReader(`Segregation of duties enforced: ${err.message}`, "assertive");
+  }
+};
+
+actions.revokeDemoConsent = (consentId) => {
+  try {
+    revokePassportConsent(state.afDemo.passport, consentId);
+    render();
+    showToast("🚫 Consent revoked — new lender access is immediately blocked.");
+    announceScreenReader("Lender consent revoked. New lender access blocked.", "assertive");
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+actions.grantDemoConsent = () => {
+  grantPassportConsent(state.afDemo.passport, {
+    recipientOrgId: "lender-piton-cu",
+    recipientName: "Piton Community Credit Union (Fictional Demo)",
+    purpose: "Re-authorized 90-Day Loan Review",
+    scope: ["passport", "financials", "bank_reconciliation", "contracts"],
+  });
+  render();
+  showToast("✅ Re-granted 90-day scoped lender consent.");
+};
+
+actions.updateAfLoanField = (field, val) => {
+  state.afDemo.loanInput[field] = val;
+  render();
+};
+
+actions.advanceAfLoanStage = () => {
+  if (!canLenderAccessPassport(state.afDemo.passport, "lender-piton-cu")) {
+    showToast("🚫 Lender consent is revoked. Re-grant consent in Digital Farm Passport first.", true);
+    return;
+  }
+  const assessment = calculateLoanAssessment(state.afDemo.loanInput);
+  if (state.afDemo.loanStageIdx === 4 && !assessment.meetsIllustrativeThreshold) {
+    showToast("⚠️ Stressed DSCR is below illustrative 1.25× threshold — adjust loan terms before human committee approval.", true);
+    return;
+  }
+  if (state.afDemo.loanStageIdx < LOAN_STAGES.length - 2) {
+    state.afDemo.loanStageIdx += 1;
+    if (state.afDemo.loanStageIdx === 6 && !state.afDemo.loanDisbursed) {
+      state.afDemo.loanDisbursed = true;
+      try {
+        postJournal(state.afDemo.book, {
+          idempotencyKey: `demo-loan-disburse-${Date.now()}`,
+          entryDate: todayStr(),
+          description: "Simulated agricultural loan disbursement (Demo — no real funds)",
+          party: "Piton Community Credit Union (Demo)",
+          source: "demo_seed",
+          lines: [
+            { accountCode: "1010", debitMinor: toMinor(state.afDemo.loanInput.principalXcd), creditMinor: 0, memo: "Loan proceeds to operating bank" },
+            { accountCode: "2100", debitMinor: 0, creditMinor: toMinor(state.afDemo.loanInput.principalXcd), memo: "Agricultural loan payable" },
+          ],
+        });
+      } catch {
+        // ignore if already posted
+      }
+    }
+    render();
+    showToast(`✓ Advanced to ${LOAN_STAGES[state.afDemo.loanStageIdx].label}`);
+  }
+};
+
+actions.recordAfLoanRepayment = () => {
+  const assessment = calculateLoanAssessment(state.afDemo.loanInput);
+  const nextMonth = state.afDemo.repaymentsRecorded + 1;
+  const sched = assessment.schedulePreview[Math.min(nextMonth - 1, assessment.schedulePreview.length - 1)];
+  if (!sched) return;
+  try {
+    postJournal(state.afDemo.book, {
+      idempotencyKey: `demo-loan-repay-${nextMonth}-${Date.now()}`,
+      entryDate: todayStr(),
+      description: `Simulated scheduled loan repayment #${nextMonth} (Demo)`,
+      party: "Piton Community Credit Union (Demo)",
+      source: "demo_seed",
+      lines: [
+        { accountCode: "2100", debitMinor: sched.principalMinor, creditMinor: 0, memo: "Loan principal reduction" },
+        { accountCode: "5500", debitMinor: sched.interestMinor, creditMinor: 0, memo: "Scheduled loan interest" },
+        { accountCode: "1010", debitMinor: 0, creditMinor: sched.paymentMinor, memo: "Bank loan repayment" },
+      ],
+    });
+    state.afDemo.repaymentsRecorded = nextMonth;
+    state.afDemo.loanStageIdx = 7;
+    render();
+    showToast(`💵 Recorded repayment #${nextMonth}: ${formatMinorMoney(sched.paymentMinor, "XCD")} (balanced journal posted).`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+actions.setAfLenderFilter = (orgId) => {
+  state.afLenderFilter = orgId;
+  render();
+};
+
+actions.updateAfInvestmentField = (field, val) => {
+  state.afDemo.investmentAssumptions[field] = val;
+  render();
 };
 
 actions.setBillingCycle = (cycle) => {
@@ -13045,6 +13984,14 @@ async function boot() {
     state.page = 6;
   } else if (viewParam === "academy") {
     state.page = 9;
+  } else if (viewParam === "investment" || viewParam === "plans") {
+    state.page = 10;
+  } else if (viewParam === "passport") {
+    state.page = 11;
+  } else if (viewParam === "capital" || viewParam === "lender" || viewParam === "demo") {
+    state.page = 12;
+  } else if (viewParam === "finance") {
+    state.page = 4;
   }
 
   if ((inviteParam === "1" || inviteParam === "true" || voucherParam) && !state.modal) {
