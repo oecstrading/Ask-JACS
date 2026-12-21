@@ -88,17 +88,19 @@ export function saveLanguage(langId) {
 export const TRANSLATIONS = {
   en: {
     // Tabs
-    tab_home: "Ask Fordy",
+    tab_home: "AskJacs AI",
     tab_encyclopedia: "Encyclopedia",
-    tab_marketplace: "Marketplace",
-    tab_workflow: "Farm Workflow & Scale",
-    tab_ledger: "Farm ledger",
-    tab_tasks: "Field tasks",
-    tab_gis: "Farm Map & GIS",
-    tab_hub: "OECS hub",
+    tab_marketplace: "Market",
+    tab_workflow: "Farm ERP & Scale",
+    tab_ledger: "Finance & Ledger",
+    tab_tasks: "Field Tasks",
+    tab_gis: "Climate & GIS",
+    tab_hub: "OECS Hub",
     tab_standards: "Standards",
     tab_academy: "Academy",
-    tab_plans: "Plans & partners",
+    tab_plans: "Investment & Plans",
+    tab_passport: "Digital Passport",
+    tab_capital: "Capital & Lenders",
     // Mobile bottom nav
     mbn_home: "Ask Fordy",
     mbn_workflow: "Workflow",

@@ -4600,8 +4600,24 @@ html[data-vision-first="on"] .hey-fordy-dock {
 }
 
 .af-capital-hero h2,
-.af-capital-hero p,
-.af-capital-hero small {
+.af-capital-hero > p,
+.af-capital-hero > small {
+  color: #ffffff;
+}
+
+.af-capital-hero .kpi-tile small {
+  color: var(--ink-muted);
+}
+
+.af-capital-hero .kpi-tile .num {
+  color: var(--ink-strong);
+}
+
+.af-capital-hero .kpi-tile.highlight small {
+  color: #F4E1AD;
+}
+
+.af-capital-hero .kpi-tile.highlight .num {
   color: #ffffff;
 }
 
