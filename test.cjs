@@ -1748,5 +1748,29 @@ const { pathToFileURL } = require("node:url");
   assert.strictEqual(roleExpMod.mapUserProfileToExperienceRole("extension_officer"), "extension");
   assert.strictEqual(roleExpMod.mapUserProfileToExperienceRole("loan_officer"), "lender");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role Mobile & Laptop UI + AskJACS Parity smoke tests passed!");
+  // 14n. Zero-Effort Accessible Field & Water Companion (Blind / Vocally Challenged / Zero-Typing)
+  const zeMod = await import("./public/js/gfp-zero-effort-field.js");
+  const zeFarm = zeMod.createZeroEffortState("farmer");
+  assert.strictEqual(zeFarm.mode, "farmer");
+  // Fuzzy 1-word & Kwéyòl voice resilience
+  assert.strictEqual(zeMod.parseZeroEffortVoiceInput("sell", zeFarm).intent, "open_flow");
+  assert.strictEqual(zeMod.parseZeroEffortVoiceInput("vann", zeFarm).flow, "sale");
+  assert.strictEqual(zeMod.parseZeroEffortVoiceInput("pwéson", zeFarm).mode, "fisher");
+  assert.strictEqual(zeMod.parseZeroEffortVoiceInput("fuel fifty", zeFarm).amount, 50);
+  assert.strictEqual(zeMod.parseZeroEffortVoiceInput("wi", zeFarm).intent, "confirm");
+  assert.strictEqual(zeMod.parseZeroEffortVoiceInput("safe", zeFarm).flow, "safety");
+  assert.strictEqual(zeMod.parseZeroEffortVoiceInput("lajan", zeFarm).flow, "briefing");
+  // Spoken confirmation & crew split math
+  const zeWaterConfirm = { ...zeMod.createZeroEffortState("fisher"), flow: "sale", step: 3, selectedItemId: "mahi", qty: 100, crewSplitId: "half" };
+  const waterSpeech = zeMod.buildZeroEffortConfirmationSpeech(zeWaterConfirm);
+  assert.ok(waterSpeech.includes("1800 EC dollars") && waterSpeech.includes("Boat share is 900") && waterSpeech.includes("Crew share is 900"), "Water catch confirmation must speak exact total and 50/50 boat/crew split");
+  // Render checks across Farm, Water, and all 3 WCAG AAA themes
+  for (const theme of ["daylight", "night", "amber"]) {
+    const htmlFarm = zeMod.renderZeroEffortFieldUi({ ...zeFarm, theme }, { territoryName: "Saint Lucia", online: false });
+    assert.ok(htmlFarm.includes("RECORD SALE") && htmlFarm.includes("TAP TO SPEAK (1 WORD WORKS)") && htmlFarm.includes("Offline Safe"), `Farm Easy Mode (${theme}) must render zero-typing tiles and offline indicator`);
+    const htmlWater = zeMod.renderZeroEffortFieldUi({ ...zeMod.createZeroEffortState("fisher"), theme }, { territoryName: "Saint Lucia", online: true });
+    assert.ok(htmlWater.includes("LOG CATCH &amp; SPLIT") && htmlWater.includes("SEA SAFETY &amp; CHECK-IN"), `Water Easy Mode (${theme}) must render catch split and sea safety tiles`);
+  }
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Accessible Field/Water Mode + AskJACS Parity smoke tests passed!");
 })();

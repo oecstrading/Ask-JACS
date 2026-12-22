@@ -356,6 +356,18 @@ import {
   renderRegularUserWorkspace,
 } from "./gfp-role-experience.js";
 import {
+  FARM_SALE_ITEMS,
+  FARM_COST_ITEMS,
+  WATER_CATCH_ITEMS,
+  WATER_COST_ITEMS,
+  VISUAL_SYMPTOM_CHIPS,
+  createZeroEffortState,
+  parseZeroEffortVoiceInput,
+  buildZeroEffortConfirmationSpeech,
+  buildBriefingSpeech,
+  renderZeroEffortFieldUi,
+} from "./gfp-zero-effort-field.js";
+import {
   CORE_BANKING_ADAPTERS,
   appraiseCuLoanApplication,
   createLaborieDemoTenant,
@@ -586,6 +598,7 @@ const state = {
   uiMode: "user", // "user" (Regular Role-Based Mobile & Laptop App) | "executive" (Executive Overview & Demo)
   experienceRole: "farmer", // farmer | scientist | extension | fisher | lender | buyer | student
   completedRoleTasks: new Set(),
+  zeroEffort: createZeroEffortState("farmer"),
   afDashboardRole: "farmer",
   afDemoMode: true,
   // Geospatial / Map state
@@ -8897,6 +8910,20 @@ function renderCommercialV4Hub() {
   });
 }
 
+function renderZeroEffortFieldMode() {
+  const country = getCountry();
+  const stmts = computeFinancialStatements(state.afDemo.book);
+  return renderZeroEffortFieldUi(state.zeroEffort, {
+    territoryName: country.name,
+    online: state.online,
+    voiceListening: state.voiceListening,
+    voiceSpeaking: state.voiceSpeaking,
+    cashXcd: Math.round((stmts.balanceSheet?.cashMinor ?? 6000000) / 100),
+    revenueXcd: Math.round((stmts.incomeStatement?.revenueMinor ?? 12000000) / 100),
+    criScore: 78,
+  });
+}
+
 function render() {
   renderChrome();
   const mainEl = $("appMain");
@@ -8922,6 +8949,7 @@ function render() {
     renderCreditUnionLaborie,
     renderGreenBlueHub,
     renderCommercialV4Hub,
+    renderZeroEffortFieldMode,
   ];
 
   const viewFn = views[state.page] || renderDashboard;
@@ -8929,6 +8957,358 @@ function render() {
   if (state.page === 10) actions.forecast();
   renderModal();
 }
+
+function zeVibrate(pattern = [40]) {
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      navigator.vibrate(pattern);
+    }
+  } catch (_) {}
+}
+
+function zeSpeak(text) {
+  const msg = String(text || "").trim();
+  if (!msg) return;
+  state.zeroEffort.lastSpokenText = msg;
+  announceScreenReader(msg, "assertive");
+  try {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg);
+      u.rate = state.zeroEffort.speechRate || 0.9;
+      u.pitch = 1.0;
+      u.onstart = () => { state.voiceSpeaking = true; render(); };
+      u.onend = () => { state.voiceSpeaking = false; render(); };
+      u.onerror = () => { state.voiceSpeaking = false; render(); };
+      window.speechSynthesis.speak(u);
+    }
+  } catch (_) {}
+}
+
+actions.zeOpen = (mode) => {
+  zeVibrate([40]);
+  if (mode === "fisher" || mode === "farmer") {
+    state.zeroEffort.mode = mode;
+  } else if (state.experienceRole === "fisher") {
+    state.zeroEffort.mode = "fisher";
+  }
+  state.zeroEffort.flow = "home";
+  state.zeroEffort.step = 1;
+  state.page = 19;
+  state.sidebarOpen = false;
+  render();
+  zeSpeak(
+    state.zeroEffort.mode === "fisher"
+      ? "Easy Water and Boat Mode open. Four giant buttons: Log Catch, Fuel and Ice, Sea Safety, and Hear Profit. No typing needed."
+      : "Easy Farm Mode open. Four giant buttons: Record Sale, Record Cost, Photo and AskJACS, and Hear My Money. No typing needed."
+  );
+};
+
+actions.zeSetMode = (mode) => {
+  zeVibrate([40]);
+  state.zeroEffort.mode = mode === "fisher" ? "fisher" : "farmer";
+  state.zeroEffort.flow = "home";
+  state.zeroEffort.step = 1;
+  state.zeroEffort.selectedItemId = null;
+  render();
+  zeSpeak(
+    state.zeroEffort.mode === "fisher"
+      ? "Switched to On the Water Mode for fishing and seamoss."
+      : "Switched to On the Farm Mode for crops and livestock."
+  );
+};
+
+actions.zeSetTheme = (themeId) => {
+  zeVibrate([30]);
+  state.zeroEffort.theme = themeId;
+  render();
+  zeSpeak(`Contrast changed to ${themeId} mode.`);
+};
+
+actions.zeToggleSpeed = () => {
+  zeVibrate([30]);
+  state.zeroEffort.speechRate = state.zeroEffort.speechRate <= 0.85 ? 1.0 : 0.8;
+  render();
+  zeSpeak(state.zeroEffort.speechRate <= 0.85 ? "Voice speed set to slow and extra clear." : "Voice speed set to normal.");
+};
+
+actions.zeOpenFlow = (flow) => {
+  zeVibrate([45]);
+  state.zeroEffort.flow = flow;
+  state.zeroEffort.step = 1;
+  state.zeroEffort.lastSavedMessage = "";
+  render();
+  if (flow === "sale") {
+    zeSpeak(state.zeroEffort.mode === "fisher" ? "Step 1: Tap what fish or seamoss you caught." : "Step 1: Tap what crop or product you sold.");
+  } else if (flow === "cost") {
+    zeSpeak(state.zeroEffort.mode === "fisher" ? "Step 1: Tap your boat expense, like Fuel or Ice." : "Step 1: Tap what you paid for, like Fertilizer or Labour.");
+  } else if (flow === "help") {
+    zeSpeak("Tap the blue Camera button to scan a leaf or animal, or tap one symptom picture below.");
+  } else if (flow === "safety") {
+    zeSpeak("Sea Safety open. Official Met Office notice: East Coast swells 1.8 meters. Tap green button to send I Am Safe to shore.");
+  } else if (flow === "briefing") {
+    actions.zeSpeakBriefing();
+  }
+};
+
+actions.zeGoHome = () => {
+  zeVibrate([30]);
+  state.zeroEffort.flow = "home";
+  state.zeroEffort.step = 1;
+  render();
+};
+
+actions.zeSetStep = (step) => {
+  zeVibrate([35]);
+  state.zeroEffort.step = step;
+  render();
+  if (step === 3) {
+    zeSpeak(buildZeroEffortConfirmationSpeech(state.zeroEffort));
+  }
+};
+
+actions.zePickItem = (itemId) => {
+  zeVibrate([45]);
+  state.zeroEffort.selectedItemId = itemId;
+  state.zeroEffort.step = 2;
+  render();
+  if (state.zeroEffort.flow === "sale") {
+    const list = state.zeroEffort.mode === "fisher" ? WATER_CATCH_ITEMS : FARM_SALE_ITEMS;
+    const it = list.find((x) => x.id === itemId) || list[0];
+    zeSpeak(`Selected ${it.label}. Now tap the big buttons to choose the weight, then tap green Next.`);
+  } else {
+    const list = state.zeroEffort.mode === "fisher" ? WATER_COST_ITEMS : FARM_COST_ITEMS;
+    const it = list.find((x) => x.id === itemId) || list[0];
+    zeSpeak(`Selected ${it.label}. Now tap the big dollar buttons to set the amount, then tap green Next.`);
+  }
+};
+
+actions.zeAdjustQty = (delta) => {
+  zeVibrate([30]);
+  state.zeroEffort.qty = Math.max(1, Number(state.zeroEffort.qty || 0) + Number(delta));
+  const list = state.zeroEffort.mode === "fisher" ? WATER_CATCH_ITEMS : FARM_SALE_ITEMS;
+  const it = list.find((x) => x.id === state.zeroEffort.selectedItemId) || list[0];
+  const total = Math.round(state.zeroEffort.qty * it.defaultPrice);
+  render();
+  zeSpeak(`${state.zeroEffort.qty} ${it.unit}, total ${total} EC dollars.`);
+};
+
+actions.zeAdjustAmount = (delta) => {
+  zeVibrate([30]);
+  state.zeroEffort.amountXcd = Math.max(5, Number(state.zeroEffort.amountXcd || 0) + Number(delta));
+  render();
+  zeSpeak(`${state.zeroEffort.amountXcd} EC dollars.`);
+};
+
+actions.zeSetCrewSplit = (splitId) => {
+  zeVibrate([35]);
+  state.zeroEffort.crewSplitId = splitId;
+  render();
+  zeSpeak(`Crew split updated.`);
+};
+
+actions.zeConfirmSave = async () => {
+  zeVibrate([60, 40, 60]);
+  const ze = state.zeroEffort;
+  const isWater = ze.mode === "fisher";
+  let summary = "";
+  let amount = 0;
+  let icon = "✅";
+  let payload = null;
+
+  if (ze.flow === "sale") {
+    const list = isWater ? WATER_CATCH_ITEMS : FARM_SALE_ITEMS;
+    const it = list.find((x) => x.id === ze.selectedItemId) || list[0];
+    amount = Math.round(Number(ze.qty || 1) * Number(it.defaultPrice || 5));
+    icon = it.icon;
+    summary = `${ze.qty} ${it.unit} ${it.label}`;
+    payload = {
+      type: "revenue",
+      stage: "sales",
+      amount,
+      category: `${isWater ? "Blue Catch" : "Farm Sale"} · ${it.label}`,
+      notes: `Zero-Effort Mode (${summary})`,
+      date: new Date().toISOString().slice(0, 10),
+    };
+  } else {
+    const list = isWater ? WATER_COST_ITEMS : FARM_COST_ITEMS;
+    const it = list.find((x) => x.id === ze.selectedItemId) || list[0];
+    amount = Number(ze.amountXcd || 50);
+    icon = it.icon;
+    summary = it.label;
+    payload = {
+      type: "expense",
+      stage: it.stage || "cultivation",
+      amount,
+      category: `${isWater ? "Boat Cost" : "Farm Cost"} · ${it.label}`,
+      notes: `Zero-Effort Mode (${summary})`,
+      date: new Date().toISOString().slice(0, 10),
+    };
+  }
+
+  try {
+    await recordLedgerEntryPayload(payload, `Saved ${summary} (EC$${amount})`);
+  } catch (_) {
+    // Still keep local safe entry when running in offline/demo context
+  }
+
+  ze.recentEntries.unshift({
+    icon,
+    summary,
+    amountLabel: `${ze.flow === "sale" ? "+" : "-"}EC$${amount.toLocaleString()}`,
+    at: new Date().toISOString(),
+  });
+  ze.lastSavedMessage = `Saved ${summary} (${ze.flow === "sale" ? "+" : "-"}EC$${amount.toLocaleString()}) · ${state.online ? "Synced" : "Saved Offline"}`;
+  ze.flow = "home";
+  ze.step = 1;
+  render();
+  zeSpeak(`Saved! ${summary} for ${amount} EC dollars is safely recorded in your book.`);
+};
+
+actions.zeAskSymptom = (chipId) => {
+  zeVibrate([45]);
+  const chip = VISUAL_SYMPTOM_CHIPS.find((c) => c.id === chipId) || VISUAL_SYMPTOM_CHIPS[0];
+  zeSpeak(`Asking AskJACS about ${chip.label}. Opening answer now.`);
+  state.page = 0;
+  render();
+  const qInput = $("q");
+  if (qInput) qInput.value = chip.prompt;
+  if (typeof actions.ask === "function") actions.ask(chip.prompt);
+};
+
+actions.zeSpeakBriefing = () => {
+  zeVibrate([40]);
+  const country = getCountry();
+  const stmts = computeFinancialStatements(state.afDemo.book);
+  const text = buildBriefingSpeech(state.zeroEffort, {
+    territoryName: country.name,
+    cashXcd: Math.round((stmts.balanceSheet?.cashMinor ?? 6000000) / 100),
+    revenueXcd: Math.round((stmts.incomeStatement?.revenueMinor ?? 12000000) / 100),
+    criScore: 78,
+  });
+  zeSpeak(text);
+};
+
+actions.zeSpeakRecent = () => {
+  const list = state.zeroEffort.recentEntries.slice(0, 3);
+  if (!list.length) {
+    zeSpeak("No entries saved yet today.");
+    return;
+  }
+  const spoken = list.map((e, i) => `Item ${i + 1}: ${e.summary}, ${e.amountLabel}`).join(". ");
+  zeSpeak(`Saved today: ${spoken}.`);
+};
+
+actions.zeSendSafeCheckIn = () => {
+  zeVibrate([80, 40, 80]);
+  const territory = getCountry().name;
+  const msg = encodeURIComponent(
+    `GFP Shore Check-In (${territory}): I AM SAFE. Logged via GFP-Grow, Finance Prosper Easy Water Mode at ${new Date().toLocaleTimeString()}.`
+  );
+  state.zeroEffort.lastSavedMessage = "Shore Check-In Ready · “I AM SAFE” opened for WhatsApp";
+  zeSpeak("Opening WhatsApp to send I Am Safe to your shore contact.");
+  if (typeof window !== "undefined") {
+    window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+  }
+  render();
+};
+
+actions.zeStartFloatPlan = (hours) => {
+  zeVibrate([50, 30, 50]);
+  state.zeroEffort.floatPlanActive = true;
+  state.zeroEffort.floatPlanReturnHours = hours;
+  state.zeroEffort.lastSavedMessage = `${hours}-Hour Float Plan logged on phone (Remember to check in on return)`;
+  zeSpeak(`${hours} hour shore float plan saved on your phone. Tap I Am Safe when you return.`);
+  state.zeroEffort.flow = "home";
+  render();
+};
+
+actions.zeRepeatLast = () => {
+  zeVibrate([30]);
+  zeSpeak(state.zeroEffort.lastSpokenText || "Tap any giant button on the screen, or tap Speak and say one word.");
+};
+
+actions.zeStopSpeech = () => {
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+  state.voiceSpeaking = false;
+  render();
+};
+
+actions.zeToggleListen = () => {
+  zeVibrate([50]);
+  const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
+  if (!SR) {
+    zeSpeak("Voice microphone is not supported in this browser. Tap any giant button — zero typing is required.");
+    showToast("Microphone unavailable here — all giant tap buttons work with zero typing.");
+    return;
+  }
+  try {
+    const rec = new SR();
+    rec.lang = state.language === "fr" ? "fr-FR" : state.language === "es" ? "es-ES" : "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+    state.voiceListening = true;
+    render();
+    rec.onresult = (evt) => {
+      state.voiceListening = false;
+      const transcript = evt.results?.[0]?.[0]?.transcript || "";
+      const parsed = parseZeroEffortVoiceInput(transcript, state.zeroEffort);
+      if (parsed.intent === "confirm" && state.zeroEffort.step === 3) {
+        actions.zeConfirmSave();
+      } else if (parsed.intent === "confirm" && state.zeroEffort.step === 2) {
+        actions.zeSetStep(3);
+      } else if (parsed.intent === "back") {
+        actions.zeGoHome();
+      } else if (parsed.intent === "stop_speech") {
+        actions.zeStopSpeech();
+      } else if (parsed.intent === "repeat") {
+        actions.zeRepeatLast();
+      } else if (parsed.intent === "set_mode") {
+        actions.zeSetMode(parsed.mode);
+      } else if (parsed.intent === "set_qty") {
+        state.zeroEffort.qty = parsed.value;
+        render();
+        zeSpeak(parsed.speech);
+      } else if (parsed.intent === "set_amount") {
+        state.zeroEffort.amountXcd = parsed.value;
+        render();
+        zeSpeak(parsed.speech);
+      } else if (parsed.intent === "open_flow") {
+        if (parsed.mode) state.zeroEffort.mode = parsed.mode;
+        state.zeroEffort.flow = parsed.flow;
+        state.zeroEffort.selectedItemId = parsed.itemId || null;
+        if (parsed.qty) state.zeroEffort.qty = parsed.qty;
+        if (parsed.amount) state.zeroEffort.amountXcd = parsed.amount;
+        state.zeroEffort.step = parsed.itemId ? 2 : 1;
+        render();
+        zeSpeak(parsed.speech);
+      } else if (parsed.intent === "ask_ai") {
+        state.page = 0;
+        render();
+        if (typeof actions.ask === "function") actions.ask(parsed.query);
+      } else {
+        render();
+        zeSpeak(parsed.speech);
+      }
+    };
+    rec.onerror = () => {
+      state.voiceListening = false;
+      render();
+      zeSpeak("I could not hear clearly over background noise. You can tap any giant button instead — no typing needed.");
+    };
+    rec.onend = () => {
+      if (state.voiceListening) {
+        state.voiceListening = false;
+        render();
+      }
+    };
+    rec.start();
+  } catch (_) {
+    state.voiceListening = false;
+    render();
+    zeSpeak("Tap any giant button on screen — no typing needed.");
+  }
+};
 
 async function recordLedgerEntryPayload(fields, customSuccessMsg = "") {
   const farm = getActiveFarm();
@@ -15657,6 +16037,10 @@ async function boot() {
     else if (["support", "crm", "saas"].includes(viewParam)) state.afV4.activeSubTab = "growth";
     else if (viewParam === "benchmarks" || viewParam === "claims") state.afV4.activeSubTab = "benchmarks";
     else state.afV4.activeSubTab = "workspaces";
+  } else if (viewParam === "field" || viewParam === "easy" || viewParam === "water") {
+    state.page = 19;
+    const fieldMode = (params.get("mode") || (viewParam === "water" ? "fisher" : "farmer")).trim().toLowerCase();
+    state.zeroEffort.mode = fieldMode === "fisher" || fieldMode === "water" ? "fisher" : "farmer";
   } else if (viewParam === "dashboard" || viewParam === "landing") {
     state.page = 14;
   } else if (viewParam === "askjacs" || viewParam === "chat" || viewParam === "qa") {

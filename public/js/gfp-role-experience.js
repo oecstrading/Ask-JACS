@@ -593,15 +593,15 @@ export function renderRegularUserWorkspace(ctx = {}) {
           <p class="gfp-greeting-sub">${esc(cfg.greetingSub)}</p>
         </div>
         <div class="gfp-greeting-voice">
-          <button type="button" class="gfp-voice-cta" onclick="__AF.toggleVoiceCommand()">
-            <span class="gfp-voice-ico" aria-hidden="true">🎙️</span>
+          <button type="button" class="gfp-voice-cta" onclick="__AF.zeOpen('${roleId === "fisher" ? "fisher" : "farmer"}')">
+            <span class="gfp-voice-ico" aria-hidden="true">🗣️</span>
             <span>
-              <strong>Say “Hey JACS”</strong>
-              <small>Hands-free voice &amp; Kwéyòl</small>
+              <strong>Easy Field &amp; Water Mode</strong>
+              <small>No typing · Giant taps &amp; 1-word voice</small>
             </span>
           </button>
           <button type="button" class="gfp-vision-cta" onclick="__AF.toggleVisionFirstMode()">
-            👁️ Vision-First Mode
+            👁️ Vision-First High Contrast
           </button>
         </div>
       </section>
