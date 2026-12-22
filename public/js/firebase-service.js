@@ -37,31 +37,50 @@ import {
   getDownloadURL,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 import {
-  firebaseConfig,
-  isFirebaseConfigured,
-  shouldUseEmulators,
+  resolveFirebaseRuntimeConfig,
+  assertNonProductionCannotTargetProd,
 } from "./firebase-config.js";
 import { transformLegacyDataForFirestore } from "./migration.js";
 import { DEMO_ENTRIES, LEGACY_STORAGE_KEY } from "./data.js";
+
+const SELF_ASSIGNABLE_CLIENT_ROLES = new Set([
+  "farmer",
+  "smallholder_farmer",
+  "commercial_farmer",
+  "student",
+  "buyer",
+]);
 
 let app = null;
 let auth = null;
 let db = null;
 let storage = null;
-let persistenceStatus = "pending"; // "enabled" | "multi-tab" | "unsupported" | "unconfigured"
+let persistenceStatus = "pending"; // "enabled" | "multi-tab" | "unsupported" | "unconfigured" | "isolated_staging_sandbox"
 
 export function getPersistenceStatus() {
   return persistenceStatus;
 }
 
 export async function initFirebase() {
-  if (!isFirebaseConfigured()) {
-    persistenceStatus = "unconfigured";
-    return { configured: false, auth: null, db: null };
+  const runtime = resolveFirebaseRuntimeConfig();
+  if (!runtime.configured || !runtime.firebaseConfig) {
+    persistenceStatus = runtime.isolatedFromProduction
+      ? "isolated_staging_sandbox"
+      : "unconfigured";
+    return {
+      configured: false,
+      isolated: runtime.isolatedFromProduction,
+      environment: runtime.environment,
+      auth: null,
+      db: null,
+    };
   }
 
+  // AF-SEC-002 Hard Guard: refuses to initialize production `askfordy` on any non-production host
+  assertNonProductionCannotTargetProd(runtime.environment, runtime.firebaseConfig);
+
   if (!app) {
-    app = initializeApp(firebaseConfig);
+    app = initializeApp(runtime.firebaseConfig);
     auth = getAuth(app);
     db = getFirestore(app);
     try {
@@ -70,7 +89,7 @@ export async function initFirebase() {
       storage = null;
     }
 
-    if (shouldUseEmulators()) {
+    if (runtime.useEmulators) {
       connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
       connectFirestoreEmulator(db, "127.0.0.1", 8080);
     }
@@ -88,7 +107,13 @@ export async function initFirebase() {
     }
   }
 
-  return { configured: true, auth, db };
+  return {
+    configured: true,
+    isolated: runtime.isolatedFromProduction,
+    environment: runtime.environment,
+    auth,
+    db,
+  };
 }
 
 export function watchAuthState(callback) {
@@ -111,13 +136,22 @@ export async function ensureUserProfile(user, extra = {}) {
     return { id: snap.id, ...snap.data() };
   }
 
+  // AF-SEC-001: Clients can only self-register with non-privileged public roles.
+  // Any institutional role request is recorded purely as informational `requestedRole`
+  // for out-of-band Admin SDK approval (never grants privileges).
+  const rawRole = String(extra.role || "smallholder_farmer").trim();
+  const safeRole = SELF_ASSIGNABLE_CLIENT_ROLES.has(rawRole)
+    ? rawRole
+    : "smallholder_farmer";
+
   const profile = {
     name: extra.name || user.displayName || "Caribbean Grower",
     email: user.email || extra.email || "",
     phone: extra.phone || "",
     country: extra.country || "Saint Lucia",
     parish: extra.parish || "",
-    role: extra.role || "smallholder_farmer",
+    role: safeRole,
+    ...(rawRole !== safeRole ? { requestedRole: rawRole } : {}),
     buyerType: extra.buyerType || null,
     farmSizeAcres: Number(extra.farmSizeAcres || 2),
     subscription: {
@@ -204,8 +238,20 @@ export async function updateUserProfile(uid, updates) {
     "academyProgress",
     "language",
     "accessibility",
+    "visionFirstEnabled",
   ]) {
-    if (key in updates) allowed[key] = updates[key];
+    if (key in updates) {
+      if (key === "role") {
+        const candidate = String(updates.role || "").trim();
+        if (SELF_ASSIGNABLE_CLIENT_ROLES.has(candidate)) {
+          allowed.role = candidate;
+        } else if (candidate) {
+          allowed.requestedRole = candidate;
+        }
+      } else {
+        allowed[key] = updates[key];
+      }
+    }
   }
   await updateDoc(doc(db, "users", uid), allowed);
 }

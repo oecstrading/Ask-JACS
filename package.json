@@ -6,8 +6,14 @@
   "type": "module",
   "scripts": {
     "build": "npm --prefix functions run build",
-    "test": "node test.cjs && npm --prefix functions test",
+    "test": "node test.cjs && node scripts/test-staging-isolation.mjs && npm --prefix functions test",
+    "test:isolation": "node scripts/test-staging-isolation.mjs",
+    "test:rules": "npx --yes firebase-tools@13.35.1 emulators:exec --only firestore --project demo-askfordy-rules-test \"node scripts/test-firestore-rules-emulator.mjs\"",
     "emulators": "npm run build && firebase emulators:start",
     "deploy": "firebase deploy"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0"
   }
 }

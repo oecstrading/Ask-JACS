@@ -2,6 +2,7 @@ import * as crypto from "node:crypto";
 import * as admin from "firebase-admin";
 import { onRequest } from "firebase-functions/v2/https";
 import { requireAuth, sendError, HttpError } from "./auth";
+import { enforceBackendEnvironmentIsolation } from "./environmentIsolation";
 import type { CreateCheckoutRequestBody, VoucherDoc } from "./types";
 
 const PRICING = {
@@ -78,6 +79,9 @@ export const createCheckoutSession = onRequest(
   },
   async (req, res) => {
     try {
+      if (!enforceBackendEnvironmentIsolation(req, res)) {
+        return;
+      }
       if (req.method !== "POST") {
         throw new HttpError(
           405,
@@ -328,6 +332,9 @@ export const paymentWebhook = onRequest(
   },
   async (req, res) => {
     try {
+      if (!enforceBackendEnvironmentIsolation(req, res)) {
+        return;
+      }
       if (req.method !== "POST") {
         throw new HttpError(405, "method_not_allowed", "Use POST for /paymentWebhook.");
       }
@@ -534,6 +541,9 @@ export const redeemVoucher = onRequest(
   },
   async (req, res) => {
     try {
+      if (!enforceBackendEnvironmentIsolation(req, res)) {
+        return;
+      }
       if (req.method !== "POST") {
         throw new HttpError(405, "method_not_allowed", "Use POST for /redeemVoucher.");
       }

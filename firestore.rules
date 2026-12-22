@@ -11,20 +11,65 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    function isValidRole(role) {
+    // AF-SEC-001: ONLY non-privileged public roles may be self-assigned by clients.
+    // Privileged roles (ministry_admin, extension_officer, scientist, lender,
+    // loan_officer, committee, lender_admin, country_admin, platform_admin,
+    // verifier, auditor) MUST ONLY be granted via Admin SDK Custom Claims or
+    // server-write-only organizations/{orgId}/memberships/{uid}.
+    function isSelfAssignableRole(role) {
       return role in [
         'farmer',
         'smallholder_farmer',
         'commercial_farmer',
         'student',
-        'extension_officer',
-        'scientist',
-        'ministry_admin'
+        'buyer'
       ];
+    }
+
+    // AF-SEC-001: Authoritative MFA status comes STRICTLY from Firebase Auth
+    // ID token cryptographic evidence (never from user-editable profile fields).
+    function hasVerifiedTokenMfa() {
+      return isSignedIn()
+        && ('firebase' in request.auth.token)
+        && ('sign_in_second_factor' in request.auth.token.firebase)
+        && request.auth.token.firebase.sign_in_second_factor is string
+        && request.auth.token.firebase.sign_in_second_factor.size() > 0;
+    }
+
+    // AF-SEC-001: Authoritative privileged role from verified Auth Custom Claims only.
+    function authClaimRole() {
+      return isSignedIn() && ('role' in request.auth.token) && request.auth.token.role is string
+        ? request.auth.token.role
+        : '';
+    }
+
+    function authClaimTenantId() {
+      return isSignedIn() && ('tenantId' in request.auth.token) && request.auth.token.tenantId is string
+        ? request.auth.token.tenantId
+        : '';
+    }
+
+    function isPlatformOrMinistryAdmin() {
+      return isSignedIn()
+        && authClaimRole() in ['ministry_admin', 'country_admin', 'platform_admin']
+        && hasVerifiedTokenMfa();
+    }
+
+    function isVerifiedExtensionOrScientist() {
+      return isSignedIn()
+        && authClaimRole() in [
+          'extension_officer',
+          'scientist',
+          'verifier',
+          'ministry_admin',
+          'country_admin',
+          'platform_admin'
+        ];
     }
 
     function isValidInitialSubscription(sub) {
       return sub is map
+        && sub.keys().hasOnly(['plan', 'status', 'provider', 'expiresAt'])
         && sub.plan == 'free'
         && sub.status == 'active'
         && sub.provider == null
@@ -52,26 +97,75 @@ service cloud.firestore {
       return type in ['expense', 'revenue', 'reserve'];
     }
 
+    // Strict allowlists for client-writable fields on users/{userId}.
+    // Blocks client assignment/tampering of mfaVerified, tenantId, organizationId,
+    // institutionId, status, permissions, customClaims, subscription, aiUsage, etc.
+    function allowedUserCreateKeys(data) {
+      return data.keys().hasOnly([
+        'name',
+        'email',
+        'phone',
+        'country',
+        'parish',
+        'role',
+        'requestedRole',
+        'buyerType',
+        'farmSizeAcres',
+        'subscription',
+        'academyProgress',
+        'language',
+        'visionFirstEnabled',
+        'accessibility',
+        'accessibilityPrefs',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
+    function allowedUserUpdateChangedKeys(changed) {
+      return changed.hasOnly([
+        'name',
+        'phone',
+        'country',
+        'parish',
+        'role',
+        'requestedRole',
+        'buyerType',
+        'farmSizeAcres',
+        'academyProgress',
+        'language',
+        'visionFirstEnabled',
+        'accessibility',
+        'accessibilityPrefs',
+        'updatedAt',
+        'lastLoginAt'
+      ]);
+    }
+
     // User profiles: users/{userId}
-    // Users may read/create/update their own profile, but cannot tamper with
-    // subscription tier or server-tracked AI usage counters.
+    // Preserves legitimate public farmer/student/buyer onboarding while strictly
+    // preventing privilege escalation, MFA spoofing, tenant tampering, or billing edits.
     match /users/{userId} {
       allow read: if isOwner(userId);
 
       allow create: if isOwner(userId)
+        && allowedUserCreateKeys(request.resource.data)
         && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
         && request.resource.data.email is string
-        && isValidRole(request.resource.data.role)
-        && isValidInitialSubscription(request.resource.data.subscription)
-        && !('aiUsage' in request.resource.data);
+        && isSelfAssignableRole(request.resource.data.role)
+        && isValidInitialSubscription(request.resource.data.subscription);
 
       allow update: if isOwner(userId)
-        && (!('role' in request.resource.data) || isValidRole(request.resource.data.role))
-        && request.resource.data.subscription == resource.data.subscription
-        && (!('aiUsage' in request.resource.data)
-            || (('aiUsage' in resource.data) && request.resource.data.aiUsage == resource.data.aiUsage))
-        && (!('createdAt' in resource.data)
-            || request.resource.data.createdAt == resource.data.createdAt);
+        && allowedUserUpdateChangedKeys(request.resource.data.diff(resource.data).affectedKeys())
+        && (
+          !('role' in request.resource.data.diff(resource.data).affectedKeys())
+          || (
+            isSelfAssignableRole(request.resource.data.role)
+            && (!('role' in resource.data) || isSelfAssignableRole(resource.data.role))
+          )
+        );
 
       allow delete: if false;
 
@@ -91,11 +185,13 @@ service cloud.firestore {
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 120;
+        && request.resource.data.name.size() <= 120
+        && !('tenantId' in request.resource.data && request.resource.data.tenantId != authClaimTenantId() && request.resource.data.tenantId != null);
 
       allow update: if isSignedIn()
         && resource.data.ownerId == request.auth.uid
-        && request.resource.data.ownerId == resource.data.ownerId;
+        && request.resource.data.ownerId == resource.data.ownerId
+        && (!('tenantId' in request.resource.data.diff(resource.data).affectedKeys()));
 
       allow delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
 
@@ -176,25 +272,13 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // AF-SEC-001: Encyclopedia admin requires verified Auth Custom Claim + Token MFA
+    // (never trusts client-editable users/{uid}.role).
     function isEncyclopediaAdmin() {
-      return isSignedIn() && (
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid))
-          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ministry_admin')
-        || (request.auth.token.email is string
-            && request.auth.token.email in [
-              'admin@oecstrading.com',
-              'fordy@askfordy.org',
-              'director@oecstrading.com',
-              'admin@askfordy.web.app',
-              'info@oecstrading.com',
-              'leandre.rufus@oecstrading.com'
-            ])
-      );
+      return isPlatformOrMinistryAdmin();
     }
 
     // Public Caribbean & Global Agricultural Encyclopedia: encyclopedia/{entryId}
-    // Readable offline/online by all farmers & students; seedable/updatable only by
-    // verified ministry_admin users or verified platform admin emails (zero public writes).
     match /encyclopedia/{entryId} {
       allow read: if true;
 
@@ -210,19 +294,13 @@ service cloud.firestore {
     function isVerifiedContributor() {
       return isSignedIn() && (
         isEncyclopediaAdmin()
+        || isVerifiedExtensionOrScientist()
         || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
-            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in [
-              'student',
-              'extension_officer',
-              'scientist',
-              'ministry_admin'
-            ])
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student')
       );
     }
 
     // Verified Contributor & Extension Portal Review Queue: encyclopediaSubmissions/{subId}
-    // Extension officers, scientists & students submit to pending_review; Ministry Admin / Knowledge Lead
-    // ("Fordy") approves & publishes to encyclopedia/{entryId} with one click.
     match /encyclopediaSubmissions/{subId} {
       allow read: if resource.data.status == 'approved'
         || isEncyclopediaAdmin()
@@ -240,8 +318,6 @@ service cloud.firestore {
     }
 
     // Caribbean Agri-Marketplace: marketplaceListings/{listingId}
-    // Public read access to active listings; edits strictly restricted to the verified seller.
-    // Architected for Phase 2 multi-vendor e-commerce checkout & POS (sku, barcode, deliveryOptions[], imageUrls[]).
     match /marketplaceListings/{listingId} {
       allow read: if resource.data.status in ['ready_now', 'projected', 'reserved']
         || (isSignedIn() && resource.data.sellerId == request.auth.uid);
@@ -271,8 +347,6 @@ service cloud.firestore {
     }
 
     // Caribbean Agri-Marketplace Orders & Inquiries: marketplaceOrders/{orderId}
-    // Strictly readable & updatable ONLY by the verified listing seller and participating buyer.
-    // Payment settlement fields (paymentStatus='paid', paymentProvider) remain server-webhook protected for Phase 2.
     match /marketplaceOrders/{orderId} {
       allow read: if isSignedIn()
         && (resource.data.buyerId == request.auth.uid
@@ -301,11 +375,9 @@ service cloud.firestore {
         && request.resource.data.paymentStatus == resource.data.paymentStatus
         && request.resource.data.paymentProvider == resource.data.paymentProvider
         && (
-          // Seller may accept/confirm, fulfill, cancel, send counter-offers, or chat
           (resource.data.sellerId == request.auth.uid
             && request.resource.data.status in ['inquiry', 'confirmed', 'fulfilled', 'cancelled'])
           ||
-          // Buyer may post in-app chat messages or cancel while still inquiry/confirmed
           (resource.data.buyerId == request.auth.uid
             && (request.resource.data.status == resource.data.status
                 || (resource.data.status in ['inquiry', 'confirmed'] && request.resource.data.status == 'cancelled')))
@@ -315,21 +387,18 @@ service cloud.firestore {
     }
 
     // Verified Caribbean Supermarket Produce Database: supermarketCatalog/{productId}
-    // Populated by AI Supermarket Scanner (/discoverSupermarketProducts) & verified supermarket links;
-    // publicly readable for dropdown selection & offline IndexedDB caching.
+    // Publicly readable; writable ONLY by server Cloud Functions (Admin SDK) or verified MFA admins.
     match /supermarketCatalog/{productId} {
       allow read: if true;
-
-      allow create, update: if isSignedIn()
+      allow create, update: if isEncyclopediaAdmin()
         && request.resource.data.name is string
         && request.resource.data.name.size() > 1
         && request.resource.data.category is string;
-
       allow delete: if false;
     }
 
     // ============================================================
-    // AGRIFORTÉ MULTI-TENANT ARCHITECTURE & FINANCIAL INTEGRITY RULES (PROMPT 05)
+    // AGRIFORTÉ MULTI-TENANT ARCHITECTURE & FINANCIAL INTEGRITY RULES
     // ============================================================
 
     function hasOrgMembership(orgId) {
@@ -342,35 +411,45 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/organizations/$(orgId)/memberships/$(request.auth.uid)).data.role;
     }
 
-    // Organizations & Server-Controlled Memberships
+    // Organizations & Server-Controlled Immutable Memberships
     // Clients can NEVER self-assign privileged roles or alter tenant membership records.
     match /organizations/{orgId} {
       allow read: if hasOrgMembership(orgId);
-      allow write: if false; // Managed via Admin SDK / privileged onboarding functions
+      allow write: if false; // Managed exclusively via Admin SDK / privileged onboarding functions
 
       match /memberships/{memberUid} {
         allow read: if isOwner(memberUid)
-          || (hasOrgMembership(orgId) && orgRole(orgId) in ['lender_admin', 'country_admin', 'platform_admin', 'manager']);
+          || (hasOrgMembership(orgId) && hasVerifiedTokenMfa() && orgRole(orgId) in ['lender_admin', 'country_admin', 'platform_admin', 'manager']);
         allow write: if false; // Server-controlled role assignment only (never trust client roles)
       }
 
       // Lender Portfolio Snapshots & Tenant-Scoped Loans
       match /snapshots/{snapshotId} {
         allow read: if hasOrgMembership(orgId)
+          && hasVerifiedTokenMfa()
           && orgRole(orgId) in ['loan_officer', 'committee', 'lender_admin', 'investor_aggregate', 'country_admin', 'platform_admin'];
         allow write: if false; // Server-computed aggregate snapshots only
       }
     }
 
-    // Immutable Double-Entry Journals: farms/{farmId}/journals/{journalId}
-    // Clients cannot mutate or delete posted journals; balanced postings enforced server-side.
-    match /farms/{farmId}/journals/{journalId} {
-      allow read: if isFarmOwner(farmId);
-      allow create: if false; // Server-side deterministic atomic posting only
-      allow update, delete: if false; // Strictly immutable ledger; reversals create new linked journals
+    // Server-controlled Tenant Workspaces (V3/V4 isolated tenants)
+    match /tenants/{tenantId} {
+      allow read: if (isSignedIn() && authClaimTenantId() == tenantId) || hasOrgMembership(tenantId);
+      allow write: if false; // Admin SDK / Cloud Functions only
+
+      match /{subcol}/{docId} {
+        allow read: if (isSignedIn() && authClaimTenantId() == tenantId) || hasOrgMembership(tenantId);
+        allow write: if false; // Server-controlled institutional records
+      }
     }
 
-    // Chart of Accounts, Accounting Periods, Invoices, Bills, Bank Transactions & Reconciliations
+    // Immutable Double-Entry Journals: farms/{farmId}/journals/{journalId}
+    match /farms/{farmId}/journals/{journalId} {
+      allow read: if isFarmOwner(farmId);
+      allow create, update, delete: if false; // Server-side deterministic atomic posting only
+    }
+
+    // Chart of Accounts, Accounting Periods, Bank Transactions & Reconciliations
     match /farms/{farmId}/accounts/{accountId} {
       allow read: if isFarmOwner(farmId);
       allow create, update: if isFarmOwner(farmId)
@@ -381,7 +460,7 @@ service cloud.firestore {
 
     match /farms/{farmId}/periods/{periodId} {
       allow read: if isFarmOwner(farmId);
-      allow write: if false; // Period locks enforced server-side / authorized accountant
+      allow write: if false;
     }
 
     match /farms/{farmId}/bankTransactions/{txId} {
@@ -396,7 +475,7 @@ service cloud.firestore {
 
     match /farms/{farmId}/reconciliations/{recId} {
       allow read: if isFarmOwner(farmId);
-      allow write: if false; // Deterministic server-side reconciliation confirmation
+      allow write: if false;
     }
 
     // Digital Farm Passport, Private Evidence, Independent Verification & Revocable Consents
@@ -405,20 +484,20 @@ service cloud.firestore {
       allow create: if isFarmOwner(farmId)
         && request.resource.data.sha256 is string
         && request.resource.data.status == 'self_reported';
-      allow update, delete: if false; // Evidence versions are append-only
+      allow update, delete: if false;
     }
 
-    // Independent Verification: strict Segregation of Duties — farm owner can NEVER verify own evidence
+    // Independent Verification: requires verified Extension/Verifier claim + strict Segregation of Duties
     match /farms/{farmId}/verifications/{verId} {
       allow read: if isFarmOwner(farmId)
         || (isSignedIn() && resource.data.reviewerUid == request.auth.uid);
-      allow create: if isSignedIn()
+      allow create: if isVerifiedExtensionOrScientist()
         && !isFarmOwner(farmId)
         && request.resource.data.reviewerUid == request.auth.uid
         && request.resource.data.farmOwnerId != request.auth.uid
         && request.resource.data.conflictDeclaredFree == true
         && request.resource.data.status in ['document_supported', 'third_party_confirmed', 'bank_reconciled', 'field_verified', 'accountant_reviewed', 'disputed_rejected_expired'];
-      allow update, delete: if false; // Immutable verification audit trail
+      allow update, delete: if false;
     }
 
     match /farms/{farmId}/consents/{consentId} {
@@ -436,10 +515,10 @@ service cloud.firestore {
 
     match /farms/{farmId}/passports/{passportId} {
       allow read: if isFarmOwner(farmId);
-      allow write: if false; // Server-assembled authenticated passport snapshots
+      allow write: if false;
     }
 
-    // Loan Origination, Servicing & Repayments (Human Decisions & Audit Logs)
+    // Loan Origination, Servicing & Repayments
     match /applications/{appId} {
       allow read: if isSignedIn()
         && (resource.data.applicantUid == request.auth.uid
@@ -447,14 +526,14 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.stage == 'onboarding';
-      allow update, delete: if false; // Lifecycle transitions controlled by server/committee workflow
+      allow update, delete: if false;
     }
 
     match /loans/{loanId} {
       allow read: if isSignedIn()
         && (resource.data.borrowerUid == request.auth.uid
             || (resource.data.lenderOrgId is string && hasOrgMembership(resource.data.lenderOrgId)));
-      allow write: if false; // Deterministic servicing ledger controlled server-side
+      allow write: if false;
 
       match /repayments/{repayId} {
         allow read: if isSignedIn()
@@ -466,8 +545,7 @@ service cloud.firestore {
 
     // Immutable Security & Financial Audit Log
     match /auditLogs/{logId} {
-      allow read: if false; // Admin SDK / authorized compliance export only
-      allow write: if false;
+      allow read, write: if false;
     }
 
     // Default deny for everything else

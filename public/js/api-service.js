@@ -1,14 +1,33 @@
-import { FUNCTIONS_BASE_URL } from "./firebase-config.js";
+import {
+  resolveFirebaseRuntimeConfig,
+  assertNonProductionCannotTargetProd,
+} from "./firebase-config.js";
 
 async function postAuthed(path, idToken, body) {
+  const runtime = resolveFirebaseRuntimeConfig();
+  if (runtime.firebaseConfig) {
+    assertNonProductionCannotTargetProd(runtime.environment, runtime.firebaseConfig);
+  }
+
+  // AF-SEC-002: Never call production Cloud Functions from an unconfigured staging preview sandbox
+  if (!runtime.allowCloudFunctions) {
+    const err = new Error(
+      `Isolated staging sandbox mode (${runtime.environment}): cloud endpoint ${path} is blocked to prevent any mutation of production project askfordy.`
+    );
+    err.status = 403;
+    err.code = "staging_backend_isolated";
+    throw err;
+  }
+
   const headers = {
     "Content-Type": "application/json",
+    "X-AgriForte-Env": runtime.environment,
   };
   if (idToken) {
     headers.Authorization = `Bearer ${idToken}`;
   }
 
-  const res = await fetch(`${FUNCTIONS_BASE_URL}${path}`, {
+  const res = await fetch(`${runtime.functionsBaseUrl}${path}`, {
     method: "POST",
     headers,
     body: JSON.stringify(body),

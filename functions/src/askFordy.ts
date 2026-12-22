@@ -3,6 +3,7 @@ import { onRequest } from "firebase-functions/v2/https";
 import { defineSecret } from "firebase-functions/params";
 import { GoogleGenAI } from "@google/genai";
 import { requireAuth, sendError, HttpError } from "./auth";
+import { enforceBackendEnvironmentIsolation } from "./environmentIsolation";
 import {
   evaluateDailyQuota,
   evaluateMonthlyTeleConsultQuota,
@@ -68,6 +69,9 @@ export const askFordy = onRequest(
   },
   async (req, res) => {
     try {
+      if (!enforceBackendEnvironmentIsolation(req, res)) {
+        return;
+      }
       if (req.method !== "POST") {
         throw new HttpError(405, "method_not_allowed", "Use POST for /askFordy.");
       }

@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "askfordy"
+    "default": "askfordy",
+    "qa": "askfordy-qa-staging"
   }
 }

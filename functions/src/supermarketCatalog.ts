@@ -3,6 +3,7 @@ import { onRequest } from "firebase-functions/v2/https";
 import { GoogleGenAI } from "@google/genai";
 import { geminiApiKey } from "./askFordy";
 import { requireAuth, sendError, HttpError } from "./auth";
+import { enforceBackendEnvironmentIsolation } from "./environmentIsolation";
 
 const DEFAULT_MODEL = "gemini-2.5-flash";
 
@@ -268,11 +269,27 @@ export const discoverSupermarketProducts = onRequest(
   },
   async (req, res) => {
     try {
+      if (!enforceBackendEnvironmentIsolation(req, res)) {
+        return;
+      }
       if (req.method !== "POST") {
         throw new HttpError(405, "method_not_allowed", "Use POST for /discoverSupermarketProducts.");
       }
 
       const authUser = await requireAuth(req);
+      const allowedCatalogRoles = new Set([
+        "ministry_admin",
+        "country_admin",
+        "platform_admin",
+        "extension_officer",
+      ]);
+      if (!authUser.claimRole || !allowedCatalogRoles.has(authUser.claimRole)) {
+        throw new HttpError(
+          403,
+          "forbidden_catalog_mutation",
+          "Updating the shared supermarket catalog requires a server-verified admin or extension officer claim."
+        );
+      }
       const body = (req.body || {}) as Record<string, unknown>;
       const supermarketName = String(body.supermarketName || "Massy Stores Saint Lucia")
         .trim()

@@ -5,6 +5,9 @@ export interface AuthenticatedUser {
   uid: string;
   email?: string;
   name?: string;
+  claimRole?: string;
+  claimTenantId?: string;
+  mfaVerifiedFromToken: boolean;
 }
 
 export class HttpError extends Error {
@@ -37,11 +40,21 @@ export async function requireAuth(req: Request): Promise<AuthenticatedUser> {
   }
 
   try {
-    const decoded = await admin.auth().verifyIdToken(match[1]);
+    const decoded = await admin.auth().verifyIdToken(match[1], true);
+    const secondFactor = (decoded as unknown as { firebase?: { sign_in_second_factor?: string } })
+      ?.firebase?.sign_in_second_factor;
     return {
       uid: decoded.uid,
       email: decoded.email,
       name: decoded.name,
+      claimRole: typeof decoded.role === "string" ? decoded.role : undefined,
+      claimTenantId:
+        typeof decoded.tenantId === "string"
+          ? decoded.tenantId
+          : typeof decoded.organizationId === "string"
+          ? decoded.organizationId
+          : undefined,
+      mfaVerifiedFromToken: typeof secondFactor === "string" && secondFactor.trim().length > 0,
     };
   } catch {
     throw new HttpError(

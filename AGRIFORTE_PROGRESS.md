@@ -126,7 +126,18 @@
 | **62** | Multilingual AI Customer Support & Knowledge Centre + Ticketing & Escalation | **DONE** | 50/50 representative Qs verified (`44` AI-resolved EN/LC/FR/ES, `6` escalated, `3/3` cross-tenant blocked; `$0.52/ticket`) | `public/js/agriforte-v4-commercial-saas.js`, `functions/src/commercialV4Core.ts` | Live helpdesk SLA staffing |
 | **63** | 6 AI Marketing, Sales & Partner Acquisition Agents + Governed CRM | **DONE (Draft-Gated)** | 6 agents + 4-segment SLU pipeline (Laborie CU, Fishers Co-op, Hotel, Ministry); proposals & Kwéyòl campaigns (`0` auto-send/spend) | `public/js/agriforte-v4-commercial-saas.js`, `functions/src/commercialV4Core.ts` | Human marketing & ad-spend approval |
 | **64** | SaaS Subscription, Infrastructure Cost & 3-Year Profitability Engine | **DONE** | 1,537-tenant scale simulation (Base MRR `$34,050`, ARR `$408,600`, Margin `92%`, 4 stress cases, GL deferred rev, a11y protected #36) | `public/js/agriforte-v4-commercial-saas.js`, `functions/src/commercialV4Core.ts` | Final commercial pricing approval |
-| **65** | Competitive Benchmarking (10 Platforms), 8 Workspaces, 9 Scenarios, Claims Matrix & Data Dictionary | **DONE** | `scripts/reconcile-v4-commercial.mjs` (`9/9` scenarios PASS), `V4_COMMERCIAL_ACCEPTANCE_REPORT.md`, `docs/DATABASE_ARCHITECTURE_V4.md`, `36/36` backend tests | `public/js/agriforte-v4-workspaces-ui.js`, `docs/DATABASE_ARCHITECTURE_V4.md`, `V4_COMMERCIAL_ACCEPTANCE_REPORT.md` | **Explicit owner production cutover approval** |
+| **65** | Competitive Benchmarking (10 Platforms), 8 Workspaces, 9 Scenarios, Claims Matrix & Data Dictionary | **DONE** | `scripts/reconcile-v4-commercial.mjs` (`9/9` scenarios PASS), `V4_COMMERCIAL_ACCEPTANCE_REPORT.md`, `docs/DATABASE_ARCHITECTURE_V4.md`, `38/38` backend tests | `public/js/agriforte-v4-workspaces-ui.js`, `docs/DATABASE_ARCHITECTURE_V4.md`, `V4_COMMERCIAL_ACCEPTANCE_REPORT.md` | **Explicit owner production cutover approval** |
+
+---
+
+## Critical Security Remediation — AF-SEC-001 & AF-SEC-002 (22 Dec 2026)
+
+| Finding | Remediation Summary | Verification & Evidence | Primary Files |
+|---|---|---|---|
+| **AF-SEC-001** | Closed client privilege escalation & MFA spoofing on `users/{userId}`; enforced strict key allowlists, verified Auth Custom Claims, cryptographic ID token MFA (`sign_in_second_factor`), and server-write-only `organizations/{orgId}/memberships/{uid}` | **16/16** Firebase Firestore Rules Emulator tests (`scripts/test-firestore-rules-emulator.mjs`) + backend test #37 (`38/38` PASS) | `firestore.rules`, `functions/src/workspaceAuth.ts`, `functions/src/auth.ts`, `functions/src/supermarketCatalog.ts`, `public/js/firebase-service.js` |
+| **AF-SEC-002** | Eliminated staging-to-production backend targeting (`askfordy`); added client environment resolver + hard prod guard (`staging_sandbox_isolated`), server-side origin/header isolation guard across all 6 Cloud Functions, `.firebaserc` QA alias & QA provisioning guide | **7/7** negative staging isolation tests (`scripts/test-staging-isolation.mjs`) + backend test #38 (`38/38` PASS) + live browser zero-prod-traffic check | `public/js/firebase-config.js`, `public/js/firebase-service.js`, `public/js/api-service.js`, `functions/src/environmentIsolation.ts`, `.firebaserc`, `docs/QA_PROJECT_PROVISIONING.md` |
+| **Release Controls** | Documented `ask-jacs/main` no-common-ancestor cause & safe non-destructive merge/cutover runbook; reclassified simulated onboarding, supplied OCR, mocked payments & estimated SaaS economics strictly as Demonstration / Awaiting Integration | `SECURITY_REMEDIATION_REPORT.md`, `docs/PRODUCTION_MIGRATION_PROCEDURE.md`, updated `MARKETING_CLAIMS_TRACEABILITY_MATRIX` | `SECURITY_REMEDIATION_REPORT.md`, `docs/PRODUCTION_MIGRATION_PROCEDURE.md`, `public/js/agriforte-v4-workspaces-ui.js` |
+
 
 
 

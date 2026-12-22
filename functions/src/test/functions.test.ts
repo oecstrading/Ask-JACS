@@ -1139,6 +1139,114 @@ test("Prompts 62-65 Server Commercial Safety Guard blocks cross-tenant reads, un
   );
 });
 
+import {
+  extractVerifiedTokenMfa,
+  resolveAuthoritativeMembership,
+} from "../workspaceAuth";
+import { evaluateBackendEnvironmentIsolation } from "../environmentIsolation";
+
+test("AF-SEC-001 Server MFA & Role Resolution rejects client-editable users/{uid} role/mfaVerified tampering and trusts ONLY verified token MFA & server memberships/claims", () => {
+  // 1. Token without firebase.sign_in_second_factor MUST return mfaVerified=false
+  assert.equal(extractVerifiedTokenMfa({ uid: "u1" }), false);
+  assert.equal(extractVerifiedTokenMfa({ uid: "u1", firebase: { sign_in_provider: "password" } }), false);
+  assert.equal(
+    extractVerifiedTokenMfa({ uid: "u1", firebase: { sign_in_second_factor: "phone" } }),
+    true
+  );
+
+  // 2. Tampered users/{uid} trying to escalate to ministry_admin is coerced down to farmer & isolated to personal farm org
+  const tampered = resolveAuthoritativeMembership({
+    decoded: { uid: "u-attacker" },
+    orgMembership: null,
+    userProfileSelfRole: "ministry_admin",
+  });
+  assert.equal(tampered.role, "farmer");
+  assert.equal(tampered.organizationId, "farm-u-attacker");
+  assert.equal(tampered.mfaVerified, false);
+
+  // 3. Verified Auth Custom Claim WITH token MFA grants authorized privileged role & tenant
+  const verifiedAdmin = resolveAuthoritativeMembership({
+    decoded: {
+      uid: "u-admin",
+      role: "country_admin",
+      tenantId: "slu-ministry",
+      firebase: { sign_in_second_factor: "totp" },
+    },
+    orgMembership: null,
+    userProfileSelfRole: "smallholder_farmer",
+  });
+  assert.equal(verifiedAdmin.role, "country_admin");
+  assert.equal(verifiedAdmin.organizationId, "slu-ministry");
+  assert.equal(verifiedAdmin.mfaVerified, true);
+
+  // 4. Server-write-only org membership takes precedence & enforces suspended status
+  const suspendedOfficer = resolveAuthoritativeMembership({
+    decoded: {
+      uid: "u-officer",
+      firebase: { sign_in_second_factor: "phone" },
+    },
+    orgMembership: {
+      organizationId: "laborie-demo",
+      role: "loan_officer",
+      status: "suspended",
+    },
+  });
+  assert.equal(suspendedOfficer.role, "loan_officer");
+  assert.equal(suspendedOfficer.organizationId, "laborie-demo");
+  assert.equal(suspendedOfficer.status, "suspended");
+  assert.equal(suspendedOfficer.mfaVerified, true);
+});
+
+test("AF-SEC-002 Server Environment Isolation Guard blocks staging preview origins & staging headers on production project askfordy", () => {
+  // Staging preview origin hitting production project -> BLOCKED
+  const blockedOrigin = evaluateBackendEnvironmentIsolation({
+    runtimeProjectId: "askfordy",
+    origin: "https://askfordy--agriforte-staging-lxnac1a5.web.app",
+  });
+  assert.equal(blockedOrigin.allowed, false);
+  assert.equal(blockedOrigin.code, "STAGING_ORIGIN_BLOCKED_ON_PRODUCTION_BACKEND");
+
+  // Staging env header hitting production project -> BLOCKED
+  const blockedHeader = evaluateBackendEnvironmentIsolation({
+    runtimeProjectId: "askfordy",
+    origin: "https://askfordy.web.app",
+    envHeader: "staging_sandbox_isolated",
+  });
+  assert.equal(blockedHeader.allowed, false);
+  assert.equal(blockedHeader.code, "STAGING_ORIGIN_BLOCKED_ON_PRODUCTION_BACKEND");
+
+  // Legitimate production origin hitting production project -> ALLOWED
+  assert.equal(
+    evaluateBackendEnvironmentIsolation({
+      runtimeProjectId: "askfordy",
+      origin: "https://askfordy.web.app",
+      envHeader: "production",
+    }).allowed,
+    true
+  );
+
+  // Staging origin hitting dedicated QA project -> ALLOWED
+  assert.equal(
+    evaluateBackendEnvironmentIsolation({
+      runtimeProjectId: "askfordy-qa-staging",
+      origin: "https://askfordy--agriforte-staging-lxnac1a5.web.app",
+      envHeader: "qa_project",
+    }).allowed,
+    true
+  );
+
+  // Local emulator -> ALLOWED
+  assert.equal(
+    evaluateBackendEnvironmentIsolation({
+      runtimeProjectId: "askfordy",
+      origin: "http://127.0.0.1:5000",
+      isEmulator: true,
+    }).allowed,
+    true
+  );
+});
+
+
 
 
 
