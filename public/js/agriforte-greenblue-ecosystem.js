@@ -358,45 +358,53 @@ export function renderGreenBlueWorkspacePage(ctx) {
     </section>
 
     <!-- Repositioned Unified Blue Economy & Green Economy Quick-Access Cards -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin:12px 0;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin:12px 0;">
       <section class="surface-card" style="padding:14px;border:1px solid #BCD7DF;background:linear-gradient(135deg,#F1FAFC 0%,#F8FCFD 100%);">
-        <div class="row between" style="margin-bottom:8px;">
+        <div class="row between" style="margin-bottom:10px;">
           <b class="tag" style="margin:0;background:#0E4D64;color:#fff;">🌊 BLUE ECONOMY CARDS</b>
           <small style="color:#355260;font-weight:700;">Sea Moss · Fisheries · Aquaculture</small>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
-          <button type="button" class="${subTab === "seamoss_trace" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('seamoss_trace')">
-            <strong>🪸 Sea Moss Traceability</strong><br><small style="opacity:0.85;">10 CTEs · Zero-Fee QR</small>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <button type="button" class="${subTab === "seamoss_trace" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #BFD5DF;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('seamoss_trace')">
+            <strong>🪸 Sea Moss Traceability</strong>
+            <small style="opacity:0.85;font-weight:500;">10 CTEs · Zero-Fee QR</small>
           </button>
-          <button type="button" class="${subTab === "seamoss_academy" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('seamoss_academy')">
-            <strong>🌊 Sea Moss Repo</strong><br><small style="opacity:0.85;">6 Modules · 15 Orgs</small>
+          <button type="button" class="${subTab === "seamoss_academy" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #BFD5DF;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('seamoss_academy')">
+            <strong>🌊 Sea Moss Repo</strong>
+            <small style="opacity:0.85;font-weight:500;">6 Modules · 15 Global Orgs</small>
           </button>
-          <button type="button" class="${subTab === "blue_erp" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('blue_erp')">
-            <strong>⚓ Fisheries &amp; Vessels</strong><br><small style="opacity:0.85;">Trips · Crew · Safety</small>
+          <button type="button" class="${subTab === "blue_erp" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #BFD5DF;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('blue_erp')">
+            <strong>⚓ Fisheries &amp; Vessels</strong>
+            <small style="opacity:0.85;font-weight:500;">Trips · Crew · Marine Safety</small>
           </button>
-          <button type="button" class="${subTab === "coop_market" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('coop_market')">
-            <strong>🧊 Boat-to-Hotel &amp; Co-ops</strong><br><small style="opacity:0.85;">Cold Chain &amp; QR</small>
+          <button type="button" class="${subTab === "coop_market" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #BFD5DF;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('coop_market')">
+            <strong>🧊 Boat-to-Hotel &amp; Co-ops</strong>
+            <small style="opacity:0.85;font-weight:500;">Cold Chain &amp; QR Trace</small>
           </button>
         </div>
       </section>
 
       <section class="surface-card" style="padding:14px;border:1px solid #C5DFDA;background:linear-gradient(135deg,#F1FAF5 0%,#F8FCF9 100%);">
-        <div class="row between" style="margin-bottom:8px;">
+        <div class="row between" style="margin-bottom:10px;">
           <b class="tag" style="margin:0;background:#103D30;color:#fff;">🌿 GREEN ECONOMY CARDS</b>
           <small style="color:#265442;font-weight:700;">Crops · Greenhouse · Climate MRV</small>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
-          <button type="button" class="${subTab === "green_economy" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('green_economy')">
-            <strong>🌿 Green Economy Hub</strong><br><small style="opacity:0.85;">Budgets · Greenhouse</small>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <button type="button" class="${subTab === "green_economy" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('green_economy')">
+            <strong>🌿 Green Economy Hub</strong>
+            <small style="opacity:0.85;font-weight:500;">Budgets · Greenhouse</small>
           </button>
-          <button type="button" class="ghost" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.go(15)">
-            <strong>🌱 Crop Budgets</strong><br><small style="opacity:0.85;">Yields &amp; Costings</small>
+          <button type="button" class="ghost" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.go(15)">
+            <strong>🌱 Crop Budgets</strong>
+            <small style="opacity:0.85;font-weight:500;">Yields &amp; Costings</small>
           </button>
-          <button type="button" class="ghost" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.go(6)">
-            <strong>🌦️ Climate &amp; Plot GIS</strong><br><small style="opacity:0.85;">Maps &amp; Alerts</small>
+          <button type="button" class="ghost" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.go(6)">
+            <strong>🌦️ Climate &amp; Plot GIS</strong>
+            <small style="opacity:0.85;font-weight:500;">Satellite Maps &amp; Alerts</small>
           </button>
-          <button type="button" class="${subTab === "mrv_portal" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('mrv_portal')">
-            <strong>🌍 Carbon &amp; MRV</strong><br><small style="opacity:0.85;">CO₂e &amp; Portals</small>
+          <button type="button" class="${subTab === "mrv_portal" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('mrv_portal')">
+            <strong>🌍 Carbon &amp; MRV</strong>
+            <small style="opacity:0.85;font-weight:500;">CO₂e Savings &amp; Portals</small>
           </button>
         </div>
       </section>

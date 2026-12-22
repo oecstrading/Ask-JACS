@@ -1255,7 +1255,14 @@ function renderChrome() {
   const crumb = $("topbarTitle");
   if (crumb) {
     const activeMod = getActiveSidebarModule(state.page);
-    crumb.textContent = activeMod ? activeMod.label : "Dashboard";
+    crumb.textContent =
+      state.page === 17 || state.page === 20
+        ? "Blue & Green Economy"
+        : state.page === 19
+          ? "Easy Field & Water Mode"
+          : activeMod
+            ? activeMod.label
+            : "Dashboard";
   }
 
   const pillEl = $("syncPill");
