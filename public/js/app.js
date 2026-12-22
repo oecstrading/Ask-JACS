@@ -1344,7 +1344,7 @@ function renderChrome() {
         parts.push(`<div class="af-nav-group-label" aria-hidden="true">${esc(mod.group)}</div>`);
         lastGroup = mod.group;
       }
-      const isOn = activeMod && activeMod.id === mod.id;
+      const isOn = activeMod && activeMod.id === mod.id && state.page !== 20;
       parts.push(
         `<button type="button" class="${isOn ? "on" : ""}" data-module="${esc(mod.id)}" title="${esc(mod.label)}" aria-current="${isOn ? "page" : "false"}" onclick="__AF.go(${mod.page})">
           <span class="nav-ic" aria-hidden="true">${mod.icon}</span>
@@ -1352,6 +1352,21 @@ function renderChrome() {
         </button>`
       );
     }
+    const smTraceOn = state.page === 20;
+    const smAcadOn = state.page === 9 && state.academyTab === "seamoss";
+    parts.push(`<div class="af-nav-group-label" aria-hidden="true">Blue Economy · Sea Moss</div>`);
+    parts.push(
+      `<button type="button" class="${smTraceOn ? "on" : ""}" data-module="seamoss" title="Saint Lucia Sea Moss Traceability (BE-CLME+)" aria-current="${smTraceOn ? "page" : "false"}" onclick="__AF.go(20)">
+        <span class="nav-ic" aria-hidden="true">🪸</span>
+        <span class="af-nav-label">Sea Moss Traceability</span>
+      </button>`
+    );
+    parts.push(
+      `<button type="button" class="${smAcadOn ? "on" : ""}" data-module="seamoss-academy" title="Sea Moss Training Academy & Credible Global Repo" aria-current="${smAcadOn ? "page" : "false"}" onclick="__AF.openSeaMossAcademy(false)">
+        <span class="nav-ic" aria-hidden="true">🌊</span>
+        <span class="af-nav-label">Sea Moss Academy &amp; Repo</span>
+      </button>`
+    );
     parts.push(`<div class="af-nav-group-label" aria-hidden="true">View Mode</div>`);
     if (state.uiMode === "user") {
       parts.push(
@@ -1639,6 +1654,7 @@ function renderTopBanners() {
       `<nav class="af-submod-bar" aria-label="Green, Blue and Commercial V4 workspaces">
         <button type="button" class="${state.page === 15 ? "go" : "ghost"}" onclick="__AF.go(15)">🌿 GFP-Grow, Finance Prosper Green · Crop Budgets</button>
         <button type="button" class="${state.page === 17 ? "go" : "ghost"}" onclick="__AF.go(17)">🌊 Blue &amp; Green Hub (P36–55)</button>
+        <button type="button" class="${state.page === 20 ? "go" : "ghost"}" onclick="__AF.go(20)">🪸 Sea Moss Traceability (SLU)</button>
         <button type="button" class="${state.page === 18 ? "go" : "ghost"}" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces (P56–65)</button>
         <button type="button" class="ghost" onclick="__AF.go(16)">🏦 Laborie CU Demo →</button>
       </nav>`
