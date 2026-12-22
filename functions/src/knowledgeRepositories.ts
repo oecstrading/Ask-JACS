@@ -1,5 +1,5 @@
 /**
- * AskFordy Server-Side Knowledge Repositories Module (14 Premier Global & Regional Sources)
+ * AskJACS Server-Side Knowledge Repositories Module (14 Premier Global & Regional Sources)
  * Mirrors public/js/knowledgeRepositories.js so Cloud Function `askFordy` returns
  * guaranteed-valid, structured `recommendedLinks` for every crop, livestock, and disease query.
  */
@@ -242,7 +242,7 @@ export function buildCleanSearchTerm(rawTopic: string, maxWords = 5): string {
     .replace(/https?:\/\/\S+/g, "")
     .replace(/[^\p{L}\p{N}\s\-/']/gu, " ")
     .replace(
-      /\b(please|help|me|my|the|in|on|for|with|and|or|are|is|how|to|do|i|can|what|why|about|this|should|best|way|prevent|manage|control|grow|plant|raise|keep|tell|explain|give|fordy|caribbean|saint|lucia|oecs)\b/gi,
+      /\b(please|help|me|my|the|in|on|for|with|and|or|are|is|how|to|do|i|can|what|why|about|this|should|best|way|prevent|manage|control|grow|plant|raise|keep|tell|explain|give|jacs|fordy|caribbean|saint|lucia|oecs)\b/gi,
       " "
     )
     .replace(/\s+/g, " ")

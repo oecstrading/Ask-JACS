@@ -33,7 +33,7 @@ export const DEFAULT_INVESTMENT_MODEL = {
 export const FUNDING_ENVELOPE_ALLOCATION = [
   { category: "Farm ERP & Double-Entry Accounting", pct: 24, amountUsd: 60000 },
   { category: "Digital Farm Passport & Lender Suite", pct: 20, amountUsd: 50000 },
-  { category: "AskJacs AI & Vision-First Accessibility", pct: 12, amountUsd: 30000 },
+  { category: "AskJACS AI & Vision-First Accessibility", pct: 12, amountUsd: 30000 },
   { category: "Security, Privacy & Independent QA", pct: 12, amountUsd: 30000 },
   { category: "Onboarding & Saint Lucia 12-Month Pilot", pct: 12, amountUsd: 30000 },
   { category: "Partnerships & Interoperability Adapters", pct: 8, amountUsd: 20000 },

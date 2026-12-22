@@ -312,7 +312,7 @@ export const discoverSupermarketProducts = onRequest(
       const websiteSnippet = supermarketUrl ? await fetchSupermarketSnippet(supermarketUrl) : "";
 
       const prompt = [
-        `You are an OECS/CARICOM Agricultural Market Intelligence Analyst for AskFordy · Caribbean Farm OS.`,
+        `You are an OECS/CARICOM Agricultural Market Intelligence Analyst for AskJACS · Caribbean Farm OS.`,
         `Task: Build an authentic, accurate list of 8 commonly grown, harvested, sold, consumed, and supermarket-purchased agricultural products stocked by "${supermarketName}" in ${territoryName} (focus: ${focusCategory}).`,
         supermarketUrl ? `Reference Supermarket Website: ${supermarketUrl}` : "",
         websiteSnippet

@@ -65,6 +65,13 @@
     ],
     "rewrites": [
       {
+        "source": "/askJacs",
+        "function": {
+          "functionId": "askJacs",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/askFordy",
         "function": {
           "functionId": "askFordy",

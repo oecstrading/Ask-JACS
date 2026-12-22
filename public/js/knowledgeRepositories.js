@@ -1,5 +1,5 @@
 /**
- * AskFordy Central Knowledge Repositories Module (14 Premier Global & Regional Sources)
+ * AskJACS Central Knowledge Repositories Module (14 Premier Global & Regional Sources)
  * Provides guaranteed-valid, pre-filled deep-search URLs across Caribbean Authorities,
  * Global Crop & Plant Health Repositories, Global Livestock & Veterinary Authorities,
  * plus curated YouTube Extension Video demonstrations.
@@ -237,7 +237,7 @@ export function buildCleanSearchTerm(rawTopic, maxWords = 5) {
     .replace(/https?:\/\/\S+/g, "")
     .replace(/[^\p{L}\p{N}\s\-/']/gu, " ")
     .replace(
-      /\b(please|help|me|my|the|in|on|for|with|and|or|are|is|how|to|do|i|can|what|why|about|this|should|best|way|prevent|manage|control|grow|plant|raise|keep|tell|explain|give|fordy|caribbean|saint|lucia|oecs)\b/gi,
+      /\b(please|help|me|my|the|in|on|for|with|and|or|are|is|how|to|do|i|can|what|why|about|this|should|best|way|prevent|manage|control|grow|plant|raise|keep|tell|explain|give|jacs|fordy|caribbean|saint|lucia|oecs)\b/gi,
       " "
     )
     .replace(/\s+/g, " ")
@@ -353,7 +353,7 @@ export function buildRepositoryLinks({
 }
 
 /**
- * Build structured `recommendedLinks` JSON array for ANY AskFordy AI question & answer
+ * Build structured `recommendedLinks` JSON array for ANY AskJACS AI question & answer
  * (agronomy, planting, livestock husbandry, pest/disease diagnostics, or farm resilience).
  */
 export function buildRecommendedLinksForQuestion(

@@ -1,5 +1,5 @@
 /**
- * AskFordy Voice Assistant, Hearing Captions & Low-Vision Accessibility Engine
+ * AskJACS Voice Assistant, Hearing Captions & Low-Vision Accessibility Engine
  * Designed specifically for older Caribbean farmers, low-vision growers,
  * hard-of-hearing users, and hands-free field work.
  */
@@ -20,7 +20,7 @@ export const DEFAULT_A11Y_PREFS = {
   textScale: 100, // 100 | 125 | 150 | 175 (legacy 120/140/160 supported)
   contrast: "standard", // "standard" | "daylight" | "night" | "amber" (legacy "high" | "dark" supported)
   easyMode: false, // Extra-large touch targets & bold outlines
-  autoReadAnswers: true, // Automatically read Fordy replies aloud
+  autoReadAnswers: true, // Automatically read AskJACS replies aloud
   announceScale: true, // Automatically announce Digital Scale weight & total aloud
   speechRate: 0.9, // 0.65 .. 1.3 (0.90 is clear and unhurried for older ears)
   speechPitch: 0.95, // 0.8 .. 1.2
@@ -28,7 +28,7 @@ export const DEFAULT_A11Y_PREFS = {
   voiceUri: "", // Preferred SpeechSynthesisVoice.voiceURI
   liveCaptions: true, // Large high-contrast visual caption bar for hearing support
   hapticsEnabled: true, // navigator.vibrate feedback on taps, voice capture & shutter
-  wakePhraseEnabled: false, // Optional continuous "Hey Fordy" / "Ask Fordy" listening
+  wakePhraseEnabled: false, // Optional continuous "Hey JACS" / "Ask JACS" listening
   audioGuidedCamera: true, // Spoken brightness & focus guidance in Live Field Consult camera
   extensionWhatsApp: "", // Optional saved Extension Officer / Co-op WhatsApp number
   extensionEmail: "", // Optional saved Extension Officer / Buyer Gmail address
@@ -412,7 +412,7 @@ export function parseVoiceCommand(rawTranscript = "") {
   }
 
   // 3. Share, QR code, WhatsApp, Gmail, Google Meet, Microsoft Teams
-  if (/\b(qr code|show qr|scan code|share app|share ask fordy|share askfordy|code qr|c[oó]digo qr|pataj[eé]|partager|compartir)\b/.test(s) && !/whatsapp|gmail|meet|teams/.test(s)) {
+  if (/\b(qr code|show qr|scan code|share app|share ask jacs|share askjacs|share ask fordy|share askfordy|code qr|c[oó]digo qr|pataj[eé]|partager|compartir)\b/.test(s) && !/whatsapp|gmail|meet|teams/.test(s)) {
     return { type: "open_share", channel: "qr" };
   }
   if (/\b(whatsapp|whats app|send on whatsapp|share on whatsapp|message buyer|partager sur whatsapp|compartir en whatsapp|pataj[eé] anl[eè] whatsapp)\b/.test(s)) {
@@ -495,10 +495,10 @@ export function parseVoiceCommand(rawTranscript = "") {
   if (/\b(open marketplace|marketplace|agri.?marketplace|harvest directory|list product|post harvest|buy produce|marche agricole|mercado agricola|mache jaden)\b/.test(s) && s.length < 50) {
     return { type: "navigate", target: "marketplace" };
   }
-  if (/\b(go home|ask fordy home|accueil|inicio|lakay)\b/.test(s)) {
+  if (/\b(go home|ask jacs home|askjacs home|ask fordy home|accueil|inicio|lakay)\b/.test(s)) {
     return { type: "navigate", target: "home" };
   }
 
-  // 7. Everything else is a real agricultural question for Ask Fordy AI!
+  // 7. Everything else is a real agricultural question for Ask JACS AI!
   return { type: "ask_fordy", question: original };
 }

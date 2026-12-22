@@ -421,7 +421,7 @@ import {
 const TABS = [
   {
     key: "tab_home",
-    label: "AskJacs AI",
+    label: "AskJACS AI",
     icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19l1 2 1-2 2-1-2-1-1-2-1 2-2 1 2 1z"/></svg>`,
   },
   {
@@ -1334,7 +1334,7 @@ function renderChrome() {
       </div>
       <div class="sidebar-quota-card">
         <div class="sidebar-quota-top">
-          <span>${plan === "pro" ? "Pro Unlimited AI" : plan === "sponsored" ? "Ministry Sponsored" : "Daily AskJacs AI"}</span>
+          <span>${plan === "pro" ? "Pro Unlimited AI" : plan === "sponsored" ? "Ministry Sponsored" : "Daily AskJACS AI"}</span>
           <span>${plan === "pro" || plan === "sponsored" ? "∞" : `${remaining}/${FREE_DAILY_LIMIT} left`}</span>
         </div>
         <div class="meter-track"><div class="meter-fill" style="width:${plan === "pro" || plan === "sponsored" ? 100 : Math.max(8, 100 - pctUsed)}%"></div></div>
@@ -1389,7 +1389,7 @@ function renderChrome() {
       </button>
       <button type="button" class="${state.page === 0 ? "on" : ""}" onclick="__AF.go(0)">
         <span class="mbn-ico" aria-hidden="true">✦</span>
-        <span>AskJacs</span>
+        <span>AskJACS</span>
       </button>
       <button type="button" class="scale-cta ${isScaleActive ? "on" : ""}" onclick="__AF.openScalePos()">
         <span class="mbn-ico" aria-hidden="true">⚖️</span>
@@ -1429,7 +1429,7 @@ function renderVoiceCaptionBar() {
   const badge = state.voiceListening
     ? "🎙️ Listening — Speak Clearly"
     : state.voiceSpeaking
-      ? "🔊 Fordy Speaking (Live Captions)"
+      ? "🔊 AskJACS Speaking (Live Captions)"
       : `💬 ${state.voiceCaptionTitle || "Voice Caption"}`;
 
   root.innerHTML = `<div class="voice-caption-bar" role="status">
@@ -1494,13 +1494,13 @@ function renderHeyFordyDock() {
   }
 
   const wakeActive = Boolean(state.wakeListening || state.a11y.wakePhraseEnabled);
-  root.innerHTML = `<div class="hey-fordy-dock" role="region" aria-label="Hey Fordy Hands-Free Voice Command Dock">
+  root.innerHTML = `<div class="hey-fordy-dock" role="region" aria-label="Hey JACS Hands-Free Voice Command Dock">
     ${confirmHtml}
     <div class="hey-fordy-dock-row">
       <button type="button" class="hey-fordy-main-btn ${state.voiceListening ? "listening" : ""}" aria-label="${state.voiceListening ? "Stop listening to voice command" : "Tap or hold to command Fordy by voice"}" onclick="__AF.toggleVoiceCommand()">
-        ${state.voiceListening ? "🔴 Listening… Tap to Stop" : "🎙️ Tap or Hold to Command Fordy"}
+        ${state.voiceListening ? "🔴 Listening… Tap to Stop" : "🎙️ Tap or Hold to Command JACS"}
       </button>
-      <button type="button" class="hey-fordy-dock-btn ${wakeActive ? "on" : ""}" aria-pressed="${wakeActive ? "true" : "false"}" aria-label="Toggle continuous Hey Fordy wake phrase listening" onclick="__AF.toggleWakePhraseListening()">
+      <button type="button" class="hey-fordy-dock-btn ${wakeActive ? "on" : ""}" aria-pressed="${wakeActive ? "true" : "false"}" aria-label="Toggle continuous Hey JACS wake phrase listening" onclick="__AF.toggleWakePhraseListening()">
         👂 Wake: ${wakeActive ? "ON" : "OFF"}
       </button>
       <button type="button" class="hey-fordy-dock-btn" aria-label="Read last answer aloud again" onclick="__AF.readLastAnswerAgain()">
@@ -1640,7 +1640,7 @@ function getAllMessagesForActiveFarm() {
           visionDiagnosis: a.visionDiagnosis || null,
           photoDataUrl: u.photoDataUrl || a.photoDataUrl || null,
           speciesId: a.speciesId || null,
-          label: `${terr} · ${roleLabel} · ${state.user ? "AskFordy AI (Gemini)" : "Master Field Guide"}`,
+          label: `${terr} · ${roleLabel} · ${state.user ? "AskJACS AI (Gemini)" : "Master Field Guide"}`,
         });
       }
     }
@@ -1727,7 +1727,7 @@ function renderHome() {
       ${advisory.alerts.map((a) => `<li>${esc(a)}</li>`).join("")}
     </ul>
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
-      <button type="button" class="go" style="padding:6px 12px;font-size:12px" onclick="__AF.askAgroAdvisory()">✦ Ask Fordy: ${esc(c.name)} Action Checklist →</button>
+      <button type="button" class="go" style="padding:6px 12px;font-size:12px" onclick="__AF.askAgroAdvisory()">✦ Ask JACS: ${esc(c.name)} Action Checklist →</button>
       <button type="button" class="ghost" style="padding:6px 11px;font-size:12px" ${state.weatherLoading ? "disabled" : ""} onclick="__AF.refreshPlotWeather()">${state.weatherLoading ? "⏳ Updating…" : "↻ Refresh Live Weather"}</button>
       <button type="button" class="ghost" style="padding:6px 11px;font-size:12px" onclick="__AF.go(6)">🗺️ Farm Map &amp; GIS</button>
     </div>
@@ -1747,17 +1747,17 @@ function renderHome() {
                 <img src="${state.chatPhoto.dataUrl}" alt="Attached field photo">
                 <div style="flex:1;min-width:0">
                   <strong>📷 Field Photo Ready for AI Vision (${state.chatPhoto.kbSize} KB)</strong>
-                  <small style="display:block;color:var(--ink-soft)">${esc(state.chatPhoto.name || "Field symptom photo")} · Ask Fordy will return Top 3 differential diagnoses &amp; biosecurity steps.</small>
+                  <small style="display:block;color:var(--ink-soft)">${esc(state.chatPhoto.name || "Field symptom photo")} · Ask JACS will return Top 3 differential diagnoses &amp; biosecurity steps.</small>
                 </div>
                 <button type="button" class="ghost" style="padding:4px 9px;font-size:12px" onclick="__AF.clearChatPhoto()">✕ Remove</button>
               </div>`
             : ""
         }
-        <textarea id="question" class="composer-input" rows="2" ${state.chatPhoto ? "" : "required"} maxlength="1200" aria-label="Ask Fordy" placeholder="${state.chatPhoto ? "Optional: describe crop/animal, parish, or duration (or press Ask Fordy directly to analyze photo)…" : esc(tr("composer_placeholder"))}" ${state.pendingAI ? "disabled" : ""} onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();__AF.ask(this.value)}"></textarea>
+        <textarea id="question" class="composer-input" rows="2" ${state.chatPhoto ? "" : "required"} maxlength="1200" aria-label="Ask JACS" placeholder="${state.chatPhoto ? "Optional: describe crop/animal, parish, or duration (or press Ask JACS directly to analyze photo)…" : esc(tr("composer_placeholder"))}" ${state.pendingAI ? "disabled" : ""} onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();__AF.ask(this.value)}"></textarea>
         <div class="composer-bar">
           <div class="composer-meta">
             ${roleSelectHtml}
-            <span class="pill" style="font-size:11.5px" title="AskFordy tailors diagnostic depth by user role">${isTechRole ? "🔬 Scientific & Differential Depth" : "🌱 Practical Field Steps"}</span>
+            <span class="pill" style="font-size:11.5px" title="AskJACS tailors diagnostic depth by user role">${isTechRole ? "🔬 Scientific & Differential Depth" : "🌱 Practical Field Steps"}</span>
             <span class="pill" style="font-size:11.5px">${state.user ? (plan === "free" ? `${remaining}/${FREE_DAILY_LIMIT} free AI today` : `${plan.toUpperCase()} · Unlimited`) : esc(tr("guest_preview"))}</span>
           </div>
           <div class="row" style="gap:6px;flex-wrap:wrap">
@@ -1941,7 +1941,7 @@ function renderHome() {
 
       <details>
         <summary>Extension verification &amp; local Ministry notice</summary>
-        <p style="margin-top:8px">AskFordy runs securely on Firebase Cloud Functions powered by the Gemini API. ${esc(tr("offline_ministry_reminder"))} <strong>${esc(c.ministry)}</strong> or a licensed veterinarian.</p>
+        <p style="margin-top:8px">AskJACS runs securely on Firebase Cloud Functions powered by the Gemini API. ${esc(tr("offline_ministry_reminder"))} <strong>${esc(c.ministry)}</strong> or a licensed veterinarian.</p>
       </details>
     </section>
 
@@ -2029,10 +2029,10 @@ function renderSpeciesKnowledgeCards(domain) {
     return `${subGroupBar}
       <section>
         <h3>No matching ${domain === "livestock" ? "livestock or poultry" : "crop"} guides found</h3>
-        <p>Clear your search filter or ask AskFordy AI directly for a custom Caribbean guide.</p>
+        <p>Clear your search filter or consult AskJACS AI directly for a custom Caribbean guide.</p>
         <div class="row">
           <button type="button" class="go" onclick="__AF.resetEncFilters()">↺ Reset Filters</button>
-          <button type="button" onclick="__AF.go(0)">✦ Ask Fordy AI →</button>
+          <button type="button" onclick="__AF.go(0)">✦ Ask JACS AI →</button>
         </div>
       </section>`;
   }
@@ -2076,7 +2076,7 @@ function renderSpeciesKnowledgeCards(domain) {
             </div>
             <div class="row" style="margin-top:8px;gap:6px">
               <button type="button" class="go" style="flex:1" onclick="__AF.openSpeciesGuide('${esc(sp.id)}','overview')">📖 Open 5-Tab Guide</button>
-              <button type="button" onclick="__AF.askFordyAboutSpecies('${esc(sp.id)}')">✦ Ask Fordy</button>
+              <button type="button" onclick="__AF.askFordyAboutSpecies('${esc(sp.id)}')">✦ Ask JACS</button>
             </div>
           </article>`
         )
@@ -2095,9 +2095,9 @@ function renderFarmLibraryCards() {
   if (!savedNotes.length) {
     return `<section>
       <h3>📚 Your Offline Farm Library is Ready</h3>
-      <p>Click <strong>"📚 Save Answer to My Farm Library"</strong> below any AskFordy AI response to bookmark complete crop agronomy, husbandry, or disease diagnostic guides offline in IndexedDB and export them as printable study/extension sheets.</p>
+      <p>Click <strong>"📚 Save Answer to My Farm Library"</strong> below any AskJACS AI response to bookmark complete crop agronomy, husbandry, or disease diagnostic guides offline in IndexedDB and export them as printable study/extension sheets.</p>
       <div class="row" style="margin-top:10px">
-        <button type="button" class="go" onclick="__AF.go(0)">✦ Ask Fordy &amp; Save Your First Guide →</button>
+        <button type="button" class="go" onclick="__AF.go(0)">✦ Ask JACS &amp; Save Your First Guide →</button>
         <button type="button" onclick="__AF.setEncHubTab('crops')">🌿 Browse 19 Caribbean Crops</button>
       </div>
     </section>`;
@@ -2190,7 +2190,7 @@ function renderVerifiedExtensionCards() {
                     ${item.scientificName ? `<small style="display:block;font-style:italic;margin-bottom:5px">${esc(item.scientificName)}</small>` : ""}
                     <div class="contrib-author-meta">
                       <strong>${esc(item.authorName)}</strong> · <small>${esc(item.authorCredentials || getRoleLabel(item.authorRole))}</small>
-                      <small style="display:block;color:var(--forest-deep)">✓ Verified by ${esc(item.verifiedBy || 'Leandre "Fordy" Rufus')} · Published ${esc(item.publishedDate || "2026")}</small>
+                      <small style="display:block;color:var(--forest-deep)">✓ Verified by ${esc(item.verifiedBy || 'The OECS AI Institute')} · Published ${esc(item.publishedDate || "2026")}</small>
                     </div>
                     <p style="font-size:13px;margin:8px 0">${esc(item.summary)}</p>
                     ${
@@ -2255,10 +2255,10 @@ function renderEncyclopediaCards() {
   if (!matches.length) {
     return `<section>
       <h3>No matching disease or pest entries found</h3>
-      <p>Try clearing one of your filters or ask AskFordy AI directly for tailored field diagnosis.</p>
+      <p>Try clearing one of your filters or consult AskJACS AI directly for tailored field diagnosis.</p>
       <div class="row">
         <button type="button" class="go" onclick="__AF.resetEncFilters()">↺ Reset All Filters</button>
-        <button type="button" onclick="__AF.go(0)">✦ Ask Fordy AI →</button>
+        <button type="button" onclick="__AF.go(0)">✦ Ask JACS AI →</button>
       </div>
     </section>`;
   }
@@ -2307,7 +2307,7 @@ function renderEncyclopediaCards() {
             </div>
             <div class="row" style="margin-top:8px;gap:6px">
               <button type="button" class="go" style="flex:1" onclick="__AF.openEncEntry('${esc(e.id)}')">🔍 Inspect &amp; Diagnose</button>
-              <button type="button" onclick="__AF.askFordyAboutDisease('${esc(e.id)}')">✦ Ask Fordy</button>
+              <button type="button" onclick="__AF.askFordyAboutDisease('${esc(e.id)}')">✦ Ask JACS</button>
             </div>
           </article>`;
         })
@@ -2634,7 +2634,7 @@ function renderSupermarketCatalogView() {
         <div>
           <b class="tag" style="margin-bottom:4px">AI Supermarket Intelligence · Firebase <code>supermarketCatalog</code> Database</b>
           <h2 style="margin-bottom:2px">🏪 Caribbean Supermarket Produce Database &amp; AI Scanner</h2>
-          <small>AskFordy AI scans verified Caribbean supermarkets (Massy Stores, RAM's, Glace/Glass, Huggins Foodland, Epicurean) to maintain an authentic database of agricultural products grown, harvested, sold, and purchased by supermarkets — ready to select from dropdowns across the platform.</small>
+          <small>AskJACS AI scans verified Caribbean supermarkets (Massy Stores, RAM's, Glace/Glass, Huggins Foodland, Epicurean) to maintain an authentic database of agricultural products grown, harvested, sold, and purchased by supermarkets — ready to select from dropdowns across the platform.</small>
         </div>
         <span class="pill ${state.supermarketCatalogSynced ? "pro" : ""}">${state.supermarketCatalogSynced ? "☁ Firebase Live Sync" : "✓ IndexedDB + Firebase Schema"} · ${catalog.length} Products</span>
       </div>
@@ -3531,7 +3531,7 @@ function renderWorkflow() {
       <div class="split">
         <article>
           <h3>1 · Reconcile Physical Cash Drawer</h3>
-          <p><small>Count the physical cash in your pocket or farm cash box and check it against your live AskFordy Field Cash balance.</small></p>
+          <p><small>Count the physical cash in your pocket or farm cash box and check it against your live AskJACS Field Cash balance.</small></p>
           <div class="row" style="align-items:flex-end">
             <label style="flex:1">Physical Cash Counted (${esc(unit)})
               <input id="cashCountField" type="number" step="0.01" value="${esc(state.cashCountInput)}" placeholder="${totals.cash.toFixed(2)}" onchange="__AF.setCashCount(this.value)">
@@ -3676,7 +3676,7 @@ function renderWorkflow() {
       <div class="split">
         <article>
           <h3>1 · Set Replanting &amp; Resilience Reserve Share</h3>
-          <p><small>Fordy’s golden rule: ring-fence 20–30% of every profitable harvest for clean next-cycle seedlings, drip repairs, and storm recovery.</small></p>
+          <p><small>AskJACS’s golden rule: ring-fence 20–30% of every profitable harvest for clean next-cycle seedlings, drip repairs, and storm recovery.</small></p>
           <label>Target Replanting Reserve: <strong>${pct}% (${esc(formatMoney(totals.reserve, unit))})</strong>
             <input type="range" min="0" max="50" step="5" value="${pct}" ${closed ? "disabled" : ""} onchange="__AF.setReservePct(+this.value)">
           </label>
@@ -3732,7 +3732,7 @@ function renderWorkflow() {
           <h3 style="margin-bottom:4px">${esc(step.title)}</h3>
           <p style="margin-bottom:6px">${esc(step.summary)}</p>
         </div>
-        <button type="button" onclick="__AF.askStageCoach('${step.id}')">✦ Ask Fordy about Step ${step.num}</button>
+        <button type="button" onclick="__AF.askStageCoach('${step.id}')">✦ Ask JACS about Step ${step.num}</button>
       </div>
 
       <div class="banner info" style="margin-bottom:14px">
@@ -3827,9 +3827,9 @@ function renderAgriForteFinanceSection() {
     bodyHtml = `
       <div class="split" style="margin-bottom:14px">
         <article>
-          <b class="tag">AskJacs AI Accounting Agent (Prompt 10)</b>
+          <b class="tag">AskJACS AI Accounting Agent (Prompt 10)</b>
           <h3 style="margin:4px 0">🤖 Natural-Language / Voice Journal Draft</h3>
-          <small style="display:block;margin-bottom:8px">Try: <code>sold 100 lb tomatoes for 450, received 300</code> or <code>paid 180 for fertilizer</code>. AskJacs proposes balanced debits &amp; credits and requires your confirmation before deterministic posting.</small>
+          <small style="display:block;margin-bottom:8px">Try: <code>sold 100 lb tomatoes for 450, received 300</code> or <code>paid 180 for fertilizer</code>. AskJACS proposes balanced debits &amp; credits and requires your confirmation before deterministic posting.</small>
           <div class="zk-dictate-field" style="margin-bottom:8px">
             <input id="afAiDraftText" type="text" value="${esc(state.afAiDraftInput)}" oninput="__AF.setAfAiDraftInput(this.value)" placeholder="e.g. sold 100 lb tomatoes for 450, received 300">
             <button type="button" class="zk-mic-btn" aria-label="Dictate accounting transaction by voice" onclick="__AF.dictateIntoField('afAiDraftText','Accounting Entry')">🎙️</button>
@@ -4250,7 +4250,7 @@ function renderTasks() {
                     </article>`
                   )
                   .join("")
-              : `<p>Add a field visit note or save guidance directly from Ask Fordy.</p>`
+              : `<p>Add a field visit note or save guidance directly from Ask JACS.</p>`
           }`
         : `<p>Create or select a farm and crop cycle above to record field tasks.</p>`
     }
@@ -4351,7 +4351,7 @@ function renderGis() {
 
     <div class="map-frame-wrap">
       <iframe
-        title="AskFordy satellite map for ${esc(state.plotLabel || c.name)}"
+        title="AskJACS satellite map for ${esc(state.plotLabel || c.name)}"
         src="${esc(embedUrl)}"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
@@ -4367,7 +4367,7 @@ function renderGis() {
         <a class="btn-link" href="${esc(copernicusUrl)}" target="_blank" rel="noopener">🛰️ Sentinel-2 NDVI ↗</a>
         <a class="btn-link" href="${esc(topoUrl)}" target="_blank" rel="noopener">⛰️ Topographic Contours ↗</a>
       </div>
-      <button type="button" class="accent" onclick="__AF.askAboutPlot()">✨ Ask Fordy about this plot</button>
+      <button type="button" class="accent" onclick="__AF.askAboutPlot()">✨ Ask JACS about this plot</button>
     </div>
 
     <details>
@@ -4460,7 +4460,7 @@ function renderHub() {
     <b>Policy references</b>
     <p>${esc(c.policies)}</p>
     <div class="row">
-      <button type="button" class="go" onclick="__AF.consult('What local Ministry programmes and subsidies should I confirm for ${esc(c.name)}?')">Ask Fordy about local programmes</button>
+      <button type="button" class="go" onclick="__AF.consult('What local Ministry programmes and subsidies should I confirm for ${esc(c.name)}?')">Ask JACS about local programmes</button>
       <button type="button" onclick="__AF.go(6)">🌍 Open Satellite Map &amp; GIS →</button>
     </div>
   </section>
@@ -4489,7 +4489,7 @@ function renderStandards() {
           <h3>${esc(queryText)}</h3>
           <p>${esc(FIELD_GUIDES[guideIdx][1].split("|")[0])}</p>
           <div class="row">
-            <button type="button" class="go" onclick="__AF.consult('${esc(queryText)}')">Ask Fordy</button>
+            <button type="button" class="go" onclick="__AF.consult('${esc(queryText)}')">Ask JACS</button>
             <a class="btn-link" href="https://www.${url}" target="_blank" rel="noopener">Website ↗</a>
           </div>
         </article>`
@@ -4561,7 +4561,7 @@ function renderAcademy() {
               <b class="tag">Structured AI Extension Prompt</b>
               <div class="prompt-pre">${esc(activeMod.prompt)}</div>
               <div class="row">
-                <button type="button" class="go" onclick="__AF.practicePromptInFordy('${esc(activeMod.id)}')">✨ Practice this prompt in Ask Fordy →</button>
+                <button type="button" class="go" onclick="__AF.practicePromptInFordy('${esc(activeMod.id)}')">✨ Practice this prompt in Ask JACS →</button>
                 <button type="button" onclick="__AF.toggleAcademy('mod-${esc(activeMod.id)}', ${!isDone})">${isDone ? "✓ Marked Complete (Undo)" : "Mark Module Complete"}</button>
               </div>
             </div>
@@ -4621,7 +4621,7 @@ function renderAcademy() {
         <div class="row between" style="margin-bottom:14px">
           <div>
             <h2 style="margin-bottom:2px">Course Catalogue (${visibleModules.length} of 14 modules)</h2>
-            <small>${ACADEMY_PLATFORM.totalHours} total guided hours · Click any module to read the Caribbean case, run the AI prompt in Ask Fordy, and complete the knowledge check.</small>
+            <small>${ACADEMY_PLATFORM.totalHours} total guided hours · Click any module to read the Caribbean case, run the AI prompt in Ask JACS, and complete the knowledge check.</small>
           </div>
           <div class="row">
             <input type="search" aria-label="Search modules" value="${esc(state.academyQuery)}" placeholder="Search crops, hurricane, audit, AI…" oninput="__AF.setAcademyQuery(this.value)" style="min-width:210px">
@@ -4666,7 +4666,7 @@ function renderAcademy() {
         <div class="slide-banner">
           <div class="row between" style="margin-bottom:8px">
             <b class="tag" style="margin:0">Slide ${esc(s.num)} / ${slides.length} · ${esc(s.kicker)}</b>
-            <span class="pill pro" style="font-size:11px">FAO · WOAH · AskFordy AI</span>
+            <span class="pill pro" style="font-size:11px">FAO · WOAH · AskJACS AI</span>
           </div>
           <h2>${esc(s.title)}</h2>
           <p class="slide-lead">${esc(s.lead)}</p>
@@ -4675,7 +4675,7 @@ function renderAcademy() {
         <div class="slide-body">
           <div class="slide-compare">
             <div class="slide-classic">
-              <b class="tag">Leandre “Fordy” Rufus Foundation (Union Livestock Keynote)</b>
+              <b class="tag">The OECS AI Institute Foundation (Union Livestock Keynote)</b>
               <ul>
                 ${s.classicPoints.map((pt) => `<li>${esc(pt)}</li>`).join("")}
               </ul>
@@ -4687,7 +4687,7 @@ function renderAcademy() {
               </div>
               <div class="row between">
                 <small><strong>Reference:</strong> ${esc(s.reference)}</small>
-                <button type="button" class="go" onclick="__AF.practiceSlideInFordy(${sIdx})">✨ Practice in Ask Fordy →</button>
+                <button type="button" class="go" onclick="__AF.practiceSlideInFordy(${sIdx})">✨ Practice in Ask JACS →</button>
               </div>
             </div>
           </div>
@@ -4764,7 +4764,7 @@ function renderAcademy() {
                   <span class="track-badge">${esc(u.num)} · ${u.hours} hrs</span>
                   <h3 style="margin:0">${esc(u.title)}</h3>
                 </div>
-                <button type="button" class="go" style="padding:6px 11px;font-size:12px" onclick="__AF.practiceSalccUnitInFordy(${uIdx})">✨ Try Unit AI Lab in Ask Fordy →</button>
+                <button type="button" class="go" style="padding:6px 11px;font-size:12px" onclick="__AF.practiceSalccUnitInFordy(${uIdx})">✨ Try Unit AI Lab in Ask JACS →</button>
               </div>
               <p style="font-size:13.5px;margin-bottom:10px"><strong>Objective:</strong> ${esc(u.objective)}</p>
               <div class="grid">
@@ -4867,11 +4867,11 @@ function renderAcademy() {
           <div>
             <b class="tag" style="margin-bottom:4px">Interactive National Programme Planner · ${esc(c.name)}</b>
             <h2 style="margin-bottom:2px">Country-Wide Budget &amp; Food Sovereignty Calculator</h2>
-            <small>Model a national rollout combining household backyard kits, 1,500 sq ft hurricane-resilient greenhouses, school demo gardens, and AskFordy AI sponsorship vouchers.</small>
+            <small>Model a national rollout combining household backyard kits, 1,500 sq ft hurricane-resilient greenhouses, school demo gardens, and AskJACS AI sponsorship vouchers.</small>
           </div>
           <div class="row">
             <button type="button" class="go" onclick="__AF.downloadNationalConceptNote()">⬇ Export Concept Note (.txt)</button>
-            <button type="button" class="accent" onclick="__AF.askNationalPlanInFordy()">✨ Refine Plan with Ask Fordy →</button>
+            <button type="button" class="accent" onclick="__AF.askNationalPlanInFordy()">✨ Refine Plan with Ask JACS →</button>
           </div>
         </div>
 
@@ -4891,7 +4891,7 @@ function renderAcademy() {
           <div class="kpi-tile highlight">
             <small>Total National Investment</small>
             <div class="num">${fmtXcd(impact.totalBudgetXcd)}</div>
-            <small>≈ US$${impact.totalBudgetUsd.toLocaleString("en-US")} (incl. AskFordy AI vouchers)</small>
+            <small>≈ US$${impact.totalBudgetUsd.toLocaleString("en-US")} (incl. AskJACS AI vouchers)</small>
           </div>
           <div class="kpi-tile">
             <small>Projected Annual Local Food Value</small>
@@ -4913,14 +4913,14 @@ function renderAcademy() {
 
       <section>
         <b class="tag">AI as the Key Driver of Change</b>
-        <h2>Why AskFordy Unlocks What Traditional Kit Handouts Could Not</h2>
+        <h2>Why AskJACS Unlocks What Traditional Kit Handouts Could Not</h2>
         <div class="grid">
           ${np.whyAiChangesEverything
             .map(
               (item) => `<article style="margin:0">
                 <h3 style="margin-bottom:6px">${esc(item.challenge)}</h3>
                 <p style="font-size:13px;color:var(--ink-muted);margin-bottom:8px"><strong>Past bottleneck:</strong> ${esc(item.legacyOutcome)}</p>
-                <p style="font-size:13.5px;margin:0;color:var(--forest)"><strong>AskFordy AI breakthrough:</strong> ${esc(item.aiSolution)}</p>
+                <p style="font-size:13.5px;margin:0;color:var(--forest)"><strong>AskJACS AI breakthrough:</strong> ${esc(item.aiSolution)}</p>
               </article>`
             )
             .join("")}
@@ -4937,7 +4937,7 @@ function renderAcademy() {
                 <h3 style="margin-bottom:4px">${esc(m.name)}</h3>
                 <small><strong>Best fit:</strong> ${esc(m.fit)}</small>
                 <p style="font-size:13.5px;margin:8px 0 6px">${esc(m.spec)}</p>
-                <p style="font-size:13px;color:var(--forest);margin:0"><strong>AskFordy AI role:</strong> ${esc(m.aiRole)}</p>
+                <p style="font-size:13px;color:var(--forest);margin:0"><strong>AskJACS AI role:</strong> ${esc(m.aiRole)}</p>
               </div>`
             )
             .join("")}
@@ -4952,7 +4952,7 @@ function renderAcademy() {
                 <h3 style="margin-bottom:4px">${esc(m.name)}</h3>
                 <small><strong>Best fit:</strong> ${esc(m.fit)}</small>
                 <p style="font-size:13.5px;margin:8px 0 6px">${esc(m.spec)}</p>
-                <p style="font-size:13px;color:var(--forest);margin:0"><strong>AskFordy AI role:</strong> ${esc(m.aiRole)}</p>
+                <p style="font-size:13px;color:var(--forest);margin:0"><strong>AskJACS AI role:</strong> ${esc(m.aiRole)}</p>
               </div>`
             )
             .join("")}
@@ -4976,7 +4976,7 @@ function renderAcademy() {
               <h3 style="margin-bottom:2px">${esc(selectedCrop.name)}</h3>
               <small>${esc(selectedCrop.system)}</small>
             </div>
-            <button type="button" class="go" onclick="__AF.askNatCropInFordy('${esc(selectedCrop.id)}')">✨ Generate Custom Crop Plan in Ask Fordy →</button>
+            <button type="button" class="go" onclick="__AF.askNatCropInFordy('${esc(selectedCrop.id)}')">✨ Generate Custom Crop Plan in Ask JACS →</button>
           </div>
           <div class="grid">
             <div><small><strong>Harvest Window</strong></small><p style="font-size:13.5px;margin:4px 0 0">${esc(selectedCrop.daysToHarvest)}</p></div>
@@ -5033,7 +5033,7 @@ function renderAcademy() {
       <section>
         <b class="tag">Synthetic Case Practice · Zero PII Risk</b>
         <h2>AI Extension Practice Lab</h2>
-        <p>Practice human-in-the-loop verification with synthetic Caribbean cases before sending field advisories. Use AskFordy's live AI engine — no duplicate mock chatbot required.</p>
+        <p>Practice human-in-the-loop verification with synthetic Caribbean cases before sending field advisories. Use AskJACS's live AI engine — no duplicate mock chatbot required.</p>
 
         <div class="stage-pills" style="margin-top:12px">
           ${ACADEMY_PLATFORM.labs
@@ -5048,7 +5048,7 @@ function renderAcademy() {
           <article style="margin:0">
             <b class="tag">1 · Synthetic Field Case Brief</b>
             <p>${esc(lab.brief)}</p>
-            <button type="button" class="go" onclick="__AF.runLabCaseInFordy(${state.labScenarioIdx})">✨ Run this case in live Ask Fordy →</button>
+            <button type="button" class="go" onclick="__AF.runLabCaseInFordy(${state.labScenarioIdx})">✨ Run this case in live Ask JACS →</button>
           </article>
           <article class="tint" style="margin:0">
             <b class="tag">2 · Reference Model Draft &amp; Verification Check</b>
@@ -5075,7 +5075,7 @@ function renderAcademy() {
         </div>
         <div class="prompt-pre">${esc(promptMod.prompt)}</div>
         <div class="row">
-          <button type="button" class="go" onclick="__AF.practicePromptInFordy('${esc(promptMod.id)}')">✨ Open in Ask Fordy →</button>
+          <button type="button" class="go" onclick="__AF.practicePromptInFordy('${esc(promptMod.id)}')">✨ Open in Ask JACS →</button>
           <button type="button" onclick="__AF.copyModulePrompt('${esc(promptMod.id)}')">Copy prompt</button>
         </div>
       </section>`;
@@ -5233,7 +5233,7 @@ function renderAcademy() {
     <div class="row between" style="margin-bottom:10px">
       <div>
         <b class="tag" style="margin-bottom:4px">AI-Powered Agricultural Extension Capacity Development Platform</b>
-        <h2 style="margin-bottom:4px">AskFordy Extension Academy</h2>
+        <h2 style="margin-bottom:4px">AskJACS Extension Academy</h2>
         <small>${esc(ACADEMY_PLATFORM.scope)} · ${state.user ? "Module & checklist progress syncs to your Cloud Firestore profile." : "Sign in to sync completion progress across devices."}</small>
       </div>
       <div class="kpi-tile" style="min-width:190px">
@@ -5384,7 +5384,7 @@ function renderPlans() {
   <section class="tint">
     <b class="tag">AgriForté SaaS Subscriptions &amp; Ministry Sponsorships</b>
     <h2>Upgrade your farm or redeem a Ministry voucher</h2>
-    <p>Current tier: <strong>${plan === "pro" ? "AgriForté Pro" : plan === "sponsored" ? "Ministry / Co-op Sponsored" : "Free Basic Tier (3 AskJacs AI consultations/day · 2 Tele-Consults/month)"}</strong>. Unlock unlimited consultations with WiPay Caribbean (XCD/USD), Stripe (USD), or a Ministry/Cooperative sponsorship code.</p>
+    <p>Current tier: <strong>${plan === "pro" ? "AgriForté Pro" : plan === "sponsored" ? "Ministry / Co-op Sponsored" : "Free Basic Tier (3 AskJACS AI consultations/day · 2 Tele-Consults/month)"}</strong>. Unlock unlimited consultations with WiPay Caribbean (XCD/USD), Stripe (USD), or a Ministry/Cooperative sponsorship code.</p>
     <div class="row">
       <button type="button" class="go" onclick="__AF.openPricing()">Open Pricing &amp; Voucher Modal</button>
       ${!state.user ? `<button type="button" onclick="__AF.openAuth('register')">Create Account First</button>` : ""}
@@ -5950,12 +5950,12 @@ function renderModal() {
       window.navigator?.standalone === true;
 
     root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)__AF.closeModal()">
-      <div class="modal-card welcome-hero-modal" role="dialog" aria-modal="true" aria-label="Welcome to AskFordy">
+      <div class="modal-card welcome-hero-modal" role="dialog" aria-modal="true" aria-label="Welcome to AskJACS">
         <div class="welcome-banner">
           <div class="row between" style="align-items:flex-start;gap:10px">
             <div>
               <span class="welcome-eyebrow">❧ The OECS AI Institute · Caribbean Farm OS</span>
-              <h2 style="margin:6px 0 4px;color:#fff;font-size:24px">Bonjou! Welcome to AskFordy</h2>
+              <h2 style="margin:6px 0 4px;color:#fff;font-size:24px">Bonjou! Welcome to AskJACS</h2>
               <p style="margin:0;color:rgba(248,249,245,.88);font-size:13.5px;line-height:1.45">
                 AI Agronomy, Offline Disease Encyclopedia, Digital Scale POS &amp; Caribbean Supermarket Marketplace — built for OECS &amp; CARICOM growers and buyers.
               </p>
@@ -6043,7 +6043,7 @@ function renderModal() {
       <div class="modal-card" role="dialog" aria-modal="true" aria-label="Account sign in">
         <div class="modal-header">
           <div>
-            <b class="tag">AskFordy Cloud Account</b>
+            <b class="tag">AskJACS Cloud Account</b>
             <h2 style="margin:0">${isRegister ? "Create your farm or buyer account" : "Welcome back"}</h2>
           </div>
           <button type="button" class="ghost" aria-label="Close" onclick="__AF.closeModal()">✕</button>
@@ -6174,7 +6174,7 @@ function renderModal() {
           <div class="welcome-quick-card">
             <div>
               <strong>🔊 Voice + Live Captions</strong>
-              <small style="display:block;color:var(--ink-soft)">Read Fordy's answers aloud with large subtitles.</small>
+              <small style="display:block;color:var(--ink-soft)">Read AskJACS’s answers aloud with large subtitles.</small>
             </div>
             <button type="button" class="${voiceOn ? "go" : ""}" style="padding:7px 11px;font-size:12px" onclick="__AF.updateA11y({autoReadAnswers:${!voiceOn},liveCaptions:${!voiceOn},announceScale:${!voiceOn}})">
               ${voiceOn ? "✓ On" : "Enable"}
@@ -6204,7 +6204,7 @@ function renderModal() {
         }
 
         <button type="button" class="go" style="width:100%;padding:12px 16px;font-size:14.5px" onclick="__AF.closeModal()">
-          🚀 Enter My AskFordy Farm OS →
+          🚀 Enter My AskJACS Farm OS →
         </button>
       </div>
     </div>`;
@@ -6229,7 +6229,7 @@ function renderModal() {
         <div class="modal-header">
           <div>
             <b class="tag">Account Session &amp; Safe Sign-Off</b>
-            <h2 style="margin:0">Sign out of AskFordy?</h2>
+            <h2 style="margin:0">Sign out of AskJACS?</h2>
           </div>
           <button type="button" class="ghost" aria-label="Close" onclick="__AF.closeModal()">✕</button>
         </div>
@@ -6350,11 +6350,11 @@ function renderModal() {
     const plan = getEffectivePlan();
     const triggerMeta = state.pricingReason ? PRO_UPGRADE_TRIGGERS[state.pricingReason] : null;
     root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)__AF.closeModal()">
-      <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Upgrade to AskFordy Pro">
+      <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Upgrade to AskJACS Pro">
         <div class="modal-header">
           <div>
             <b class="tag">The OECS AI Institute · SaaS &amp; Tele-Agronomy Plans</b>
-            <h2 style="margin:0">Upgrade to AskFordy Pro</h2>
+            <h2 style="margin:0">Upgrade to AskJACS Pro</h2>
           </div>
           <button type="button" class="ghost" aria-label="Close" onclick="__AF.closeModal()">✕</button>
         </div>
@@ -6395,7 +6395,7 @@ function renderModal() {
               <small>Essential seasonal tools for smallholders</small>
               <ul>
                 <li><strong>${FREE_MONTHLY_TELE_CONSULT_LIMIT} AI visual Tele-Consultations / month</strong> (+ unlimited follow-ups inside active cases)</li>
-                <li>3 text AskFordy AI questions / day</li>
+                <li>3 text AskJACS AI questions / day</li>
                 <li>Cloud Firestore sync + offline persistence</li>
                 <li>Encyclopedia, Field Calculator &amp; 11 OECS Territories</li>
               </ul>
@@ -6464,7 +6464,7 @@ function renderModal() {
             <div style="flex:1;min-width:220px">
               <b class="tag" style="margin-bottom:4px">One-Tap Vision-First Mode (WCAG AAA 7:1+)</b>
               <h3 style="margin:0 0 4px">👁️ ${p.visionFirstMode ? "Vision-First Mode is ACTIVE" : "Activate Vision-First Smartphone UI"}</h3>
-              <small style="display:block">Single-column high-legibility layout (20–22px base font, 1.6 line height), oversized 58px+ touch targets, haptic vibration feedback, TalkBack/VoiceOver announcements, and the floating "Hey Fordy" voice command dock.</small>
+              <small style="display:block">Single-column high-legibility layout (20–22px base font, 1.6 line height), oversized 58px+ touch targets, haptic vibration feedback, TalkBack/VoiceOver announcements, and the floating "Hey JACS" voice command dock.</small>
             </div>
             <button type="button" class="${p.visionFirstMode ? "accent" : "go"}" style="min-height:58px;min-width:210px;font-size:15px" aria-pressed="${p.visionFirstMode ? "true" : "false"}" onclick="__AF.toggleVisionFirstMode()">
               ${p.visionFirstMode ? "✅ Vision-First ON (Tap to Turn Off)" : "👁️ Turn On Vision-First Mode"}
@@ -6532,14 +6532,14 @@ function renderModal() {
           </article>
 
           <article>
-            <h3>🎙️ "Hey Fordy" Hands-Free Voice OS</h3>
+            <h3>🎙️ "Hey JACS" Hands-Free Voice OS</h3>
             <label class="row" style="align-items:center;gap:10px;cursor:pointer;margin-bottom:8px">
               <input type="checkbox" style="width:22px;height:22px" ${p.autoReadAnswers ? "checked" : ""} onchange="__AF.updateA11y({autoReadAnswers:this.checked})">
-              <span><strong>Read AskFordy Answers &amp; Guides Aloud</strong> automatically</span>
+              <span><strong>Read AskJACS Answers &amp; Guides Aloud</strong> automatically</span>
             </label>
             <label class="row" style="align-items:center;gap:10px;cursor:pointer;margin-bottom:8px">
               <input type="checkbox" style="width:22px;height:22px" ${p.wakePhraseEnabled ? "checked" : ""} onchange="__AF.toggleWakePhraseListening(this.checked)">
-              <span><strong>Continuous "Hey Fordy" Wake-Phrase</strong> — Hands-free command dock listening</span>
+              <span><strong>Continuous "Hey JACS" Wake-Phrase</strong> — Hands-free command dock listening</span>
             </label>
             <label class="row" style="align-items:center;gap:10px;cursor:pointer;margin-bottom:8px">
               <input type="checkbox" style="width:22px;height:22px" ${p.audioGuidedCamera !== false ? "checked" : ""} onchange="__AF.updateA11y({audioGuidedCamera:this.checked})">
@@ -6592,7 +6592,7 @@ function renderModal() {
             <strong>Statements, Tasks &amp; Loans:</strong> "Read income statement" · "Read balance sheet" · "Read trial balance" · "Read my tasks" · "Read loan balance"<br>
             <strong>Knowledge Lookup:</strong> "Search encyclopedia for sweet potato" · "Tell me how to plant dasheen"<br>
             <strong>Hands-Free Ledger:</strong> "Log expense 150 dollars for fertilizer on sweet potatoes" → Say "Confirm" to save<br>
-            <strong>Voice Field Note (Fordy / Extension Leads):</strong> "Dictate field note for dasheen in Dennery..." → Auto-formats into Encyclopedia entry
+            <strong>Voice Field Note (The OECS AI Institute / Extension Leads):</strong> "Dictate field note for dasheen in Dennery..." → Auto-formats into Encyclopedia entry
           </small>
           <div class="banner info" style="margin-top:10px">
             <div><strong>Privacy &amp; Accessibility Disclosure (WCAG 2.2 AA Target):</strong> Voice recognition and text-to-speech use your browser's built-in Web Speech API (processed by your browser/OS speech engine). Manual touch and keyboard alternatives are available on every screen, and every voice-created financial draft requires explicit confirmation before posting.</div>
@@ -6620,15 +6620,15 @@ function renderModal() {
     const qrSvg = renderQrSvg(shareUrl, 210, "#124838");
     const links = buildShareLinks({
       url: shareUrl,
-      subject: state.shareCustomSubject || "AskFordy · Caribbean AI Farm Companion",
+      subject: state.shareCustomSubject || "AskJACS · Caribbean AI Farm Companion",
       text: state.shareCustomText || "",
       phone: state.a11y.extensionWhatsApp || "",
       email: state.a11y.extensionEmail || "",
-      meetingTitle: `AskFordy Farm Call — ${getActiveFarm()?.name || getSelectedCountry().name}`,
+      meetingTitle: `AskJACS Farm Call — ${getActiveFarm()?.name || getSelectedCountry().name}`,
     });
 
     root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)__AF.closeModal()">
-      <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Share AskFordy via QR Code, WhatsApp, Gmail, Google Meet and Teams">
+      <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Share AskJACS via QR Code, WhatsApp, Gmail, Google Meet and Teams">
         <div class="modal-header">
           <div>
             <b class="tag">Zero-Typing AI Sharing · QR Code · WhatsApp · Gmail · Video</b>
@@ -6643,7 +6643,7 @@ function renderModal() {
             <div id="askfordyQrBox">${qrSvg}</div>
             <small style="word-break:break-all">${esc(shareUrl)}</small>
             <select aria-label="QR destination" style="width:100%" onchange="__AF.setShareQrRoute(this.value)">
-              <option value="home" ${state.shareQrRoute === "home" ? "selected" : ""}>Full AskFordy App</option>
+              <option value="home" ${state.shareQrRoute === "home" ? "selected" : ""}>Full AskJACS App</option>
               <option value="scale" ${state.shareQrRoute === "scale" ? "selected" : ""}>Weigh &amp; Sell Scale POS</option>
               <option value="ledger" ${state.shareQrRoute === "ledger" ? "selected" : ""}>Farm Ledger</option>
               <option value="academy" ${state.shareQrRoute === "academy" ? "selected" : ""}>Extension Academy</option>
@@ -6688,7 +6688,7 @@ function renderModal() {
             </label>
 
             <div class="row" style="margin:8px 0">
-              <button type="button" class="go" ${state.shareAiPolishing ? "disabled" : ""} onclick="__AF.aiPolishShareDraft()">${state.shareAiPolishing ? "✦ AskFordy AI…" : esc(tr("ai_refine_wa"))}</button>
+              <button type="button" class="go" ${state.shareAiPolishing ? "disabled" : ""} onclick="__AF.aiPolishShareDraft()">${state.shareAiPolishing ? "✦ AskJACS AI…" : esc(tr("ai_refine_wa"))}</button>
               <button type="button" class="ghost" onclick="__AF.speakShareDraft()">${esc(tr("read_draft_aloud"))}</button>
             </div>
 
@@ -6730,7 +6730,7 @@ function renderModal() {
               <span class="enc-badge">${esc(access.badge)}</span>
             </div>
             <h2 style="margin:0 0 2px">Contribute Field Guide, Pest Alert or Research Trial</h2>
-            <small>Built for Leandre “Fordy” Rufus, Ministry of Agriculture extension officers, agricultural scientists, and SALCC/UWI students.</small>
+            <small>Built forThe OECS AI Institute, Ministry of Agriculture extension officers, agricultural scientists, and SALCC/UWI students.</small>
           </div>
           <button type="button" class="ghost" ${state.contribBusy ? "disabled" : ""} onclick="__AF.closeModal()">${esc(tr("close"))}</button>
         </div>
@@ -6912,7 +6912,7 @@ function renderModal() {
                                         <button type="button" class="go" ${state.contribBusy ? "disabled" : ""} onclick="__AF.approveSubmission('${esc(sub.id)}')">✅ Approve &amp; Publish (1-Click)</button>
                                         <button type="button" class="danger" ${state.contribBusy ? "disabled" : ""} onclick="__AF.rejectSubmission('${esc(sub.id)}')">↩ Request Revision</button>
                                       </div>`
-                                    : `<span class="pill">🔒 Approval restricted to Ministry Admin / Knowledge Lead (Fordy)</span>`
+                                    : `<span class="pill">🔒 Approval restricted to Ministry Admin / Knowledge Lead (The OECS AI Institute)</span>`
                                 }
                                 <button type="button" class="ghost" onclick="__AF.openCitationModal('submission','${esc(sub.id)}')">📝 Preview Citation</button>
                               </div>
@@ -7183,7 +7183,7 @@ function renderModal() {
           : `<div class="banner info" style="margin:0">
               <div>
                 <strong>No saved tele-consultation cases on this farm yet.</strong>
-                <small style="display:block;margin-top:3px">Run any Live Field Exam to generate an AskFordy Field Prescription Card, track recovery status (Monitoring / Resolved / Escalated), set 7-day follow-up reminders, or escalate to a local Extension Officer / Vet.</small>
+                <small style="display:block;margin-top:3px">Run any Live Field Exam to generate an AskJACS Field Prescription Card, track recovery status (Monitoring / Resolved / Escalated), set 7-day follow-up reminders, or escalate to a local Extension Officer / Vet.</small>
               </div>
             </div>`
       }
@@ -7195,7 +7195,7 @@ function renderModal() {
             <div class="rx-severity-banner sev-${esc(fp.severityLevel)}">
               <div class="row between" style="gap:8px;flex-wrap:wrap;align-items:center">
                 <div>
-                  <span class="rx-sev-kicker">ASKFORDY FIELD PRESCRIPTION &amp; ACTION PLAN · ${esc(assessment.territory || c.name).toUpperCase()}</span>
+                  <span class="rx-sev-kicker">ASKJACS FIELD PRESCRIPTION &amp; ACTION PLAN · ${esc(assessment.territory || c.name).toUpperCase()}</span>
                   <div style="font-size:15.5px;font-weight:800;margin-top:2px">${sevMeta.icon} ${esc(fp.severityBadge)}</div>
                 </div>
                 <div class="row" style="gap:6px;flex-wrap:wrap">
@@ -7224,7 +7224,7 @@ function renderModal() {
 
               <!-- 1. Visual Inspection Observation -->
               <div class="rx-observation-box">
-                <strong style="color:var(--forest-deep)">👁️ Fordy's Visual Inspection Observation</strong>
+                <strong style="color:var(--forest-deep)">👁️ AskJACS’s Visual Inspection Observation</strong>
                 <p style="margin:4px 0 0;font-size:13px">${esc(fp.visualObservation)}</p>
                 ${
                   fp.retakeSuggested
@@ -7237,12 +7237,12 @@ function renderModal() {
               ${
                 fp.clarifyingQuestions?.length
                   ? `<div class="rx-clarify-box">
-                      <strong style="color:var(--forest-deep)">❓ Fordy's Clarifying Follow-Up Questions (Narrow the Diagnosis)</strong>
+                      <strong style="color:var(--forest-deep)">❓ AskJACS’s Clarifying Follow-Up Questions (Narrow the Diagnosis)</strong>
                       <ul style="margin:5px 0 8px;padding-left:18px;font-size:12.5px">
                         ${fp.clarifyingQuestions.map((q) => `<li>${esc(q)}</li>`).join("")}
                       </ul>
                       <div class="row" style="gap:6px;flex-wrap:wrap">
-                        <input id="teleClarifyInput" type="text" style="flex:1;min-width:220px" placeholder="Reply to Fordy's clarifying question (e.g., fuzzy grey spores on underside, no mortality)…" value="${esc(tc.clarifyingAnswer || "")}" oninput="__AF.updateTeleConsultClarifyingAnswer(this.value)">
+                        <input id="teleClarifyInput" type="text" style="flex:1;min-width:220px" placeholder="Reply to AskJACS’s clarifying question (e.g., fuzzy grey spores on underside, no mortality)…" value="${esc(tc.clarifyingAnswer || "")}" oninput="__AF.updateTeleConsultClarifyingAnswer(this.value)">
                         <button type="button" class="go" style="padding:8px 13px;font-size:12.5px" ${tc.submitting ? "disabled" : ""} onclick="__AF.submitTeleConsultClarification()">✦ Answer &amp; Finalize Prescription</button>
                       </div>
                     </div>`
@@ -7338,7 +7338,7 @@ function renderModal() {
                 }
               </div>
 
-              <!-- 7. Fordy's Detailed Field Examination Notes & Credible Sources -->
+              <!-- 7. AskJACS’s Detailed Field Examination Notes & Credible Sources -->
               <details style="margin-top:10px">
                 <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--forest-deep)">📋 Read Full Clinical Examination Transcript</summary>
                 <div class="tele-protocol-body" style="margin-top:8px">${formatAssistantReplyHtml(assessment.reply)}</div>
@@ -7369,14 +7369,14 @@ function renderModal() {
           <div>
             <div class="row" style="gap:6px;margin-bottom:5px;flex-wrap:wrap;align-items:center">
               <span class="tele-live-pill"><span class="tele-pulse-dot"></span>LIVE EXAM ROOM</span>
-              <span id="teleQuotaBadge" class="tele-quota-pill tone-${esc(quotaInfo.badgeTone)}" ${!quotaInfo.isUnlimited ? `onclick="__AF.openPricing('tele_quota')" style="cursor:pointer" title="Click to upgrade to AskFordy Pro or redeem a Ministry/Co-op voucher"` : ""}>
+              <span id="teleQuotaBadge" class="tele-quota-pill tone-${esc(quotaInfo.badgeTone)}" ${!quotaInfo.isUnlimited ? `onclick="__AF.openPricing('tele_quota')" style="cursor:pointer" title="Click to upgrade to AskJACS Pro or redeem a Ministry/Co-op voucher"` : ""}>
                 ${esc(quotaInfo.badgeLabel)}${!quotaInfo.isUnlimited && quotaInfo.remainingThisMonth === 0 ? " · Upgrade →" : ""}
               </span>
               <span class="pill" style="font-size:11px">📍 ${esc(c.name)}</span>
               ${tc.contextLabel ? `<span class="pill pro" style="font-size:11px">📖 Focus: ${esc(tc.contextLabel)}</span>` : ""}
             </div>
             <h2 style="margin:0 0 2px">🩺 ${esc(subject.roleTitle)}</h2>
-            <small style="color:var(--ink-soft)">Telemedicine-style field exam: snap up to 4 angles, speak naturally to Fordy, tap 3 clinical vitals, answer clarifying questions, and receive a Field Prescription Card.</small>
+            <small style="color:var(--ink-soft)">Telemedicine-style field exam: snap up to 4 angles, speak naturally to AskJACS, tap 3 clinical vitals, answer clarifying questions, and receive a Field Prescription Card.</small>
           </div>
           <button type="button" class="ghost" onclick="__AF.closeModal()">${esc(tr("close"))}</button>
         </div>
@@ -7488,17 +7488,17 @@ function renderModal() {
                     <div class="row between" style="gap:8px;margin-bottom:8px;flex-wrap:wrap">
                       <div>
                         <strong style="color:var(--forest-deep)">🎙️ Live Voice Walkie-Talkie &amp; Audio</strong>
-                        <small style="display:block;color:var(--ink-soft)">Speak naturally while holding the camera in the field; Fordy listens and replies aloud.</small>
+                        <small style="display:block;color:var(--ink-soft)">Speak naturally while holding the camera in the field; AskJACS listens and replies aloud.</small>
                       </div>
                       <span class="pill ${tc.listening ? "pro" : ""}" style="font-size:11px">${tc.listening ? "🔴 Listening Live…" : tc.handsFree ? "🎧 Hands-Free Ready" : "🎙️ Push-to-Talk"}</span>
                     </div>
 
                     <div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">
                       <button type="button" class="mic-btn ${tc.listening ? "listening" : ""}" style="flex:1;min-width:170px;justify-content:center" onclick="__AF.toggleTeleConsultVoice()">
-                        ${tc.listening ? "⏹ Stop Listening" : "🎙️ Tap to Speak to Fordy"}
+                        ${tc.listening ? "⏹ Stop Listening" : "🎙️ Tap to Speak to AskJACS"}
                       </button>
                       <button type="button" class="${tc.handsFree ? "accent" : "ghost"}" style="padding:7px 10px;font-size:12px" onclick="__AF.toggleTeleConsultHandsFree()" title="Keep listening continuously after each observation">🎧 ${tc.handsFree ? "Hands-Free ON" : "Hands-Free"}</button>
-                      <button type="button" class="${tc.autoRead ? "accent" : "ghost"}" style="padding:7px 10px;font-size:12px" onclick="__AF.toggleTeleConsultAutoRead()" title="Automatically read Fordy's clinical diagnosis aloud">🔊 ${tc.autoRead ? "Auto-Read ON" : "Auto-Read OFF"}</button>
+                      <button type="button" class="${tc.autoRead ? "accent" : "ghost"}" style="padding:7px 10px;font-size:12px" onclick="__AF.toggleTeleConsultAutoRead()" title="Automatically read AskJACS’s clinical diagnosis aloud">🔊 ${tc.autoRead ? "Auto-Read ON" : "Auto-Read OFF"}</button>
                       ${state.voiceSpeaking ? `<button type="button" class="ghost" style="padding:7px 10px;font-size:12px" onclick="__AF.stopSpeech()">🔇 Stop Audio</button>` : ""}
                     </div>
 
@@ -7514,7 +7514,7 @@ function renderModal() {
                     <div class="row between" style="margin-bottom:8px;gap:8px;flex-wrap:wrap">
                       <div>
                         <strong style="color:var(--forest-deep)">📋 Guided Clinical Triage Vitals</strong>
-                        <small style="display:block;color:var(--ink-soft)">Tap 3 quick answers so Fordy has full clinical context like a doctor taking vitals.</small>
+                        <small style="display:block;color:var(--ink-soft)">Tap 3 quick answers so AskJACS has full clinical context like a doctor taking vitals.</small>
                       </div>
                       <span class="pill ${vitalsCount.answered === vitalsCount.total ? "pro" : ""}" style="font-size:11.5px">
                         ${vitalsCount.answered === vitalsCount.total ? "✅" : "🩺"} ${vitalsCount.answered}/${vitalsCount.total} Vitals Ready
@@ -7553,10 +7553,10 @@ function renderModal() {
                     <button type="button" class="go" style="width:100%;padding:12px 16px;font-size:14.5px;justify-content:center" ${tc.submitting ? "disabled" : ""} onclick="__AF.runTeleConsultDiagnosis()">
                       ${
                         tc.submitting
-                          ? "⏳ Fordy is Examining Photos & Vitals…"
+                          ? "⏳ AskJACS is Examining Photos & Vitals…"
                           : !quotaInfo.isUnlimited && !quotaInfo.allowed
-                            ? "⭐ Upgrade to AskFordy Pro for Unlimited Visual Exams"
-                            : `🩺 ${tc.isSevenDayFollowUp ? "Submit 7-Day Progress Check" : "Diagnose with Fordy"} (${capturedPhotos.length} Photo${capturedPhotos.length === 1 ? "" : "s"} · ${vitalsCount.answered}/${vitalsCount.total} Vitals)`
+                            ? "⭐ Upgrade to AskJACS Pro for Unlimited Visual Exams"
+                            : `🩺 ${tc.isSevenDayFollowUp ? "Submit 7-Day Progress Check" : "Diagnose with AskJACS"} (${capturedPhotos.length} Photo${capturedPhotos.length === 1 ? "" : "s"} · ${vitalsCount.answered}/${vitalsCount.total} Vitals)`
                       }
                     </button>
                   </div>
@@ -7752,7 +7752,7 @@ function renderModal() {
             <div style="margin-top:8px">${renderSpeciesDiagramSvg(sp)}</div>
             <div class="row" style="margin-top:10px;gap:6px">
               <button type="button" class="accent" onclick="__AF.openTeleConsult({domain:'${esc(sp.domain)}',contextLabel:'${esc(sp.name)} (${esc(sp.scientificName)})',speciesId:'${esc(sp.id)}'})">🩺 Start Live Field Consult</button>
-              <button type="button" class="ghost" onclick="__AF.askFordyAboutSpecies('${esc(sp.id)}')">✦ Ask Fordy About Visual Signs</button>
+              <button type="button" class="ghost" onclick="__AF.askFordyAboutSpecies('${esc(sp.id)}')">✦ Ask JACS About Visual Signs</button>
             </div>
           </article>
         </div>
@@ -8020,7 +8020,7 @@ function renderModal() {
         <div class="row" style="margin-bottom:12px;gap:6px;flex-wrap:wrap">
           <button type="button" class="go" onclick="__AF.openTeleConsult({domain:'${esc(sp.domain)}',contextLabel:'${esc(sp.name)} (${esc(sp.scientificName)})',speciesId:'${esc(sp.id)}'})">🩺 Start Live Field Consult</button>
           <button type="button" class="${state.calcDrawerOpen ? "go" : "accent"}" onclick="__AF.toggleFieldCalculator('${esc(sp.id)}')">🧮 ${state.calcDrawerOpen ? "Close Field Calculator" : "Field Calculator"}</button>
-          <button type="button" class="go" onclick="__AF.askFordyAboutSpecies('${esc(sp.id)}')">✦ Ask Fordy About ${esc(sp.name)} (${esc(c.name)})</button>
+          <button type="button" class="go" onclick="__AF.askFordyAboutSpecies('${esc(sp.id)}')">✦ Ask JACS About ${esc(sp.name)} (${esc(c.name)})</button>
           <button type="button" onclick="__AF.downloadFactSheet('species','${esc(sp.id)}')">📄 Download Field Extension Fact Sheet (PDF/Print)</button>
           <button type="button" onclick="__AF.openCitationModal('species','${esc(sp.id)}')">📝 Cite This Entry</button>
           <button type="button" class="ghost" onclick="__AF.openRegionalFieldNoteForm('${esc(sp.id)}')">✍️ Attach Regional Field Note</button>
@@ -8058,7 +8058,7 @@ function renderModal() {
                     📁 Upload / Take Phone Photo
                     <input type="file" accept="image/*" capture="environment" style="display:none" onchange="__AF.handleEncPhotoFile(this)">
                   </label>
-                  <button type="button" class="go" onclick="__AF.analyzeScannerPhotoWithAI('${esc(sp.name)} (${esc(sp.scientificName)})')">✨ Analyze Photo with AskFordy AI Vision</button>
+                  <button type="button" class="go" onclick="__AF.analyzeScannerPhotoWithAI('${esc(sp.name)} (${esc(sp.scientificName)})')">✨ Analyze Photo with AskJACS AI Vision</button>
                 </div>
               </div>`
             : ""
@@ -8109,7 +8109,7 @@ function renderModal() {
 
         <div class="row" style="margin-bottom:14px;gap:8px;flex-wrap:wrap">
           <button type="button" class="go" onclick="__AF.openTeleConsult({domain:'${esc(entry.domain)}',category:'${esc(entry.category)}',contextLabel:'${esc(entry.commonName)} (${esc(entry.scientificName)})',entryId:'${esc(entry.id)}'})">🩺 Start Live Field Consult</button>
-          <button type="button" class="go" onclick="__AF.askFordyAboutDisease('${esc(entry.id)}')">✦ Ask Fordy About This Disease (${esc(c.name)})</button>
+          <button type="button" class="go" onclick="__AF.askFordyAboutDisease('${esc(entry.id)}')">✦ Ask JACS About This Disease (${esc(c.name)})</button>
           <button type="button" class="accent" onclick="__AF.downloadFactSheet('diagnostic','${esc(entry.id)}')">📄 Download Field Extension Fact Sheet (PDF/Print)</button>
           <button type="button" onclick="__AF.openCitationModal('diagnostic','${esc(entry.id)}')">📝 Cite This Entry</button>
           <button type="button" class="ghost" onclick="__AF.speakEncEntry('${esc(entry.id)}')">🔊 Read Aloud</button>
@@ -8128,7 +8128,7 @@ function renderModal() {
           state.encCameraOpen
             ? `<div class="enc-camera-box">
                 <div class="row between" style="margin-bottom:8px">
-                  <strong style="color:var(--leaf-soft)">📷 AskFordy AI Camera &amp; Voice Vision Diagnostic Bridge</strong>
+                  <strong style="color:var(--leaf-soft)">📷 AskJACS AI Camera &amp; Voice Vision Diagnostic Bridge</strong>
                   <button type="button" style="padding:4px 10px;font-size:12px" onclick="__AF.toggleEncCamera()">⏹ Stop Camera</button>
                 </div>
                 ${
@@ -8148,7 +8148,7 @@ function renderModal() {
                     <input type="file" accept="image/*" capture="environment" style="display:none" onchange="__AF.handleEncPhotoFile(this)">
                   </label>
                   <button type="button" style="background:rgba(255,255,255,0.16);color:#ffffff;border:1px solid rgba(255,255,255,0.42)" onclick="__AF.toggleVoiceCommand()">🎙️ Speak What You See</button>
-                  <button type="button" class="go" onclick="__AF.analyzeScannerPhotoWithAI('${esc(entry.commonName)} (${esc((entry.affectedSpecies || []).join(", "))})')">✨ Analyze Photo with AskFordy AI Vision</button>
+                  <button type="button" class="go" onclick="__AF.analyzeScannerPhotoWithAI('${esc(entry.commonName)} (${esc((entry.affectedSpecies || []).join(", "))})')">✨ Analyze Photo with AskJACS AI Vision</button>
                 </div>
                 <small style="display:block;color:#cbe5d5;margin-top:8px">Snap or upload a leaf, root, fruit, or animal photo — Gemini Vision returns the Top 3 differential diagnoses, biosecurity steps, and matching Encyclopedia links.</small>
               </div>`
@@ -8497,7 +8497,7 @@ function renderModal() {
               state.mktPhotoInfo
                 ? `<small style="color:var(--forest);font-weight:700">✓ ${esc(state.mktPhotoInfo)}</small>`
                 : effectivePreviewPhoto
-                  ? `<small style="color:var(--forest);font-weight:700">✓ Authentic produce photography matched from AskFordy Catalog (you may still replace with your own camera photo)</small>`
+                  ? `<small style="color:var(--forest);font-weight:700">✓ Authentic produce photography matched from AskJACS Catalog (you may still replace with your own camera photo)</small>`
                   : ""
             }
           </div>
@@ -10336,10 +10336,10 @@ actions.openOrderWhatsApp = (orderId) => {
   const ord = state.marketplaceOrders.find((o) => o.id === orderId);
   if (!ord) return;
   const firstItem = ord.items?.[0] || {};
-  const msg = `AskFordy Agri-Marketplace Order ${ord.id} (${String(ord.status).toUpperCase()}):\n• ${firstItem.qty} ${firstItem.unit} ${firstItem.title} (SKU ${firstItem.sku || ""})\n• Est. Total: EC$${Number(ord.totalXCD || 0).toFixed(2)}\n• ${ord.fulfillmentType === "pickup" ? "Farm Gate Pickup" : `Delivery: ${ord.deliveryAddress}`} · Target: ${ord.preferredDate}${ord.recurringWeekly ? "\n• 🔄 Recurring Weekly Order" : ""}`;
+  const msg = `AskJACS Agri-Marketplace Order ${ord.id} (${String(ord.status).toUpperCase()}):\n• ${firstItem.qty} ${firstItem.unit} ${firstItem.title} (SKU ${firstItem.sku || ""})\n• Est. Total: EC$${Number(ord.totalXCD || 0).toFixed(2)}\n• ${ord.fulfillmentType === "pickup" ? "Farm Gate Pickup" : `Delivery: ${ord.deliveryAddress}`} · Target: ${ord.preferredDate}${ord.recurringWeekly ? "\n• 🔄 Recurring Weekly Order" : ""}`;
   const links = buildShareLinks({
     url: `https://askfordy.web.app/?view=marketplace&listing=${encodeURIComponent(ord.listingId)}`,
-    subject: `AskFordy Order ${ord.id}`,
+    subject: `AskJACS Order ${ord.id}`,
     text: msg,
     phone: ord.sellerPhone || "",
   });
@@ -10623,7 +10623,7 @@ actions.submitContributionForm = async (form) => {
         "firestore"
       );
       state.contribStudioTab = "queue";
-      showToast("📤 Submitted to pending_review queue for Ministry Admin / Fordy approval!");
+      showToast("📤 Submitted to pending_review queue for Ministry Admin / The OECS AI Institute approval!");
     }
 
     // Reset draft media & text
@@ -10651,7 +10651,7 @@ actions.submitContributionForm = async (form) => {
 actions.approveSubmission = async (subId) => {
   const access = evaluateContributorAccess(state.user, state.profile, state.guestRole);
   if (!access.canApprove || !state.user) {
-    showToast("Only Ministry Admin / Knowledge Lead (Fordy) can approve submissions.", true);
+    showToast("Only Ministry Admin / Knowledge Lead (The OECS AI Institute) can approve submissions.", true);
     return;
   }
   const sub = state.pendingSubmissions.find((s) => s.id === subId);
@@ -10663,7 +10663,7 @@ actions.approveSubmission = async (subId) => {
     const approved = await approveAndPublishSubmission(subId, sub, {
       uid: state.user.uid,
       email: state.user.email,
-      displayName: state.profile?.name || state.user.displayName || 'Leandre "Fordy" Rufus',
+      displayName: state.profile?.name || state.user.displayName || 'The OECS AI Institute',
     });
     state.pendingSubmissions = state.pendingSubmissions.filter((s) => s.id !== subId);
     state.verifiedContributions = mergeContributions(
@@ -11098,7 +11098,7 @@ function startAudioGuidedCameraLoop() {
       } else if (audioGuideGoodStreak >= 2) {
         stopAudioGuidedCameraLoop();
         triggerHaptic("shutter", state.a11y.hapticsEnabled !== false);
-        speakFordy("Hold steady... capturing photo and sending to Fordy.", "Audio-Guided Camera");
+        speakFordy("Hold steady... capturing photo and sending to AskJACS.", "Audio-Guided Camera");
         actions.captureTeleConsultFrame();
         // Automatically submit for hands-free diagnosis and read diagnosis aloud
         setTimeout(() => {
@@ -11432,7 +11432,7 @@ actions.toggleTeleConsultVoice = () => {
       state.teleConsult.transcript = prev ? `${prev} ${spoken}` : spoken;
       state.voiceCaptionText = `🎙️ Recorded: "${spoken}"`;
       if (state.modal === "teleConsult") renderModal();
-      showToast("🎙️ Voice observation captured! Add vitals or tap 'Diagnose with Fordy'.");
+      showToast("🎙️ Voice observation captured! Add vitals or tap 'Diagnose with AskJACS'.");
     },
     onError: (msg) => {
       state.teleConsult.listening = false;
@@ -11603,7 +11603,7 @@ actions.runTeleConsultDiagnosis = async () => {
         c.name
       ).recommendedLinks;
 
-      // Also persist into Guest/Local Ask Fordy consultation thread
+      // Also persist into Guest/Local Ask JACS consultation thread
       const farmKey = farm?.id || "guest-farm-1";
       if (!state.user && !guestData.consultationsByFarm[farmKey]) {
         guestData.consultationsByFarm[farmKey] = [];
@@ -11731,7 +11731,7 @@ actions.runTeleConsultDiagnosis = async () => {
     const sevLabel = fieldPrescription?.severityBadge || "Field Prescription Ready";
     showToast(`🩺 ${sevLabel} — Case ${caseRecord.id} saved!`);
     if (tc.autoRead && reply) {
-      speakFordy(reply, "Ask Fordy Field Prescription");
+      speakFordy(reply, "Ask JACS Field Prescription");
     }
   } catch (err) {
     if (err.code === "QUOTA_EXCEEDED") {
@@ -11767,7 +11767,7 @@ actions.updateTeleConsultClarifyingAnswer = (val) => {
 actions.submitTeleConsultClarification = async () => {
   const ans = String(state.teleConsult.clarifyingAnswer || "").trim();
   if (!ans) {
-    showToast("Enter your clarifying answer first so Fordy can refine your Field Prescription.", true);
+    showToast("Enter your clarifying answer first so AskJACS can refine your Field Prescription.", true);
     return;
   }
   const prev = String(state.teleConsult.transcript || "").trim();
@@ -11949,7 +11949,7 @@ actions.copyEscalationLink = async () => {
 actions.speakTeleConsultAssessment = () => {
   const reply = state.teleConsult.assessment?.reply;
   if (!reply) return;
-  speakFordy(reply, "Ask Fordy Field Prescription");
+  speakFordy(reply, "Ask JACS Field Prescription");
 };
 
 actions.saveTeleConsultToLibrary = async () => {
@@ -11973,7 +11973,7 @@ actions.saveTeleConsultToLibrary = async () => {
   state.encyclopediaEntries = [noteEntry, ...withoutDup];
   await writeEncyclopediaCache([noteEntry]).catch(() => {});
   state.encyclopediaCached = true;
-  showToast("📚 Saved AskFordy Field Prescription to My Farm Library (offline IndexedDB)!");
+  showToast("📚 Saved AskJACS Field Prescription to My Farm Library (offline IndexedDB)!");
 };
 
 actions.printTeleConsultReport = () => {
@@ -12057,12 +12057,12 @@ actions.printSpeciesGuide = (speciesId) => {
   if (!sp) return;
   const c = getSelectedCountry();
   const bundle = getSpeciesRepositoryBundle(sp, c.name);
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AskFordy Study Sheet — ${esc(sp.name)}</title>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AskJACS Study Sheet — ${esc(sp.name)}</title>
   <style>body{font-family:system-ui,sans-serif;max-width:820px;margin:28px auto;color:#1b2c24;line-height:1.55;padding:0 18px}
   h1,h2{color:#124838} .box{background:#f5f8f2;border:1px solid #d5e2d7;border-radius:10px;padding:12px 16px;margin:12px 0}
   ul{padding-left:20px} .meta{font-size:13px;color:#4a6054} @media print{.no-print{display:none}}</style></head><body>
   <div class="no-print" style="margin-bottom:14px"><button onclick="window.print()" style="padding:8px 16px;background:#124838;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer">🖨️ Print / Save as PDF</button></div>
-  <div class="meta">AskFordy · Caribbean &amp; Global Agricultural Encyclopedia · The OECS AI Institute (${esc(c.name)})</div>
+  <div class="meta">AskJACS · Caribbean &amp; Global Agricultural Encyclopedia · The OECS AI Institute (${esc(c.name)})</div>
   <h1>${esc(sp.name)} <small style="font-weight:400;font-style:italic">(${esc(sp.scientificName)})</small></h1>
   <div class="box"><strong>Cycle:</strong> ${esc(sp.cycleDuration)} · <strong>Target Yield:</strong> ${esc(sp.expectedYield)}<br><strong>Local Names:</strong> ${esc(sp.localNames)}<br><strong>Food Security:</strong> ${esc(sp.nutritionImportBillNote)}</div>
   <h2>1. Varieties / Breeds &amp; Climate Fit</h2>
@@ -12208,7 +12208,7 @@ actions.askFordyAboutDisease = (entryId, fromCamera = false) => {
   state.encCameraOpen = false;
   const species = (entry.affectedSpecies || []).join(", ");
   const q = fromCamera
-    ? `I am inspecting my ${species} in ${c.name} with the AskFordy camera scanner and comparing symptoms against ${entry.commonName} (${entry.scientificName}). Walk me through confirming Stage 1 vs Stage 2 signs, immediate biosecurity/IPM actions, approved inputs & withdrawal periods to verify with ${c.ministry}.`
+    ? `I am inspecting my ${species} in ${c.name} with the AskJACS camera scanner and comparing symptoms against ${entry.commonName} (${entry.scientificName}). Walk me through confirming Stage 1 vs Stage 2 signs, immediate biosecurity/IPM actions, approved inputs & withdrawal periods to verify with ${c.ministry}.`
     : `Give me a practical ${c.name} field action plan for ${entry.commonName} (${entry.scientificName}) affecting ${species}: early confirmation signs, biosecurity & IPM steps, withdrawal periods, and what to confirm with ${c.ministry}.`;
   actions.consult(q);
 };
@@ -12226,7 +12226,7 @@ actions.shareEncWhatsApp = (entryId) => {
   const c = getSelectedCountry();
   const links = buildShareLinks({
     url: "https://askfordy.web.app/?view=encyclopedia",
-    text: `AskFordy Disease & Pest Guide (${c.name})\n${entry.commonName} (${entry.scientificName})\nAffected: ${(entry.affectedSpecies || []).join(", ")}\n\nField Check: ${entry.fieldDiagnosis}\n\nTop Prevention: ${(entry.prevention || [])[0] || ""}`,
+    text: `AskJACS Disease & Pest Guide (${c.name})\n${entry.commonName} (${entry.scientificName})\nAffected: ${(entry.affectedSpecies || []).join(", ")}\n\nField Check: ${entry.fieldDiagnosis}\n\nTop Prevention: ${(entry.prevention || [])[0] || ""}`,
     phone: state.a11y.extensionWhatsApp || "",
   });
   window.open(links.whatsapp, "_blank", "noopener");
@@ -12507,7 +12507,7 @@ actions.shareReceiptGmail = () => {
   if (!state.lastReceiptText) return;
   const links = buildShareLinks({
     url: "https://askfordy.web.app",
-    subject: `AskFordy Farm-Gate Sales Receipt (${todayStr()})`,
+    subject: `AskJACS Farm-Gate Sales Receipt (${todayStr()})`,
     text: state.lastReceiptText,
     email: state.a11y.extensionEmail || "",
   });
@@ -12531,7 +12531,7 @@ actions.copyReceipt = async () => {
 
 actions.downloadReceipt = () => {
   if (!state.lastReceiptText) return;
-  downloadFile(`askfordy-receipt-${todayStr()}.txt`, state.lastReceiptText);
+  downloadFile(`askjacs-receipt-${todayStr()}.txt`, state.lastReceiptText);
   showToast("Farm-gate receipt downloaded.");
 };
 
@@ -12630,7 +12630,7 @@ actions.installPwa = async () => {
       const choice = await state.deferredInstallPrompt.userChoice;
       if (choice?.outcome === "accepted") {
         state.pwaInstalled = true;
-        showToast("AskFordy is installing on your home screen!");
+        showToast("AskJACS is installing on your home screen!");
       }
     } catch {
       // ignore
@@ -12639,7 +12639,7 @@ actions.installPwa = async () => {
     renderChrome();
   } else {
     showToast(
-      "Install AskFordy on your phone: tap your browser Share or Menu (⋮) button → 'Add to Home Screen'."
+      "Install AskJACS on your phone: tap your browser Share or Menu (⋮) button → 'Add to Home Screen'."
     );
   }
 };
@@ -12648,7 +12648,7 @@ actions.installPwa = async () => {
 // VOICE ASSISTANT, HEARING CAPTIONS, LOW-VISION & QR/SHARE HUB
 // ============================================================
 
-function speakFordy(text, title = "Ask Fordy Voice") {
+function speakFordy(text, title = "Ask JACS Voice") {
   const display = String(text || "").trim();
   if (!display) return;
   state.lastSpokenAnswer = display;
@@ -12789,10 +12789,10 @@ actions.toggleVisionFirstMode = () => {
   });
   triggerHaptic("confirm", state.a11y.hapticsEnabled !== false);
   const msg = next
-    ? "Vision-First Mode is ON. Single-column large print, WCAG AAA high contrast, haptic feedback, and the Hey Fordy voice command dock are now active."
+    ? "Vision-First Mode is ON. Single-column large print, WCAG AAA high contrast, haptic feedback, and the Hey JACS voice command dock are now active."
     : "Vision-First Mode turned off. Standard layout restored.";
   announceScreenReader(msg, "assertive");
-  showToast(next ? "👁️ Vision-First Mode ON (WCAG AAA + Hey Fordy Dock)" : "Vision-First Mode OFF");
+  showToast(next ? "👁️ Vision-First Mode ON (WCAG AAA + Hey JACS Dock)" : "Vision-First Mode OFF");
   if (next) speakFordy(msg, "Vision-First Mode");
 };
 
@@ -12928,10 +12928,10 @@ actions.readLastAnswerAgain = () => {
   }
   const turns = getAllMessagesForActiveFarm();
   if (turns.length) {
-    speakFordy(turns[turns.length - 1].r, "Repeating Last AskFordy Answer");
+    speakFordy(turns[turns.length - 1].r, "Repeating Last AskJACS Answer");
     return;
   }
-  speakFordy("There is no previous answer to repeat yet. Tap Command Fordy and ask any farming question.", "Ask Fordy Voice");
+  speakFordy("There is no previous answer to repeat yet. Tap Command JACS and ask any farming question.", "Ask JACS Voice");
 };
 
 actions.dismissCaption = () => {
@@ -12962,7 +12962,7 @@ actions.speakTurn = (turnIdx) => {
   const turns = getAllMessagesForActiveFarm();
   const t = turns[turnIdx];
   if (!t) return;
-  speakFordy(t.r, "Ask Fordy Advice");
+  speakFordy(t.r, "Ask JACS Advice");
 };
 
 actions.shareTurnWhatsApp = (turnIdx) => {
@@ -12971,7 +12971,7 @@ actions.shareTurnWhatsApp = (turnIdx) => {
   if (!t) return;
   const links = buildShareLinks({
     url: "https://askfordy.web.app",
-    text: `AskFordy Advice (${getSelectedCountry().name})\nQ: ${t.q}\n\nFordy: ${t.r}`,
+    text: `AskJACS Advice (${getSelectedCountry().name})\nQ: ${t.q}\n\nFordy: ${t.r}`,
     phone: state.a11y.extensionWhatsApp || "",
   });
   window.open(links.whatsapp, "_blank", "noopener");
@@ -12983,8 +12983,8 @@ actions.shareTurnGmail = (turnIdx) => {
   if (!t) return;
   const links = buildShareLinks({
     url: "https://askfordy.web.app",
-    subject: `AskFordy Advice: ${t.q.slice(0, 70)}`,
-    text: `Question: ${t.q}\n\nAskFordy Guidance:\n${t.r}`,
+    subject: `AskJACS Advice: ${t.q.slice(0, 70)}`,
+    text: `Question: ${t.q}\n\nAskJACS Guidance:\n${t.r}`,
     email: state.a11y.extensionEmail || "",
   });
   window.open(links.gmail, "_blank", "noopener");
@@ -13080,7 +13080,7 @@ actions.confirmPendingVoiceNote = async () => {
   const isApprovedAuthor =
     getActiveRole() === "ministry_admin" || getActiveRole() === "extension_officer" || getActiveRole() === "scientist";
   const authorName =
-    state.profile?.name || state.user?.displayName || "Leandre \"Fordy\" Rufus (Extension Lead)";
+    state.profile?.name || state.user?.displayName || "The OECS AI Institute";
   const record = {
     id: `voice-note-${Date.now()}`,
     entryType: "verified_contribution",
@@ -13114,7 +13114,7 @@ actions.confirmPendingVoiceNote = async () => {
   triggerHaptic("confirm", state.a11y.hapticsEnabled !== false);
   render();
   const msg = isApprovedAuthor
-    ? `Published verified voice field note: ${record.title} to the AskFordy Encyclopedia.`
+    ? `Published verified voice field note: ${record.title} to the AskJACS Encyclopedia.`
     : `Submitted voice field note: ${record.title} to the Extension Review Queue.`;
   announceScreenReader(msg, "assertive");
   showToast(`🏅 ${record.title} saved!`);
@@ -13183,7 +13183,7 @@ function startWakePhraseCycle() {
         if (wake.remainder) {
           executeVoiceCommand(wake.remainder);
         } else {
-          speakFordy("Yes, Fordy is listening. What would you like to do?", "Hey Fordy");
+          speakFordy("Yes, AskJACS is listening. What would you like to do?", "Hey JACS");
         }
       }
       if (state.wakeListening) {
@@ -13213,19 +13213,19 @@ actions.toggleWakePhraseListening = (forceVal) => {
     state.wakeListening = false;
     stopVoiceListening();
     actions.updateA11y({ wakePhraseEnabled: false });
-    showToast('👂 Continuous "Hey Fordy" wake-phrase OFF.');
+    showToast('👂 Continuous "Hey JACS" wake-phrase OFF.');
     return;
   }
   if (!isSpeechRecognitionSupported()) {
     actions.updateA11y({ wakePhraseEnabled: false });
-    showToast('Continuous "Hey Fordy" listening requires Chrome, Edge, or Safari.', true);
+    showToast('Continuous "Hey JACS" listening requires Chrome, Edge, or Safari.', true);
     return;
   }
   state.wakeListening = true;
   actions.updateA11y({ wakePhraseEnabled: true });
   triggerHaptic("voice", state.a11y.hapticsEnabled !== false);
-  showToast('👂 Listening for "Hey Fordy"…');
-  announceScreenReader("Continuous Hey Fordy wake phrase listening is now active", "polite");
+  showToast('👂 Listening for "Hey JACS"…');
+  announceScreenReader("Continuous Hey JACS wake phrase listening is now active", "polite");
   startWakePhraseCycle();
 };
 
@@ -13241,7 +13241,7 @@ async function executeVoiceCommand(transcript) {
   });
 
   if (routed.type === "empty") {
-    speakFordy(routed.spokenCue, "Hey Fordy");
+    speakFordy(routed.spokenCue, "Hey JACS");
     return;
   }
 
@@ -13486,7 +13486,7 @@ actions.aiPolishShareDraft = async () => {
       });
       if (res?.reply) {
         state.shareCustomText = res.reply.trim();
-        showToast("AskFordy AI refined your message — ready for WhatsApp or Gmail!");
+        showToast("AskJACS AI refined your message — ready for WhatsApp or Gmail!");
       }
     } catch {
       const fresh = buildSmartDraft(kind, ctx);
@@ -13518,7 +13518,7 @@ actions.speakShareDraft = () => {
 actions.downloadQrSvg = () => {
   const shareUrl = getShareTargetUrl(state.shareQrRoute);
   const svg = renderQrSvg(shareUrl, 600, "#124838");
-  downloadFile(`askfordy-qr-${state.shareQrRoute}.svg`, svg);
+  downloadFile(`askjacs-qr-${state.shareQrRoute}.svg`, svg);
   showToast("High-resolution QR Code SVG downloaded.");
 };
 
@@ -13540,7 +13540,7 @@ actions.printQrPoster = () => {
     showToast("Pop-up blocked — use Download QR SVG instead.", true);
     return;
   }
-  w.document.write(`<!doctype html><html><head><title>AskFordy QR Poster</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:36px;color:#124838}h1{font-size:32px;margin:0 0 8px}p{font-size:18px;max-width:520px;margin:8px auto}code{font-size:16px;background:#eef6e4;padding:6px 12px;border-radius:8px;display:inline-block;margin-top:10px}.box{display:inline-block;padding:18px;border:4px solid #124838;border-radius:20px;margin:20px 0}</style></head><body><h1>AskFordy · Caribbean Farm OS</h1><p><strong>Scan with your phone camera</strong> for free Voice-Guided AI Agricultural Extension, Digital Scale POS, Cash/Bank Tracking &amp; Food Security Tools.</p><div class="box">${svg}</div><br><code>${esc(shareUrl)}</code><p style="font-size:14px;margin-top:20px;color:#445">The OECS AI Institute · OECS Trading &amp; Investment Company LLC<br>Advancing Caribbean Nutrition &amp; Reducing the National Food Import Bill</p><script>window.onload=()=>window.print()</script></body></html>`);
+  w.document.write(`<!doctype html><html><head><title>AskJACS QR Poster</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:36px;color:#124838}h1{font-size:32px;margin:0 0 8px}p{font-size:18px;max-width:520px;margin:8px auto}code{font-size:16px;background:#eef6e4;padding:6px 12px;border-radius:8px;display:inline-block;margin-top:10px}.box{display:inline-block;padding:18px;border:4px solid #124838;border-radius:20px;margin:20px 0}</style></head><body><h1>AskJACS · Caribbean Farm OS</h1><p><strong>Scan with your phone camera</strong> for free Voice-Guided AI Agricultural Extension, Digital Scale POS, Cash/Bank Tracking &amp; Food Security Tools.</p><div class="box">${svg}</div><br><code>${esc(shareUrl)}</code><p style="font-size:14px;margin-top:20px;color:#445">The OECS AI Institute · OECS Trading &amp; Investment Company LLC<br>Advancing Caribbean Nutrition &amp; Reducing the National Food Import Bill</p><script>window.onload=()=>window.print()</script></body></html>`);
   w.document.close();
 };
 
@@ -13549,7 +13549,7 @@ actions.nativeShareApp = async () => {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: state.shareCustomSubject || "AskFordy · Caribbean Farm OS",
+        title: state.shareCustomSubject || "AskJACS · Caribbean Farm OS",
         text: state.shareCustomText,
         url,
       });
@@ -13805,7 +13805,7 @@ actions.startRoleJourney = (journeyId, pageIdx) => {
     buyer: "Commercial Buyer Market & Forward Supply",
     extension: "Extension Officer Digital Farm Passport & Independent Verification",
     investor: "Investor 3-Year USD Financial Model & Pilot Roadmap",
-    public_qa: "AskJacs AI Public Q&A (No Account Required)",
+    public_qa: "AskJACS AI Public Q&A (No Account Required)",
   };
   showToast(`AgriForté Journey: ${labels[journeyId] || journeyId}`);
 };
@@ -13850,7 +13850,7 @@ actions.prepareAfAccountingDraft = () => {
   if (draft.valid) {
     const msg = `Draft ready: ${formatMinorMoney(draft.totalMinor, draft.currency)}. Confirm posting to record an immutable balanced journal.`;
     announceScreenReader(msg, "polite");
-    if (state.a11y.autoReadAnswers) speakFordy(msg, "AskJacs Accounting Draft");
+    if (state.a11y.autoReadAnswers) speakFordy(msg, "AskJACS Accounting Draft");
   }
 };
 
@@ -14240,7 +14240,7 @@ actions.submitLogin = async (form) => {
   try {
     await signInWithEmail(data.email, data.password);
     state.modal = null;
-    showToast("Signed in to AskFordy Cloud.");
+    showToast("Signed in to AskJACS Cloud.");
   } catch (err) {
     state.modalError = err.message || "Sign in failed.";
   } finally {
@@ -14283,7 +14283,7 @@ actions.submitRegister = async (form) => {
       }
     }
     state.modal = { type: "onboardingReady" };
-    showToast(`Welcome to AskFordy! Your cloud profile is ready.${voucherNote}`);
+    showToast(`Welcome to AskJACS! Your cloud profile is ready.${voucherNote}`);
   } catch (err) {
     state.modalError = err.message || "Registration failed.";
   } finally {
@@ -14776,7 +14776,7 @@ actions.ask = async (questionText) => {
     render();
     $("thread")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     if (state.a11y.autoReadAnswers) {
-      speakFordy(reply, "Ask Fordy Advice");
+      speakFordy(reply, "Ask JACS Advice");
     }
     if (attachedPhoto) {
       showToast(
@@ -14856,14 +14856,14 @@ actions.ask = async (questionText) => {
       });
     }
     if (res?.reply && state.a11y.autoReadAnswers) {
-      speakFordy(res.reply, "Ask Fordy Advice");
+      speakFordy(res.reply, "Ask JACS Advice");
     }
   } catch (err) {
     if (err.code === "daily_quota_exceeded" || err.status === 429) {
       state.aiError = err.message;
       actions.openPricing();
     } else {
-      state.aiError = err.message || "AskFordy could not respond right now.";
+      state.aiError = err.message || "AskJACS could not respond right now.";
       showToast(state.aiError, true);
     }
   } finally {
@@ -14930,7 +14930,7 @@ actions.exportTurnText = (turnIdx) => {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 36);
-  downloadFile(`askfordy-${slug || "diagnostic"}.txt`, content);
+  downloadFile(`askjacs-${slug || "diagnostic"}.txt`, content);
   showToast("Diagnostic report downloaded as .txt field sheet.");
 };
 
@@ -15033,7 +15033,7 @@ actions.practicePromptInFordy = (modId) => {
   if (input) {
     input.value = mod.prompt;
     input.focus();
-    showToast(`Loaded Module ${mod.id} prompt into Ask Fordy — customize and press Ask Fordy ↑`);
+    showToast(`Loaded Module ${mod.id} prompt into Ask JACS — customize and press Ask JACS ↑`);
   }
 };
 
@@ -15050,7 +15050,7 @@ actions.submitCohortRegistration = (form) => {
   const fd = Object.fromEntries(new FormData(form));
   const subject = `Workshop registration - ${fd.cohort}`;
   const body = [
-    `AskFordy Extension Academy · Workshop Registration`,
+    `AskJACS Extension Academy · Workshop Registration`,
     `Cohort: ${fd.cohort}`,
     `Name: ${fd.name}`,
     `Email: ${fd.email}`,
@@ -15058,7 +15058,7 @@ actions.submitCohortRegistration = (form) => {
     `Ministry / District / Co-op: ${fd.org}`,
     `Role: ${fd.role}`,
     `Learning Pathway: ${fd.pathway}`,
-    `Submitted via AskFordy Extension Academy`,
+    `Submitted via AskJACS Extension Academy`,
   ].join("\n");
   state.lastRegDraft = { cohort: fd.cohort, body };
   const mailto = `mailto:${encodeURIComponent(fd.recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -15087,7 +15087,7 @@ actions.downloadPlaybookSection = (sIdx) => {
   const sec = ACADEMY_PLATFORM.guideSections[sIdx];
   if (!sec) return;
   downloadFile(
-    "AskFordy-Extension-Field-Forms.txt",
+    "AskJACS-Extension-Field-Forms.txt",
     `${sec.heading}\n\n${sec.items.join("\n\n")}`
   );
 };
@@ -15156,11 +15156,11 @@ actions.downloadKeynoteDeck = () => {
       "",
       `${s.aiUpgradeTitle}: ${s.aiUpgrade}`,
       `Reference: ${s.reference}`,
-      `AskFordy Practice Prompt: ${s.prompt}`,
+      `AskJACS Practice Prompt: ${s.prompt}`,
       "",
     ]),
   ];
-  downloadFile("AskFordy-AI-Livestock-Extension-Keynote.txt", lines.join("\n"));
+  downloadFile("AskJACS-AI-Livestock-Extension-Keynote.txt", lines.join("\n"));
 };
 
 actions.downloadSalccSyllabus = () => {
@@ -15235,13 +15235,13 @@ actions.downloadNationalConceptNote = () => {
     `Lead Ministry: ${c.ministry}`,
     `Extension & Marketing Systems: ${c.systems}`,
     `Policy Alignment: ${c.policies}`,
-    `AI Platform Partner: AskFordy · The OECS AI Institute (Knowledge Lead: Leandre "Fordy" Rufus)`,
+    `AI Platform Partner: AskJACS · The OECS AI Institute (Knowledge Lead: The OECS AI Institute)`,
     "",
     "1. PROGRAMME TARGETS & ILLUSTRATIVE ECONOMICS",
     `- Backyard Starter Kits: ${imp.backyardKits.toLocaleString("en-US")} households`,
     `- Climate-Smart Tropical Greenhouses (1,500 sq ft): ${imp.greenhouses} units`,
     `- School & Community Demo Gardens: ${imp.schoolGardens} sites`,
-    `- Total Beneficiaries & Sponsored AskFordy AI Seats: ${imp.totalBeneficiaries.toLocaleString("en-US")}`,
+    `- Total Beneficiaries & Sponsored AskJACS AI Seats: ${imp.totalBeneficiaries.toLocaleString("en-US")}`,
     `- Total Estimated Capital + AI Extension Budget: EC$${imp.totalBudgetXcd.toLocaleString("en-US")} (≈ US$${imp.totalBudgetUsd.toLocaleString("en-US")})`,
     `- Projected Annual Local Food Value: EC$${imp.totalAnnualFoodValueXcd.toLocaleString("en-US")}`,
     `- Projected Annual Fresh Produce Output: ${imp.totalAnnualProduceLbs.toLocaleString("en-US")} lbs`,
@@ -15263,7 +15263,7 @@ actions.downloadNationalConceptNote = () => {
     ...np.references.map((r) => `- ${r.title} (${r.org}): ${r.url}`),
   ];
   downloadFile(
-    `AskFordy-National-Backyard-Greenhouse-Concept-${c.id.toUpperCase()}.txt`,
+    `AskJACS-National-Backyard-Greenhouse-Concept-${c.id.toUpperCase()}.txt`,
     lines.join("\n")
   );
 };
@@ -15283,13 +15283,13 @@ actions.downloadBackup = () => {
     cropCycles: state.cropCycles,
     ledgerEntries: state.ledgerEntries,
   };
-  downloadFile("AskFordy-backup.json", JSON.stringify(payload, null, 2));
+  downloadFile("AskJACS-backup.json", JSON.stringify(payload, null, 2));
 };
 
 actions.startCheckout = async (provider) => {
   if (!state.user) {
     actions.openAuth("login");
-    showToast("Sign in first to upgrade your account to AskFordy Pro.");
+    showToast("Sign in first to upgrade your account to AskJACS Pro.");
     return;
   }
   state.modalBusy = true;
@@ -15337,7 +15337,7 @@ actions.submitVoucher = async (form) => {
   try {
     const idToken = await getIdToken();
     const res = await callRedeemVoucher(idToken, String(code || ""));
-    state.pricingResult = `Voucher ${res.code} redeemed! Sponsored by ${res.sponsorName}. Your AskFordy account now has unlimited Sponsored access.`;
+    state.pricingResult = `Voucher ${res.code} redeemed! Sponsored by ${res.sponsorName}. Your AskJACS account now has unlimited Sponsored access.`;
     showToast("Ministry/Co-op sponsorship activated!");
   } catch (err) {
     state.modalError = err.message || "Could not redeem voucher code.";
@@ -15391,10 +15391,10 @@ actions.forecast = () => {
 actions.requestPacket = (form) => {
   const c = getSelectedCountry();
   const x = Object.fromEntries(new FormData(form));
-  const body = `AskFordy enquiry — ${c.name}\n${x.person} · ${x.org}\n${x.plan}\nPlease confirm availability, terms and next steps.`;
+  const body = `AskJACS enquiry — ${c.name}\n${x.person} · ${x.org}\n${x.plan}\nPlease confirm availability, terms and next steps.`;
   const packet = $("packet");
   if (packet) {
-    packet.innerHTML = `<p style="white-space:pre-line">${esc(body)}</p><a class="btn-link go" href="mailto:cuthbert@oecstrading.com?subject=AskFordy%20enquiry&body=${encodeURIComponent(body)}">Open email draft ↗</a>`;
+    packet.innerHTML = `<p style="white-space:pre-line">${esc(body)}</p><a class="btn-link go" href="mailto:cuthbert@oecstrading.com?subject=AskJACS%20enquiry&body=${encodeURIComponent(body)}">Open email draft ↗</a>`;
   }
 };
 
@@ -15461,7 +15461,7 @@ async function boot() {
   window.addEventListener("appinstalled", () => {
     state.pwaInstalled = true;
     state.deferredInstallPrompt = null;
-    showToast("AskFordy installed on your device!");
+    showToast("AskJACS installed on your device!");
     renderChrome();
   });
 

@@ -57,7 +57,7 @@ export function getStageLabel(stageKey) {
 
 /**
  * Computes seasonal crop ledger balances in exact integer cents before
- * converting back to decimals, matching the original AskFordy accounting engine.
+ * converting back to decimals, matching the original AskJACS accounting engine.
  */
 export function computeCycleTotals(entries = [], reservePct = 25) {
   const a = {

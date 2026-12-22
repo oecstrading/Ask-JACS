@@ -391,14 +391,14 @@ export function subscribeEncyclopediaSubmissions(onData, onError) {
 }
 
 /**
- * One-click approval by Ministry Admin / Knowledge Lead ("Fordy"):
+ * One-click approval by Ministry Admin / Knowledge Lead (The OECS AI Institute):
  * Marks `encyclopediaSubmissions/{subId}` as `approved` AND publishes to `encyclopedia/{subId}`.
  */
 export async function approveAndPublishSubmission(subId, submission, reviewer) {
   if (!db) throw new Error("Cloud Firestore is not initialized.");
   const todayIso = new Date().toISOString().slice(0, 10);
   const verifierLabel =
-    reviewer?.displayName || reviewer?.email || 'Leandre "Fordy" Rufus · OECS Extension Lead';
+    reviewer?.displayName || reviewer?.email || 'The OECS AI Institute';
   const approvedPayload = {
     ...submission,
     id: subId,

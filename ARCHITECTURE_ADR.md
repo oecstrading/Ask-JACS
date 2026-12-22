@@ -3,7 +3,7 @@
 **Date:** 20 December 2026
 **Branch:** `agriforte-dev` (Baseline Commit: `01a06d4` on `main`)
 **Owner:** B. Cuthbert John · OECS Trading & Investment Company LLC · The OECS AI Institute
-**Knowledge Lead:** Leandre "Fordy" Rufus
+**Knowledge Lead:** The OECS AI Institute
 
 ---
 

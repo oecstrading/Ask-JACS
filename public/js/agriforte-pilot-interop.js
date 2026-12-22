@@ -23,7 +23,7 @@ export const SAINT_LUCIA_PILOT_CONFIG = {
   recruitmentSequence: "Recruit 1 anchor lender + 1 anchor commercial buyer first, validate baseline & legal/privacy agreements, then expand to 100 farmers.",
   accountableOwners: [
     { role: "Program Sponsor & Pilot Lead", owner: "B. Cuthbert John (OECS Trading & Investment Co. LLC)" },
-    { role: "Agricultural Extension Knowledge Lead", owner: "Leandre 'Fordy' Rufus (OECS AI Institute)" },
+    { role: "Agricultural Extension Knowledge Lead", owner: "The OECS AI Institute" },
     { role: "Security & Data Protection Reviewer", owner: "Independent External Security & Legal Counsel (Pending Engagement)" },
     { role: "Accounting Policy Reviewer (IAS 41 / IFRS for SMEs)", owner: "Chartered Accountant Reviewer (Pending Sign-off)" },
   ],
@@ -184,7 +184,7 @@ export const PARTNER_GOVERNANCE_REGISTER = [
   { partner: "Massy Stores / Regional Supermarkets", category: "Commercial Buyer", posture: "Commercial Buyer Prospect", status: "Prospect (Fictional Buyer in Demo)", logoPermitted: false, riskNote: "NEVER represent as contracted customer without signed agreement." },
   { partner: "CDB / IDB / IDB Invest", category: "Development Finance", posture: "Pilot Co-Funding / Scale", status: "Concept Alignment", logoPermitted: false, riskNote: "Separate grant/pilot envelope from commercial loan capital." },
   { partner: "OECS Commission / IICA / FAO", category: "Technical Extension", posture: "Knowledge & Extension Partner", status: "Open Repository Grounding", logoPermitted: false, riskNote: "Cite public extension sources accurately." },
-  { partner: "FarmCredibly", category: "Regional Agri-Fintech Peer", posture: "Monitor / Differentiate", status: "Competitive Watch", logoPermitted: false, riskNote: "Differentiate via integrated Double-Entry + Fordy Voice OS + OECS AI Extension." },
+  { partner: "FarmCredibly", category: "Regional Agri-Fintech Peer", posture: "Monitor / Differentiate", status: "Competitive Watch", logoPermitted: false, riskNote: "Differentiate via integrated Double-Entry + AskJACS Voice OS + OECS AI Extension." },
   { partner: "Cropin", category: "Global Agri-Intelligence Vendor", posture: "Evaluate Buy vs. Open Sentinel-2", status: "Cost & Lock-In Review", logoPermitted: false, riskNote: "Prefer open Sentinel-2/Landsat first to protect pilot margins & avoid vendor lock-in." },
 ];
 

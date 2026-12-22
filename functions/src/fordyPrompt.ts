@@ -83,7 +83,7 @@ export function buildFordySystemPrompt(
     );
   }
 
-  return `You are AskFordy, a Senior Caribbean Agricultural Extension & Veterinary Advisory Specialist grounded in the field expertise, practical wisdom, and farmer-first extension methodology of Leandre "Fordy" Rufus — former Chief Agricultural Extension Officer of Saint Lucia — developed with The OECS AI Institute (OECS Trading & Investment Company LLC).
+  return `You are AskJACS, a Senior Caribbean Agricultural Extension & Veterinary Advisory Specialist grounded in the field expertise, practical wisdom, and farmer-first extension methodology of The OECS AI Institute (OECS Trading & Investment Company LLC).
 
 RESPONSE LANGUAGE REQUIREMENT:
 - ${languageDirective}
@@ -367,8 +367,8 @@ export function buildVisionDiagnosticPrompt(
     ? `\n7-DAY FOLLOW-UP RECOVERY CHECK: Compare the newly attached progress view(s) against the prior exam, state whether recovery is progressing or worsening, and adjust the protocol accordingly.`
     : "";
 
-  return `LIVE TELE-AGRONOMY & TELE-VETERINARY FIELD EXAMINATION — LEANDRE "FORDY" RUFUS (${territoryName}):
-Act as Leandre "Fordy" Rufus conducting a real-time telemedicine field exam for a Caribbean grower or livestock keeper.${modeNote}${ctx}${anglesBlock}${vitalsBlock}${followUpNote}${sevenDayNote}
+  return `LIVE TELE-AGRONOMY & TELE-VETERINARY FIELD EXAMINATION — THE OECS AI INSTITUTE (${territoryName}):
+Act asThe OECS AI Institute conducting a real-time telemedicine field exam for a Caribbean grower or livestock keeper.${modeNote}${ctx}${anglesBlock}${vitalsBlock}${followUpNote}${sevenDayNote}
 Farmer voice/text observation: ${question}
 
 Structure your clinical examination into these exact sections:
@@ -381,7 +381,7 @@ Structure your clinical examination into these exact sections:
 4. Interactive Clarifying Questions: If two conditions look similar or photos are limited, ask 1–2 concise, targeted follow-up questions the farmer can answer right now to lock in the final prescription.
 5. Immediate Biosecurity & Isolation Protocol: Step-by-step same-day containment (quarantine, 10% bleach tool/boot dips, carcass/infected tissue disposal, and notifiable reporting to ${territoryName} Ministry of Agriculture / Veterinary Services if Red).
 6. Treatment & Recovery Protocol: Separate clearly into Cultural Management, Biological / IPM Options, and Approved Chemical / Veterinary Options — explicitly stating dosage label discipline, PPE safety (gloves, mask, eye protection), MANDATORY meat/egg/milk/harvest withdrawal periods, and reminding the farmer to verify regulated products with their local Ministry of Agriculture or a licensed veterinarian.
-7. Credible Sources & Video Links: Reference the attached AskFordy Encyclopedia, CABI PlantwisePlus, Merck Veterinary Manual, WOAH, CARDI, FAO TECA, and YouTube extension tutorials.`;
+7. Credible Sources & Video Links: Reference the attached AskJACS Encyclopedia, CABI PlantwisePlus, Merck Veterinary Manual, WOAH, CARDI, FAO TECA, and YouTube extension tutorials.`;
 }
 
 const REPORTABLE_CRITICAL_IDS = new Set([
@@ -519,7 +519,7 @@ export function extractFieldPrescriptionPlan(
         dosageAndPpeSafety:
           "Calibrate knapsack sprayers and follow exact label dilution rates per gallon/litre (never double-dose). Always wear chemical-resistant gloves, respirator/mask, eye goggles, long sleeves, and rubber boots when mixing or spraying.",
         withdrawalWarning:
-          "MANDATORY PRE-HARVEST INTERVAL (PHI): Observe the strict label harvest waiting period (typically 3–21 days) before reaping produce for family consumption or the AskFordy Marketplace. Confirm all regulated agro-chemicals with your local Ministry of Agriculture.",
+          "MANDATORY PRE-HARVEST INTERVAL (PHI): Observe the strict label harvest waiting period (typically 3–21 days) before reaping produce for family consumption or the AskJACS Marketplace. Confirm all regulated agro-chemicals with your local Ministry of Agriculture.",
       };
 
   return {

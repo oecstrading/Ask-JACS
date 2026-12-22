@@ -1,7 +1,7 @@
 {
   "name": "AgriForté · Grow. Finance. Prosper.",
   "short_name": "AgriForté",
-  "description": "AgriForté — Grow. Finance. Prosper. Powered by AskJacs AI with Knowledge Lead Leandre 'Fordy' Rufus. Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
+  "description": "AgriForté — Grow. Finance. Prosper. Powered by AskJACS AI with Knowledge Lead: The OECS AI Institute. Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -19,8 +19,8 @@
   ],
   "shortcuts": [
     {
-      "name": "AskJacs AI (Public Q&A)",
-      "short_name": "AskJacs AI",
+      "name": "AskJACS AI (Public Q&A)",
+      "short_name": "AskJACS AI",
       "url": "/?view=home",
       "description": "Ask Caribbean agricultural extension questions (no account required)"
     },

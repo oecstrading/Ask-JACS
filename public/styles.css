@@ -617,7 +617,7 @@ b.tag {
 }
 
 /* ============================================================
-   LOVABLE-STYLE ASK FORDY COMPOSER & CONVERSATION WORKSPACE
+   LOVABLE-STYLE ASK JACS COMPOSER & CONVERSATION WORKSPACE
    ============================================================ */
 
 .lovable-hero {
@@ -3786,7 +3786,7 @@ html[data-contrast="dark"] .workflow-step-btn.on {
 }
 
 /* ============================================================
-   ASKFORDY FIELD PRESCRIPTION CARD & TELE-CONSULT CASE TRACKER
+   ASKJACS FIELD PRESCRIPTION CARD & TELE-CONSULT CASE TRACKER
    ============================================================ */
 
 .rx-prescription-card {
@@ -4050,7 +4050,7 @@ html[data-contrast="dark"] .workflow-step-btn.on {
 }
 
 /* ============================================================
-   VISION-FIRST ACCESSIBILITY OS · WCAG AAA THEMES, ZERO-KEYBOARD & HEY FORDY DOCK
+   VISION-FIRST ACCESSIBILITY OS · WCAG AAA THEMES, ZERO-KEYBOARD & HEY JACS DOCK
    ============================================================ */
 
 /* Adjustable Text Scales (100%, 125%, 150%, 175%) */
@@ -4400,7 +4400,7 @@ html[data-contrast="amber"] .hey-fordy-main-btn {
   border-color: #b91c1c !important;
 }
 
-/* Floating "Tap or Hold to Command Fordy" Hands-Free Voice Dock (Bottom Thumb Zone) */
+/* Floating "Tap or Hold to Command JACS" Hands-Free Voice Dock (Bottom Thumb Zone) */
 .hey-fordy-dock {
   position: fixed;
   left: 50%;

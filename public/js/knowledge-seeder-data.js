@@ -1,5 +1,5 @@
 /**
- * AskFordy Bulk Knowledge Seeder Dataset & Admin Access Control (36 Complete Caribbean Profiles)
+ * AskJACS Bulk Knowledge Seeder Dataset & Admin Access Control (36 Complete Caribbean Profiles)
  * Covers all 4 required domains with zero gaps:
  *  - Root Crops & Staples (6): Sweet Potato, Dasheen / Taro, Eddoes, Tannia, Yellow & White Yam, Cassava
  *  - Tree & Export Crops (12): Banana, Plantain, Cocoa, Breadfruit, Citrus (Lime/Orange), Avocado,
@@ -23,11 +23,11 @@ import { ALL_SPECIES_KNOWLEDGE } from "./knowledge-hub-data.js";
 
 export const VERIFIED_ADMIN_EMAILS = [
   "admin@oecstrading.com",
-  "fordy@askfordy.org",
+  "info@oecstrading.com",
   "director@oecstrading.com",
   "admin@askfordy.web.app",
   "info@oecstrading.com",
-  "leandre.rufus@oecstrading.com",
+  "info@oecstrading.com",
 ];
 
 export const VERIFIED_ADMIN_DOMAINS = ["@oecstrading.com", "@askfordy.org"];

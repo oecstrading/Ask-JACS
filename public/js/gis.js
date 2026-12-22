@@ -1,6 +1,6 @@
 /**
  * OECS Geospatial, Satellite Plot Viewer, Live Agro-Weather, and
- * Free Public GIS / Climate / Soil / Land Data Portals for AskFordy.
+ * Free Public GIS / Climate / Soil / Land Data Portals for AskJACS.
  */
 
 export const MAP_MODES = [

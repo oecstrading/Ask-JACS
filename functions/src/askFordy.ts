@@ -269,7 +269,7 @@ export const askFordy = onRequest(
         throw new HttpError(
           429,
           "QUOTA_EXCEEDED",
-          `You have used all ${FREE_MONTHLY_TELE_CONSULT_LIMIT} free AI visual Tele-Consultations for ${quotaResult.teleEval.monthKey}. Upgrade to AskFordy Pro or redeem a Ministry/Co-op voucher for unlimited AI crop & livestock camera diagnostics and specialist escalation.`,
+          `You have used all ${FREE_MONTHLY_TELE_CONSULT_LIMIT} free AI visual Tele-Consultations for ${quotaResult.teleEval.monthKey}. Upgrade to AskJACS Pro or redeem a Ministry/Co-op voucher for unlimited AI crop & livestock camera diagnostics and specialist escalation.`,
           {
             code: "QUOTA_EXCEEDED",
             monthlyLimit: FREE_MONTHLY_TELE_CONSULT_LIMIT,
@@ -285,7 +285,7 @@ export const askFordy = onRequest(
         throw new HttpError(
           429,
           "daily_quota_exceeded",
-          `You have used all ${FREE_DAILY_LIMIT} free AskFordy consultations for today. Upgrade to AskFordy Pro or redeem a Ministry/Co-op voucher for unlimited daily consultations.`,
+          `You have used all ${FREE_DAILY_LIMIT} free AskJACS consultations for today. Upgrade to AskJACS Pro or redeem a Ministry/Co-op voucher for unlimited daily consultations.`,
           {
             dailyLimit: FREE_DAILY_LIMIT,
             usedToday: quotaResult.evaluation.usedToday,
@@ -411,7 +411,7 @@ export const askFordy = onRequest(
         throw new HttpError(
           502,
           "ai_provider_error",
-          "AskFordy could not reach the Gemini extension engine right now. Your consultation credit was not deducted—please try again shortly."
+          "AskJACS could not reach the Gemini extension engine right now. Your consultation credit was not deducted—please try again shortly."
         );
       }
 

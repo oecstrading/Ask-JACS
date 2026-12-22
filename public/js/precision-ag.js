@@ -1,5 +1,5 @@
 /**
- * AskFordy Precision-Agriculture Engine
+ * AskJACS Precision-Agriculture Engine
  * 1. Interactive Agronomy & Livestock Field Calculators (all 36 Caribbean profiles + Withdrawal Date Calculator)
  * 2. AI Camera & Voice Vision Compression + Offline Top-3 Differential Diagnosis Triage
  * 3. Live Territory Climate & Pest Early-Warning Advisory Engine (Open-Meteo + Caribbean Agro-Climatology)
@@ -573,7 +573,7 @@ export function buildOfflineVisionDiagnosis(
       ];
 
   const replyText = [
-    `📷 AskFordy Visual Field Triage (${country.name})`,
+    `📷 AskJACS Visual Field Triage (${country.name})`,
     ``,
     `1. Top 3 Differential Diagnoses`,
     ...top3.map(
@@ -594,7 +594,7 @@ export function buildOfflineVisionDiagnosis(
     matchedEncyclopediaId: primary?.id || null,
     matchedEncyclopediaName: primary?.commonName || null,
     confidenceSummary:
-      "Structured visual triage matched against AskFordy's verified Caribbean Diagnostic Catalog. Sign in for live Gemini Vision analysis.",
+      "Structured visual triage matched against AskJACS's verified Caribbean Diagnostic Catalog. Sign in for live Gemini Vision analysis.",
     replyText,
   };
 }

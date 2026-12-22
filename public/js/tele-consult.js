@@ -1,5 +1,5 @@
 /**
- * AskFordy · Live Tele-Agronomy & Tele-Vet Consultation Room Engine
+ * AskJACS · Live Tele-Agronomy & Tele-Vet Consultation Room Engine
  *
  * Powers the interactive telemedicine-style field exam room for plants,
  * livestock/poultry, soil/water, and pests/general farm issues:
@@ -80,12 +80,12 @@ export const PRO_UPGRADE_TRIGGERS = {
   tele_quota: {
     kicker: "Monthly Free Visual Exam Limit Reached (2 of 2 Used)",
     title: "Unlock Unlimited AI Crop & Livestock Camera Diagnostics",
-    body: "You have used both of your free AI visual Tele-Consultations this month (follow-ups inside your 2 active cases remain free!). Upgrade to AskFordy Pro or redeem a Ministry/Co-op voucher for unlimited multi-angle photo exams all season.",
+    body: "You have used both of your free AI visual Tele-Consultations this month (follow-ups inside your 2 active cases remain free!). Upgrade to AskJACS Pro or redeem a Ministry/Co-op voucher for unlimited multi-angle photo exams all season.",
   },
   specialist_escalation: {
     kicker: "Pro & Ministry-Sponsored Specialist Feature",
     title: "Escalate Cases Directly to Your Local Extension Officer or Vet",
-    body: "Generate verified one-tap WhatsApp, Email, and shareable clinical case packets for District Agricultural Extension Officers and Veterinarians with AskFordy Pro or a Ministry/Co-op Sponsorship Voucher.",
+    body: "Generate verified one-tap WhatsApp, Email, and shareable clinical case packets for District Agricultural Extension Officers and Veterinarians with AskJACS Pro or a Ministry/Co-op Sponsorship Voucher.",
   },
   clinical_print: {
     kicker: "Pro & Ministry-Sponsored Clinical Record Feature",
@@ -102,7 +102,7 @@ export const TELE_CONSULT_SUBJECTS = [
     icon: "🌿",
     roleTitle: "Live Tele-Agronomy Plant Exam",
     sampleVoicePrompt:
-      "Fordy, look at these yellow spots on my dasheen leaves—started after Tuesday's rain.",
+      "AskJACS, look at these yellow spots on my dasheen leaves—started after Tuesday's rain.",
     angleSlots: [
       {
         index: 0,
@@ -180,7 +180,7 @@ export const TELE_CONSULT_SUBJECTS = [
     icon: "🐄",
     roleTitle: "Live Tele-Vet Flock & Herd Exam",
     sampleVoicePrompt:
-      "Fordy, my 3-week-old broilers are huddling with ruffled feathers and reddish droppings in the damp corner.",
+      "AskJACS, my 3-week-old broilers are huddling with ruffled feathers and reddish droppings in the damp corner.",
     angleSlots: [
       {
         index: 0,
@@ -258,7 +258,7 @@ export const TELE_CONSULT_SUBJECTS = [
     icon: "🪨",
     roleTitle: "Live Soil Health & Irrigation Exam",
     sampleVoicePrompt:
-      "Fordy, this heavy clay hillside cracks when dry and pools water after heavy showers—how should I prep ridges?",
+      "AskJACS, this heavy clay hillside cracks when dry and pools water after heavy showers—how should I prep ridges?",
     angleSlots: [
       {
         index: 0,
@@ -336,7 +336,7 @@ export const TELE_CONSULT_SUBJECTS = [
     icon: "🪲",
     roleTitle: "Live Pest, Insect & Farm Issue Exam",
     sampleVoicePrompt:
-      "Fordy, small caterpillars are chewing holes right through my cabbage hearts and leaving green frass.",
+      "AskJACS, small caterpillars are chewing holes right through my cabbage hearts and leaving green frass.",
     angleSlots: [
       {
         index: 0,
@@ -568,7 +568,7 @@ export function buildOfflineTeleConsultDiagnosis({
     ];
 
     const replyText = [
-      `🩺 AskFordy ${subject.roleTitle} (${country.name})`,
+      `🩺 AskJACS ${subject.roleTitle} (${country.name})`,
       `Exam Coverage: ${photoCount} angle photo${photoCount === 1 ? "" : "s"} · ${vitalsLines.length}/${subject.triageQuestions.length} clinical vitals recorded`,
       vitalsLines.length ? `Vitals: ${vitalsLines.join(" | ")}` : "",
       ``,
@@ -581,7 +581,7 @@ export function buildOfflineTeleConsultDiagnosis({
       ...immediateBiosecurity.map((b) => `• ${b}`),
       ``,
       `3. Follow-Up Monitoring`,
-      `• Re-check soil moisture at 10 cm depth after 48 hours and log lime/compost inputs in your AskFordy Farm Ledger. Sign in for live multi-image Gemini Multimodal Vision analysis.`,
+      `• Re-check soil moisture at 10 cm depth after 48 hours and log lime/compost inputs in your AskJACS Farm Ledger. Sign in for live multi-image Gemini Multimodal Vision analysis.`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -632,7 +632,7 @@ export function buildOfflineTeleConsultDiagnosis({
     vitalTips.push("Heat/dry-spell stress noted: increase cool clean water + electrolytes (livestock) or mulch & seal soil cracks (crops) immediately.");
   }
   if (/recent antibiotic|recent med/i.test(combinedQuery)) {
-    vitalTips.push("Recent medication noted: verify strict drug withdrawal dates in the AskFordy Field Calculator before selling meat, eggs, or milk.");
+    vitalTips.push("Recent medication noted: verify strict drug withdrawal dates in the AskJACS Field Calculator before selling meat, eggs, or milk.");
   }
   if (/off feed|unvaccinated/i.test(combinedQuery)) {
     vitalTips.push("High clinical priority: isolate sick animals into a separate sick pen immediately and alert your District Veterinary Officer.");
@@ -650,7 +650,7 @@ export function buildOfflineTeleConsultDiagnosis({
   ].slice(0, 4);
 
   const enrichedReply = [
-    `🩺 AskFordy ${subject.roleTitle} (${country.name})`,
+    `🩺 AskJACS ${subject.roleTitle} (${country.name})`,
     `Exam Coverage: ${photoCount} angle photo${photoCount === 1 ? "" : "s"} · ${vitalsLines.length}/${subject.triageQuestions.length} clinical vitals recorded`,
     vitalsLines.length ? `Clinical Vitals: ${vitalsLines.join(" | ")}` : "",
     clarifyingResponse ? `Clarifying Answer: "${clarifyingResponse}"` : "",
@@ -789,8 +789,8 @@ export function buildFieldPrescriptionPlan({
   const angleList = validPhotos.map((p) => p.angleLabel).join(", ");
   const visualObservation =
     validPhotos.length > 0
-      ? `Fordy inspected ${validPhotos.length} angle${validPhotos.length === 1 ? "" : "s"} (${angleList}) alongside your ${country.name} vitals. Observed cues align with ${primary.condition} (${primary.scientificName || "field verification recommended"})${isSevenDayFollowUp ? " — 7-day progress comparison recorded." : "."}`
-      : `No close-up photo was attached yet — Fordy evaluated your voice note & triage vitals. For higher precision, please snap a crisp daylight close-up (${isLivestock ? "eye/comb/droppings & flock stance" : "leaf spot, leaf underside & stem base"}).`;
+      ? `AskJACS inspected ${validPhotos.length} angle${validPhotos.length === 1 ? "" : "s"} (${angleList}) alongside your ${country.name} vitals. Observed cues align with ${primary.condition} (${primary.scientificName || "field verification recommended"})${isSevenDayFollowUp ? " — 7-day progress comparison recorded." : "."}`
+      : `No close-up photo was attached yet — AskJACS evaluated your voice note & triage vitals. For higher precision, please snap a crisp daylight close-up (${isLivestock ? "eye/comb/droppings & flock stance" : "leaf spot, leaf underside & stem base"}).`;
 
   const clarifyingQuestions = clarifyingResponse
     ? [
@@ -845,7 +845,7 @@ export function buildFieldPrescriptionPlan({
         ],
         dosageAndPpeSafety:
           "Dose strictly by live body weight using calibrated syringes/measures — never overdose. Wear disposable gloves, dedicated pen boots, and wash hands/coveralls thoroughly after handling sick stock.",
-        withdrawalWarning: `MANDATORY WITHDRAWAL PERIOD: Do NOT sell or consume meat, eggs, or milk until the full label withdrawal period (typically 5–28 days) is cleared in the AskFordy Field Calculator. Always verify regulated veterinary drugs with a licensed veterinarian or ${country.ministry}.`,
+        withdrawalWarning: `MANDATORY WITHDRAWAL PERIOD: Do NOT sell or consume meat, eggs, or milk until the full label withdrawal period (typically 5–28 days) is cleared in the AskJACS Field Calculator. Always verify regulated veterinary drugs with a licensed veterinarian or ${country.ministry}.`,
       }
     : {
         cultural: [
@@ -863,7 +863,7 @@ export function buildFieldPrescriptionPlan({
         ],
         dosageAndPpeSafety:
           "Calibrate knapsack sprayers and measure exact label dilution rates per gallon/litre. Always wear chemical-resistant gloves, mask/respirator, safety goggles, long sleeves, and rubber boots when mixing or spraying.",
-        withdrawalWarning: `MANDATORY PRE-HARVEST INTERVAL (PHI): Observe the full label harvest waiting period (typically 3–21 days) before reaping crops for home nutrition or the AskFordy Marketplace. Confirm all regulated agro-chemicals with ${country.ministry}.`,
+        withdrawalWarning: `MANDATORY PRE-HARVEST INTERVAL (PHI): Observe the full label harvest waiting period (typically 3–21 days) before reaping crops for home nutrition or the AskJACS Marketplace. Confirm all regulated agro-chemicals with ${country.ministry}.`,
       };
 
   return {
@@ -910,7 +910,7 @@ export function buildSpecialistEscalationReport({
   const primaryName = fp.primaryDiagnosis?.condition || caseRecord?.contextLabel || subject.roleTitle;
 
   const summaryLines = [
-    `🩺 ASKFORDY TELE-AGRONOMY / TELE-VET SPECIALIST ESCALATION`,
+    `🩺 ASKJACS TELE-AGRONOMY / TELE-VET SPECIALIST ESCALATION`,
     `Case ID: ${caseId} | Status: ${(caseRecord?.status || "escalated").toUpperCase()}`,
     `Severity: ${sevMeta.icon} ${sevMeta.label}`,
     `Territory: ${country.name} | Farm: ${farmName} | Role: ${roleLabel}`,
@@ -920,7 +920,7 @@ export function buildSpecialistEscalationReport({
     caseRecord?.transcript ? `Farmer Observation: "${caseRecord.transcript}"` : "",
     fp.biosecurityProtocol?.[0] ? `Immediate Containment: ${fp.biosecurityProtocol[0]}` : "",
     `Open Clinical Case Summary: ${shareUrl}`,
-    `— Sent via AskFordy · The OECS AI Institute`,
+    `— Sent via AskJACS · The OECS AI Institute`,
   ].filter(Boolean);
 
   const summaryText = summaryLines.join("\n");
@@ -930,7 +930,7 @@ export function buildSpecialistEscalationReport({
     summaryText,
     whatsappUrl: `https://wa.me/?text=${encodeURIComponent(summaryText)}`,
     mailtoUrl: `mailto:?subject=${encodeURIComponent(
-      `[AskFordy Escalation · ${sevMeta.label}] ${primaryName} (${country.name})`
+      `[AskJACS Escalation · ${sevMeta.label}] ${primaryName} (${country.name})`
     )}&body=${encodeURIComponent(summaryText)}`,
   };
 }
@@ -980,7 +980,7 @@ export function buildTeleConsultPrintHtml({
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>AskFordy Field Prescription · ${esc(fp.primaryDiagnosis?.condition || subject.roleTitle)}</title>
+  <title>AskJACS Field Prescription · ${esc(fp.primaryDiagnosis?.condition || subject.roleTitle)}</title>
   <style>
     body{font-family:'Segoe UI',system-ui,sans-serif;color:#172b22;margin:26px;line-height:1.48}
     .hdr{border-bottom:3px solid #124838;padding-bottom:12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
@@ -1004,7 +1004,7 @@ export function buildTeleConsultPrintHtml({
 <body>
   <div class="hdr">
     <div>
-      <span class="badge">The OECS AI Institute · AskFordy Field Prescription &amp; Action Plan</span>
+      <span class="badge">The OECS AI Institute · AskJACS Field Prescription &amp; Action Plan</span>
       <h1>${esc(subject.icon)} ${esc(fp.primaryDiagnosis?.condition || subject.roleTitle)}</h1>
       <div style="font-size:12px;color:#4a6056">
         Territory: <strong>${esc(country.name)}</strong> · Role: <strong>${esc(roleLabel)}</strong>
@@ -1083,12 +1083,12 @@ export function buildTeleConsultPrintHtml({
   </div>
 
   <div class="box">
-    <strong>Fordy's Detailed Field Notes</strong>
+    <strong>AskJACS’s Detailed Field Notes</strong>
     <pre>${esc(assessment?.reply || "")}</pre>
   </div>
 
   <div class="foot">
-    <strong>The OECS AI Institute · OECS Trading &amp; Investment Company LLC</strong> · Knowledge Lead: Leandre “Fordy” Rufus.<br>
+    <strong>The OECS AI Institute · OECS Trading &amp; Investment Company LLC</strong> · Knowledge Lead: The OECS AI Institute.<br>
     Always confirm registered agro-chemicals, veterinary prescriptions, withdrawal periods, and notifiable pest/disease reporting with ${esc(country.ministry)} or a licensed veterinarian.
   </div>
 </body>

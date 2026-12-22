@@ -4,7 +4,7 @@ if (!admin.apps.length) {
   admin.initializeApp();
 }
 
-export { askFordy } from "./askFordy";
+export { askFordy, askFordy as askJacs } from "./askFordy";
 export {
   createCheckoutSession,
   paymentWebhook,

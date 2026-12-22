@@ -1,5 +1,5 @@
 /**
- * AskFordy Complete Mobile Seed-to-Bank Farmer Workflow,
+ * AskJACS Complete Mobile Seed-to-Bank Farmer Workflow,
  * Digital Scale Integration (Web Bluetooth BLE & Web Serial USB + Tare/Receipt POS),
  * Cash/Bank Reconciliation, Loan Repayment, Savings Reserve,
  * and Caribbean Nutrition & Food Import Bill Reduction Engine.
@@ -395,7 +395,7 @@ export function evaluateCashReconciliation(expectedCash, countedCash) {
       countedCash: cnt,
       variance: 0,
       status: "balanced",
-      message: "Field cash drawer matches your AskFordy ledger exactly.",
+      message: "Field cash drawer matches your AskJACS ledger exactly.",
     };
   }
   if (variance > 0) {
@@ -486,7 +486,7 @@ export function formatFarmGateReceipt({
   dateStr,
 }) {
   return [
-    `ASKFORDY FARM-GATE SALES RECEIPT`,
+    `ASKJACS FARM-GATE SALES RECEIPT`,
     `Farm: ${farmName} (${territoryName})`,
     `Date: ${dateStr}`,
     `Buyer: ${buyer}`,
@@ -501,6 +501,6 @@ export function formatFarmGateReceipt({
     `--------------------------------`,
     `Nutrition Impact: ~${sale.nutritionServings.toLocaleString()} fresh Caribbean servings`,
     `Food Import Bill Replaced: EC$${sale.importReplacementXcd.toFixed(2)}`,
-    `Powered by AskFordy · The OECS AI Institute`,
+    `Powered by AskJACS · The OECS AI Institute`,
   ].join("\n");
 }

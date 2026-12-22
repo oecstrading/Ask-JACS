@@ -1,4 +1,4 @@
-const CACHE_NAME = "agriforte-shell-v32";
+const CACHE_NAME = "agriforte-shell-v33";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -99,7 +99,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (
-    url.pathname.startsWith("/askFordy") ||
+    url.pathname.startsWith("/askJacs") || url.pathname.startsWith("/askFordy") ||
     url.pathname.startsWith("/createCheckout") ||
     url.pathname.startsWith("/redeemVoucher") ||
     url.pathname.startsWith("/discoverSupermarketProducts")

@@ -410,7 +410,7 @@ export function offlineFieldGuide(question, country, roleLabel, cycleSummary) {
     return `${country.ministry}\n${country.systems}\nPolicy references — ${country.policies}. Confirm active subsidy programmes and current eligibility directly with your local Ministry of Agriculture.`;
   }
   if (idx < 0) {
-    return `Field Guide fallback — Include the crop, age, symptoms and parish in a field note for ${country.ministry}. Available offline topics include ${FIELD_GUIDES.map((x) => x[0]).join(", ")}. Sign in online to consult AskFordy AI (Gemini) for tailored guidance.`;
+    return `Field Guide fallback — Include the crop, age, symptoms and parish in a field note for ${country.ministry}. Available offline topics include ${FIELD_GUIDES.map((x) => x[0]).join(", ")}. Sign in online to consult AskJACS AI (Gemini) for tailored guidance.`;
   }
 
   const roleNote =

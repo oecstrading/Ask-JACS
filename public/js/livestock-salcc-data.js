@@ -1,6 +1,6 @@
 /**
  * Modernized AI-Era Edition of:
- * 1. Leandre "Fordy" Rufus's Livestock Extension Presentation (Union, Saint Lucia — modernized with FAO, WOAH One Health & Generative AI)
+ * 1. The OECS AI Institute’s Livestock Extension Presentation (Union, Saint Lucia — modernized with FAO, WOAH One Health & Generative AI)
  * 2. Sir Arthur Lewis Community College (SALCC) 75-Hour Level 2 Course Profile:
  *    "Agricultural Extension, Communications & Applied AI"
  */
@@ -9,7 +9,7 @@ export const LIVESTOCK_KEYNOTE = {
   title: "AI-Powered Livestock & Rural Extension in the 21st Century",
   subtitle: "Conflict Resolution, Farmer Adoption & Climate-Smart Advisory for the OECS",
   originNote:
-    "Modernized AI edition of Leandre “Fordy” Rufus’s June 2021 New Livestock Building (Union, Saint Lucia) keynote — updated with FAO Climate-Smart Livestock, WOAH One Health / WAHIS, GFRAS New Extensionist, and AskFordy AI workflows.",
+    "Modernized AI edition of The OECS AI Institute’s June 2021 New Livestock Building (Union, Saint Lucia) keynote — updated with FAO Climate-Smart Livestock, WOAH One Health / WAHIS, GFRAS New Extensionist, and AskJACS AI workflows.",
   slides: [
     {
       num: "01",
@@ -23,27 +23,27 @@ export const LIVESTOCK_KEYNOTE = {
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Aligns with the FAO Digital Agricultural Extension Guide & GFRAS 2026–2035 Strategy: pair human empathy and farm walks with offline-first AI copilots (AskFordy) so officers serve 5× more farm households without losing field presence.",
+        "Aligns with the FAO Digital Agricultural Extension Guide & GFRAS 2026–2035 Strategy: pair human empathy and farm walks with offline-first AI copilots (AskJACS) so officers serve 5× more farm households without losing field presence.",
       reference: "FAO Guide on Digital Agricultural Extension · GFRAS New Extensionist",
       prompt:
-        "Explain how an OECS livestock extension officer can combine traditional farm walks with AskFordy AI tools to reach more small-ruminant and poultry farmers without losing farmer trust.",
+        "Explain how an OECS livestock extension officer can combine traditional farm walks with AskJACS AI tools to reach more small-ruminant and poultry farmers without losing farmer trust.",
     },
     {
       num: "02",
       kicker: "Caribbean Extension Heritage · 1902 to 2026",
       title: "From Commodity Transfer to AI-Augmented Farm Enterprise Development",
-      lead: "Saint Lucia’s extension evolution shows why top-down transfer fails — and why Rufus Leandre’s 2006 Farm Enterprise Development Approach is the ideal foundation for AI.",
+      lead: "Saint Lucia’s extension evolution shows why top-down transfer fails — and why The OECS AI Institute’s 2006 Farm Enterprise Development Approach is the ideal foundation for AI.",
       classicPoints: [
         "1902 Caribbean roots & 1914 Smith-Lever landmark → 1956 Banana/Sugar Commodity Approach → 1979 Agricultural Diversification.",
         "1980s FAO Caribbean Agricultural Extension Project (CAEP) & UWI/CARDI Farming Systems Research & Extension (FSR/E).",
-        "2006 IICA Review & Rufus Leandre’s Farm Enterprise Development Approach — uniting agribusiness accounting, commodity value chains, and farmer focus groups (still active in Livestock).",
+        "2006 IICA Review & The OECS AI Institute’s Farm Enterprise Development Approach — uniting agribusiness accounting, commodity value chains, and farmer focus groups (still active in Livestock).",
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Rufus Leandre’s 2006 Farm Enterprise Development Approach now runs digitally: every livestock and crop enterprise links seasonal ledgers, replanting/restocking reserves, satellite plot maps, and AI market-margin coaching in one cloud-synced workspace.",
-      reference: "Rufus Leandre (2006) Farm Enterprise Development · IICA & FAO CAEP",
+        "The OECS AI Institute’s 2006 Farm Enterprise Development Approach now runs digitally: every livestock and crop enterprise links seasonal ledgers, replanting/restocking reserves, satellite plot maps, and AI market-margin coaching in one cloud-synced workspace.",
+      reference: "The OECS AI Institute (2006) Farm Enterprise Development · IICA & FAO CAEP",
       prompt:
-        "Compare the Generalist, Commodity, Farming Systems, and Rufus Leandre's Farm Enterprise Development approaches, and show how AI strengthens the Farm Enterprise model for Caribbean livestock keepers.",
+        "Compare the Generalist, Commodity, Farming Systems, and The OECS AI Institute’s Farm Enterprise Development approaches, and show how AI strengthens the Farm Enterprise model for Caribbean livestock keepers.",
     },
     {
       num: "03",
@@ -74,7 +74,7 @@ export const LIVESTOCK_KEYNOTE = {
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Apply FAO’s Human-in-the-Loop AI Principle: AI never overrides farmer lived experience. Use AskFordy to co-design low-cost demonstrations starting with the tools, local fodder, and housing materials the farmer already owns.",
+        "Apply FAO’s Human-in-the-Loop AI Principle: AI never overrides farmer lived experience. Use AskJACS to co-design low-cost demonstrations starting with the tools, local fodder, and housing materials the farmer already owns.",
       reference: "FAO Improving Agricultural Extension Manual · GFRAS NELK",
       prompt:
         "Design a hands-on 'learn-by-doing' method demonstration for smallholder goat keepers using locally available forage and materials they already have on-farm.",
@@ -91,7 +91,7 @@ export const LIVESTOCK_KEYNOTE = {
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Adopt FAO Climate-Smart Livestock Production: combine live Open-Meteo Temperature-Humidity Index (THI) heat-stress alerts (via AskFordy Farm Map & GIS) with AI-assisted least-cost ration planning using local crop by-products (banana rejects, gliricidia, brewers’ grain) and biogas/compost manure cycling.",
+        "Adopt FAO Climate-Smart Livestock Production: combine live Open-Meteo Temperature-Humidity Index (THI) heat-stress alerts (via AskJACS Farm Map & GIS) with AI-assisted least-cost ration planning using local crop by-products (banana rejects, gliricidia, brewers’ grain) and biogas/compost manure cycling.",
       reference: "FAO elearning: Climate-Smart Livestock Production · AIM for Scale",
       prompt:
         "Build a climate-smart dry-season feeding and heat-stress management checklist for a 25-head small ruminant (sheep & goat) farm in the Eastern Caribbean using local forages and crop by-products.",
@@ -109,7 +109,7 @@ export const LIVESTOCK_KEYNOTE = {
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
         "Integrate the Quadripartite FAO / WOAH / WHO One Health Framework and WAHIS / GLEWS+ early-warning standards: use AI only to structure standardized field triage packets (species, head count, onset timeline, GPS coordinates, symptom photos) for immediate escalation to the Chief Veterinary Officer.",
-      reference: "FAO–WOAH One Health LAC · WOAH WAHIS Caribbean · AskFordy Academy Module 07",
+      reference: "FAO–WOAH One Health LAC · WOAH WAHIS Caribbean · AskJACS Academy Module 07",
       prompt:
         "Draft a structured One Health veterinary referral brief (without diagnosing or prescribing drugs) for a smallholder reporting sudden drop in egg production and respiratory signs in 40 layer hens.",
     },
@@ -125,8 +125,8 @@ export const LIVESTOCK_KEYNOTE = {
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Equip contact farmers and Farmer Field School facilitators with shared AskFordy Field Sheets and AI-summarized district briefs so every local leader shares accurate, Ministry-approved guidance across their WhatsApp groups.",
-      reference: "FAO Improving Agricultural Extension · AskFordy Academy Module 10",
+        "Equip contact farmers and Farmer Field School facilitators with shared AskJACS Field Sheets and AI-summarized district briefs so every local leader shares accurate, Ministry-approved guidance across their WhatsApp groups.",
+      reference: "FAO Improving Agricultural Extension · AskJACS Academy Module 10",
       prompt:
         "Create a fair selection rubric and monthly coaching schedule for working with 6 informal lead livestock farmers in a district while preventing favouritism and misinformation.",
     },
@@ -143,7 +143,7 @@ export const LIVESTOCK_KEYNOTE = {
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
         "Replace legacy overhead transparencies and tape slides with mobile-first visuals: use AI to convert dense technical manuals into 15-minute visual talking points, printable pocket field cards, short SMS/WhatsApp bursts, and participatory demo checklists.",
-      reference: "FAO Communication for Rural Development · AskFordy Academy Module 03",
+      reference: "FAO Communication for Rural Development · AskJACS Academy Module 03",
       prompt:
         "Turn a technical mastitis prevention and clean milking protocol into a tight 15-minute participatory farmer meeting outline with 3 discussion questions and zero academic jargon.",
     },
@@ -159,8 +159,8 @@ export const LIVESTOCK_KEYNOTE = {
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Use AskFordy as a private Behavioural Intelligence Role-Play Coach before tense community meetings — rehearse calm, non-defensive responses to upset farmers, grazing disputes, or subsidy grievances while keeping real identities strictly private.",
-      reference: "Leandre “Fordy” Rufus (2021) Conflict Resolution Framework · GFRAS Facilitation",
+        "Use AskJACS as a private Behavioural Intelligence Role-Play Coach before tense community meetings — rehearse calm, non-defensive responses to upset farmers, grazing disputes, or subsidy grievances while keeping real identities strictly private.",
+      reference: "The OECS AI Institute (2021) Conflict Resolution Framework · GFRAS Facilitation",
       prompt:
         "Role-play a calm, respectful de-escalation dialogue with an angry livestock farmer who believes extension favours larger farms for input vouchers. Focus on uncovering the hidden need and agreeing on one concrete next step.",
     },
@@ -176,8 +176,8 @@ export const LIVESTOCK_KEYNOTE = {
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Apply FAO’s Damage & Loss Assessment Methodology with AskFordy: log structured field notes and GPS plot coordinates offline during visits, then use AI to draft concise Weekly/Monthly E-Reports and M&E summaries — always verified and signed off by the accountable officer.",
-      reference: "FAO Damage & Loss Assessment Methodology · AskFordy Academy Modules 02 & 11",
+        "Apply FAO’s Damage & Loss Assessment Methodology with AskJACS: log structured field notes and GPS plot coordinates offline during visits, then use AI to draft concise Weekly/Monthly E-Reports and M&E summaries — always verified and signed off by the accountable officer.",
+      reference: "FAO Damage & Loss Assessment Methodology · AskJACS Academy Modules 02 & 11",
       prompt:
         "Convert these rough field notes into a crisp 1-page Weekly Extension E-Report (Purpose, Field Visits, Livestock Advisories, Follow-Up Actions, Risks): visited 4 goat farms in Dennery, 2 need worming schedule review with vet, 1 pasture fence damaged by heavy rain.",
     },
@@ -187,14 +187,14 @@ export const LIVESTOCK_KEYNOTE = {
       title: "GIS, Satellite NDVI, Drones, Precision Livestock & AI",
       lead: "What was 'the future' in 2021 is now free in every Caribbean farmer’s pocket — combining satellite imagery, GPS parcel pins, live agro-weather, and AI advice.",
       classicPoints: [
-        "Fordy’s 2021 foresight list: GIS & GPS, Satellite Imagery, Drone Technology, Precision Farming, and Artificial Intelligence.",
+        "AskJACS’s 2021 foresight list: GIS & GPS, Satellite Imagery, Drone Technology, Precision Farming, and Artificial Intelligence.",
         "Real-world Caribbean constraints: rural connectivity gaps, fragmented hillside parcels, and varying digital literacy.",
         "Opportunity: Connect farmers, buyers, processors, hotels, and Ministries on one transparent platform.",
       ],
       aiUpgradeTitle: "2026 AI & FAO Upgrade",
       aiUpgrade:
-        "Already live inside AskFordy’s Farm Map & GIS tab: every OECS farmer can inspect their exact parcel via Google Maps Satellite, Google Earth 3D, Street View, Copernicus Sentinel-2 NDVI, ISRIC SoilGrids, NASA POWER solar data, and live Open-Meteo 7-day rain/ET0 — even syncing farm accounts offline!",
-      reference: "FAO Hand-in-Hand Geospatial · Copernicus Sentinel-2 · AskFordy Farm Map & GIS",
+        "Already live inside AskJACS’s Farm Map & GIS tab: every OECS farmer can inspect their exact parcel via Google Maps Satellite, Google Earth 3D, Street View, Copernicus Sentinel-2 NDVI, ISRIC SoilGrids, NASA POWER solar data, and live Open-Meteo 7-day rain/ET0 — even syncing farm accounts offline!",
+      reference: "FAO Hand-in-Hand Geospatial · Copernicus Sentinel-2 · AskJACS Farm Map & GIS",
       prompt:
         "Explain how an OECS livestock & mixed-crop cooperative can use free satellite imagery (Google Earth, Sentinel-2 NDVI) and live rainfall forecasts to plan rotational grazing and hurricane shelter readiness.",
     },
@@ -202,18 +202,18 @@ export const LIVESTOCK_KEYNOTE = {
       num: "12",
       kicker: "Action Roadmap · OECS Premier AI Extension Platform",
       title: "Building the World’s Premier AI Extension Ecosystem — Starting in the OECS",
-      lead: "Combine Leandre “Fordy” Rufus’s field wisdom, SALCC academic rigour, FAO/WOAH standards, and AskFordy’s cloud AI to serve farmers, buyers, and agribusinesses.",
+      lead: "Combine The OECS AI Institute’s field wisdom, SALCC academic rigour, FAO/WOAH standards, and AskJACS’s cloud AI to serve farmers, buyers, and agribusinesses.",
       classicPoints: [
         "Unite public Ministries, SALCC/UWI academia, IICA/CARDI/FAO partners, input suppliers, and farmer associations.",
         "Embed ethical AI governance: protect farmer privacy, verify technical sources, and never replace veterinary/agronomic accountability.",
         "Measure real impact: higher net farm income, stronger replanting/restocking reserves, faster disaster recovery, and empowered youth & women.",
       ],
-      aiUpgradeTitle: "Next Action Inside AskFordy",
+      aiUpgradeTitle: "Next Action Inside AskJACS",
       aiUpgrade:
         "Continue directly into the modernized 75-hour SALCC College Syllabus below, download the Ministry Workshop Kit, or test a real scenario in the AI Practice Lab.",
       reference: "The OECS AI Institute · SALCC · FAO · WOAH · GFRAS",
       prompt:
-        "Outline a 90-day pilot plan for an OECS Ministry of Agriculture Livestock Division adopting AskFordy AI for extension officers, contact farmers, and hotel/abattoir buyers.",
+        "Outline a 90-day pilot plan for an OECS Ministry of Agriculture Livestock Division adopting AskJACS AI for extension officers, contact farmers, and hotel/abattoir buyers.",
     },
   ],
 };
@@ -226,7 +226,7 @@ export const SALCC_SYLLABUS = {
   credits: 3,
   level: "Level 2 (Academic Year / Semester 1 & 2)",
   totalHours: 75,
-  lecturer: "Leandre “Fordy” Rufus · Curriculum Lead (Modernized with The OECS AI Institute)",
+  lecturer: "The OECS AI Institute · Curriculum Lead",
   assessmentSplit: {
     continuous: 60,
     quizzes: 20,
@@ -268,7 +268,7 @@ export const SALCC_SYLLABUS = {
     },
   ],
   equipmentModernized: [
-    "Offline-capable mobile tablets / smartphones running AskFordy SaaS & field forms",
+    "Offline-capable mobile tablets / smartphones running AskJACS SaaS & field forms",
     "GPS/GIS tools (Google Earth 3D, Copernicus Sentinel-2 NDVI, OpenTopoMap, ISRIC SoilGrids)",
     "Digital projectors, visual storytelling kits & mobile audio recording for bilingual farmer briefs",
     "Field M&E, soil pH/moisture testing & precision farming demonstration kits",
@@ -293,7 +293,7 @@ export const SALCC_SYLLABUS = {
         "AI & Rural Equity: Bridging the rural digital divide with offline-first mobile apps and inclusive local-language outreach.",
       ],
       aiActivity:
-        "Use AskFordy to analyze a rural community profile and design an inclusive outreach strategy reaching smallholder women, youth agri-preneurs, and low-connectivity farmers.",
+        "Use AskJACS to analyze a rural community profile and design an inclusive outreach strategy reaching smallholder women, youth agri-preneurs, and low-connectivity farmers.",
       assessment: "Graded discussions, community profile assignment (5%), quizzes, oral & mid-term exams.",
       linkedMinistryModules: ["01", "03"],
     },
@@ -311,13 +311,13 @@ export const SALCC_SYLLABUS = {
       ],
       outline: [
         "Philosophy (‘Start where people are’), objectives, principles (GAPs/GEP), and agent ethics.",
-        "Evolution of extension models including Rufus Leandre’s 2006 Farm Enterprise Development Approach.",
+        "Evolution of extension models including The OECS AI Institute’s 2006 Farm Enterprise Development Approach.",
         "Individual (farm visits), Group (method/result demos, Farmer Field Schools), and Mass/Digital methods.",
         "Local leader selection & supervision; behavioural intelligence and de-escalating difficult stakeholder conflicts.",
         "AI Extension Copilots: Role-play conflict coaching and augmenting officer capacity without replacing human judgment.",
       ],
       aiActivity:
-        "Conduct a live method demonstration paired with an AskFordy Farm Enterprise budget & AI conflict-resolution role-play.",
+        "Conduct a live method demonstration paired with an AskJACS Farm Enterprise budget & AI conflict-resolution role-play.",
       assessment: "Method/Result demonstration practical, comparative systems case study, quizzes, written & oral exams.",
       linkedMinistryModules: ["02", "07", "10"],
     },
@@ -340,7 +340,7 @@ export const SALCC_SYLLABUS = {
         "Cyber-Extension & Generative AI (FAO e-Agriculture & GFRAS): Prompt design, human-in-the-loop verification, farmer data privacy, and avoiding AI plagiarism.",
       ],
       aiActivity:
-        "Decode a scientific crop/livestock research bulletin using AskFordy into (a) a 1-page technical E-Report, (b) a 60-second radio/WhatsApp farmer script, and (c) verify every technical claim against official Ministry/FAO sources.",
+        "Decode a scientific crop/livestock research bulletin using AskJACS into (a) a 1-page technical E-Report, (b) a 60-second radio/WhatsApp farmer script, and (c) verify every technical claim against official Ministry/FAO sources.",
       assessment: "15-minute live extension presentation, AI-assisted & human-audited advisory portfolio, quizzes, mid-term exam.",
       linkedMinistryModules: ["01", "03", "04"],
     },
@@ -360,10 +360,10 @@ export const SALCC_SYLLABUS = {
         "Programme planning cycle: baseline surveys, needs prioritization, root-cause analysis, strategy & objectives.",
         "Plan of work, calendar of activities, and multi-channel extension campaign design.",
         "M&E concepts, indicator definitions (review rate, completeness, confirmed adoption), and ethical data collection.",
-        "Digital M&E & Precision Field Logging: GPS parcel verification, AskFordy Farm Ledger financial tracking, FAO Damage & Loss assessments, and AI-assisted report synthesis.",
+        "Digital M&E & Precision Field Logging: GPS parcel verification, AskJACS Farm Ledger financial tracking, FAO Damage & Loss assessments, and AI-assisted report synthesis.",
       ],
       aiActivity:
-        "Build a complete 90-day parish extension campaign & M&E log using AskFordy’s Farm Map & GIS weather/parcel data and run a synthetic district audit in the AI Practice Lab.",
+        "Build a complete 90-day parish extension campaign & M&E log using AskJACS’s Farm Map & GIS weather/parcel data and run a synthetic district audit in the AI Practice Lab.",
       assessment: "Extension campaign & Plan of Work project, M&E data interpretation lab, field assignment, final exam.",
       linkedMinistryModules: ["02", "09", "11", "12"],
     },
@@ -387,13 +387,13 @@ export const SALCC_SYLLABUS = {
         "AI Governance in Ministries of Agriculture: Responsible adoption, local source registers, and OECS cross-island transfer.",
       ],
       aiActivity:
-        "Prepare a 21st-Century Climate-Smart & One Health Island Resilience Brief combining live Open-Meteo/CIMH climate signals, AskFordy GIS layers, and Ministry policy alignment.",
+        "Prepare a 21st-Century Climate-Smart & One Health Island Resilience Brief combining live Open-Meteo/CIMH climate signals, AskJACS GIS layers, and Ministry policy alignment.",
       assessment: "Capstone resilience project, guest-speaker seminar reflection, oral defense, final exam (40%).",
       linkedMinistryModules: ["05", "06", "07", "08", "13", "14"],
     },
   ],
   references: [
-    { group: "Caribbean & Core Extension", text: "Gomes, P. I. — Rural Development in the Caribbean; Ganpat, W. G. & Isaac, W.-A. P. (UWI, 2017) — Environmental Sustainability & Climate Change Adaptation Strategies; Leandre, R. (2006/2021) — Farm Enterprise Development & Livestock Extension Manual." },
+    { group: "Caribbean & Core Extension", text: "Gomes, P. I. — Rural Development in the Caribbean; Ganpat, W. G. & Isaac, W.-A. P. (UWI, 2017) — Environmental Sustainability & Climate Change Adaptation Strategies; The OECS AI Institute (2006/2021) — Farm Enterprise Development & Livestock Extension Manual." },
     { group: "FAO & Global Extension Standards", text: "FAO — Improving Agricultural Extension: A Reference Manual (Swanson et al.); FAO Guide on Digital Agricultural Extension & Advisory Services; FAO Communication for Rural Development; FAO e-Agriculture Strategy Guide; FAO Damage & Loss Assessment Methodology." },
     { group: "Livestock, Climate & One Health", text: "FAO elearning — Climate-Smart Livestock Production & Climate-Smart Agriculture; FAO–WOAH–WHO Quadripartite One Health Framework & GLEWS+; WOAH World Animal Health Information System (WAHIS); IPCC & CIMH Caribbean Climate Outlooks." },
     { group: "Professional Competencies & ICT", text: "GFRAS — New Extensionist Learning Kit (NELK) & Global Strategy 2026–2035; Spielman et al. (2021) — ICT in Agricultural Extension in the Developing World (Annual Review)." },

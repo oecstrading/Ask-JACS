@@ -1,5 +1,5 @@
 /**
- * AskFordy Multilingual Internationalization (i18n) Engine
+ * AskJACS Multilingual Internationalization (i18n) Engine
  * Supports:
  *  - English (en)
  *  - Français / French (fr)
@@ -88,7 +88,7 @@ export function saveLanguage(langId) {
 export const TRANSLATIONS = {
   en: {
     // Tabs
-    tab_home: "AskJacs AI",
+    tab_home: "AskJACS AI",
     tab_encyclopedia: "Encyclopedia",
     tab_marketplace: "Market",
     tab_workflow: "Farm ERP & Scale",
@@ -103,7 +103,7 @@ export const TRANSLATIONS = {
     tab_capital: "Capital & Lenders",
     tab_pilot: "Pilot & Governance",
     // Mobile bottom nav
-    mbn_home: "Ask Fordy",
+    mbn_home: "Ask JACS",
     mbn_workflow: "Workflow",
     mbn_scale: "Weigh & Sell",
     mbn_ledger: "Ledger",
@@ -122,11 +122,11 @@ export const TRANSLATIONS = {
     hero_tag: "Caribbean Agricultural Extension",
     hero_title: "What’s growing on your farm?",
     hero_sub:
-      "Consult Fordy on tropical crops, soil pH, IPM scouting, and seasonal profitability — backed by Cloud Firestore offline sync.",
+      "Consult AskJACS on tropical crops, soil pH, IPM scouting, and seasonal profitability — backed by Cloud Firestore offline sync.",
     composer_placeholder:
-      "Ask Fordy or tap Speak: e.g. 'Log expense 200 for fertilizer', 'Weigh and sell', 'Read my profit', or any crop question…",
-    ask_fordy_btn: "Ask Fordy ↑",
-    asking_fordy: "Asking Fordy…",
+      "Ask JACS or tap Speak: e.g. 'Log expense 200 for fertilizer', 'Weigh and sell', 'Read my profit', or any crop question…",
+    ask_fordy_btn: "Ask JACS ↑",
+    asking_fordy: "Asking JACS…",
     try_saying: "🎙️ Try saying:",
     cmd_weigh: '"Weigh and sell"',
     cmd_profit: '"Read my profit"',
@@ -142,7 +142,7 @@ export const TRANSLATIONS = {
     gmail_btn: "📧 Gmail",
     add_field_task: "+ Field task",
     empty_chat:
-      "Ask Fordy any question above — or tap Speak / a quick topic chip — to get structured Caribbean field steps you can turn directly into a Field Task or Ledger expense.",
+      "Ask JACS any question above — or tap Speak / a quick topic chip — to get structured Caribbean field steps you can turn directly into a Field Task or Ledger expense.",
     active_season_snapshot: "Active Season Snapshot",
     net_crop_income: "Net crop income",
     replanting: "Replanting",
@@ -198,10 +198,10 @@ export const TRANSLATIONS = {
     a11y_lang_heading: "🌐 Preferred Language (Interface, Voice & AI)",
     test_voice_clarity: "🔊 Test Voice Clarity",
     stop_voice: "⏹ Stop Voice",
-    share_modal_title: "Share AskFordy & Connect with Buyers / Extension",
+    share_modal_title: "Share AskJACS & Connect with Buyers / Extension",
     scan_phone_camera: "Scan with Phone Camera",
     print_qr_poster: "🖨 Print Market / Ministry QR Poster",
-    ai_refine_wa: "✨ AskFordy AI: Refine & Shorten for WhatsApp",
+    ai_refine_wa: "✨ AskJACS AI: Refine & Shorten for WhatsApp",
     read_draft_aloud: "🔊 Read Draft Aloud",
     send_on_wa: "💬 Send on WhatsApp",
     compose_gmail: "📧 Compose in Gmail",
@@ -212,14 +212,14 @@ export const TRANSLATIONS = {
     close: "✕ Close",
     // Spoken responses
     voice_test_sample:
-      "Hello farmer! This is Ask Fordy. Your voice speed, language, and clarity settings are active. Tap Speak anytime to ask any crop question or say Weigh and sell.",
+      "Hello farmer! This is Ask JACS. Your voice speed, language, and clarity settings are active. Tap Speak anytime to ask any crop question or say Weigh and sell.",
     lang_switched_speech: "Language switched to English.",
-    offline_guide_prefix: "AskFordy Offline Field Guide",
+    offline_guide_prefix: "AskJACS Offline Field Guide",
     offline_ministry_reminder: "Always confirm active subsidy programmes directly with",
   },
 
   fr: {
-    tab_home: "Demander à Fordy",
+    tab_home: "Demander à AskJACS",
     tab_encyclopedia: "Encyclopédie",
     tab_marketplace: "Marché Agricole",
     tab_workflow: "Parcours & Balance",
@@ -230,7 +230,7 @@ export const TRANSLATIONS = {
     tab_standards: "Normes",
     tab_academy: "Académie",
     tab_plans: "Offres & partenaires",
-    mbn_home: "Fordy",
+    mbn_home: "AskJACS",
     mbn_workflow: "Parcours",
     mbn_scale: "Peser/Vendre",
     mbn_ledger: "Journal",
@@ -247,11 +247,11 @@ export const TRANSLATIONS = {
     hero_tag: "Vulgarisation Agricole Caribéenne",
     hero_title: "Que cultivez-vous sur votre ferme ?",
     hero_sub:
-      "Consultez Fordy sur les cultures tropicales, le pH du sol, la lutte intégrée (IPM) et la rentabilité — synchronisé hors ligne avec Cloud Firestore.",
+      "Consultez AskJACS sur les cultures tropicales, le pH du sol, la lutte intégrée (IPM) et la rentabilité — synchronisé hors ligne avec Cloud Firestore.",
     composer_placeholder:
       "Posez une question ou appuyez sur Parler : ex. « Peser et vendre », « Lire mon profit », « Enregistrer dépense 200 engrais »…",
-    ask_fordy_btn: "Demander à Fordy ↑",
-    asking_fordy: "Fordy réfléchit…",
+    ask_fordy_btn: "Demander à AskJACS ↑",
+    asking_fordy: "AskJACS réfléchit…",
     try_saying: "🎙️ Essayez de dire :",
     cmd_weigh: "« Peser et vendre »",
     cmd_profit: "« Lire mon profit »",
@@ -319,10 +319,10 @@ export const TRANSLATIONS = {
     a11y_lang_heading: "🌐 Langue préférée (Interface, Voix & IA)",
     test_voice_clarity: "🔊 Tester la voix",
     stop_voice: "⏹ Arrêter la voix",
-    share_modal_title: "Partager AskFordy & Contacter Acheteurs / Techniciens",
+    share_modal_title: "Partager AskJACS & Contacter Acheteurs / Techniciens",
     scan_phone_camera: "Scanner avec le téléphone",
     print_qr_poster: "🖨 Imprimer l’Affiche QR (Marché / Ministère)",
-    ai_refine_wa: "✨ IA AskFordy : Rédiger pour WhatsApp",
+    ai_refine_wa: "✨ IA AskJACS : Rédiger pour WhatsApp",
     read_draft_aloud: "🔊 Lire le message",
     send_on_wa: "💬 Envoyer sur WhatsApp",
     compose_gmail: "📧 Écrire dans Gmail",
@@ -332,14 +332,14 @@ export const TRANSLATIONS = {
     send_sms: "📱 Envoyer SMS",
     close: "✕ Fermer",
     voice_test_sample:
-      "Bonjour agriculteur ! Ici Ask Fordy. Vos réglages de voix, de langue et de clarté sont actifs. Appuyez sur Parler à tout moment.",
+      "Bonjour agriculteur ! Ici Ask JACS. Vos réglages de voix, de langue et de clarté sont actifs. Appuyez sur Parler à tout moment.",
     lang_switched_speech: "Langue changée en français.",
-    offline_guide_prefix: "Guide Hors-Ligne AskFordy",
+    offline_guide_prefix: "Guide Hors-Ligne AskJACS",
     offline_ministry_reminder: "Confirmez toujours les subventions actives auprès de",
   },
 
   es: {
-    tab_home: "Preguntar a Fordy",
+    tab_home: "Preguntar a AskJACS",
     tab_encyclopedia: "Enciclopedia",
     tab_marketplace: "Mercado Agrícola",
     tab_workflow: "Flujo y Balanza",
@@ -350,7 +350,7 @@ export const TRANSLATIONS = {
     tab_standards: "Normas",
     tab_academy: "Academia",
     tab_plans: "Planes y aliados",
-    mbn_home: "Fordy",
+    mbn_home: "AskJACS",
     mbn_workflow: "Flujo",
     mbn_scale: "Pesar/Vender",
     mbn_ledger: "Libro",
@@ -367,11 +367,11 @@ export const TRANSLATIONS = {
     hero_tag: "Extensión Agrícola del Caribe",
     hero_title: "¿Qué está cultivando en su finca?",
     hero_sub:
-      "Consulte a Fordy sobre cultivos tropicales, pH del suelo, manejo integrado de plagas (MIP) y rentabilidad — con sincronización sin conexión.",
+      "Consulte a AskJACS sobre cultivos tropicales, pH del suelo, manejo integrado de plagas (MIP) y rentabilidad — con sincronización sin conexión.",
     composer_placeholder:
-      "Pregunte a Fordy o toque Hablar: ej. « Pesar y vender », « Leer mi ganancia », « Registrar gasto 200 abono »…",
-    ask_fordy_btn: "Preguntar a Fordy ↑",
-    asking_fordy: "Consultando a Fordy…",
+      "Pregunte a AskJACS o toque Hablar: ej. « Pesar y vender », « Leer mi ganancia », « Registrar gasto 200 abono »…",
+    ask_fordy_btn: "Preguntar a AskJACS ↑",
+    asking_fordy: "Consultando a AskJACS…",
     try_saying: "🎙️ Pruebe decir:",
     cmd_weigh: "« Pesar y vender »",
     cmd_profit: "« Leer mi ganancia »",
@@ -439,10 +439,10 @@ export const TRANSLATIONS = {
     a11y_lang_heading: "🌐 Idioma preferido (Interfaz, Voz e IA)",
     test_voice_clarity: "🔊 Probar Claridad de Voz",
     stop_voice: "⏹ Detener Voz",
-    share_modal_title: "Compartir AskFordy y Conectar con Compradores / Extensión",
+    share_modal_title: "Compartir AskJACS y Conectar con Compradores / Extensión",
     scan_phone_camera: "Escanear con el Celular",
     print_qr_poster: "🖨 Imprimir Afiche QR (Mercado / Ministerio)",
-    ai_refine_wa: "✨ IA AskFordy: Redactar para WhatsApp",
+    ai_refine_wa: "✨ IA AskJACS: Redactar para WhatsApp",
     read_draft_aloud: "🔊 Leer Mensaje",
     send_on_wa: "💬 Enviar por WhatsApp",
     compose_gmail: "📧 Redactar en Gmail",
@@ -452,15 +452,15 @@ export const TRANSLATIONS = {
     send_sms: "📱 Enviar SMS",
     close: "✕ Cerrar",
     voice_test_sample:
-      "¡Hola agricultor! Soy Ask Fordy. Su idioma y claridad de voz están listos. Toque Hablar en cualquier momento para hacer una pregunta.",
+      "¡Hola agricultor! Soy Ask JACS. Su idioma y claridad de voz están listos. Toque Hablar en cualquier momento para hacer una pregunta.",
     lang_switched_speech: "Idioma cambiado a español.",
-    offline_guide_prefix: "Guía Sin Conexión AskFordy",
+    offline_guide_prefix: "Guía Sin Conexión AskJACS",
     offline_ministry_reminder: "Confirme siempre los subsidios vigentes con",
   },
 
   acf: {
     // Authentic Saint Lucian Kwéyòl (Kwéyòl Sent Lisi)
-    tab_home: "Mandé Fordy",
+    tab_home: "Mandé AskJACS",
     tab_encyclopedia: "Gid Maladi & Bèt",
     tab_marketplace: "Maché Jaden",
     tab_workflow: "Twavay Jaden & Balans",
@@ -471,7 +471,7 @@ export const TRANSLATIONS = {
     tab_standards: "Règ & Kalité",
     tab_academy: "Lékòl Agrikilti",
     tab_plans: "Plan & Patnè",
-    mbn_home: "Fordy",
+    mbn_home: "AskJACS",
     mbn_workflow: "Jaden",
     mbn_scale: "Pézé/Vann",
     mbn_ledger: "Liv Lajan",
@@ -488,11 +488,11 @@ export const TRANSLATIONS = {
     hero_tag: "Konsèy Agrikilti Karayib",
     hero_title: "Ki sa ou ka planté anlè jaden’w ?",
     hero_sub:
-      "Mandé Fordy konsèy anlè plantasyon, kalité tè (pH), pwotéjé jaden kont bèt, èk kalkilé pwofi’w — i ka maché menm san entènèt.",
+      "Mandé AskJACS konsèy anlè plantasyon, kalité tè (pH), pwotéjé jaden kont bèt, èk kalkilé pwofi’w — i ka maché menm san entènèt.",
     composer_placeholder:
-      "Mandé Fordy oben pézé Palé : ex. « Pézé épi vann », « Li pwofi mwen », « Dépans 200 dola pou angrè »…",
-    ask_fordy_btn: "Mandé Fordy ↑",
-    asking_fordy: "Fordy ka katjilé…",
+      "Mandé AskJACS oben pézé Palé : ex. « Pézé épi vann », « Li pwofi mwen », « Dépans 200 dola pou angrè »…",
+    ask_fordy_btn: "Mandé AskJACS ↑",
+    asking_fordy: "AskJACS ka katjilé…",
     try_saying: "🎙️ Éséyé di :",
     cmd_weigh: "« Pézé épi vann »",
     cmd_profit: "« Li pwofi mwen »",
@@ -508,7 +508,7 @@ export const TRANSLATIONS = {
     gmail_btn: "📧 Gmail",
     add_field_task: "+ Twavay jaden",
     empty_chat:
-      "Mandé Fordy nenpòt kèsyon anho-a — oben pézé Palé — pou jwenn bon konsèy jaden ou sa mété dwèt adan Liv Lajan’w.",
+      "Mandé AskJACS nenpòt kèsyon anho-a — oben pézé Palé — pou jwenn bon konsèy jaden ou sa mété dwèt adan Liv Lajan’w.",
     active_season_snapshot: "Koudzyé Anlè Sézon-an",
     net_crop_income: "Pwofi nèk jaden",
     replanting: "Rézèv pou wiplanté",
@@ -560,10 +560,10 @@ export const TRANSLATIONS = {
     a11y_lang_heading: "🌐 Chwazi Lang-ou (Ékran, Vwa & AI)",
     test_voice_clarity: "🔊 Tésté Vwa-a",
     stop_voice: "⏹ Wèté Vwa-a",
-    share_modal_title: "Patajé AskFordy & Palé Épi Achtè / Ofisyé Agrikilti",
+    share_modal_title: "Patajé AskJACS & Palé Épi Achtè / Ofisyé Agrikilti",
     scan_phone_camera: "Skané Épi Kaméra Télèfòn-ou",
     print_qr_poster: "🖨 Enpwimé Afich QR Pou Maché / Ministè",
-    ai_refine_wa: "✨ AI AskFordy : Pwépawé Mésaj Pou WhatsApp",
+    ai_refine_wa: "✨ AI AskJACS : Pwépawé Mésaj Pou WhatsApp",
     read_draft_aloud: "🔊 Li Mésaj-la Fò",
     send_on_wa: "💬 Voyé anlè WhatsApp",
     compose_gmail: "📧 Voyé anlè Gmail",
@@ -573,9 +573,9 @@ export const TRANSLATIONS = {
     send_sms: "📱 Voyé SMS",
     close: "✕ Fèmé",
     voice_test_sample:
-      "Bonjou kiltivatè ! Sa sé Ask Fordy an Kwéyòl Sent Lisi. Vwa-a èk gwo lèt-la pwé. Pézé Palé nenpòt lè pou mandé konsèy jaden oben di Pézé épi vann.",
+      "Bonjou kiltivatè ! Sa sé Ask JACS an Kwéyòl Sent Lisi. Vwa-a èk gwo lèt-la pwé. Pézé Palé nenpòt lè pou mandé konsèy jaden oben di Pézé épi vann.",
     lang_switched_speech: "Lang-la chanjé an Kwéyòl Sent Lisi.",
-    offline_guide_prefix: "Gid San Entènèt AskFordy (Kwéyòl Sent Lisi)",
+    offline_guide_prefix: "Gid San Entènèt AskJACS (Kwéyòl Sent Lisi)",
     offline_ministry_reminder: "Toujou véyifyé pwogwam èd ki ouvè jòdi-a épi",
   },
 };

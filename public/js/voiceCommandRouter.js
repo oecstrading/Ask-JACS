@@ -1,18 +1,18 @@
 /**
- * AskFordy · "Hey Fordy" Hands-Free Voice Command Router & Audio-Guided Camera Engine
+ * AskJACS · "Hey JACS" Hands-Free Voice Command Router & Audio-Guided Camera Engine
  *
  * Built specifically for blind and visually impaired Caribbean farmers and
- * Knowledge Lead Leandre "Fordy" Rufus operating exclusively on smartphones
+ * Knowledge Lead The OECS AI Institute operating exclusively on smartphones
  * without a physical keyboard:
- * - Wake-phrase detection ("Hey Fordy" / "Ask Fordy")
+ * - Wake-phrase detection ("Hey JACS" / "Ask JACS")
  * - Instant spoken navigation, Encyclopedia lookup & read-aloud
  * - Natural-language Voice Ledger Logging with spoken confirmation ("Say 'Confirm' to save")
  * - Hands-free Voice Expert Contribution dictation into structured Encyclopedia Field Notes
  * - Real-time camera brightness & focus analyzer for Audio-Guided Tele-Consult capture
  */
 
-const WAKE_PHRASE_RE = /^(?:hey|ok|okay|hello|hi|ask)\s+fordy[\s,.:;-]*/i;
-const BARE_FORDY_RE = /^fordy[\s,.:;-]+/i;
+const WAKE_PHRASE_RE = /^(?:hey|ok|okay|hello|hi|ask)\s+(?:jacs|jacks|jax|fordy)[\s,.:;-]*/i;
+const BARE_FORDY_RE = /^(?:jacs|jacks|jax|fordy)[\s,.:;-]+/i;
 
 export function detectWakePhrase(rawTranscript = "") {
   const clean = String(rawTranscript || "").trim();
@@ -160,7 +160,7 @@ export function parseVoiceLedgerCommand(text = "") {
 
 /**
  * Parses hands-free spoken Field Notes & Advisories dictated by verified Extension Leads
- * such as Leandre "Fordy" Rufus into structured Encyclopedia entries.
+ * such asThe OECS AI Institute into structured Encyclopedia entries.
  */
 export function parseVoiceExpertContribution(
   text = "",
@@ -245,7 +245,7 @@ export function parseVoiceExpertContribution(
     category,
     summary,
     protocolSteps,
-    biosecurityNote: `Dictated via AskFordy Hands-Free Voice Studio (${countryName}). Confirm regulated input registrations and withdrawal periods with local Ministry of Agriculture.`,
+    biosecurityNote: `Dictated via AskJACS Hands-Free Voice Studio (${countryName}). Confirm regulated input registrations and withdrawal periods with local Ministry of Agriculture.`,
     rawDictation: body,
     confirmationSpeech,
   };
@@ -326,7 +326,7 @@ function findEncyclopediaMatch(queryText, speciesProfiles = [], encyclopediaEntr
 }
 
 /**
- * Master Hands-Free Voice Command Router for AskFordy Voice OS.
+ * Master Hands-Free Voice Command Router for AskJACS Voice OS.
  */
 export function routeVoiceCommand(
   rawTranscript = "",
@@ -402,7 +402,7 @@ export function routeVoiceCommand(
     return { type: "read_loan_balance" };
   }
 
-  // 3. Voice Expert Contribution Dictation (Fordy & Verified Extension Leads)
+  // 3. Voice Expert Contribution Dictation (The OECS AI Institute & Verified Extension Leads)
   const voiceNote = parseVoiceExpertContribution(cleaned, speciesProfiles, country.name);
   if (voiceNote) {
     return { type: "voice_expert_note", note: voiceNote };
@@ -414,7 +414,7 @@ export function routeVoiceCommand(
     return { type: "voice_ledger_log", entry: ledgerEntry };
   }
 
-  // 5. Direct Navigation Commands (AgriForté Modules + AskFordy Parity)
+  // 5. Direct Navigation Commands (AgriForté Modules + AskJACS Parity)
   if (/\b(start field consult|open field consult|live field consult|tele.?consult|open camera|inspect plant|inspect animal|examine leaf|examine crop)\b/i.test(lower)) {
     return { type: "open_tele_consult" };
   }
@@ -446,7 +446,7 @@ export function routeVoiceCommand(
     return { type: "navigate", page: 10, label: "Investment and Pricing Model" };
   }
   if (/\b(go home|open home|main screen|home screen|back home|askjacs)\b/i.test(lower)) {
-    return { type: "navigate", page: 0, label: "AskJacs AI Home" };
+    return { type: "navigate", page: 0, label: "AskJACS AI Home" };
   }
 
   // 6. Encyclopedia & Agronomy Lookup ("Search encyclopedia for sweet potato" / "Tell me how to plant dasheen")
@@ -467,7 +467,7 @@ export function routeVoiceCommand(
     }
   }
 
-  // 7. Default: Route straight to Ask Fordy AI (and read answer aloud)
+  // 7. Default: Route straight to Ask JACS AI (and read answer aloud)
   return {
     type: "ask_ai",
     question: cleaned,

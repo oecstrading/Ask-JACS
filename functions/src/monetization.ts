@@ -161,7 +161,7 @@ export const createCheckoutSession = onRequest(
             fee_structure: "customer_pay",
             method: "credit_card",
             order_id: orderId,
-            origin: "AskFordy",
+            origin: "AskJACS",
             response_url: webhookUrl,
             total: amount.toFixed(2),
           });
@@ -249,7 +249,7 @@ export const createCheckoutSession = onRequest(
           params.set("line_items[0][price_data][currency]", "usd");
           params.set(
             "line_items[0][price_data][product_data][name]",
-            `AskFordy Pro Farmer (${billingCycle})`
+            `AskJACS Pro Farmer (${billingCycle})`
           );
           params.set(
             "line_items[0][price_data][unit_amount]",

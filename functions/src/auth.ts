@@ -35,7 +35,7 @@ export async function requireAuth(req: Request): Promise<AuthenticatedUser> {
     throw new HttpError(
       401,
       "unauthenticated",
-      "Sign in with your AskFordy account to use this feature."
+      "Sign in with your AskJACS account to use this feature."
     );
   }
 

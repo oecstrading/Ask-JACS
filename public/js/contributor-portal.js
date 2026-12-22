@@ -1,12 +1,12 @@
 /**
- * AskFordy Verified Contributor & Extension Portal Engine
+ * AskJACS Verified Contributor & Extension Portal Engine
  * Powers:
  *  - Role verification (`farmer`, `student`, `extension_officer`, `scientist`, `ministry_admin`)
  *  - "Contribute Field Guide / Advisory" Studio (new encyclopedia entries + Regional Field Notes)
  *  - Pending Review Queue (`encyclopediaSubmissions/{subId}`) with 1-click Knowledge Lead / Ministry Admin approval
  *  - Gold/Green "Verified by OECS Extension Lead / Official Research" badge metadata
  *  - APA (7th ed.) & Harvard Academic Citation Generator
- *  - Printable / PDF OECS AI Institute & AskFordy Field Extension Fact Sheet Builder
+ *  - Printable / PDF OECS AI Institute & AskJACS Field Extension Fact Sheet Builder
  *  - Offline IndexedDB caching for verified regional contributions
  */
 
@@ -59,7 +59,7 @@ export const TERRITORY_PARISH_PRESETS = {
 
 /**
  * Role verification matrix for the Verified Contributor & Extension Portal.
- * - `ministry_admin` or verified admin emails ("Fordy" / Knowledge Lead):
+ * - `ministry_admin` or verified admin emails (The OECS AI Institute / Knowledge Lead):
  *     Full studio access + direct publish + 1-click approve/reject on `encyclopediaSubmissions/{subId}`.
  * - `scientist`:
  *     Studio access to publish/submit peer-reviewed advisories & trials (`pending_review` unless admin).
@@ -127,7 +127,7 @@ export function evaluateContributorAccess(user, profile, guestRole = null) {
       roleLabel: "Ministry Extension Officer",
       badge: "Extension Contributor · Pending Review Queue",
       reason:
-        "Submissions enter encyclopediaSubmissions (status: pending_review) for 1-click approval by Ministry Admin / Knowledge Lead (Fordy).",
+        "Submissions enter encyclopediaSubmissions (status: pending_review) for 1-click approval by Ministry Admin / Knowledge Lead (The OECS AI Institute).",
     };
   }
 
@@ -161,7 +161,7 @@ export function evaluateContributorAccess(user, profile, guestRole = null) {
 }
 
 /**
- * Starter peer-reviewed contributions verified by Leandre "Fordy" Rufus & OECS Extension Leads.
+ * Starter peer-reviewed contributions verified byThe OECS AI Institute & OECS Extension Leads.
  * Pre-loaded offline so farmers & students immediately benefit from regional alerts and field notes.
  */
 export const STARTER_VERIFIED_CONTRIBUTIONS = [
@@ -179,10 +179,10 @@ export const STARTER_VERIFIED_CONTRIBUTIONS = [
     parish: "Dennery",
     seasonality: "Dry Season (Jan–May)",
     status: "approved",
-    authorName: 'Leandre "Fordy" Rufus',
+    authorName: 'The OECS AI Institute',
     authorRole: "ministry_admin",
-    authorCredentials: "Former Chief Agricultural Extension Officer, Saint Lucia · Knowledge Lead, The OECS AI Institute",
-    verifiedBy: 'Leandre "Fordy" Rufus · OECS Extension Lead',
+    authorCredentials: "Caribbean Agricultural Extension Knowledge Lead · The OECS AI Institute",
+    verifiedBy: 'The OECS AI Institute',
     publishedDate: "2026-11-18",
     photoUrl: "/images/produce/sweet_potato.jpg",
     photoCaption: "Clean, unblemished Caribbean sweet potato roots harvested from 40 cm mulched clay ridges.",
@@ -219,7 +219,7 @@ export const STARTER_VERIFIED_CONTRIBUTIONS = [
     authorName: "Dr. Marissa Charles, PhD",
     authorRole: "scientist",
     authorCredentials: "Plant Pathologist · OECS Regional Plant Health & CARDI Collaborator",
-    verifiedBy: 'Leandre "Fordy" Rufus · OECS Extension Lead',
+    verifiedBy: 'The OECS AI Institute',
     publishedDate: "2026-11-29",
     photoUrl: "/images/produce/plantains_bananas.jpg",
     photoCaption: "Windward Islands banana canopy protection — maintaining ≥6 functional leaves at bunch shooting.",
@@ -254,7 +254,7 @@ export const STARTER_VERIFIED_CONTRIBUTIONS = [
     authorName: "Dr. Andre Baptiste, DVM",
     authorRole: "scientist",
     authorCredentials: "Veterinary Extension Specialist · Caribbean Poultry & Small Ruminant Health",
-    verifiedBy: 'Leandre "Fordy" Rufus · OECS Extension Lead',
+    verifiedBy: 'The OECS AI Institute',
     publishedDate: "2026-12-04",
     photoUrl: "/images/produce/broiler_chicken.jpg",
     photoCaption: "Healthy Cobb 500 tropical broilers raised on dry wood-shaving litter at 1.25 sq ft/bird.",
@@ -337,22 +337,22 @@ export function buildEntryCitations(entry, canonicalUrl = "https://askfordy.web.
   const hasCustomAuthor = Boolean(entry?.authorName);
   const apaAuthor = hasCustomAuthor
     ? formatApaAuthorName(entry.authorName)
-    : 'Rufus, L. "Fordy", & The OECS AI Institute';
+    : 'The OECS AI Institute';
   const harvardAuthor = hasCustomAuthor
     ? formatApaAuthorName(entry.authorName)
-    : 'Rufus, L. "Fordy" and The OECS AI Institute';
+    : 'The OECS AI Institute';
 
   const territoryTag = [entry?.parish, entry?.territory].filter(Boolean).join(", ");
   const regionNote = territoryTag ? ` [${territoryTag}]` : " [OECS & CARICOM]";
-  const platformName = "AskFordy · Caribbean & Global Agricultural Encyclopedia";
+  const platformName = "AskJACS · Caribbean & Global Agricultural Encyclopedia";
   const publisher = "The OECS AI Institute, OECS Trading & Investment Company LLC";
 
   const apa = `${apaAuthor}. (${year}). ${fullTitle}${regionNote}. In ${platformName}. ${publisher}. Retrieved ${accessedHuman}, from ${canonicalUrl}`;
   const harvard = `${harvardAuthor} (${year}) '${fullTitle}'${territoryTag ? ` (${territoryTag})` : ""}, ${platformName}, ${publisher}. Available at: ${canonicalUrl} (Accessed: ${accessedHuman}).`;
 
-  const citeKey = `askfordy_${String(entry?.id || "entry").replace(/[^a-z0-9]/gi, "_")}_${year}`;
+  const citeKey = `askjacs_${String(entry?.id || "entry").replace(/[^a-z0-9]/gi, "_")}_${year}`;
   const bibtex = `@misc{${citeKey},
-  author = {${hasCustomAuthor ? entry.authorName : 'Leandre "Fordy" Rufus and The OECS AI Institute'}},
+  author = {${hasCustomAuthor ? entry.authorName : 'The OECS AI Institute'}},
   title = {${fullTitle}},
   year = {${year}},
   howpublished = {${platformName}},
@@ -374,8 +374,8 @@ export function buildEntryCitations(entry, canonicalUrl = "https://askfordy.web.
 
 function formatApaAuthorName(fullName) {
   const clean = String(fullName || "").replace(/\([^)]*\)/g, "").trim();
-  if (!clean) return 'Rufus, L. "Fordy"';
-  if (clean.toLowerCase().includes("fordy")) return 'Rufus, L. "Fordy"';
+  if (!clean) return 'The OECS AI Institute';
+  if (clean.toLowerCase().includes("oecs ai institute")) return 'The OECS AI Institute';
   const stripped = clean.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.)\s+/i, "").replace(/,\s*(PhD|DVM|MSc|BSc).*$/i, "").trim();
   const parts = stripped.split(/\s+/).filter(Boolean);
   if (parts.length < 2) return stripped;
@@ -397,7 +397,7 @@ function escHtml(s) {
 
 /**
  * Build a publication-grade printable / Save-as-PDF Field Extension Fact Sheet
- * formatted with The OECS AI Institute & AskFordy letterhead, Verified Extension Seal,
+ * formatted with The OECS AI Institute & AskJACS letterhead, Verified Extension Seal,
  * full technical protocol, and APA/Harvard academic citations.
  */
 export function buildExtensionFactSheetHtml(entry, country, extra = {}) {
@@ -415,7 +415,7 @@ export function buildExtensionFactSheetHtml(entry, country, extra = {}) {
   const sci = entry?.scientificName || "";
   const authorLine = entry?.authorName
     ? `${entry.authorName}${entry.authorCredentials ? ` — ${entry.authorCredentials}` : ""}`
-    : 'Leandre "Fordy" Rufus — Former Chief Agricultural Extension Officer, Saint Lucia · The OECS AI Institute';
+    : 'The OECS AI Institute';
   const pubDate = entry?.publishedDate || new Date().toISOString().slice(0, 10);
 
   // Build flexible body blocks for Species Profile, Disease Diagnostic, OR Verified Extension Contribution
@@ -493,7 +493,7 @@ export function buildExtensionFactSheetHtml(entry, country, extra = {}) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>OECS AI Institute · AskFordy Extension Fact Sheet — ${escHtml(title)}</title>
+  <title>OECS AI Institute · AskJACS Extension Fact Sheet — ${escHtml(title)}</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; color: #162921; margin: 0; padding: 24px; background: #f4f7f2; line-height: 1.55; }
@@ -534,11 +534,11 @@ export function buildExtensionFactSheetHtml(entry, country, extra = {}) {
   </div>
   <article class="sheet">
     <header class="header">
-      <div class="eyebrow">❧ The OECS AI Institute · OECS Trading &amp; Investment Company LLC · AskFordy Caribbean Farm OS</div>
+      <div class="eyebrow">❧ The OECS AI Institute · OECS Trading &amp; Investment Company LLC · AskJACS Caribbean Farm OS</div>
       <h1>${escHtml(title)}</h1>
       ${sci ? `<div class="sci">${escHtml(sci)}</div>` : ""}
       <div class="verified-seal">
-        🏅 ${isVerifiedContrib ? "Verified by OECS Extension Lead / Official Research" : "AskFordy Verified Caribbean Extension Reference"}
+        🏅 ${isVerifiedContrib ? "Verified by OECS Extension Lead / Official Research" : "AskJACS Verified Caribbean Extension Reference"}
       </div>
     </header>
     <div class="meta-bar">
@@ -565,7 +565,7 @@ export function buildExtensionFactSheetHtml(entry, country, extra = {}) {
       </div>
     </div>
     <footer class="footer">
-      <span><strong>AskFordy · Caribbean &amp; Global Agricultural Encyclopedia</strong> · https://askfordy.web.app</span>
+      <span><strong>AskJACS · Caribbean &amp; Global Agricultural Encyclopedia</strong> · https://askfordy.web.app</span>
       <span>Advancing Caribbean Food Security, Nutrition &amp; CARICOM 25-by-25</span>
     </footer>
   </article>

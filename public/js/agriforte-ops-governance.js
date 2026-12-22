@@ -60,7 +60,7 @@ export function issueAcademyCertificate({ learnerName, pathwayId, assessmentScor
  */
 export const AGRIFORTE_AI_AGENTS = [
   { id: "onboarding", name: "Onboarding Agent", allowedTools: ["parse_csv_preview", "validate_schema"], humanApprovalBoundary: "User confirms batch before commit" },
-  { id: "agronomy", name: "AskJacs Agronomy Agent", allowedTools: ["search_encyclopedia", "fetch_14_repositories"], humanApprovalBoundary: "Discloses AI advice & Ministry verification" },
+  { id: "agronomy", name: "AskJACS Agronomy Agent", allowedTools: ["search_encyclopedia", "fetch_14_repositories"], humanApprovalBoundary: "Discloses AI advice & Ministry verification" },
   { id: "planning", name: "Production Planning Agent", allowedTools: ["run_crop_budget", "compute_breakeven"], humanApprovalBoundary: "Forecast only; never alters actual GL" },
   { id: "accounting", name: "AI Accounting Agent", allowedTools: ["propose_journal_draft", "detect_duplicate"], humanApprovalBoundary: "CANNOT post journals without explicit human confirmation" },
   { id: "evidence", name: "Evidence Extraction Agent", allowedTools: ["extract_doc_fields", "flag_mismatch"], humanApprovalBoundary: "Flags only; CANNOT approve or verify evidence" },
@@ -69,7 +69,7 @@ export const AGRIFORTE_AI_AGENTS = [
   { id: "portfolio", name: "Lender Portfolio Agent", allowedTools: ["read_tenant_par", "summarize_exposure"], humanApprovalBoundary: "Strict tenant isolation; zero cross-lender leakage" },
   { id: "market", name: "Market Procurement Agent", allowedTools: ["match_harvest_supply", "draft_rfq"], humanApprovalBoundary: "Buyer/farmer must sign binding POs" },
   { id: "climate", name: "Climate Risk Agent", allowedTools: ["fetch_weather", "simulate_climate_shock"], humanApprovalBoundary: "Forecast stress only; never alters actual ledger" },
-  { id: "accessibility", name: "Fordy Voice OS Agent", allowedTools: ["route_voice_command", "read_aloud"], humanApprovalBoundary: "Requires spoken 'Confirm' before financial posting" },
+  { id: "accessibility", name: "AskJACS Voice OS Agent", allowedTools: ["route_voice_command", "read_aloud"], humanApprovalBoundary: "Requires spoken 'Confirm' before financial posting" },
   { id: "training", name: "Academy Tutor Agent", allowedTools: ["quiz_learner", "summarize_module"], humanApprovalBoundary: "Non-accredited coaching only" },
 ];
 

@@ -1,5 +1,5 @@
 /**
- * AskFordy Offline ISO/IEC 18004 QR Code Generator (Byte Mode, ECC Level M)
+ * AskJACS Offline ISO/IEC 18004 QR Code Generator (Byte Mode, ECC Level M)
  * + WhatsApp, Gmail, Google Meet, Google Calendar, Microsoft Teams & SMS Share Hub
  * + AI-Ready Zero-Typing Message Drafts for Caribbean Farmers.
  */
@@ -345,13 +345,13 @@ export function sanitizePhoneDigits(phone = "") {
 
 export function buildShareLinks({
   url = "https://askfordy.web.app",
-  subject = "AskFordy · Caribbean AI Farm Companion",
+  subject = "AskJACS · Caribbean AI Farm Companion",
   text = "",
   phone = "",
   email = "",
-  meetingTitle = "AskFordy Farm Extension Consultation",
+  meetingTitle = "AskJACS Farm Extension Consultation",
 } = {}) {
-  const fullMessage = text ? `${text}\n\nOpen AskFordy: ${url}` : `Open AskFordy: ${url}`;
+  const fullMessage = text ? `${text}\n\nOpen AskJACS: ${url}` : `Open AskJACS: ${url}`;
   const digits = sanitizePhoneDigits(phone);
   const waBase = digits ? `https://wa.me/${digits}` : "https://wa.me/";
   const toEmail = String(email || "").trim();
@@ -387,7 +387,7 @@ export function buildSmartDraft(kind, ctx = {}) {
   const lng = Number(ctx.lng || -60.8965).toFixed(5);
   const latestAdvice = ctx.latestAdvice
     ? String(ctx.latestAdvice).slice(0, 420)
-    : "AskFordy Caribbean AI Extension.";
+    : "AskJACS Caribbean AI Extension.";
 
   if (lang === "fr") {
     if (kind === "harvest_offer") {
@@ -409,28 +409,28 @@ export function buildSmartDraft(kind, ctx = {}) {
         text: [
           `Bonjour, je souhaite un conseil agricole pour ${farmName} à ${territory} (${cropName}).`,
           `Position GPS : https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
-          `Note préliminaire AskFordy :\n${latestAdvice}`,
+          `Note préliminaire AskJACS :\n${latestAdvice}`,
           `Pouvons-nous échanger sur WhatsApp, Gmail ou en appel Google Meet / Teams ?`,
         ].join("\n\n"),
       };
     }
     if (kind === "ministry_bank_report") {
       return {
-        subject: `Bilan Agricole & Sécurité Alimentaire AskFordy — ${farmName} (${territory})`,
+        subject: `Bilan Agricole & Sécurité Alimentaire AskJACS — ${farmName} (${territory})`,
         text: [
-          `BILAN DE SAISON ASKFORDY · ${farmName} (${territory})`,
+          `BILAN DE SAISON ASKJACS · ${farmName} (${territory})`,
           `Culture : ${cropName}`,
           `Ventes : ${unit} ${sales} | Coûts : ${unit} ${costs} | Revenu net : ${unit} ${net}`,
           `Réserve de replantation : ${unit} ${reserve}`,
           `Impact nutrition & importations : ${lbs} lbs (~${servings} portions) remplaçant EC$${importXcd} d'importations.`,
-          `Généré avec AskFordy · The OECS AI Institute.`,
+          `Généré avec AskJACS · The OECS AI Institute.`,
         ].join("\n"),
       };
     }
     return {
-      subject: `Découvrez AskFordy — Application Agricole IA & Voix (${territory})`,
+      subject: `Découvrez AskJACS — Application Agricole IA & Voix (${territory})`,
       text: [
-        `Essayez AskFordy — l'application mobile gratuite pour les agriculteurs et étudiants des Caraïbes !`,
+        `Essayez AskJACS — l'application mobile gratuite pour les agriculteurs et étudiants des Caraïbes !`,
         `• Posez vos questions à la voix et écoutez les réponses en français, anglais, espagnol ou créole`,
         `• Grand texte, haut contraste, balance Bluetooth/USB, reçus WhatsApp et suivi de la réduction des importations alimentaires.`,
       ].join("\n"),
@@ -457,28 +457,28 @@ export function buildSmartDraft(kind, ctx = {}) {
         text: [
           `Hola, solicito orientación agrícola para ${farmName} en ${territory} (${cropName}).`,
           `Ubicación GPS: https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
-          `Nota preliminar de AskFordy:\n${latestAdvice}`,
+          `Nota preliminar de AskJACS:\n${latestAdvice}`,
           `¿Podemos revisarlo por WhatsApp, Gmail o videollamada de Google Meet / Teams?`,
         ].join("\n\n"),
       };
     }
     if (kind === "ministry_bank_report") {
       return {
-        subject: `Informe Agrícola y Seguridad Alimentaria AskFordy — ${farmName} (${territory})`,
+        subject: `Informe Agrícola y Seguridad Alimentaria AskJACS — ${farmName} (${territory})`,
         text: [
-          `RESUMEN DE TEMPORADA ASKFORDY · ${farmName} (${territory})`,
+          `RESUMEN DE TEMPORADA ASKJACS · ${farmName} (${territory})`,
           `Cultivo: ${cropName}`,
           `Ventas: ${unit} ${sales} | Costos: ${unit} ${costs} | Ingreso neto: ${unit} ${net}`,
           `Reserva de resiembra: ${unit} ${reserve}`,
           `Impacto nutricional e importaciones: ${lbs} lbs (~${servings} porciones) reemplazando EC$${importXcd} en importaciones.`,
-          `Preparado con AskFordy · The OECS AI Institute.`,
+          `Preparado con AskJACS · The OECS AI Institute.`,
         ].join("\n"),
       };
     }
     return {
-      subject: `Pruebe AskFordy — App Agrícola con Voz e IA para el Caribe (${territory})`,
+      subject: `Pruebe AskJACS — App Agrícola con Voz e IA para el Caribe (${territory})`,
       text: [
-        `Conozca AskFordy — la app móvil gratuita para agricultores y estudiantes agrícolas del Caribe.`,
+        `Conozca AskJACS — la app móvil gratuita para agricultores y estudiantes agrícolas del Caribe.`,
         `• Haga preguntas con su voz y escuche respuestas claras en español, inglés, francés o criollo`,
         `• Texto extra grande, alto contraste, balanza Bluetooth/USB, recibos por WhatsApp y seguimiento de seguridad alimentaria.`,
       ].join("\n"),
@@ -505,29 +505,29 @@ export function buildSmartDraft(kind, ctx = {}) {
         text: [
           `Bonjou Ofisyé, mwen ka mandé an ti konsèy pou ${farmName} an ${territory} (${cropName}).`,
           `Pozisyon GPS jaden-an : https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
-          `Pwèmyé nòt AskFordy :\n${latestAdvice}`,
+          `Pwèmyé nòt AskJACS :\n${latestAdvice}`,
           `Ès nou sa palé anlè WhatsApp, Gmail oben anlè an vidéo Google Meet / Teams ?`,
         ].join("\n\n"),
       };
     }
     if (kind === "ministry_bank_report") {
       return {
-        subject: `Bilan Jaden & Sékirité Manjé AskFordy — ${farmName} (${territory})`,
+        subject: `Bilan Jaden & Sékirité Manjé AskJACS — ${farmName} (${territory})`,
         text: [
-          `BILAN SÉZON ASKFORDY · ${farmName} (${territory})`,
+          `BILAN SÉZON ASKJACS · ${farmName} (${territory})`,
           `Plantasyon : ${cropName}`,
           `Vant : ${unit} ${sales} | Dépans : ${unit} ${costs} | Pwofi nèk : ${unit} ${net}`,
           `Rézèv pou wiplanté : ${unit} ${reserve}`,
           `Bon manjé & enpòtasyon : ${lbs} liv pwodwi lokal (~${servings} pòsyon) ki wèplasé EC$${importXcd} manjé déwò.`,
-          `Pwépawé épi AskFordy · The OECS AI Institute.`,
+          `Pwépawé épi AskJACS · The OECS AI Institute.`,
         ].join("\n"),
       };
     }
     return {
-      subject: `Éséyé AskFordy — Aplikasyon Jaden Gratis An Kwéyòl (${territory})`,
+      subject: `Éséyé AskJACS — Aplikasyon Jaden Gratis An Kwéyòl (${territory})`,
       text: [
-        `Gadé AskFordy — aplikasyon télèfòn gratis pou kiltivatè èk élèv agrikilti an Karayib-la !`,
-        `• Palé épi vwa-ou èk kouté konsèy Fordy an Kwéyòl Sent Lisi, Anglé, Fwansé oben Panyòl`,
+        `Gadé AskJACS — aplikasyon télèfòn gratis pou kiltivatè èk élèv agrikilti an Karayib-la !`,
+        `• Palé épi vwa-ou èk kouté konsèy AskJACS an Kwéyòl Sent Lisi, Anglé, Fwansé oben Panyòl`,
         `• Gwo lèt pou zié fèb, balans Bluetooth/USB, resi WhatsApp, liv lajan èk kalkil enpòtasyon manjé.`,
       ].join("\n"),
     };
@@ -552,29 +552,29 @@ export function buildSmartDraft(kind, ctx = {}) {
         text: [
           `Hello Extension Officer, I am requesting quick field advice for ${farmName} in ${territory} (${cropName}).`,
           `Farm GPS Pin: https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
-          `AskFordy AI Preliminary Note:\n${latestAdvice}`,
+          `AskJACS AI Preliminary Note:\n${latestAdvice}`,
           `Can we review this via WhatsApp, Gmail, or a quick Google Meet / Teams video call?`,
         ].join("\n\n"),
       };
     case "ministry_bank_report":
       return {
-        subject: `AskFordy Farm Performance & Food Security Summary — ${farmName} (${territory})`,
+        subject: `AskJACS Farm Performance & Food Security Summary — ${farmName} (${territory})`,
         text: [
-          `ASKFORDY SEASON SUMMARY · ${farmName} (${territory})`,
+          `ASKJACS SEASON SUMMARY · ${farmName} (${territory})`,
           `Crop Cycle: ${cropName}`,
           `Harvest Sales: ${unit} ${sales} | Costs: ${unit} ${costs} | Net Crop Income: ${unit} ${net}`,
           `Replanting Reserve Target: ${unit} ${reserve}`,
           `Nutrition & Import-Bill Impact: ${lbs} lbs local produce (~${servings} fresh nutritious servings) replacing EC$${importXcd} in food imports.`,
-          `Prepared automatically with AskFordy · The OECS AI Institute.`,
+          `Prepared automatically with AskJACS · The OECS AI Institute.`,
         ].join("\n"),
       };
     case "invite":
     default:
       return {
-        subject: `Try AskFordy — Free Voice-Powered Caribbean Farm App (${territory})`,
+        subject: `Try AskJACS — Free Voice-Powered Caribbean Farm App (${territory})`,
         text: [
-          `Check out AskFordy — the free mobile app built for Caribbean farmers and agriculture students!`,
-          `• Speak your questions out loud & hear clear voice answers from Fordy in English, French, Spanish, or St. Lucia Kwéyòl`,
+          `Check out AskJACS — the free mobile app built for Caribbean farmers and agriculture students!`,
+          `• Speak your questions out loud & hear clear voice answers from AskJACS in English, French, Spanish, or St. Lucia Kwéyòl`,
           `• Extra-large text & high-contrast mode for easy reading outdoors`,
           `• Weigh & sell with a Bluetooth/USB scale, send WhatsApp receipts, track cash/bank/loans, and measure how your farm reduces our national food import bill.`,
         ].join("\n"),

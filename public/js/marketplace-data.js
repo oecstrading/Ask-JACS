@@ -1,5 +1,5 @@
 /**
- * AskFordy · Caribbean Agri-Marketplace (Phase 1 Inquiry/Reservation + Phase 2 Multi-Vendor E-Commerce & POS Schema)
+ * AskJACS · Caribbean Agri-Marketplace (Phase 1 Inquiry/Reservation + Phase 2 Multi-Vendor E-Commerce & POS Schema)
  * Forward-supply & live harvest directory connecting farmers directly with
  * supermarkets, hotels/restaurants (HoReCa), exporters, and households across
  * Saint Lucia and the OECS/CARICOM.
@@ -2073,7 +2073,7 @@ export function prefillListingFromCropCycle(farm, cycle, country, roleId = "smal
     imageUrls: [resolveRealProduceImage(cropName, category)],
     photoUrl: resolveRealProduceImage(cropName, category),
     sku: generateProductSku(terr, cropName, Math.round(acres * 100)),
-    notes: `Pre-filled from AskFordy Crop Cycle Ledger (${farm?.name || "Active Farm"} · ${acres} acres). Reserve supply directly with the grower.`,
+    notes: `Pre-filled from AskJACS Crop Cycle Ledger (${farm?.name || "Active Farm"} · ${acres} acres). Reserve supply directly with the grower.`,
   };
 }
 
@@ -2097,7 +2097,7 @@ export function buildSupplyReservationDraft(listing, buyerForm = {}) {
   const subject = `Supply Reservation [${norm.sku}]: ${reqQty} ${norm.qtyUnit} ${norm.title} (${norm.territory})`;
   const text = [
     `Hello ${norm.sellerName},`,
-    `I submitted a supply reservation on AskFordy Caribbean Agri-Marketplace (${badge.text}):`,
+    `I submitted a supply reservation on AskJACS Caribbean Agri-Marketplace (${badge.text}):`,
     `• Product: ${norm.title}${norm.variety ? ` (${norm.variety})` : ""} · SKU ${norm.sku}`,
     `• Requested Qty: ${reqQty} ${norm.qtyUnit} @ EC$${Number(norm.priceXCD || 0).toFixed(2)}/${norm.qtyUnit} (~US$${xcdToUsd(norm.priceXCD).toFixed(2)})`,
     `• Estimated Order Total: EC$${totalXcd.toFixed(2)} (~US$${totalUsd.toFixed(2)}) [${norm.priceType}]`,

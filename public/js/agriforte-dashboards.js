@@ -22,8 +22,8 @@ export const AGRIFORTE_SIDEBAR_MODULES = [
   {
     id: "askjacs",
     group: "Core",
-    label: "AskJacs AI",
-    shortLabel: "AskJacs AI",
+    label: "AskJACS AI",
+    shortLabel: "AskJACS AI",
     page: 0,
     matchPages: [0],
     access: "public_qa_allowed",
@@ -137,7 +137,7 @@ export const ROLE_DASHBOARD_PROFILES = [
     label: "Farmer",
     badge: "Producer Workspace",
     serverRoles: ["farmer", "smallholder_farmer", "commercial_farmer", "employee", "manager", "cooperative"],
-    summary: "Crop cycles, double-entry ledger, Digital Farm Passport readiness, harvest sales & AskJacs AI.",
+    summary: "Crop cycles, double-entry ledger, Digital Farm Passport readiness, harvest sales & AskJACS AI.",
     accent: "#103D30",
   },
   {
@@ -536,7 +536,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
         </div>
         <div class="row" style="gap:8px;flex-wrap:wrap">
           <button type="button" class="af-btn-gold" onclick="__AF.openAuth('login')">🔐 Sign In to Live Account</button>
-          <button type="button" class="ghost" onclick="__AF.go(0)">✦ Ask AskJacs AI</button>
+          <button type="button" class="ghost" onclick="__AF.go(0)">✦ AskJACS AI</button>
         </div>
       </div>`
     : `<div class="af-live-strip" role="status">
@@ -562,14 +562,14 @@ export function renderAgriForteLandingAndDashboard(ctx) {
         <h1 class="af-exec-title">Agri<span>Forté</span></h1>
         <p class="af-exec-tagline">Grow. Finance. Prosper.</p>
         <p class="af-exec-sub">
-          Caribbean agricultural ERP, immutable double-entry accounting, Digital Farm Passport, Credit Readiness, commercial offtake, climate intelligence, and <strong>AskJacs AI</strong> (Knowledge Lead: <strong>Leandre “Fordy” Rufus</strong>).
+          Caribbean agricultural ERP, immutable double-entry accounting, Digital Farm Passport, Credit Readiness, commercial offtake, climate intelligence, and <strong>AskJACS AI</strong> (Knowledge Lead: <strong>The OECS AI Institute</strong>).
         </p>
         <div class="af-exec-actions">
           <button type="button" class="af-btn-gold" onclick="__AF.launchIsolatedDemo()">🏛️ Explore Isolated Demo (50 Farms)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(17)">🌊 AgriForté Blue &amp; Green Hub</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(16)">🏦 Laborie Credit Union Pilot Demo</button>
-          <button type="button" class="af-btn-outline-light" onclick="__AF.go(0)">✦ Ask AskJacs AI (Public Q&amp;A)</button>
+          <button type="button" class="af-btn-outline-light" onclick="__AF.go(0)">✦ AskJACS AI (Public Q&amp;A)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.openTeleConsult()">🩺 Live Field Consult</button>
           <a class="af-btn-outline-light" href="#afDocsQrHub" style="text-decoration:none;display:inline-flex;align-items:center;">📚 User Manual &amp; Deck (QR)</a>
           ${
@@ -610,7 +610,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
             <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#E8F4EE;color:#103D30;padding:2px 8px;border-radius:999px;margin-bottom:5px;">11 CHAPTERS · MOBILE &amp; DESKTOP</span>
             <h3 style="margin:0 0 5px;font-size:16px;color:#103D30;">📖 AgriForté V4.0 User Manual</h3>
             <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
-              Step-by-step operational guide covering PWA install, Autonomous Onboarding, 8 Workspaces, AskJacs AI, Kwéyòl Voice OS, Fisheries/Seamoss ERP, Double-Entry GL, Credit Unions, Co-ops, IoT &amp; Compliance.
+              Step-by-step operational guide covering PWA install, Autonomous Onboarding, 8 Workspaces, AskJACS AI, Kwéyòl Voice OS, Fisheries/Seamoss ERP, Double-Entry GL, Credit Unions, Co-ops, IoT &amp; Compliance.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:7px;">
               <a class="go" href="/docs/manual.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#103D30;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📖 Open Manual</a>
@@ -707,12 +707,12 @@ export function renderAgriForteLandingAndDashboard(ctx) {
         </section>
 
         <section class="af-action-card">
-          <span class="tag">AskJacs AI · Bookkeeping &amp; Field Triage</span>
+          <span class="tag">AskJACS AI · Bookkeeping &amp; Field Triage</span>
           <h3>AI Farm Co-Pilot</h3>
           <p>Speak or type sales (e.g., <em>"Sold 250 lb tomatoes at EC$5/lb"</em>) to stage balanced double-entry drafts, or launch Live Tele-Agronomy camera triage.</p>
           <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:auto">
             <button type="button" class="go" onclick="__AF.go(4)">📒 AI Accounting Draft</button>
-            <button type="button" class="ghost" onclick="__AF.go(0)">✦ Ask AskJacs AI</button>
+            <button type="button" class="ghost" onclick="__AF.go(0)">✦ AskJACS AI</button>
           </div>
         </section>
 
@@ -963,7 +963,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
           <div>
             <span class="tag">Institutional Investment Thesis</span>
             <h3>Scalable Caribbean Agri-Fintech Infrastructure</h3>
-            <p>AgriForté pairs field-first AI agronomy (AskJacs AI) with verifiable double-entry farm accounting, unlocking institutional lending across OECS and CARICOM while keeping domain engines 100% cloud-portable.</p>
+            <p>AgriForté pairs field-first AI agronomy (AskJACS AI) with verifiable double-entry farm accounting, unlocking institutional lending across OECS and CARICOM while keeping domain engines 100% cloud-portable.</p>
             <ul class="af-checklist">
               <li><strong>Revenue Diversification:</strong> 7 SaaS &amp; institutional tiers (Smallholder Free/Pro, Commercial ERP, Lender Seats, Buyer Portal, Ministry Licensing)</li>
               <li><strong>Zero Unauthorized Partner Claims:</strong> All 10 ecosystem institutions tracked transparently in the Governance Register</li>

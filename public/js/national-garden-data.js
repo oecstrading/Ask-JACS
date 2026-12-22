@@ -1,26 +1,26 @@
 /**
- * AskFordy National Backyard Gardening & Climate-Smart Greenhouse Project Blueprint
+ * AskJACS National Backyard Gardening & Climate-Smart Greenhouse Project Blueprint
  * Grounded in CARDI Tropical Greenhouse Growers Manual, FAO Caribbean Protected Agriculture
  * & Digital Horticulture (2026), FAO Antigua & Barbuda Backyard Gardening / Zero Hunger
- * lessons, CARICOM 25-by-25, OECS FAST, and Leandre "Fordy" Rufus's extension methodology.
+ * lessons, CARICOM 25-by-25, OECS FAST, and The OECS AI Institute’s extension methodology.
  */
 
 export const NATIONAL_GARDEN_PROJECT = {
   title: "National Backyard Gardening & Climate-Smart Greenhouse Initiative",
   tagline:
-    "Using AI and AskFordy as the operational backbone to launch a country-wide homestead food security & smallholder protected-agriculture programme across the OECS.",
+    "Using AI and AskJACS as the operational backbone to launch a country-wide homestead food security & smallholder protected-agriculture programme across the OECS.",
   fordyPrinciple:
-    "“Give a family a bag of vegetables and they eat for three days; give them a climate-smart backyard kit or shade-house backed by daily AI extension coaching and a replanting reserve, and they feed their household, cut the national food import bill, and build an agribusiness.” — Grounded in Leandre “Fordy” Rufus’s Farm Enterprise Development philosophy.",
+    "“Give a family a bag of vegetables and they eat for three days; give them a climate-smart backyard kit or shade-house backed by daily AI extension coaching and a replanting reserve, and they feed their household, cut the national food import bill, and build an agribusiness.” — Grounded in The OECS AI Institute’s Farm Enterprise Development philosophy.",
   whyAiChangesEverything: [
     {
       challenge: "Extension Officer Bandwidth Bottleneck",
       legacyOutcome: "1 officer cannot visit 500 backyard growers and 60 shade-houses weekly; dropout rates spike after Month 2.",
-      aiSolution: "AskFordy delivers 24/7 crop, soil, pest, and irrigation triage to every beneficiary phone while escalating only complex cases to Ministry officers.",
+      aiSolution: "AskJACS delivers 24/7 crop, soil, pest, and irrigation triage to every beneficiary phone while escalating only complex cases to Ministry officers.",
     },
     {
       challenge: "Tropical Heat Stress & Whitefly / Virus Losses",
       legacyOutcome: "Lowland greenhouses hit >40°C by 10 AM; unmonitored humidity and whiteflies wipe out sweet pepper and tomato cycles.",
-      aiSolution: "Pairs CARDI passive-ventilation designs & FAO anti-thermic poly/sensors with AskFordy live Open-Meteo ET0/rain alerts and rapid IPM scouting checklists.",
+      aiSolution: "Pairs CARDI passive-ventilation designs & FAO anti-thermic poly/sensors with AskJACS live Open-Meteo ET0/rain alerts and rapid IPM scouting checklists.",
     },
     {
       challenge: "Market Gluts & Uncoordinated Planting",
@@ -30,7 +30,7 @@ export const NATIONAL_GARDEN_PROJECT = {
     {
       challenge: "Zero Record-Keeping & Unfunded Next Cycle",
       legacyOutcome: "Growers spend gross harvest cash without saving for new UV plastic, seedlings, or fertilizer, halting after 1 crop.",
-      aiSolution: "AskFordy Farm Ledger runs offline on rural phones and automatically rings-fences a 25% Replanting & Structure Maintenance Reserve.",
+      aiSolution: "AskJACS Farm Ledger runs offline on rural phones and automatically rings-fences a 25% Replanting & Structure Maintenance Reserve.",
     },
   ],
   backyardMethods: [
@@ -38,25 +38,25 @@ export const NATIONAL_GARDEN_PROJECT = {
       name: "Tropical Raised & Keyhole Compost Beds",
       fit: "Rural & peri-urban yards with heavy rainfall or clay soils",
       spec: "1.2m wide × 3m long raised beds (30–45cm high) with central kitchen-waste compost basket; drains tropical downpours and doubles root depth.",
-      aiRole: "AskFordy guides bed soil-compost ratios, pH liming, and companion planting (marigold/chive pest borders).",
+      aiRole: "AskJACS guides bed soil-compost ratios, pH liming, and companion planting (marigold/chive pest borders).",
     },
     {
       name: "Self-Watering Wicking Beds & Vertical Towers",
       fit: "Concrete yards, urban apartments, & dry limestone islands (Antigua, Anguilla, Barbuda)",
       spec: "Sub-irrigated reservoir liner using recycled food-grade drums or vertical PVC/pocket towers — cuts evaporative water loss by up to 50%.",
-      aiRole: "AskFordy calculates reservoir refill intervals using live plot ET0 and rainfall forecasts from Farm Map & GIS.",
+      aiRole: "AskJACS calculates reservoir refill intervals using live plot ET0 and rainfall forecasts from Farm Map & GIS.",
     },
     {
       name: "Zero-Electricity Kratky Hydroponics",
       fit: "Schools, youth agri-preneurs, & fast-turn leafy greens/herbs",
       spec: "Passive floating-raft tubs under 30–50% shade cloth — no electric pump required; produces crisp lettuce, pak choi, and basil in 28–35 days.",
-      aiRole: "AskFordy walks beginners step-by-step through nutrient EC/pH target ranges and root-oxygen air-gap checks.",
+      aiRole: "AskJACS walks beginners step-by-step through nutrient EC/pH target ranges and root-oxygen air-gap checks.",
     },
     {
       name: "Micro-Rainwater Harvesting + Gravity Drip Kit",
       fit: "Every national backyard starter kit",
       spec: "Roof gutter diverter into a 400–1,000L covered food-grade tank elevated 1m feeding a 50-emitter gravity drip line + inline mesh filter.",
-      aiRole: "AskFordy converts 10-minute emitter catch tests into exact L/hr watering schedules matched to weekly weather.",
+      aiRole: "AskJACS converts 10-minute emitter catch tests into exact L/hr watering schedules matched to weekly weather.",
     },
   ],
   greenhouseMethods: [
@@ -64,25 +64,25 @@ export const NATIONAL_GARDEN_PROJECT = {
       name: "CARDI / FAO Tropical Passive-Ventilation Architecture",
       fit: "Lowland & mid-elevation OECS plots (<500m)",
       spec: "Split-roof / saw-tooth leeward ridge vent (>=20% of floor area), sidewalls >=3.0m (10 ft) high, aligned to Easterly Trade Winds, clad with UV-diffused anti-thermic plastic & 50-mesh anti-insect screen.",
-      aiRole: "AskFordy verifies plot orientation and slope via Farm Map & GIS (Google Earth 3D + OpenTopoMap) before foundations are poured.",
+      aiRole: "AskJACS verifies plot orientation and slope via Farm Map & GIS (Google Earth 3D + OpenTopoMap) before foundations are poured.",
     },
     {
       name: "Hurricane-Resilient Anchoring & Storm Protocol",
       fit: "All 11 OECS hurricane-belt territories",
       spec: "Galvanized steel crossed-arch frames in concrete footings, reinforced bracing, quick-release wiggle-wire roof poly clips for Cat 2+ storms, and high-capacity gutters tied to 2,500–5,000L storage tanks.",
-      aiRole: "AskFordy triggers a 72-hour NOAA/CIMH pre-storm greenhouse skinning & drainage checklist plus post-storm FAO Damage & Loss logging.",
+      aiRole: "AskJACS triggers a 72-hour NOAA/CIMH pre-storm greenhouse skinning & drainage checklist plus post-storm FAO Damage & Loss logging.",
     },
     {
       name: "Soilless Grow-Bags vs. Solarised Compost Raised Beds",
       fit: "Smallholder commercial houses (1,000–3,000 sq ft)",
       spec: "Use washed cocopeat/perlite grow-bags where affordable, or deeply composted, clear-plastic solarised raised beds (proven in Saint Lucia & Jamaica) to suppress bacterial wilt & nematodes.",
-      aiRole: "AskFordy guides weekly handheld EC/pH logging, lime dosing adjustments, and fertigation splits across vegetative vs. fruiting stages.",
+      aiRole: "AskJACS guides weekly handheld EC/pH logging, lime dosing adjustments, and fertigation splits across vegetative vs. fruiting stages.",
     },
     {
       name: "Digital Microclimate Sensors + Weekly IPM Scouting",
       fit: "FAO 2026 Caribbean Digital Horticulture standard",
       spec: "Low-cost temperature/humidity/soil-moisture loggers + yellow/blue sticky traps and double-door vestibule entry to exclude whiteflies, thrips, and aphids.",
-      aiRole: "Farmers enter daily readings or pest counts into AskFordy for immediate VPD/heat mitigation and Ministry-approved IPM action steps.",
+      aiRole: "Farmers enter daily readings or pest counts into AskJACS for immediate VPD/heat mitigation and Ministry-approved IPM action steps.",
     },
   ],
   crops: [
@@ -159,8 +159,8 @@ export const NATIONAL_GARDEN_PROJECT = {
       title: "GIS Site Screening, Standards & Facilitator Certification",
       actions: [
         "Cabinet / Ministry approval aligning targets with OECS FAST & CARICOM 25-by-25 import substitution.",
-        "Certify district extension officers & community Backyard Garden Facilitators via AskFordy Academy (14-Module Curriculum + SALCC practicals).",
-        "Use AskFordy Farm Map & GIS (Google Earth 3D, CHARIM flood/landslide maps, Open-Meteo rainfall) to screen safe, well-drained greenhouse & school sites.",
+        "Certify district extension officers & community Backyard Garden Facilitators via AskJACS Academy (14-Module Curriculum + SALCC practicals).",
+        "Use AskJACS Farm Map & GIS (Google Earth 3D, CHARIM flood/landslide maps, Open-Meteo rainfall) to screen safe, well-drained greenhouse & school sites.",
       ],
     },
     {
@@ -168,7 +168,7 @@ export const NATIONAL_GARDEN_PROJECT = {
       title: "Standardized Kit & Shade-House Deployment + Ministry AI Vouchers",
       actions: [
         "Distribute standardized Backyard Starter Kits (raised-bed/wicking materials, 400L rainwater gravity drip, clean seedlings, compost guide) and cost-shared 1,500 sq ft hurricane-resilient greenhouses.",
-        "Bundle an official AskFordy Ministry Sponsorship Voucher (e.g., SLU-GARDEN-2026) with every kit so beneficiaries unlock unlimited AskFordy AI & Cloud Ledger sync at $0 cost.",
+        "Bundle an official AskJACS Ministry Sponsorship Voucher (e.g., SLU-GARDEN-2026) with every kit so beneficiaries unlock unlimited AskJACS AI & Cloud Ledger sync at $0 cost.",
         "Establish 1 Training Demonstration Centre & School Garden per agricultural district (following FAO Antigua & Barbuda Zero Hunger best practice).",
       ],
     },
@@ -176,8 +176,8 @@ export const NATIONAL_GARDEN_PROJECT = {
       phase: "Phase 3 · Months 5–9",
       title: "AI Daily Coaching, Pest Triage & Anti-Glut Staggered Harvests",
       actions: [
-        "Assign parishes staggered 2-week planting waves inside AskFordy so sweet peppers, tomatoes, and lettuce reach hotels, supermarkets, and School Feeding steadily year-round.",
-        "Beneficiaries log weekly water, EC/pH, pest scouting counts, and expenses offline in AskFordy Farm Ledger; AI flags heat-stress or whitefly spikes early.",
+        "Assign parishes staggered 2-week planting waves inside AskJACS so sweet peppers, tomatoes, and lettuce reach hotels, supermarkets, and School Feeding steadily year-round.",
+        "Beneficiaries log weekly water, EC/pH, pest scouting counts, and expenses offline in AskJACS Farm Ledger; AI flags heat-stress or whitefly spikes early.",
         "Hold bi-weekly 15-minute community demo clinics led by trained local contact farmers.",
       ],
     },
@@ -219,7 +219,7 @@ export const NATIONAL_GARDEN_PROJECT = {
  * - Backyard Starter Kit: EC$350 capex -> ~EC$1,800/yr household grocery savings & surplus (~300 lbs/yr)
  * - 1,500 sq ft Tropical Greenhouse: EC$22,000 capex -> ~EC$28,000/yr gross high-value crops (~4,200 lbs/yr)
  * - School / Community Demo Garden: EC$4,500 capex -> ~EC$6,000/yr school feeding value (~1,000 lbs/yr)
- * - AI & Extension Facilitation Layer: EC$85/beneficiary/yr (AskFordy Sponsored Voucher + facilitator clinics)
+ * - AI & Extension Facilitation Layer: EC$85/beneficiary/yr (AskJACS Sponsored Voucher + facilitator clinics)
  */
 export function calculateNationalProjectImpact({
   backyardKits = 1000,

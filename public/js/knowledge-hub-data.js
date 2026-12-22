@@ -1,5 +1,5 @@
 /**
- * AskFordy Caribbean & Global Agricultural Encyclopedia — Complete 27-Species Knowledge Hub
+ * AskJACS Caribbean & Global Agricultural Encyclopedia — Complete 27-Species Knowledge Hub
  * Covers:
  *  A. 19 Caribbean Crops & Root/Tree Systems (Sweet Potato, Dasheen/Taro, Eddoes, Tannia, Yams,
  *     Cassava, Bananas & Plantains, Cocoa, Breadfruit, Citrus, Tomatoes, Sweet & Hot Peppers,
@@ -1652,7 +1652,7 @@ export function renderSpeciesDiagramSvg(species) {
 
 /**
  * Build a Structured Master Answer offline / in Guest Preview for ANY crop agronomy or livestock
- * husbandry question so every user sees Fordy's structured format + interactive repository links.
+ * husbandry question so every user sees AskJACS’s structured format + interactive repository links.
  */
 export function buildOfflineMasterGuideAnswer(question, country, role = "smallholder_farmer") {
   const q = String(question || "").toLowerCase();

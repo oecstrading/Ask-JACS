@@ -246,7 +246,7 @@ const { pathToFileURL } = require("node:url");
     currency: "XCD",
     dateStr: "2026-12-14",
   });
-  assert.ok(receipt.includes("ASKFORDY FARM-GATE SALES RECEIPT"));
+  assert.ok(receipt.includes("ASKJACS FARM-GATE SALES RECEIPT"));
   assert.ok(receipt.includes("38.00 lbs"));
   assert.ok(receipt.includes("Food Import Bill Replaced: EC$171.00"));
 
@@ -486,7 +486,7 @@ const { pathToFileURL } = require("node:url");
     diagLivestock,
     "Saint Lucia"
   );
-  assert.ok(txtSheet.includes("ASKFORDY · CARIBBEAN AGRICULTURAL & VETERINARY DIAGNOSTIC SHEET"));
+  assert.ok(txtSheet.includes("ASKJACS · CARIBBEAN AGRICULTURAL & VETERINARY DIAGNOSTIC SHEET"));
   assert.ok(txtSheet.includes("Merck Veterinary Manual"));
 
   const printHtml = encMod.buildDiagnosticPrintHtml(
@@ -837,7 +837,7 @@ const { pathToFileURL } = require("node:url");
   assert.equal(sciAccess.canSubmit, true);
 
   const adminPortalAccess = portalMod.evaluateContributorAccess(
-    { uid: "a1", email: "fordy@askfordy.org" },
+    { uid: "a1", email: "info@oecstrading.com" },
     { role: "ministry_admin" }
   );
   assert.equal(adminPortalAccess.canSubmit, true);
@@ -849,7 +849,7 @@ const { pathToFileURL } = require("node:url");
     portalMod.STARTER_VERIFIED_CONTRIBUTIONS[0],
     "https://askfordy.web.app/?view=encyclopedia&contrib=contrib-fordy-sweet-potato-dennery-clay"
   );
-  assert.ok(sampleCite.apa.includes('Rufus, L. "Fordy"') && sampleCite.apa.includes("The OECS AI Institute"), "APA citation must include author & OECS AI Institute");
+  assert.ok(sampleCite.apa.includes("The OECS AI Institute"), "APA citation must include The OECS AI Institute");
   assert.ok(sampleCite.harvard.includes("Available at:") && sampleCite.harvard.includes("Accessed:"), "Harvard citation must follow standard format");
   assert.ok(sampleCite.bibtex.startsWith("@misc{"), "BibTeX export must be valid");
 
@@ -1137,9 +1137,11 @@ const { pathToFileURL } = require("node:url");
     routeVoiceCommand,
   } = await import("./public/js/voiceCommandRouter.js");
 
-  const wake = detectWakePhrase("Hey Fordy, open encyclopedia");
-  assert.strictEqual(wake.triggered, true, "Wake phrase must trigger on Hey Fordy");
+  const wake = detectWakePhrase("Hey JACS, open encyclopedia");
+  assert.strictEqual(wake.triggered, true, "Wake phrase must trigger on Hey JACS");
   assert.strictEqual(wake.remainder, "open encyclopedia");
+  const wakeCompat = detectWakePhrase("Hey Fordy, open encyclopedia");
+  assert.strictEqual(wakeCompat.triggered, true, "Backwards-compatible wake phrase must still trigger");
 
   const vLedger = parseVoiceLedgerCommand("Log expense 150 dollars for fertilizer on sweet potatoes");
   assert.ok(vLedger, "Voice ledger command must parse expense amount, stage, category, and crop");
@@ -1156,7 +1158,7 @@ const { pathToFileURL } = require("node:url");
   assert.ok(String(vNote.targetSpeciesId || "").includes("dasheen"), "Voice Expert Contribution must match Dasheen species profile");
   assert.strictEqual(vNote.parish, "Dennery");
 
-  const rNav = routeVoiceCommand("Hey Fordy open marketplace", { speciesProfiles: seederMod.CORE_SEEDER_CATALOG, encyclopediaEntries: encMod.STARTER_ENCYCLOPEDIA_ENTRIES });
+  const rNav = routeVoiceCommand("Hey JACS open marketplace", { speciesProfiles: seederMod.CORE_SEEDER_CATALOG, encyclopediaEntries: encMod.STARTER_ENCYCLOPEDIA_ENTRIES });
   assert.strictEqual(rNav.type, "navigate");
   assert.strictEqual(rNav.page, 2);
 
@@ -1186,7 +1188,7 @@ const { pathToFileURL } = require("node:url");
 
   // 14i. AgriForté Transformation Suite (Prompts 01, 02, 04, 05, 08–16, 24, 25)
   assert.ok(fs.existsSync("AGRIFORTE_PROGRESS.md") && fs.existsSync("ARCHITECTURE_ADR.md"), "Prompt 01 requires AGRIFORTE_PROGRESS.md and ARCHITECTURE_ADR.md");
-  assert.ok(indexHtml.includes("AgriForté") && indexHtml.includes("Grow. Finance. Prosper.") && indexHtml.includes("AskJacs AI") && indexHtml.includes('class="skip-link"'), "Prompt 02/04 require AgriForté brand, slogan, AskJacs AI, and skip-link");
+  assert.ok(indexHtml.includes("AgriForté") && indexHtml.includes("Grow. Finance. Prosper.") && indexHtml.includes("AskJACS AI") && indexHtml.includes('class="skip-link"'), "Prompt 02/04 require AgriForté brand, slogan, AskJACS AI, and skip-link");
   const cssText = fs.readFileSync("public/styles.css", "utf8");
   assert.ok(cssText.includes("#103D30") && cssText.includes("#D5B66B") && cssText.includes("#80AD77") && cssText.includes("#173B56") && cssText.includes("#F4F5EF"), "Prompt 02 official AgriForté color tokens must be present in styles.css");
   assert.ok(smRulesText.includes("match /organizations/{orgId}") && smRulesText.includes("match /farms/{farmId}/journals/{journalId}") && smRulesText.includes("match /farms/{farmId}/verifications/{verId}") && smRulesText.includes("match /farms/{farmId}/consents/{consentId}"), "Prompt 05 multi-tenant rules must cover organizations, immutable journals, segregation-of-duties verifications, and revocable consents");
@@ -1496,7 +1498,7 @@ const { pathToFileURL } = require("node:url");
 
   const expected12 = [
     "Dashboard",
-    "AskJacs AI",
+    "AskJACS AI",
     "Farm Management",
     "Production and Harvest",
     "Finance and Accounting",
@@ -1724,5 +1726,5 @@ const { pathToFileURL } = require("node:url");
     assert.ok(!content.includes("generativelanguage.googleapis.com"), `${file} must not call Gemini directly from browser`);
   }
 
-  console.log("ALL AgriForté Prompts 01–34 + UI Acceptance (12-Module Collapsible Sidebar, 6 Role Dashboards, Vector Charts, Hero Imagery, Server RBAC) + AskFordy Parity smoke tests passed!");
+  console.log("ALL AgriForté Prompts 01–34 + UI Acceptance (12-Module Collapsible Sidebar, 6 Role Dashboards, Vector Charts, Hero Imagery, Server RBAC) + AskJACS Parity smoke tests passed!");
 })();

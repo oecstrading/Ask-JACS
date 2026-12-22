@@ -1,5 +1,5 @@
 /**
- * AskFordy Caribbean Disease & Pest Encyclopedia
+ * AskJACS Caribbean Disease & Pest Encyclopedia
  * Rich offline-first diagnostic catalog covering high-priority Caribbean Crops,
  * Livestock & Poultry, Early vs. Advanced visual diagnostic SVG diagrams,
  * curated CARDI/FAO/UWI/USDA videos, CABI/WOAH/FAO/CARDI/UWI references,
@@ -1119,7 +1119,7 @@ function extractCleanDiagnosticTopic(question) {
     .replace(/https?:\/\/\S+/g, "")
     .replace(/[^\p{L}\p{N}\s\-/']/gu, " ")
     .replace(
-      /\b(please|help|me|my|the|in|on|for|with|and|or|are|is|how|to|do|i|can|what|why|about|this|disease|caribbean|saint lucia|oecs|tell|explain|give|fordy|check|confirm|field|symptoms)\b/gi,
+      /\b(please|help|me|my|the|in|on|for|with|and|or|are|is|how|to|do|i|can|what|why|about|this|disease|caribbean|saint lucia|oecs|tell|explain|give|jacs|fordy|check|confirm|field|symptoms)\b/gi,
       " "
     )
     .replace(/\s+/g, " ")
@@ -1376,14 +1376,14 @@ export function convertTurnToFieldNoteEntry(
       palette: diag.domain === "livestock" ? ["#124838", "#b36b19", "#8c2d19"] : ["#3a7d44", "#c8a33a", "#2b1d14"],
       subject: diag.domain === "livestock" ? "livestock_alert" : "leaf_streaks",
       earlyCaption: `Question logged: ${String(turn?.q || "").slice(0, 140)}`,
-      advancedCaption: `Saved from AskFordy Diagnostic Consultation (${new Date().toLocaleDateString()}).`,
+      advancedCaption: `Saved from AskJACS Diagnostic Consultation (${new Date().toLocaleDateString()}).`,
     },
     summary: `Question: ${turn?.q || ""}`,
     symptoms: lines.slice(0, 6),
     fieldDiagnosis: String(turn?.r || ""),
     prevention: [
       "Follow immediate biosecurity, isolation, and tool sanitation steps listed in the saved diagnostic report.",
-      "Log follow-up observations and photos in AskFordy Field Tasks & Farm Ledger.",
+      "Log follow-up observations and photos in AskJACS Field Tasks & Farm Ledger.",
     ],
     biologicalIpm: [
       "Prioritize cultural and biological IPM / herd health practices before chemical or veterinary escalation.",
@@ -1391,7 +1391,7 @@ export function convertTurnToFieldNoteEntry(
     chemicalVetProtocol:
       "Always verify approved agro-chemicals, veterinary medicines, label rates, and Pre-Harvest / Withdrawal Periods with your local Ministry of Agriculture or a licensed veterinarian.",
     foodSecurityNote:
-      "Saved via AskFordy Caribbean Farm OS to strengthen local nutrition and reduce the OECS/CARICOM food import bill.",
+      "Saved via AskJACS Caribbean Farm OS to strengthen local nutrition and reduce the OECS/CARICOM food import bill.",
     videos: (diag.videos || []).map((v) => ({
       title: v.title,
       source: v.source,
@@ -1419,13 +1419,13 @@ export function formatDiagnosticTextSheet(turn, diagnostic, territoryName = "Sai
 
   return [
     "================================================================",
-    "ASKFORDY · CARIBBEAN AGRICULTURAL & VETERINARY DIAGNOSTIC SHEET",
+    "ASKJACS · CARIBBEAN AGRICULTURAL & VETERINARY DIAGNOSTIC SHEET",
     "The OECS AI Institute · OECS Trading & Investment Company LLC",
-    'Knowledge Lead: Leandre "Fordy" Rufus (Former Chief Agricultural Extension Officer, Saint Lucia)',
+    'Knowledge Lead: The OECS AI Institute',
     "================================================================",
     `Date: ${dateStr}`,
     `Territory: ${territoryName}`,
-    `Context: ${turn?.label || "AskFordy Advisory"}`,
+    `Context: ${turn?.label || "AskJACS Advisory"}`,
     `Topic: ${diag.topicTitle}`,
     "",
     "QUESTION / FIELD OBSERVATION:",
@@ -1466,7 +1466,7 @@ export function buildDiagnosticPrintHtml(turn, diagnostic, territoryName = "Sain
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>AskFordy Diagnostic Report — ${escapeHtml(diag.topicTitle)}</title>
+  <title>AskJACS Diagnostic Report — ${escapeHtml(diag.topicTitle)}</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; color: #16231d; margin: 28px auto; max-width: 820px; line-height: 1.55; }
     .hdr { border-bottom: 3px solid #124838; padding-bottom: 12px; margin-bottom: 18px; }
@@ -1484,9 +1484,9 @@ export function buildDiagnosticPrintHtml(turn, diagnostic, territoryName = "Sain
 </head>
 <body>
   <div class="hdr">
-    <h1>AskFordy · Caribbean Diagnostic &amp; Extension Report</h1>
+    <h1>AskJACS · Caribbean Diagnostic &amp; Extension Report</h1>
     <div class="meta"><strong>Topic:</strong> ${escapeHtml(diag.topicTitle)} &nbsp;|&nbsp; <strong>Territory:</strong> ${escapeHtml(territoryName)} &nbsp;|&nbsp; <strong>Date:</strong> ${escapeHtml(dateStr)}</div>
-    <div class="meta">${escapeHtml(turn?.label || "")} · The OECS AI Institute · Leandre “Fordy” Rufus Extension Methodology</div>
+    <div class="meta">${escapeHtml(turn?.label || "")} · The OECS AI Institute Extension Methodology</div>
   </div>
   <div class="box">
     <strong>Field Question:</strong><br>${escapeHtml(turn?.q || "")}

@@ -1,6 +1,6 @@
 # AgriForté — Transformation Progress & Delivery Gate Tracker (All Prompts 01–34)
 
-**Platform:** AgriForté · *Grow. Finance. Prosper.* (powered by **AskJacs AI** · Knowledge Lead: **Leandre "Fordy" Rufus**)
+**Platform:** AgriForté · *Grow. Finance. Prosper.* (powered by **AskJACS AI** · Knowledge Lead: **The OECS AI Institute**)
 **Development Branch:** `agriforte-dev` (branched from clean AskFordy baseline commit `01a06d4` on `main`)
 **Recoverable Backup:** `/home/antigravity/AskFordy-baseline-backup-20261220.tar.gz` (`2.5 MB`)
 **Verified Production Firestore:** `projects/askfordy/databases/(default)` · Location `nam5` · `FIRESTORE_NATIVE` · `STANDARD` (**untouched** — production hosting `https://askfordy.web.app` preserved untouched pending explicit owner cutover approval).
@@ -137,6 +137,15 @@
 | **AF-SEC-001** | Closed client privilege escalation & MFA spoofing on `users/{userId}`; enforced strict key allowlists, verified Auth Custom Claims, cryptographic ID token MFA (`sign_in_second_factor`), and server-write-only `organizations/{orgId}/memberships/{uid}` | **16/16** Firebase Firestore Rules Emulator tests (`scripts/test-firestore-rules-emulator.mjs`) + backend test #37 (`38/38` PASS) | `firestore.rules`, `functions/src/workspaceAuth.ts`, `functions/src/auth.ts`, `functions/src/supermarketCatalog.ts`, `public/js/firebase-service.js` |
 | **AF-SEC-002** | Eliminated staging-to-production backend targeting (`askfordy`); added client environment resolver + hard prod guard (`staging_sandbox_isolated`), server-side origin/header isolation guard across all 6 Cloud Functions, `.firebaserc` QA alias & QA provisioning guide | **7/7** negative staging isolation tests (`scripts/test-staging-isolation.mjs`) + backend test #38 (`38/38` PASS) + live browser zero-prod-traffic check | `public/js/firebase-config.js`, `public/js/firebase-service.js`, `public/js/api-service.js`, `functions/src/environmentIsolation.ts`, `.firebaserc`, `docs/QA_PROJECT_PROVISIONING.md` |
 | **Release Controls** | Documented `ask-jacs/main` no-common-ancestor cause & safe non-destructive merge/cutover runbook; reclassified simulated onboarding, supplied OCR, mocked payments & estimated SaaS economics strictly as Demonstration / Awaiting Integration | `SECURITY_REMEDIATION_REPORT.md`, `docs/PRODUCTION_MIGRATION_PROCEDURE.md`, updated `MARKETING_CLAIMS_TRACEABILITY_MATRIX` | `SECURITY_REMEDIATION_REPORT.md`, `docs/PRODUCTION_MIGRATION_PROCEDURE.md`, `public/js/agriforte-v4-workspaces-ui.js` |
+
+---
+
+## Platform-Wide Brand Transition — AskJACS & The OECS AI Institute (22 Dec 2026)
+
+- **Brand Rename:** Renamed all user-facing occurrences of `AskFordy` / `Ask Fordy` / `Hey Fordy` → **`AskJACS`** / **`Ask JACS`** / **`Hey JACS`** across frontend UI, 4-language i18n (`EN`, `FR`, `ES`, Saint Lucian `Kwéyòl`), Voice Command Router (retaining silent backwards-compatible wake-phrase fallback), PDF/print exports, User Manual, 18-Slide Deck, Launch Kit, PWA manifest, and Cloud Function AI prompts.
+- **Knowledge Lead Attribution:** Replaced all occurrences of `Leandre "Fordy" Rufus` (and citation/email variants) with **`The OECS AI Institute`** across code, citations, AI prompts, docs, and contributor defaults.
+- **Zero Downtime / Zero Performance Regression:** Exported `/askJacs` Cloud Function route & Firebase Hosting rewrite alongside backwards-compatible `/askFordy` alias; preserved immutable GCP/Firebase project ID (`askfordy`), staging isolation guards, and legacy `localStorage` migration keys.
+- **Verification:** `node test.cjs` (PASS, `0.36s`), `npm --prefix functions test` (**38/38 PASS**), `npm run test:rules` (**16/16 Firebase Firestore Rules Emulator PASS**), `scripts/test-staging-isolation.mjs` (**7/7 PASS**), plus all 3 financial/V3/V4 reconciliation scripts PASS.
 
 
 

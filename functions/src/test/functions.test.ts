@@ -141,7 +141,8 @@ test("buildFordySystemPrompt grounds persona, role-tailored depth, 5-section dia
     replantingReserve: 1413.75,
   });
 
-  assert.match(farmerPrompt, /Leandre "Fordy" Rufus/);
+  assert.match(farmerPrompt, /AskJACS/);
+  assert.match(farmerPrompt, /The OECS AI Institute/);
   assert.match(farmerPrompt, /Senior Caribbean Agricultural Extension & Veterinary Advisory Specialist/);
   assert.match(farmerPrompt, /FARMER FIELD-READY MODE/);
   assert.match(farmerPrompt, /1\. Likely Condition\(s\) & Pathogen\/Cause/);
