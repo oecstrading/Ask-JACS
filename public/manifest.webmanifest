@@ -1,7 +1,7 @@
 {
   "name": "GFP-Grow, Finance Prosper",
   "short_name": "GFP",
-  "description": "GFP-Grow, Finance Prosper — Powered by AskJACS AI with Knowledge Lead: The OECS AI Institute. Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
+  "description": "GFP-Grow, Finance Prosper — Powered by The OECS AI Institute (featuring AskJACS AI). Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

@@ -501,6 +501,6 @@ export function formatFarmGateReceipt({
     `--------------------------------`,
     `Nutrition Impact: ~${sale.nutritionServings.toLocaleString()} fresh Caribbean servings`,
     `Food Import Bill Replaced: EC$${sale.importReplacementXcd.toFixed(2)}`,
-    `Powered by AskJACS · The OECS AI Institute`,
+    `Powered by The OECS AI Institute · AskJACS AI`,
   ].join("\n");
 }

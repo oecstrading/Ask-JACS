@@ -1,6 +1,6 @@
 # AgriForté — Transformation Progress & Delivery Gate Tracker (All Prompts 01–34)
 
-**Platform:** GFP-Grow, Finance Prosper (powered by **AskJACS AI** · Knowledge Lead: **The OECS AI Institute**)
+**Platform:** GFP-Grow, Finance Prosper (Powered by **The OECS AI Institute** · Featuring **AskJACS AI**)
 **Development Branch:** `agriforte-dev` (branched from clean AskFordy baseline commit `01a06d4` on `main`)
 **Recoverable Backup:** `/home/antigravity/AskFordy-baseline-backup-20261220.tar.gz` (`2.5 MB`)
 **Verified Production Firestore:** `projects/askfordy/databases/(default)` · Location `nam5` · `FIRESTORE_NATIVE` · `STANDARD` (**untouched** — production hosting `https://askfordy.web.app` preserved untouched pending explicit owner cutover approval).
