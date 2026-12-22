@@ -571,8 +571,8 @@ export function renderRegularUserWorkspace(ctx = {}) {
             <p class="gfp-switcher-sub">Tap any role below to experience the exact daily screen, sidebar, and mobile bottom bar that user sees.</p>
           </div>
           <div class="gfp-mode-actions">
-            <button type="button" class="gfp-mode-btn" style="background:linear-gradient(135deg,#0B3242,#0E4D64);color:#fff;border-color:#0E4D64;" onclick="__AF.go(20)">🪸 Sea Moss Traceability</button>
-            <button type="button" class="gfp-mode-btn" onclick="__AF.jumpToAllModules()">🗂️ All 28 Modules &amp; Docs</button>
+            <button type="button" class="gfp-mode-btn" style="background:linear-gradient(135deg,#0B3242,#103D30);color:#fff;border-color:#0E4D64;" onclick="__AF.go(17)">🌊🌿 Blue &amp; Green Economy</button>
+            <button type="button" class="gfp-mode-btn" onclick="__AF.jumpToAllModules()">🗂️ All Modules &amp; Docs</button>
             <button type="button" class="gfp-mode-btn" onclick="__AF.setUiMode('executive')">🏛️ Executive Overview</button>
             <button type="button" class="gfp-mode-btn ghost" onclick="__AF.openShare()">📲 Share QR</button>
           </div>
@@ -582,16 +582,17 @@ export function renderRegularUserWorkspace(ctx = {}) {
         </div>
       </section>
 
-      <!-- Featured Saint Lucia Sea Moss Traceability & Global Academy Quick Banner -->
-      <section class="surface-card" aria-label="Saint Lucia Sea Moss Traceability and Global Repository" style="padding:13px 16px;border:1px solid #BCD7DF;background:linear-gradient(135deg,#F1FAFC 0%,#ECF7F2 100%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <!-- Unified Blue & Green Economy Quick Launcher Banner -->
+      <section class="surface-card" aria-label="Blue and Green Economy Workspace" style="padding:13px 16px;border:1px solid #BCD7DF;background:linear-gradient(135deg,#F1FAFC 0%,#ECF7F2 100%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div style="flex:1 1 320px;min-width:0;">
-          <span class="pill" style="background:#0E4D64;color:#fff;border-color:#0E4D64;font-size:10.5px;">BE-CLME+ SAINT LUCIA · NEW MODULE</span>
-          <div style="font-weight:800;font-size:14.5px;color:#0E4D64;margin-top:4px;">🪸 Sea Moss Traceability System, Zero-Fee QR &amp; Credible Global Repository</div>
-          <small style="color:#355260;">10-stage farm-to-market tracking (Praslin · Savannes Bay · Vieux Fort), instant mock recall, plus FAO · CRFM · CANARI · UWI training.</small>
+          <span class="pill" style="background:linear-gradient(135deg,#0E4D64,#103D30);color:#fff;border-color:#0E4D64;font-size:10.5px;">🌊 BLUE &amp; 🌿 GREEN ECONOMY TAB</span>
+          <div style="font-weight:800;font-size:14.5px;color:#0E4D64;margin-top:4px;">Unified Blue &amp; Green Economy Hub — Sea Moss, Fisheries, Aquaculture, Green Crops &amp; Climate MRV</div>
+          <small style="color:#355260;">All Blue Economy (Saint Lucia Sea Moss Traceability, 15-Org Repo, Fisheries, Boat-to-Hotel) &amp; Green Economy (Crop Budgets, National Greenhouse, Climate GIS, Carbon MRV) cards live under one tab.</small>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="go" style="font-size:12.5px;padding:8px 13px;" onclick="__AF.go(20)">🪸 Open Sea Moss Module →</button>
-          <button type="button" class="ghost" style="font-size:12.5px;padding:8px 12px;" onclick="__AF.openSeaMossAcademy(true)">🎓 Sea Moss Training &amp; Global Repo</button>
+          <button type="button" class="go" style="font-size:12.5px;padding:8px 13px;" onclick="__AF.go(17)">🌊🌿 Open Blue &amp; Green Economy →</button>
+          <button type="button" class="ghost" style="font-size:12.5px;padding:8px 12px;" onclick="__AF.openBlueGreenTab('seamoss_trace')">🪸 Sea Moss Traceability</button>
+          <button type="button" class="ghost" style="font-size:12.5px;padding:8px 12px;" onclick="__AF.openBlueGreenTab('green_economy')">🌿 Green Economy Hub</button>
         </div>
       </section>
 

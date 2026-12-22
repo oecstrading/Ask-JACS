@@ -1,10 +1,10 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.2.2",
-  "buildId": "20261222-gfp422",
-  "cacheName": "gfp-shell-v45",
-  "releasedAt": "2026-12-22T21:42:00Z",
+  "version": "4.2.3",
+  "buildId": "20261222-gfp423",
+  "cacheName": "gfp-shell-v46",
+  "releasedAt": "2026-12-22T21:50:00Z",
   "branch": "agriforte-dev",
   "channels": {
     "staging": "https://askfordy--agriforte-staging-lxnac1a5.web.app/",
@@ -13,7 +13,7 @@
     "publishWorkflow": "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml"
   },
   "highlights": [
-    "🗂️ All 28 Platform Modules, Hubs & Launch Docs Visible — Zero hidden tabs: every workspace (Blue & Green Hub, Commercial V4, Laborie Credit Union, Sea Moss, 36-Species Encyclopedia, Standards, OECS Hub, Field Tasks & Manuals) is now 1-tap accessible from both the sidebar and Home screen.",
+    "🌊🌿 Unified Blue & Green Economy Tab — All Blue Economy (Sea Moss Traceability, 15-Org Repo, Fisheries, Aquaculture, Boat-to-Hotel) and Green Economy (Crop Budgets, National Greenhouse, Climate GIS, Carbon MRV) cards and sub-tabs neatly grouped under one dedicated sidebar tab.",
     "🔄 Live Update & Publish Center — One-tap PWA update checker, automatic background update detection, safe cache refresh preserving offline data, and GitHub Actions CI/CD publish workflow.",
     "🪸 Sea Moss Academy & 15-Org Credible Global Repository — 6 training modules plus FAO, CRFM, CANARI, UWI CERMES, IICA, Safe Seaweed Coalition, Codex, SLBS, World Bank & Export Saint Lucia.",
     "🪸 Saint Lucia Sea Moss Traceability System (BE-CLME+ Activity 1.1.2.3) — 10 CTE stages, zero-fee internal ISO QR labels, multi-plot lineage, and sub-second mock recall.",

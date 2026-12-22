@@ -1833,6 +1833,9 @@ const { pathToFileURL } = require("node:url");
   }
   const dirHtml = dirMod.renderAllModulesDirectory("all");
   assert.ok(dirHtml.includes("gfpAllModulesHub") && dirHtml.includes("Saint Lucia Sea Moss Traceability") && dirHtml.includes("Blue &amp; Green Economy Hub") && dirHtml.includes("Credit Union Edition"), "Rendered All-Modules Directory must display all major hubs");
+  const bgDirItems = dirMod.ALL_PLATFORM_DIRECTORY_ITEMS.filter((i) => i.category === "blue");
+  assert.strictEqual(bgDirItems.length, 6, "Blue & Green Economy category must group all 6 Blue & Green cards cleanly");
+  assert.ok(fs.readFileSync(path.join(__dirname, "public", "js", "agriforte-greenblue-ecosystem.js"), "utf8").includes("BLUE ECONOMY CARDS") && fs.readFileSync(path.join(__dirname, "public", "js", "agriforte-greenblue-ecosystem.js"), "utf8").includes("GREEN ECONOMY CARDS"), "Blue & Green Economy tab must render both Blue Economy and Green Economy card groups");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + All-Modules Directory + Update/Publish Center + AskJACS Parity smoke tests passed!");
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + All-Modules Directory + Update/Publish Center + AskJACS Parity smoke tests passed!");
 })();

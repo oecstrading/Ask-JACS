@@ -1371,10 +1371,16 @@ function renderChrome() {
       }
     }
 
+    const bgTabActive = state.page === 17 || state.page === 20 || (state.page === 9 && state.academyTab === "seamoss");
+    parts.push(`<div class="af-nav-group-label" aria-hidden="true">Blue &amp; Green Economy</div>`);
+    parts.push(
+      `<button type="button" class="${bgTabActive ? "on" : ""}" data-module="blue-green-economy" title="Blue & Green Economy Tab (Sea Moss, Fisheries, Aquaculture, Green Crops, Climate & MRV)" aria-current="${bgTabActive ? "page" : "false"}" onclick="__AF.go(17)">
+        <span class="nav-ic" aria-hidden="true">🌊</span>
+        <span class="af-nav-label">Blue &amp; Green Economy</span>
+      </button>`
+    );
+
     const specializedItems = [
-      { id: "seamoss", icon: "🪸", label: "Sea Moss Traceability", title: "Saint Lucia Sea Moss Traceability (BE-CLME+)", active: state.page === 20, action: "__AF.go(20)" },
-      { id: "seamoss-academy", icon: "🌊", label: "Sea Moss Academy & Repo", title: "Sea Moss Training Academy & Credible Global Repo", active: state.page === 9 && state.academyTab === "seamoss", action: "__AF.openSeaMossAcademy(false)" },
-      { id: "blue-green", icon: "⛵", label: "Blue & Green Hub", title: "Blue & Green Economy Hub (Prompts 36–55)", active: state.page === 17, action: "__AF.go(17)" },
       { id: "commercial-v4", icon: "🏢", label: "Commercial V4 Hub", title: "Commercial V4 · 8 Workspaces (Prompts 56–65)", active: state.page === 18, action: "__AF.go(18)" },
       { id: "laborie-cu", icon: "🏦", label: "Laborie CU Pilot", title: "Credit Union Edition · Laborie Pilot Demo", active: state.page === 16, action: "__AF.go(16)" },
       { id: "encyclopedia", icon: "📖", label: "36-Species Encyclopedia", title: "Crop & Livestock Encyclopedia + Calculators", active: state.page === 1, action: "__AF.go(1)" },
@@ -1383,7 +1389,7 @@ function renderChrome() {
       { id: "oecs-hub", icon: "🌐", label: "OECS Ag Hub", title: "OECS & CARICOM Agricultural Institutions Hub", active: state.page === 7, action: "__AF.go(7)" },
       { id: "easy-field", icon: "🗣️", label: "Easy Field & Water", title: "Zero-Effort Voice & Giant-Tap Field/Water Mode", active: state.page === 19, action: "__AF.zeOpen()" },
     ];
-    parts.push(`<div class="af-nav-group-label" aria-hidden="true">Blue Economy &amp; Specialized Hubs</div>`);
+    parts.push(`<div class="af-nav-group-label" aria-hidden="true">Specialized Workspaces</div>`);
     for (const sp of specializedItems) {
       parts.push(
         `<button type="button" class="${sp.active ? "on" : ""}" data-module="${esc(sp.id)}" title="${esc(sp.title)}" aria-current="${sp.active ? "page" : "false"}" onclick="${sp.action}">
@@ -9132,6 +9138,10 @@ function renderGreenBlueHub() {
     lastConvResult: state.afGbLastConv,
     lastInsuranceReferral: state.afGbLastInsurance,
     lastGrantConcept: state.afGbLastGrant,
+    seaMossHtml: renderSeaMossTraceabilityPage(state.seaMossTrace, { online: state.online }),
+    seaMossTraining: SEAMOSS_TRAINING_MODULES,
+    seaMossRepos: SEAMOSS_GLOBAL_REPOSITORIES,
+    seaMossParams: SEAMOSS_KEY_PARAMETERS,
   });
 }
 
@@ -10146,6 +10156,11 @@ actions.testAuditorWriteBlock = () => {
 actions.setGbSubTab = (tabId) => {
   state.afGbSubTab = tabId;
   render();
+};
+
+actions.openBlueGreenTab = (tabId = "blue_erp") => {
+  state.afGbSubTab = tabId || "blue_erp";
+  actions.go(17);
 };
 
 actions.logDemoFisheriesTrip = () => {

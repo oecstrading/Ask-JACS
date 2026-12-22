@@ -306,7 +306,7 @@ const esc = (s) =>
  */
 export function renderGreenBlueWorkspacePage(ctx) {
   const {
-    subTab = "blue_erp", // blue_erp | coop_market | finance_advisor | gov_grants | mrv_portal
+    subTab = "blue_erp", // blue_erp | seamoss_trace | seamoss_academy | green_economy | coop_market | finance_advisor | gov_grants | mrv_portal
     pilotDataset,
     fisheries,
     aquacultureCycles,
@@ -320,6 +320,10 @@ export function renderGreenBlueWorkspacePage(ctx) {
     lastConvResult,
     lastInsuranceReferral,
     lastGrantConcept,
+    seaMossHtml = "",
+    seaMossTraining = [],
+    seaMossRepos = [],
+    seaMossParams = [],
   } = ctx;
 
   const maintForecast = computeMarineMaintenanceForecast(fisheries);
@@ -332,8 +336,8 @@ export function renderGreenBlueWorkspacePage(ctx) {
   const header = `
     <div class="af-demo-strip" role="note">
       <div class="af-demo-strip-text">
-        <span class="af-demo-pill">GFP-GROW, FINANCE PROSPER GREEN &amp; BLUE · FICTIONAL PILOT SANDBOX</span>
-        <span>Saint Lucia 50-Enterprise Pilot Dataset (<strong>${pilotDataset.greenCount} Farmers + ${pilotDataset.blueCount} Fisheries/Aquaculture</strong>) · Shared double-entry GL · Mock Insurer &amp; Mock Emortelle only — zero live external systems connected.</span>
+        <span class="af-demo-pill">BLUE &amp; GREEN ECONOMY · UNIFIED WORKSPACE</span>
+        <span>Saint Lucia 50-Enterprise Pilot (<strong>${pilotDataset.greenCount} Green + ${pilotDataset.blueCount} Blue</strong>) · Sea Moss Traceability &amp; Global Repo, Fisheries ERP, Aquaculture, Green Crop Budgets, National Greenhouse &amp; Carbon MRV.</span>
       </div>
       <div class="row" style="gap:6px;flex-wrap:wrap">
         <button type="button" class="ghost" style="padding:5px 10px;font-size:12px" onclick="__AF.go(16)">🏦 Laborie CU Demo</button>
@@ -342,27 +346,168 @@ export function renderGreenBlueWorkspacePage(ctx) {
     </div>
 
     <section class="af-capital-hero">
-      <b class="tag">Development Bible V3.0 · Prompts 36–55 · Shared Green &amp; Blue Infrastructure</b>
-      <h2 style="margin:6px 0 4px">🌊 GFP-Grow, Finance Prosper Blue &amp; 🌿 Green Economy Command Hub</h2>
-      <p style="margin:0 0 12px;font-size:13.5px;opacity:0.94">Fisheries ERP, Aquaculture &amp; Seamoss, Digital Blue Enterprise Passport, Marine Safety, Cooperative Settlements, Boat-to-Hotel Cold-Chain Traceability, Multilingual Kwéyòl AI Accounting, Insurance Readiness, Disaster Recovery, Grant Intelligence &amp; MRV.</p>
+      <b class="tag">GFP-Grow, Finance Prosper · Unified Blue &amp; Green Economy Hub</b>
+      <h2 style="margin:6px 0 4px">🌊 Blue &amp; 🌿 Green Economy Command Center</h2>
+      <p style="margin:0 0 12px;font-size:13.5px;opacity:0.94">All Blue Economy &amp; Green Economy modules organized in one place: Saint Lucia Sea Moss Traceability &amp; 15-Org Global Repo, Fisheries &amp; Aquaculture ERP, Green Crop Budgets, National Backyard &amp; Greenhouse Project, Boat-to-Hotel Cold Chain, Climate GIS, Insurance, Grants &amp; Carbon MRV.</p>
       <div class="kpi-grid">
         <div class="kpi-tile highlight"><small>Saint Lucia Pilot Dataset</small><div class="num">${pilotDataset.greenCount} Green · ${pilotDataset.blueCount} Blue</div></div>
-        <div class="kpi-tile"><small>Marine Asset Value / Monthly Reserve</small><div class="num">EC$${maintForecast.netMarineAssetValueXcd.toLocaleString()}</div></div>
+        <div class="kpi-tile"><small>Marine Asset Value / Reserve</small><div class="num">EC$${maintForecast.netMarineAssetValueXcd.toLocaleString()}</div></div>
         <div class="kpi-tile"><small>Co-op Net Member Settlements</small><div class="num">EC$${coopSettle.totalNetMemberPayoutXcd.toLocaleString()}</div></div>
         <div class="kpi-tile"><small>MRV Est. Emissions Avoided</small><div class="num">${mrv.totalEstimatedCo2eTonnesYr} t CO₂e/yr</div></div>
       </div>
     </section>
 
-    <nav class="af-submod-bar" aria-label="Green and Blue Economy sections">
+    <!-- Repositioned Unified Blue Economy & Green Economy Quick-Access Cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin:12px 0;">
+      <section class="surface-card" style="padding:14px;border:1px solid #BCD7DF;background:linear-gradient(135deg,#F1FAFC 0%,#F8FCFD 100%);">
+        <div class="row between" style="margin-bottom:8px;">
+          <b class="tag" style="margin:0;background:#0E4D64;color:#fff;">🌊 BLUE ECONOMY CARDS</b>
+          <small style="color:#355260;font-weight:700;">Sea Moss · Fisheries · Aquaculture</small>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+          <button type="button" class="${subTab === "seamoss_trace" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('seamoss_trace')">
+            <strong>🪸 Sea Moss Traceability</strong><br><small style="opacity:0.85;">10 CTEs · Zero-Fee QR</small>
+          </button>
+          <button type="button" class="${subTab === "seamoss_academy" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('seamoss_academy')">
+            <strong>🌊 Sea Moss Repo</strong><br><small style="opacity:0.85;">6 Modules · 15 Orgs</small>
+          </button>
+          <button type="button" class="${subTab === "blue_erp" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('blue_erp')">
+            <strong>⚓ Fisheries &amp; Vessels</strong><br><small style="opacity:0.85;">Trips · Crew · Safety</small>
+          </button>
+          <button type="button" class="${subTab === "coop_market" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('coop_market')">
+            <strong>🧊 Boat-to-Hotel &amp; Co-ops</strong><br><small style="opacity:0.85;">Cold Chain &amp; QR</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="surface-card" style="padding:14px;border:1px solid #C5DFDA;background:linear-gradient(135deg,#F1FAF5 0%,#F8FCF9 100%);">
+        <div class="row between" style="margin-bottom:8px;">
+          <b class="tag" style="margin:0;background:#103D30;color:#fff;">🌿 GREEN ECONOMY CARDS</b>
+          <small style="color:#265442;font-weight:700;">Crops · Greenhouse · Climate MRV</small>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+          <button type="button" class="${subTab === "green_economy" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('green_economy')">
+            <strong>🌿 Green Economy Hub</strong><br><small style="opacity:0.85;">Budgets · Greenhouse</small>
+          </button>
+          <button type="button" class="ghost" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.go(15)">
+            <strong>🌱 Crop Budgets</strong><br><small style="opacity:0.85;">Yields &amp; Costings</small>
+          </button>
+          <button type="button" class="ghost" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.go(6)">
+            <strong>🌦️ Climate &amp; Plot GIS</strong><br><small style="opacity:0.85;">Maps &amp; Alerts</small>
+          </button>
+          <button type="button" class="${subTab === "mrv_portal" ? "go" : "ghost"}" style="text-align:left;padding:9px 11px;font-size:12px;" onclick="__AF.setGbSubTab('mrv_portal')">
+            <strong>🌍 Carbon &amp; MRV</strong><br><small style="opacity:0.85;">CO₂e &amp; Portals</small>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="af-submod-bar" aria-label="Blue and Green Economy tabs">
+      <button type="button" class="${subTab === "seamoss_trace" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('seamoss_trace')">🪸 Sea Moss Traceability (SLU)</button>
+      <button type="button" class="${subTab === "seamoss_academy" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('seamoss_academy')">🌊 Sea Moss Academy &amp; Global Repo</button>
+      <button type="button" class="${subTab === "green_economy" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('green_economy')">🌿 Green Economy Hub</button>
       <button type="button" class="${subTab === "blue_erp" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('blue_erp')">⚓ Blue ERP, Aquaculture &amp; Safety</button>
       <button type="button" class="${subTab === "coop_market" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('coop_market')">🤝 Co-ops, Boat-to-Hotel &amp; Traceability</button>
-      <button type="button" class="${subTab === "finance_advisor" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('finance_advisor')">🛡️ Insurance, Blue Finance, Kwéyòl AI &amp; Advisor</button>
+      <button type="button" class="${subTab === "finance_advisor" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('finance_advisor')">🛡️ Insurance, Blue Finance &amp; Kwéyòl AI</button>
       <button type="button" class="${subTab === "gov_grants" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('gov_grants')">🏛️ Gov Portal, Disaster &amp; Grants</button>
-      <button type="button" class="${subTab === "mrv_portal" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('mrv_portal')">🌿 Sustainability MRV &amp; Commercial Portal</button>
+      <button type="button" class="${subTab === "mrv_portal" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('mrv_portal')">🌍 Sustainability MRV &amp; Portals</button>
     </nav>`;
 
   let body = "";
-  if (subTab === "blue_erp") {
+  if (subTab === "seamoss_trace") {
+    body = seaMossHtml || `<section class="surface-card"><p>Loading Saint Lucia Sea Moss Traceability System…</p></section>`;
+  } else if (subTab === "seamoss_academy") {
+    body = `
+      <section class="surface-card" style="padding:18px;border:1px solid #BCD7DF;">
+        <div class="row between" style="align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <b class="tag">Blue Economy Capacity &amp; Verified International Sources</b>
+            <h3 style="margin:5px 0 4px;color:#0E4D64;">🌊 Sea Moss Training Curriculum (${seaMossTraining.length} Modules) &amp; Credible Global Repository (${seaMossRepos.length} Authorities)</h3>
+            <small style="color:var(--muted);">Science-based training &amp; official repositories from FAO, CRFM, CANARI, UWI CERMES, IICA, Global Seaweed Coalition, Codex Alimentarius, SLBS, World Bank &amp; Export Saint Lucia.</small>
+          </div>
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <button type="button" class="go" onclick="__AF.openSeaMossAcademy(false)">🎓 Open Full Interactive Academy View →</button>
+            <button type="button" class="ghost" onclick="__AF.setGbSubTab('seamoss_trace')">🪸 Open Live Traceability Tool</button>
+          </div>
+        </div>
+        ${
+          seaMossParams.length
+            ? `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;margin-bottom:14px;">
+                ${seaMossParams
+                  .map(
+                    (kp) => `<article style="margin:0;padding:11px;border:1px solid #D7E5EC;border-radius:11px;border-top:3px solid #0E4D64;background:#F8FBFD;">
+                      <small style="font-weight:800;color:#355260;">${esc(kp.label)}</small>
+                      <div style="font-size:15px;font-weight:900;color:#103D30;margin:3px 0;">${esc(kp.value)}</div>
+                      <small style="color:var(--muted);">${esc(kp.detail)}</small>
+                    </article>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+        <h4 style="margin:10px 0 8px;color:#103D30;">📚 Credible International &amp; Caribbean Sea Moss Organizations</h4>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px;">
+          ${seaMossRepos
+            .map(
+              (r) => `<article class="portal-card" style="margin:0;">
+                <div>
+                  <b class="tag">${esc(r.categoryLabel)}</b>
+                  <small style="display:block;font-weight:800;color:#0E4D64;margin:4px 0 3px;">${esc(r.org)}</small>
+                  <h4 style="margin:0 0 5px;color:#103D30;font-size:14px;">${esc(r.title)}</h4>
+                  <p style="margin:0 0 8px;font-size:12.5px;">${esc(r.desc)}</p>
+                </div>
+                <a class="btn-link" href="${esc(r.url)}" target="_blank" rel="noopener">Open Official Portal ↗</a>
+              </article>`
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+  } else if (subTab === "green_economy") {
+    body = `
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;">
+        <article class="surface-card" style="padding:16px;border-top:4px solid #103D30;">
+          <b class="tag">Green Economy · Enterprise Production</b>
+          <h3 style="margin:6px 0 6px;color:#103D30;">🌱 Green Crop Budgets &amp; Yield Forecasting</h3>
+          <p style="font-size:13px;color:#355260;">Full crop-cycle enterprise budgets, input schedules, seasonal cash flow, and shock stress testing for Caribbean root crops, vegetables &amp; tree crops.</p>
+          <button type="button" class="go" onclick="__AF.go(15)">Open Production &amp; Crop Budgets →</button>
+        </article>
+        <article class="surface-card" style="padding:16px;border-top:4px solid #0A6E38;">
+          <b class="tag">Food Security · National Programme</b>
+          <h3 style="margin:6px 0 6px;color:#103D30;">🏡 National Backyard Gardening &amp; Greenhouse Project</h3>
+          <p style="font-size:13px;color:#355260;">AI-powered national rollout blueprint for household food security, protected shade-house agriculture, and reducing the OECS food import bill.</p>
+          <button type="button" class="go" onclick="__AF.setAcademyTab('national');__AF.go(9)">Open National Greenhouse Project →</button>
+        </article>
+        <article class="surface-card" style="padding:16px;border-top:4px solid #0E4D64;">
+          <b class="tag">Geospatial &amp; Climate Resilience</b>
+          <h3 style="margin:6px 0 6px;color:#0E4D64;">🌦️ Climate Intelligence, Island GIS &amp; Plot Weather</h3>
+          <p style="font-size:13px;color:#355260;">Interactive island plot locator (Google Maps / Earth / Street View / Copernicus), live rainfall/heat alerts, and hurricane preparedness checklists.</p>
+          <button type="button" class="go" onclick="__AF.go(6)">Open Climate &amp; Plot GIS →</button>
+        </article>
+        <article class="surface-card" style="padding:16px;border-top:4px solid #C89F3D;">
+          <b class="tag">Sustainable Agronomy &amp; IPM</b>
+          <h3 style="margin:6px 0 6px;color:#7C5808;">📖 36-Species Climate-Smart Agronomy &amp; Calculators</h3>
+          <p style="font-size:13px;color:#355260;">Complete crop &amp; livestock husbandry guides, integrated pest management, fertilizer &amp; spacing calculators, and 14 global agricultural repositories.</p>
+          <button type="button" class="go" onclick="__AF.go(1)">Open 36-Species Encyclopedia →</button>
+        </article>
+        <article class="surface-card" style="padding:16px;border-top:4px solid #166534;">
+          <b class="tag">Pre-Audit Emissions &amp; Habitat</b>
+          <h3 style="margin:6px 0 6px;color:#166534;">🌍 Sustainability, Soil &amp; Carbon MRV (${mrv.totalEstimatedCo2eTonnesYr} t CO₂e/yr)</h3>
+          <p style="font-size:13px;color:#355260;">Track solar cold-room savings, soil &amp; drip conservation, sea moss habitat lines, and climate-finance readiness metrics.</p>
+          <button type="button" class="go" onclick="__AF.setGbSubTab('mrv_portal')">Open Sustainability MRV →</button>
+        </article>
+        <article class="surface-card" style="padding:16px;border-top:4px solid #0E4D64;">
+          <b class="tag">Parametric &amp; Climate Finance</b>
+          <h3 style="margin:6px 0 6px;color:#0E4D64;">🛡️ Green/Blue Insurance, Grants &amp; Disaster Recovery</h3>
+          <p style="font-size:13px;color:#355260;">Parametric hurricane/drought insurance readiness, climate-adaptation grant concept notes, and rapid post-storm damage recovery workflows.</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <button type="button" class="go" onclick="__AF.setGbSubTab('finance_advisor')">Insurance &amp; Finance</button>
+            <button type="button" class="ghost" onclick="__AF.setGbSubTab('gov_grants')">Grants &amp; Disaster</button>
+          </div>
+        </article>
+      </div>
+    `;
+  } else if (subTab === "blue_erp") {
     body = `
       <div class="af-dash-grid-2">
         <section class="af-table-card">
