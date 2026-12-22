@@ -949,7 +949,8 @@ export function renderSeaMossTraceabilityPage(smState, ctx = {}) {
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <a href="/docs/seamoss-rfp-proposal.html" target="_blank" rel="noopener" style="text-decoration:none;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#E1C77D,#C8A248);color:#0D3429;text-align:center;">📄 Open Full RFP Technical &amp; Financial Proposal ↗</a>
-            <button type="button" class="ghost" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="__AF.zeOpen('fisher')">🗣️ Try Zero-Effort Water Mode (No Typing)</button>
+            <button type="button" class="ghost" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(225,199,125,0.55);font-weight:700;" onclick="__AF.openSeaMossAcademy(true)">🎓 Sea Moss Training &amp; Global Repo (FAO · CRFM · CANARI) →</button>
+            <button type="button" class="ghost" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="__AF.zeOpen('fisher')">🗣️ Try Zero-Effort Water Mode (No Typing)</button>
           </div>
         </div>
       </section>
@@ -991,6 +992,21 @@ export function renderSeaMossTraceabilityPage(smState, ctx = {}) {
 
       <!-- Active Tab Panel -->
       ${panelHtml}
+
+      <!-- Academy & Credible International Sea Moss Knowledge Repository Link Banner -->
+      <section class="surface-card" style="padding:16px 18px;border:1px solid #C5DFDA;background:linear-gradient(135deg,#F2FAF8 0%,#EEF6FA 100%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div style="flex:1 1 360px;min-width:0;">
+          <span class="pill" style="background:#0E4D64;color:#fff;border-color:#0E4D64;">🎓 ACADEMY &amp; CREDIBLE GLOBAL KNOWLEDGE REPOSITORY</span>
+          <h3 style="margin:7px 0 4px;color:#103D30;">Need Sea Moss Cultivation, Biosecurity, GMP Drying Training or International Manuals?</h3>
+          <p style="margin:0;font-size:12.5px;color:#355260;">
+            Explore our 6-module Sea Moss Academy curriculum and verified knowledge repository curated from <strong>FAO, CRFM, CANARI, UWI CERMES, IICA, Safe Seaweed Coalition, World Bank, Codex Alimentarius, SLBS &amp; Export Saint Lucia</strong>.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="go" onclick="__AF.openSeaMossAcademy(false)">🎓 Open Sea Moss Training Academy →</button>
+          <button type="button" class="ghost" onclick="__AF.openSeaMossAcademy(true)">📚 Jump to Credible Global Repo →</button>
+        </div>
+      </section>
     </div>
   `;
 }

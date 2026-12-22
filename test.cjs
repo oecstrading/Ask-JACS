@@ -1791,6 +1791,19 @@ const { pathToFileURL } = require("node:url");
   assert.ok(smCsv.startsWith("event_id,batch_id,cte_stage,") && smCsv.includes("SLU-RAW-PR01-20261210-EC-01"), "Open CSV export must be valid for CRFM & DoF handover");
   const smHtml = smMod.renderSeaMossTraceabilityPage(smState);
   assert.ok(smHtml.includes("Saint Lucia Sea Moss Traceability System") && smHtml.includes("Praslin") && smHtml.includes("US$0 / yr"), "Rendered Sea Moss page must show Saint Lucia bays & zero-subscription internal QR");
+  assert.ok(smHtml.includes("__AF.openSeaMossAcademy(true)") && smHtml.includes("__AF.openSeaMossAcademy(false)"), "Sea Moss Traceability module must link directly to Sea Moss Training Academy and Credible Global Repository");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss Traceability + AskJACS Parity smoke tests passed!");
+  // 14p. Sea Moss Academy Training Curriculum & Credible International Repository
+  const smAcad = await import("./public/js/seamoss-academy-data.js");
+  assert.strictEqual(smAcad.SEAMOSS_TRAINING_MODULES.length, 6, "Sea Moss Academy must include 6 structured training modules");
+  assert.strictEqual(smAcad.SEAMOSS_GENERAL_GUIDE.length, 4, "Sea Moss Academy must include 4 general agronomy/biosecurity/post-harvest pillars");
+  assert.strictEqual(smAcad.SEAMOSS_KEY_PARAMETERS.length, 6, "Sea Moss Academy must include 6 key agronomic & GMP parameters");
+  assert.ok(smAcad.SEAMOSS_GLOBAL_REPOSITORIES.length >= 14, "Sea Moss Knowledge Repository must include at least 14 credible international & Caribbean organizations");
+  const repoOrgs = smAcad.SEAMOSS_GLOBAL_REPOSITORIES.map((r) => r.org).join(" | ");
+  for (const requiredOrg of ["CRFM", "CANARI", "FAO", "UWI CERMES", "IICA", "Codex Alimentarius", "SLBS", "World Bank", "Export Saint Lucia", "Global Seaweed Coalition"]) {
+    assert.ok(repoOrgs.includes(requiredOrg), `Sea Moss Global Repository must include credible authority: ${requiredOrg}`);
+  }
+  assert.ok(smAcad.SEAMOSS_GLOBAL_REPOSITORIES.every((r) => /^https:\/\//.test(r.url)), "All Sea Moss Repository links must use valid HTTPS URLs");
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss Traceability & Academy + AskJACS Parity smoke tests passed!");
 })();

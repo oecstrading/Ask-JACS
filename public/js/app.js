@@ -97,6 +97,13 @@ import {
   NATIONAL_GARDEN_PROJECT,
 } from "./national-garden-data.js";
 import {
+  SEAMOSS_ACADEMY_META,
+  SEAMOSS_GENERAL_GUIDE,
+  SEAMOSS_GLOBAL_REPOSITORIES,
+  SEAMOSS_KEY_PARAMETERS,
+  SEAMOSS_TRAINING_MODULES,
+} from "./seamoss-academy-data.js";
+import {
   BUYER_CHANNELS,
   computeNutritionAndImportImpact,
   computeScaleSale,
@@ -622,9 +629,10 @@ const state = {
   weatherData: null,
   weatherError: "",
   // Academy · Capacity Development Platform state
-  academyTab: "curriculum", // curriculum | lab | playbook | workshops | sheets
+  academyTab: "curriculum", // curriculum | keynote | national | seamoss | lab | playbook | workshops | sheets
   academyTrack: "all",
   academyQuery: "",
+  seaMossRepoFilter: "all",
   activeModuleId: null,
   labScenarioIdx: 0,
   labPromptModuleId: "02",
@@ -4576,6 +4584,7 @@ function renderAcademy() {
     ["curriculum", `14-Module Curriculum (${completedMods.length}/14)`],
     ["keynote", "AI Livestock Keynote & SALCC Course"],
     ["national", "National Backyard & Greenhouse Project"],
+    ["seamoss", "🪸 Sea Moss Academy & Global Repo"],
     ["lab", "AI Practice Lab"],
     ["playbook", "Facilitator & Ministry Playbook"],
     ["workshops", "Workshop Kit & Registration"],
@@ -5086,6 +5095,152 @@ function renderAcademy() {
             )
             .join("")}
         </div>
+      </section>`;
+  } else if (state.academyTab === "seamoss") {
+    const smDoneCount = SEAMOSS_TRAINING_MODULES.filter((m) => progress[`sm-mod-${m.id}`]).length;
+    const smDoneHours = SEAMOSS_TRAINING_MODULES.filter((m) => progress[`sm-mod-${m.id}`]).reduce(
+      (s, m) => s + Number(m.hours || 0),
+      0
+    );
+    const smFilter = state.seaMossRepoFilter || "all";
+    const visibleRepos = SEAMOSS_GLOBAL_REPOSITORIES.filter(
+      (r) => smFilter === "all" || r.category === smFilter
+    );
+
+    const repoFilters = [
+      ["all", `All Verified Sources (${SEAMOSS_GLOBAL_REPOSITORIES.length})`],
+      ["caribbean", "Caribbean & Saint Lucia"],
+      ["global", "UN & Global Fisheries"],
+      ["standards", "Food Safety & Standards"],
+      ["markets", "Blue Economy & Markets"],
+    ];
+
+    bodyHtml = `
+      <section class="tint" style="border:1px solid #BCD7DF;background:linear-gradient(135deg,#F3FAFC 0%,#EEF8F3 100%);">
+        <div class="row between" style="align-items:flex-start;gap:14px;flex-wrap:wrap;">
+          <div style="flex:1 1 460px;min-width:0;">
+            <b class="tag" style="margin-bottom:6px">Blue Economy Seaweed &amp; Sea Moss Training · Credible Global Sources</b>
+            <h2 style="margin:0 0 6px;color:#0E4D64;">🪸 ${esc(SEAMOSS_ACADEMY_META.title)}</h2>
+            <p style="margin:0;max-width:72ch;color:#355260;">${esc(SEAMOSS_ACADEMY_META.subtitle)}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:220px;">
+            <div class="kpi-tile" style="margin:0;">
+              <small>Sea Moss Training Progress</small>
+              <div class="num" style="font-size:18px">${smDoneCount}/${SEAMOSS_TRAINING_MODULES.length} Modules · ${smDoneHours}/${SEAMOSS_ACADEMY_META.totalHours}h</div>
+            </div>
+            <button type="button" class="go" onclick="__AF.go(20)">🪸 Open Live Sea Moss Traceability →</button>
+            <a class="btn-link" href="/docs/seamoss-rfp-proposal.html" target="_blank" rel="noopener" style="text-align:center;">📄 View BE-CLME+ RFP Proposal ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <b class="tag">Field Reference Benchmarks (FAO · CRFM · SLBS)</b>
+        <h2 style="margin:4px 0 10px">Essential Sea Moss Agronomy, Drying &amp; Quality Parameters</h2>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+          ${SEAMOSS_KEY_PARAMETERS.map(
+            (kp) => `<article style="margin:0;border-top:3px solid #0E4D64;">
+              <small style="font-weight:800;text-transform:uppercase;color:#355260;">${esc(kp.label)}</small>
+              <div style="font-size:17px;font-weight:900;color:#103D30;margin:4px 0;">${esc(kp.value)}</div>
+              <p style="margin:0;font-size:12.5px;color:var(--muted);">${esc(kp.detail)}</p>
+            </article>`
+          ).join("")}
+        </div>
+      </section>
+
+      <section>
+        <b class="tag">General Knowledge &amp; Caribbean Coastal Science</b>
+        <h2 style="margin:4px 0 10px">Understanding Sea Moss: Biology, Cultivation, Biosecurity &amp; Value Addition</h2>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;">
+          ${SEAMOSS_GENERAL_GUIDE.map(
+            (g) => `<article style="margin:0;">
+              <span class="track-badge">${esc(g.badge)}</span>
+              <h3 style="margin:8px 0 8px;color:#0E4D64;">${esc(g.title)}</h3>
+              <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.5;">
+                ${g.points.map((pt) => `<li style="margin-bottom:6px;">${esc(pt)}</li>`).join("")}
+              </ul>
+            </article>`
+          ).join("")}
+        </div>
+      </section>
+
+      <section class="tint">
+        <div class="row between" style="margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <b class="tag">6-Module Practical Capacity Curriculum (${SEAMOSS_ACADEMY_META.totalHours} Hours)</b>
+            <h2 style="margin:4px 0 2px">Sea Moss Farmer, Processor &amp; Fisheries Officer Training Modules</h2>
+            <small>Check off completed modules as you train — progress syncs automatically to your profile.</small>
+          </div>
+          <a href="#seamoss-global-repo" class="btn-link" onclick="event.preventDefault();document.getElementById('seamoss-global-repo')?.scrollIntoView({behavior:'smooth'})">📚 Jump to Global Repository (${SEAMOSS_GLOBAL_REPOSITORIES.length} Sources) ↓</a>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;">
+          ${SEAMOSS_TRAINING_MODULES.map((m) => {
+            const done = Boolean(progress[`sm-mod-${m.id}`]);
+            return `<article style="margin:0;border-left:4px solid ${done ? "#0A6E38" : "#0E4D64"};">
+              <div class="row between" style="gap:8px;margin-bottom:6px;">
+                <span class="track-badge">${esc(m.code)} · ${m.hours}h</span>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;color:${done ? "#0A6E38" : "#355260"};">
+                  <input type="checkbox" ${done ? "checked" : ""} onchange="__AF.toggleAcademy('sm-mod-${esc(m.id)}', this.checked)" style="width:16px;height:16px;">
+                  ${done ? "Completed" : "Mark Done"}
+                </label>
+              </div>
+              <h3 style="margin:0 0 4px;color:#103D30;">${esc(m.title)}</h3>
+              <small style="display:block;color:#0E4D64;font-weight:700;margin-bottom:6px;">Authority Alignment: ${esc(m.authority)}</small>
+              <small style="display:block;color:var(--muted);margin-bottom:8px;"><strong>Audience:</strong> ${esc(m.audience)}</small>
+              <p style="margin:0 0 8px;font-size:13px;">${esc(m.objective)}</p>
+              <ul style="margin:0 0 12px;padding-left:18px;font-size:12.5px;color:#355260;">
+                ${m.checklist.map((cItem) => `<li style="margin-bottom:4px;">${esc(cItem)}</li>`).join("")}
+              </ul>
+              <div class="row" style="gap:8px;flex-wrap:wrap;">
+                <button type="button" class="go" style="font-size:12px;padding:7px 11px;" onclick="__AF.askSeaMossTopic('${esc(m.id)}')">✨ Ask AskJACS AI →</button>
+                <button type="button" class="ghost" style="font-size:12px;padding:7px 11px;" onclick="__AF.go(20)">🪸 Practice in Traceability</button>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      </section>
+
+      <section id="seamoss-global-repo">
+        <div class="row between" style="margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+          <div>
+            <b class="tag">Verified International &amp; Caribbean Sea Moss Knowledge Repository</b>
+            <h2 style="margin:4px 0 4px">📚 Credible Organizations, Manuals, Standards &amp; Research Portals</h2>
+            <small>Direct official links to international UN agencies, Caribbean regional fisheries authorities, national standards bodies, and global seaweed research networks.</small>
+          </div>
+          <button type="button" class="ghost" onclick="__AF.go(20)">← Back to Sea Moss Traceability</button>
+        </div>
+
+        <div class="stage-pills" role="tablist" aria-label="Filter sea moss repository by category" style="margin-bottom:14px;">
+          ${repoFilters
+            .map(
+              ([id, label]) =>
+                `<button type="button" class="${smFilter === id ? "on" : ""}" onclick="__AF.setSeaMossRepoFilter('${id}')">${esc(label)}</button>`
+            )
+            .join("")}
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;">
+          ${visibleRepos
+            .map(
+              (r) => `<article class="portal-card" style="margin:0;">
+                <div>
+                  <div class="row between" style="gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                    <b class="tag" style="margin:0;">${esc(r.categoryLabel)}</b>
+                  </div>
+                  <small style="display:block;font-weight:800;color:#0E4D64;margin-bottom:4px;">${esc(r.org)}</small>
+                  <h3 style="margin:0 0 6px;color:#103D30;">${esc(r.title)}</h3>
+                  <p style="margin:0 0 8px;font-size:13px;">${esc(r.desc)}</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
+                    ${r.tags.map((t) => `<span class="pill" style="font-size:11px;">${esc(t)}</span>`).join("")}
+                  </div>
+                </div>
+                <a class="btn-link" href="${esc(r.url)}" target="_blank" rel="noopener">Open Official Portal / Repo ↗</a>
+              </article>`
+            )
+            .join("")}
+        </div>
+
+        <p style="margin-top:14px;"><small>${esc(SEAMOSS_ACADEMY_META.notice)}</small></p>
       </section>`;
   } else if (state.academyTab === "lab") {
     const lab = ACADEMY_PLATFORM.labs[state.labScenarioIdx] || ACADEMY_PLATFORM.labs[0];
@@ -15704,6 +15859,33 @@ actions.practicePromptInFordy = (modId) => {
   }
 };
 
+actions.openSeaMossAcademy = (scrollToRepo = false) => {
+  state.academyTab = "seamoss";
+  actions.go(9);
+  if (scrollToRepo) {
+    setTimeout(() => {
+      document.getElementById("seamoss-global-repo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  }
+};
+
+actions.setSeaMossRepoFilter = (cat) => {
+  state.seaMossRepoFilter = cat || "all";
+  render();
+};
+
+actions.askSeaMossTopic = (modId) => {
+  const mod = SEAMOSS_TRAINING_MODULES.find((m) => m.id === modId);
+  if (!mod) return;
+  actions.go(0);
+  const input = $("question");
+  if (input) {
+    input.value = mod.aiPrompt;
+    input.focus();
+    showToast(`Loaded ${mod.code} Sea Moss topic into AskJACS AI — press Ask ↑`);
+  }
+};
+
 actions.runLabCaseInFordy = (idx) => {
   const lab = ACADEMY_PLATFORM.labs[idx];
   if (!lab) return;
@@ -16255,8 +16437,12 @@ async function boot() {
     state.page = 5;
   } else if (viewParam === "gis" || viewParam === "climate") {
     state.page = 6;
-  } else if (viewParam === "academy") {
+  } else if (viewParam === "academy" || viewParam === "seamoss-academy") {
     state.page = 9;
+    const acadTabParam = (params.get("tab") || (viewParam === "seamoss-academy" ? "seamoss" : "")).trim().toLowerCase();
+    if (["curriculum", "keynote", "national", "seamoss", "lab", "playbook", "workshops", "sheets"].includes(acadTabParam)) {
+      state.academyTab = acadTabParam;
+    }
   } else if (viewParam === "investment" || viewParam === "plans" || viewParam === "reports") {
     state.page = 10;
   } else if (viewParam === "passport") {
