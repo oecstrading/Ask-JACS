@@ -5740,9 +5740,12 @@ button.af-role-tab.on span,
 .gfp-role-pill:hover {
   border-color: #103d30;
   background: #eaf3ee;
+  color: #103d30;
 }
 
-.gfp-role-pill.active {
+.gfp-role-pill.active,
+button.gfp-role-pill.active:hover:not(:disabled),
+button.gfp-role-pill.active:focus {
   background: #103d30;
   color: #ffffff;
   border-color: #103d30;
