@@ -1,387 +1,453 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AskJACS · Official User Manual &amp; Field Operations Guide</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>GFP-Grow, Finance Prosper V4.0 — Official Platform User Manual (Green & Blue Economy Commercial Edition)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --background: #f8f9f5;
-      --card: #ffffff;
-      --foreground: #14221b;
-      --muted-foreground: #4c5f55;
-      --border: #d9e2da;
-      --primary: #124838;
+      --forest: #103D30;
+      --forest-mid: #1A5C48;
+      --ocean: #0E4D64;
+      --gold: #E1C77D;
+      --gold-ink: #6D5008;
+      --cream: #F7F5EF;
+      --surface: #FFFFFF;
+      --ink: #17231E;
+      --muted: #52635B;
+      --border: #DCE4DF;
+      --radius: 14px;
     }
-    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
-    .font-editorial { font-family: "Fraunces", Georgia, serif !important; }
-  </style>
-
-  <style>
-    .font-editorial { font-family: Georgia, "Times New Roman", serif; }
-    .emerald-header {
-      background: linear-gradient(135deg, #0b2d23 0%, #124838 62%, #1d5e45 100%);
-      color: #f8faf7;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.62;
     }
-    .step-num {
-      background: #124838;
-      color: #d5f092;
+    h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 61, 48, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(225, 199, 125, 0.25);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .role-chip.active {
-      background: #124838;
-      color: #ffffff;
-      border-color: #124838;
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .emblem {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #C8A550);
+      color: var(--forest); font-weight: 800; display: grid; place-items: center;
+      font-size: 14px; letter-spacing: .04em;
+    }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      font-family: inherit;
+    }
+    .btn-gold { background: var(--gold); color: var(--forest); }
+    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-dark { background: var(--forest); color: #fff; }
+    .btn-soft { background: #EEF5F1; color: var(--forest); border-color: #CFE0D6; }
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    .toc h2 { margin: 0 0 8px; font-size: 16px; color: var(--forest); }
+    .toc input {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 12.5px; margin-bottom: 10px; font-family: inherit;
+    }
+    .toc a {
+      display: block; padding: 6px 8px; border-radius: 7px; text-decoration: none;
+      color: var(--ink); font-size: 12.5px; font-weight: 600; margin-bottom: 2px;
+    }
+    .toc a:hover { background: #EEF5F1; color: var(--forest); }
+    .cover {
+      background: linear-gradient(135deg, #0B2A21 0%, var(--forest) 52%, var(--ocean) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(225, 199, 125, 0.2); color: var(--gold);
+      font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .cover h1 { margin: 12px 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; }
+    .cover p { margin: 0 0 16px; color: rgba(255,255,255,0.9); max-width: 760px; font-size: 15px; }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 16px;
+    }
+    .meta-box {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 10px 12px; font-size: 12px;
+    }
+    .meta-box strong { display: block; color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      scroll-margin-top: 84px;
+    }
+    .chapter-num {
+      font-size: 11px; font-weight: 800; color: var(--ocean); text-transform: uppercase; letter-spacing: .07em;
+    }
+    .chapter h2 { margin: 4px 0 10px; font-size: 23px; color: var(--forest); }
+    .chapter h3 { margin: 16px 0 6px; font-size: 16px; color: var(--forest-mid); }
+    .steps { counter-reset: stp; list-style: none; padding: 0; margin: 10px 0; }
+    .steps li {
+      counter-increment: stp; position: relative; padding: 8px 12px 8px 42px;
+      background: #F8FAF9; border: 1px solid #E5ECE8; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px;
+    }
+    .steps li::before {
+      content: counter(stp); position: absolute; left: 10px; top: 8px;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--forest); color: #fff;
+      font-weight: 800; font-size: 12px; display: grid; place-items: center;
+    }
+    .callout {
+      border-left: 4px solid var(--gold); background: #FFFBF0; border-radius: 0 10px 10px 0;
+      padding: 12px 14px; margin: 12px 0; font-size: 13px; color: #4A3908;
+    }
+    .callout.teal { border-left-color: var(--ocean); background: #EEF7FA; color: #0B3849; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+    .mini-card {
+      border: 1px solid var(--border); border-radius: 11px; padding: 13px; background: #FAFBF9; font-size: 13px;
+    }
+    .mini-card strong { color: var(--forest); display: block; margin-bottom: 4px; }
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E8EEEA; vertical-align: top; }
+    th { background: #F2F7F4; color: var(--forest); font-weight: 800; }
+    code { background: #EEF3F0; padding: 2px 6px; border-radius: 5px; font-size: 12px; color: var(--forest); }
+    .footer {
+      text-align: center; font-size: 12.5px; color: var(--muted); padding: 24px 12px;
+      border-top: 1px solid var(--border); margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
     }
     @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #111827 !important; }
-      .emerald-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .chapter-card { break-inside: avoid; page-break-inside: avoid; }
+      .topbar, .toc { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .chapter { break-inside: avoid; border: 1px solid #ccc; }
+      body { background: #fff; }
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- Sticky Top Toolbar -->
-  <div class="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-2.5">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#124838] text-[#d6ee9c] font-bold text-sm">📘</span>
-        <div class="text-xs leading-tight">
-          <div class="font-bold">AskJACS · Official User Manual (v2.0 Launch Edition)</div>
-          <div class="text-[var(--muted-foreground)]">Step-by-step operations handbook for mobile &amp; desktop</div>
-        </div>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="emblem">GFP</span>
+      <div>
+        <strong style="display:block;font-size:15px;">GFP-Grow, Finance Prosper V4.0 · Official User Manual</strong>
+        <span style="font-size:11.5px;color:var(--gold);">Powered by AskJACS AI · The OECS AI Institute</span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <input id="manualSearch" type="search" placeholder="Search manual (e.g. scale, voucher, Kwéyòl, Massy)…" oninput="filterManual()" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-56 sm:w-64">
-        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#124838] text-white hover:bg-[#0e392c] cursor-pointer">🖨️ Print / Save PDF</button>
-      </div>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-outline" href="/">← Back to Platform</a>
+      <a class="btn btn-outline" href="/launch/brochure.html">📄 Brochure</a>
+      <a class="btn btn-outline" href="/launch/index.html">📣 Launch Kit</a>
+      <a class="btn btn-outline" href="/docs/deck.html">📽️ Platform Presentation</a>
+      <button type="button" class="btn btn-outline" onclick="downloadSelf()">⬇ Download Manual (.html)</button>
+      <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ Print / Save PDF</button>
     </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Manual Table of Contents">
+      <h2>Table of Contents</h2>
+      <input id="manualSearch" type="search" placeholder="Filter chapters (e.g. Kwéyòl, IoT, Loan)..." oninput="filterChapters(this.value)">
+      <nav>
+        <a href="#ch1">1. Quick Start &amp; Mobile PWA Install</a>
+        <a href="#ch2">2. Autonomous AI Onboarding (17 Types)</a>
+        <a href="#ch3">3. 7-Role Mobile/Laptop UI &amp; 8 Workspaces</a>
+        <a href="#ch4">4. AskJACS AI, Encyclopedia &amp; Tele-Consult</a>
+        <a href="#ch5">5. Vision-First Accessibility &amp; 4 Languages</a>
+        <a href="#ch6">6. GFP-Grow, Finance Prosper Green (Crops &amp; Livestock)</a>
+        <a href="#ch7">7. GFP-Grow, Finance Prosper Blue (Fisheries &amp; Seamoss)</a>
+        <a href="#ch8">8. Double-Entry GL &amp; Document Migration</a>
+        <a href="#ch9">9. Digital Passport &amp; Credit Union Edition</a>
+        <a href="#ch10">10. Co-ops, Marketplace, Equipment &amp; Pay</a>
+        <a href="#ch11">11. Compliance, IoT, Climate, Support &amp; SaaS</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="cover">
+        <span class="eyebrow">Official Operational Guide · Version 4.0 · Prompts 01–65 + 7-Role Mobile &amp; Laptop UI</span>
+        <h1>GFP-Grow, Finance Prosper Platform User Manual</h1>
+        <p>
+          Complete step-by-step guide for Farmers, Agricultural Scientists, Extension Officers, Fisherfolk, Aquaculture &amp; Seamoss Producers, Cooperatives, Hotels &amp; Supermarkets, Credit Unions, Students, and Ministries of Agriculture &amp; Fisheries across Saint Lucia, the OECS, CARICOM, and Small Island Developing States.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>Developer</strong>The OECS Trading &amp; Investment Company LLC</div>
+          <div class="meta-box"><strong>Training Partner</strong>The OECS AI Institute</div>
+          <div class="meta-box"><strong>Knowledge Lead</strong>The OECS AI Institute</div>
+          <div class="meta-box"><strong>Languages &amp; Access</strong>EN · Saint Lucian Kwéyòl · FR · ES · WCAG AAA Vision-First</div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <article class="chapter" id="ch1">
+        <div class="chapter-num">Chapter 1</div>
+        <h2>Quick Start, Guest Preview &amp; Mobile PWA Installation</h2>
+        <p>GFP-Grow, Finance Prosper runs in any modern smartphone or desktop browser and installs as an offline-ready Progressive Web App (PWA) so rural farmers and coastal fishers can keep working without continuous mobile data.</p>
+        <h3>Installing GFP-Grow, Finance Prosper on Your Smartphone</h3>
+        <ol class="steps">
+          <li><strong>Android (Chrome):</strong> Open the GFP-Grow, Finance Prosper URL, tap <strong>⋯ Tools → ⬇ Install Mobile App</strong> (or Chrome menu → <em>Add to Home screen</em>). Confirm installation to place the <strong>GFP</strong> forest-green &amp; harvest-gold icon on your home screen.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Open the GFP-Grow, Finance Prosper URL in Safari, tap the <strong>Share</strong> icon (square with upward arrow), and select <strong>Add to Home Screen</strong>.</li>
+          <li><strong>Offline Sync Guarantee:</strong> Service Worker (<code>gfp-shell-v37</code>) caches the interface and queues offline farm logs, fishing trips, expenses, and customer orders in an encrypted local vault with idempotency keys so reconnecting never creates duplicate journal entries.</li>
+        </ol>
+        <div class="callout">
+          <strong>Regular User Role App vs. Executive Overview:</strong> By default, opening the platform launches the clean <strong>Regular User App View</strong> tailored to your role on both Laptop and Smartphone. Tap <strong>🏛️ Executive Overview &amp; Manuals</strong> at any time to view all 12 institutional modules, the 50-farm demo, and downloadable launch kits.
+        </div>
+      </article>
+
+      <!-- CHAPTER 2 -->
+      <article class="chapter" id="ch2">
+        <div class="chapter-num">Chapter 2</div>
+        <h2>Autonomous AI Customer Onboarding (Prompt 56)</h2>
+        <p>Open <strong>Commercial V4 · 8 Workspaces → 🤖 Onboarding &amp; Ingestion</strong> (<code>?view=onboarding</code>) to configure a new enterprise in under <strong>10 minutes</strong> across 7 intake channels (Smartphone, Web, Voice, Authorized WhatsApp, Excel/CSV, Document Upload, or Institutional Bulk Import).</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>17 Supported Enterprise Types</strong>
+            Individual Farmer, Commercial Farm, Livestock Enterprise, Fishing Enterprise, Vessel Owner, Aquaculture Operator, Seaweed/Seamoss Producer, Seafood Processor, Agricultural Co-op, Fishing Co-op, Hotel/Restaurant, Supermarket, Exporter, Credit Union, Insurer, Government Dept, and Development Programme.
+          </div>
+          <div class="mini-card">
+            <strong>Automated Configuration &amp; Human Gate</strong>
+            GFP-Grow, Finance Prosper automatically prepares an enterprise-specific Chart of Accounts, jurisdiction tax profile, enabled modules, inventory categories, roles, Digital Enterprise Passport template, and training track. You always review and confirm before activation; every activation stores a reversible rollback snapshot.
+          </div>
+        </div>
+        <h3>Institutional 50-Member Bulk Onboarding (Credit Unions &amp; Co-ops)</h3>
+        <ol class="steps">
+          <li>Select <strong>🏦 Bulk Import 50 Credit Union Members</strong> (or upload your cooperative member register CSV).</li>
+          <li>The onboarding agent automatically validates tenant isolation, flags duplicate national IDs, phone numbers, or parish names, and blocks duplicate rows cleanly.</li>
+          <li>Confirm activation. <em>Safety Guarantee:</em> Onboarding never creates live bank accounts, submits official government filings, or executes payments without explicit authorization.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 3 -->
+      <article class="chapter" id="ch3">
+        <div class="chapter-num">Chapter 3</div>
+        <h2>7-Role Mobile &amp; Laptop End-User Interfaces &amp; 8 Commercial Workspaces</h2>
+        <p>When a regular user opens GFP-Grow, Finance Prosper on a <strong>laptop</strong> or <strong>smartphone</strong>, the sidebar and 5-tab mobile bottom bar automatically adapt to their role so they see only the tools they need each day:</p>
+        <div class="tbl-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr><th>User Role</th><th>Direct URL</th><th>Mobile 5-Tab Bottom Bar</th><th>Daily Workspace Focus</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>🌱 Farmer</strong></td><td><code>?role=farmer</code></td><td>My Farm · AskJACS · Weigh &amp; Sell · Cash · Market</td><td>Crop countdowns, scale POS, offline ledger, Passport &amp; parish weather</td></tr>
+              <tr><td><strong>🔬 Scientist</strong></td><td><code>?role=scientist</code></td><td>Lab Desk · AskJACS · 36 Species · Climate · Analytics</td><td>Pathogen taxonomy AI, 14 repositories, peer-review queue &amp; APA/BibTeX</td></tr>
+              <tr><td><strong>📋 Extension Officer</strong></td><td><code>?role=extension</code></td><td>Field Desk · Triage · Verify · Guides · Alerts</td><td>Parish visits, independent Passport verification &amp; escalated cases</td></tr>
+              <tr><td><strong>⚓ Fisher / Blue</strong></td><td><code>?role=fisher</code></td><td>Dock Home · Trip &amp; Catch · Settlements · Hotels · Marine</td><td>Offline trip logs, crew share splits, seamoss drying &amp; Met Office notices</td></tr>
+              <tr><td><strong>🏦 Loan Officer</strong></td><td><code>?role=lender</code></td><td>Credit Desk · Pipeline · Credit Union · Passports · PAR Risk</td><td>Consent-gated Passports, stressed DSCR, Maker-Checker &amp; PAR 30/90</td></tr>
+              <tr><td><strong>🛒 Buyer / HoReCa</strong></td><td><code>?role=buyer</code></td><td>Sourcing · Harvests · Orders · Invoices · Suppliers</td><td>Ready-Now &amp; projected harvests, Farm/Boat POs &amp; cold-chain QR</td></tr>
+              <tr><td><strong>🎓 Student</strong></td><td><code>?role=student</code></td><td>Study Hub · AI Tutor · Encyclopedia · SALCC · Maps/GIS</td><td>AskJACS Tutor, 36-species guides, SALCC syllabus &amp; field calculators</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8 Commercial Sector Workspaces (Executive &amp; Institutional View)</h3>
+        <p>Desktop users can switch to <strong>Executive Overview (12)</strong> (<code>?mode=executive</code>) or jump directly into any of the <strong>8 dedicated commercial workspaces</strong> operating on one shared accounting and security engine:</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Commercial Workspace</th><th>Primary Users</th><th>Direct URL Route</th><th>Key Capabilities</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>🌿 GFP-Grow, Finance Prosper Green</strong></td><td>Farmers &amp; Livestock Producers</td><td><code>?workspace=green</code></td><td>Crop budgets, greenhouse &amp; backyard guides, livestock FCR, farm ledger</td></tr>
+              <tr><td><strong>⚓ GFP-Grow, Finance Prosper Blue</strong></td><td>Fishers, Vessel Owners, Seamoss &amp; Aqua</td><td><code>?workspace=blue</code></td><td>Trip ERP, crew shares, vessel reserves, seamoss/tilapia economics, marine safety</td></tr>
+              <tr><td><strong>🏦 GFP-Grow, Finance Prosper Finance</strong></td><td>Credit Unions, Lenders &amp; Insurers</td><td><code>?workspace=finance</code></td><td>Laborie CU pilot, Maker-Checker credit committee, stress DSCR, Mock Emortelle</td></tr>
+              <tr><td><strong>🤝 GFP-Grow, Finance Prosper Cooperative</strong></td><td>Agro &amp; Fishing Cooperatives</td><td><code>?workspace=cooperative</code></td><td>Member aggregation, 6% common-cost settlements, shared machinery &amp; group insurance</td></tr>
+              <tr><td><strong>🛒 GFP-Grow, Finance Prosper Market</strong></td><td>Hotels, Supermarkets &amp; Exporters</td><td><code>?workspace=market</code></td><td>Farm-to-Hotel &amp; Boat-to-Hotel POs, cold-chain QR traceability, 8-channel payments</td></tr>
+              <tr><td><strong>🏛️ GFP-Grow, Finance Prosper Government</strong></td><td>Ministries &amp; Extension Officers</td><td><code>?workspace=government</code></td><td>10-parish telemetry, consent-gated producer views, 12-island regulatory rules</td></tr>
+              <tr><td><strong>🌦️ GFP-Grow, Finance Prosper Climate</strong></td><td>Development Programmes &amp; Resilience</td><td><code>?workspace=climate</code></td><td>Precision IoT alerts, masked-GPS disaster loss packages, grant intel, pre-audit MRV</td></tr>
+              <tr><td><strong>🎓 GFP-Grow, Finance Prosper Academy</strong></td><td>Farmers, Students &amp; Scientists</td><td><code>?workspace=academy</code></td><td>AskJACS AI, 36-species Encyclopedia, 14 global repositories, SALCC curriculum</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- CHAPTER 4 -->
+      <article class="chapter" id="ch4">
+        <div class="chapter-num">Chapter 4</div>
+        <h2>AskJACS AI, 36-Species Encyclopedia &amp; Live Tele-Consultation</h2>
+        <h3>1. AskJACS AI Extension Advisory</h3>
+        <p>Select your Caribbean territory and user role (Farmer, Extension Officer, Scientist, or Student). Ask any question in text or voice—responses are grounded in The OECS AI Institute’s extension methodology and include clickable cards pointing directly to <strong>14 global and regional repositories</strong> (CARDI, CABI PlantwisePlus, FAO TECA, CIP, UWI Space, IICA, WOAH, Merck Veterinary Manual, USDA, ILRI, PlantVillage, and YouTube extension videos).</p>
+        <h3>2. Live Tele-Agronomy &amp; Tele-Vet Camera Consultation Room</h3>
+        <ol class="steps">
+          <li>Tap <strong>🩺 Field Consult</strong> in the top header (or inside any Encyclopedia entry).</li>
+          <li>Choose Subject Mode (<em>Crop/Leaf/Root</em>, <em>Livestock/Poultry</em>, <em>Soil/Water</em>, or <em>Pest/Issue</em>) and capture up to <strong>4 multi-angle photos</strong> using on-screen framing guides and the flashlight toggle.</li>
+          <li>Tap 3 quick clinical triage chips (duration, weather/inputs, spread or vaccination status) and speak or type symptoms.</li>
+          <li>Receive a structured <strong>Field Prescription Card</strong> with Severity Triage (Routine Green / Urgent Amber / Reportable Red), biosecurity steps, cultural/biological/approved chemical options, mandatory withdrawal periods, 7-day follow-up reminder, and Pro/Sponsored escalation to a human extension officer or veterinarian.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 5 -->
+      <article class="chapter" id="ch5">
+        <div class="chapter-num">Chapter 5</div>
+        <h2>Vision-First Accessibility, Hands-Free Voice OS &amp; 4 Languages</h2>
+        <p>Designed directly with Knowledge Lead The OECS AI Institute for blind, low-vision, and older smartphone users operating in bright tropical sunlight or shaded pens without a keyboard.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>One-Tap Vision-First Mode (👁️ Vision)</strong>
+            Switches instantly to a single-column layout with 20–22px base typography (scalable 100%–175%), WCAG AAA 7:1+ contrast themes (Daylight, Night Yellow-on-Black, Amber Low-Glare), 56–64px touch targets, haptic vibration, and zero-keyboard <code>+/-</code> steppers &amp; preset chips.
+          </div>
+          <div class="mini-card">
+            <strong>“Hey JACS” Voice Command Router &amp; 4 Languages</strong>
+            Tap <strong>🎙️ Speak</strong> or use the bottom voice dock to say: <em>“Open Marketplace”</em>, <em>“Start Field Consult”</em>, <em>“Log expense 150 dollars for fertilizer on sweet potatoes”</em>, or speak in <strong>English, Saint Lucian Kwéyòl, French, or Spanish</strong>. Accessibility is <strong>never</strong> degraded when AI quotas are reached.
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 6 -->
+      <article class="chapter" id="ch6">
+        <div class="chapter-num">Chapter 6</div>
+        <h2>GFP-Grow, Finance Prosper Green — Complete Farm Workflow &amp; Precision Tools</h2>
+        <p>Manage the entire seasonal cycle: <strong>Land Preparation → Purchasing Plants/Inputs → Cultivation → Reaping → Scale Weighing → Marketing &amp; Sales → Cash &amp; Bank Reconciliation → Loan Repayment &amp; Replanting Reserve</strong>.</p>
+        <ul>
+          <li><strong>Species-Aware Field Calculators:</strong> Open any of the 36 crops or livestock profiles in the Encyclopedia to compute plant populations, row spacing, NPK fertilizer weights, broiler/layer daily feed &amp; water demand, and <strong>Medication/Vaccine Withdrawal Safe-Sale Dates</strong>.</li>
+          <li><strong>Island GIS &amp; Climate Intelligence:</strong> Inspect land plots via satellite/street view and open regional Caribbean weather, soil, and hurricane checklists tailored to your selected OECS/CARICOM territory.</li>
+          <li><strong>National Backyard Gardening &amp; Greenhouse Initiative:</strong> Built-in Academy curriculum guiding smallholders and ministries on drip irrigation, shade-house structures, nutrition density, and food import bill reduction.</li>
+        </ul>
+      </article>
+
+      <!-- CHAPTER 7 -->
+      <article class="chapter" id="ch7">
+        <div class="chapter-num">Chapter 7</div>
+        <h2>GFP-Grow, Finance Prosper Blue — Fisheries ERP, Seamoss, Aquaculture &amp; Marine Safety</h2>
+        <p>Open <strong>🌊 Blue &amp; Green Hub</strong> (<code>?view=blue</code>) to manage marine and freshwater enterprises on the same authoritative financial engine:</p>
+        <ul>
+          <li><strong>Fisheries Trip Logs &amp; Crew Settlements:</strong> Record departure/return, landing site, species (e.g., Mahi-Mahi, Red Snapper), catch sold, unsold inventory, spoilage, fuel/ice/bait, and configurable crew splits (e.g., 40% Captain / 20% Crew / 30% Vessel Owner / 10% Maintenance Reserve). Each confirmed trip automatically posts a balanced double-entry journal to the GL.</li>
+          <li><strong>Aquaculture &amp; Saint Lucia Seamoss:</strong> Track stocking density, feed consumed, mortality, water quality, dry-weight seamoss yields (e.g., <em>Eucheuma cottonii</em> 14% dry ratio, FCR N/A), and Tilapia Feed Conversion Ratios (e.g., <code>1.6:1 FCR</code>) with cost-per-kg profitability.</li>
+          <li><strong>Marine Weather &amp; Float Plans:</strong> Official Met Office warnings are visually separated from AI summaries. Optional shore-contact float plans alert designated contacts if a vessel is overdue. <em>Disclaimer: GFP-Grow, Finance Prosper is not a marine navigation or emergency rescue service.</em></li>
+        </ul>
+      </article>
+
+      <!-- CHAPTER 8 -->
+      <article class="chapter" id="ch8">
+        <div class="chapter-num">Chapter 8</div>
+        <h2>Single Authoritative Double-Entry Accounting &amp; Document Migration</h2>
+        <p>GFP-Grow, Finance Prosper enforces strict chartered-accounting discipline behind an intuitive farmer/fisher interface: integer minor-unit precision, mandatory idempotency keys, period locks, non-destructive reversals, and automatic Balance Sheet CoA prefix rollups.</p>
+        <ol class="steps">
+          <li><strong>Conversational Bookkeeping (Kwéyòl / EN / FR / ES):</strong> Speak or type <em>“Mwen vann 80 liv mahi-mahi pou 960 dola”</em> — AskJACS prepares a balanced draft journal and asks for explicit human confirmation before posting.</li>
+          <li><strong>Document Ingestion &amp; QuickBooks/Sage/CSV Migration (Prompt 57):</strong> Upload photographed fishing fuel receipts, supplier invoices, bank statements, or QuickBooks/Sage opening Trial Balances. Unbalanced opening balances and duplicate invoices are strictly rejected; every posted migration preserves source-document lineage and supports one-click reversal rollback.</li>
+          <li><strong>Household Financial Resilience (Prompt 49):</strong> Personal household drawings are strictly routed to <strong>Account 3100 (Owner Drawings)</strong> — never mixed into business operating expenses — alongside voluntary NIC social insurance tracking.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 9 -->
+      <article class="chapter" id="ch9">
+        <div class="chapter-num">Chapter 9</div>
+        <h2>Digital Enterprise Passport &amp; Credit Union Edition (Laborie Pilot)</h2>
+        <p>Open <strong>🏦 Laborie CU Demo</strong> (<code>?view=credit-union&amp;tenant=laborie-demo</code>) to walk through the complete lender-grade workflow:</p>
+        <ul>
+          <li><strong>Zero-PII Digital Enterprise Passport:</strong> Bundles farm/vessel registration, licences, insurance, independent valuations, and financial history, distinguishing <em>Verified</em>, <em>Self-Declared</em>, <em>Pending</em>, and <em>Expired</em> documents. Public verification QR codes strictly omit personal PII (<code>containsPersonalPii: false</code>).</li>
+          <li><strong>Revocable Consent &amp; Maker-Checker Credit Committee:</strong> Producers grant time-bound passport access to a credit union and can revoke it at any moment. A Credit Officer prepares the loan package (including drought/seasonal DSCR stress tests); an <em>independent</em> Approver must authorize disbursement (self-approval is blocked on the server).</li>
+          <li><strong>Mock Emortelle Core Banking Adapter:</strong> Documented OpenAPI 3.1 interface (<code>docs/MOCK_EMORTELLE_OPENAPI.yaml</code>) reconciles disbursements, repayments, and PAR 30/90 aging without connecting to live credit union servers until formally authorized.</li>
+        </ul>
+      </article>
+
+      <!-- CHAPTER 10 -->
+      <article class="chapter" id="ch10">
+        <div class="chapter-num">Chapter 10</div>
+        <h2>Cooperatives, Farm/Boat-to-Hotel Market, Equipment Sharing &amp; Payments</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>Cooperative ERP (Prompt 44)</strong>
+            Manage member contributions, collective input buying, produce &amp; catch aggregation, transparent common-cost allocations (e.g., 6% marketing/handling fee), segregation of duties, and automated member settlement statements.
+          </div>
+          <div class="mini-card">
+            <strong>Farm-to-Hotel &amp; Boat-to-Hotel Traceability (Prompts 45–46)</strong>
+            Connect producers directly with hotels, supermarkets, and exporters using standing POs, Grade A/B specs, cold-chain temperature thresholds (<code>≤4°C</code> seafood, <code>≤12°C</code> produce), recall alerts, and zero-PII batch QR labels.
+          </div>
+          <div class="mini-card">
+            <strong>Equipment Sharing Marketplace (Prompt 58)</strong>
+            Rent tractors, ploughs, fishing pot haulers, spare outboards, drones, and solar cold storage bays by hour, day, or usage. Handover is blocked automatically if insurance, safety inspection, or operator licence verification is missing.
+          </div>
+          <div class="mini-card">
+            <strong>8-Channel Vendor-Neutral Payments (Prompt 59)</strong>
+            Reconcile cash, bank/credit union transfers, cards, mobile wallets, QR links, partial settlements, and Maker-Checker refunds via provider-hosted checkouts (zero card PAN storage; GFP-Grow, Finance Prosper never acts as an unlicensed bank or escrow custodian).
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 11 -->
+      <article class="chapter" id="ch11">
+        <div class="chapter-num">Chapter 11</div>
+        <h2>Regulatory Compliance, IoT, Climate Resilience, Support &amp; SaaS Plans</h2>
+        <ul>
+          <li><strong>12-Jurisdiction Caribbean Compliance Engine (Prompt 60):</strong> Configurable rules for Saint Lucia, Grenada, Dominica, SVG, Antigua &amp; Barbuda, St. Kitts &amp; Nevis, Montserrat, Barbados, Trinidad &amp; Tobago, Jamaica, Guyana, and Belize—pinning VAT, agri-exemptions, closed fishing seasons, and Caribbean Payroll NIC exports by effective date so historical records never silently change.</li>
+          <li><strong>Precision Ag &amp; Marine IoT (Prompt 61):</strong> Monitors 19 sensor types (soil moisture, pond dissolved oxygen, seafood chillers, weighing scales) via MQTT/HTTPS with device token authentication, private GPS masking, and a strict prohibition on autonomous marine vessel control.</li>
+          <li><strong>Disaster Recovery, Grants &amp; Pre-Audit MRV (Prompts 51–53):</strong> Pre-disaster asset inventories with masked-GPS loss packages, curated grant intelligence (CBF, GEF, CDB, FAO, GCF—blocking expired drafts and fake approvals), and pre-audit emissions estimates (<code>0</code> carbon credits issued without accredited third-party validation).</li>
+          <li><strong>Multilingual AI Support, 6 Growth Agents &amp; SaaS Plans (Prompts 62–64):</strong> 24/7 EN/Kwéyòl/FR/ES support desk with strict cross-tenant isolation and human escalation for financial/security tickets; 6 governed marketing/sales/partnership agents requiring human approval before outreach or spend; and transparent subscription tiers: <strong>Community (Free)</strong>, <strong>Producer (US$5/mo)</strong>, <strong>Professional (US$15/mo)</strong>, and <strong>Institutional (Negotiated)</strong>.</li>
+        </ul>
+        <div class="callout teal">
+          <strong>Need Help or Live Training?</strong> Open <strong>Commercial V4 → 💬 Support, 6 Agents &amp; SaaS</strong> inside the app, speak <em>“Hey JACS, help”</em>, or contact <strong>The OECS AI Institute · The OECS Trading &amp; Investment Company LLC</strong>.
+        </div>
+      </article>
+
+      <footer class="footer">
+        <strong>GFP-Grow, Finance Prosper</strong> · The OECS Trading &amp; Investment Company LLC &amp; The OECS AI Institute · Initial Pilot Jurisdiction: Saint Lucia · Staging Preview Only (Fictional Demo Data; Production Untouched).
+      </footer>
+    </main>
   </div>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <!-- Manual Title Banner -->
-    <header class="emerald-header rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 border border-white/25 text-[#ffe29a]">Official Operations &amp; Field Guide</span>
-        <span class="font-mono text-xs text-emerald-100">Live App: https://askfordy.web.app</span>
-      </div>
-      <h1 class="font-editorial text-3xl sm:text-4xl font-semibold text-white">AskJACS · Caribbean Farm OS User Manual</h1>
-      <p class="text-sm text-emerald-100/95 max-w-3xl leading-relaxed">
-        Everything farmers, agricultural students, extension officers, supermarket/hotel buyers, and Ministry administrators need to install AskJACS, diagnose crop &amp; livestock diseases, weigh &amp; reconcile sales, list harvests to Caribbean supermarkets, and work seamlessly offline in rural areas.
-      </p>
-
-      <!-- Interactive Role Filter -->
-      <div class="no-print pt-2">
-        <div class="text-xs font-semibold text-emerald-100 mb-2">Filter Guide by Your Role:</div>
-        <div class="flex flex-wrap gap-2" id="roleFilterBar">
-          <button type="button" class="role-chip active px-3 py-1.5 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white cursor-pointer" onclick="setRole('all', this)">All Chapters (8)</button>
-          <button type="button" class="role-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white cursor-pointer" onclick="setRole('farmer', this)">🌾 Farmers &amp; Co-ops</button>
-          <button type="button" class="role-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white cursor-pointer" onclick="setRole('buyer', this)">🏪 Supermarkets &amp; Hotels</button>
-          <button type="button" class="role-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white cursor-pointer" onclick="setRole('extension', this)">🎓 Extension &amp; Students</button>
-          <button type="button" class="role-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-white/30 bg-white/10 text-white cursor-pointer" onclick="setRole('ministry', this)">🏛️ Ministry Admins</button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Quick Navigation Table of Contents -->
-    <nav class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
-      <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Quick Chapter Jump</div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
-        <a href="#ch1" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">1. Install, Account &amp; Languages</a>
-        <a href="#ch2" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">2. Voice, Hearing &amp; Low-Vision</a>
-        <a href="#ch3" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">3. Ask JACS Diagnostic AI</a>
-        <a href="#ch4" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">4. Offline Encyclopedia &amp; Camera</a>
-        <a href="#ch5" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">5. Marketplace &amp; Supermarket AI</a>
-        <a href="#ch6" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">6. Mobile Workflow, Scale &amp; Ledger</a>
-        <a href="#ch7" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">7. Island GIS, Academy &amp; Gardens</a>
-        <a href="#ch8" class="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-semibold">8. Pro Plans, Vouchers &amp; Offline FAQ</a>
-      </div>
-    </nav>
-
-    <!-- CHAPTER 1 -->
-    <section id="ch1" data-roles="farmer buyer extension ministry" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">01</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Getting Started, Mobile PWA Install &amp; 4-Language Setup</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Works on Android, iPhone, tablets, and desktop — online or offline.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">All Users</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-        <div class="space-y-2 rounded-xl bg-[var(--background)] p-4 border border-[var(--border)]">
-          <h3 class="font-bold text-sm">📱 Installing AskJACS on Your Phone (No App Store Needed)</h3>
-          <ol class="space-y-1.5 list-decimal list-inside text-[var(--muted-foreground)]">
-            <li>Open <strong>https://askfordy.web.app</strong> in Chrome (Android) or Safari (iPhone).</li>
-            <li>On Android: tap the <strong>⬇ Install</strong> button in the top bar (or browser menu → <em>Add to Home screen</em>).</li>
-            <li>On iPhone: tap the <strong>Share</strong> icon → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
-            <li>AskJACS automatically caches its interface, Disease Encyclopedia, 21 authentic produce photos, and your farm records locally so you can work in rural valleys with zero cellular signal.</li>
-          </ol>
-        </div>
-
-        <div class="space-y-2 rounded-xl bg-[var(--background)] p-4 border border-[var(--border)]">
-          <h3 class="font-bold text-sm">🔐 Creating Your Account &amp; Migrating Existing Data</h3>
-          <ol class="space-y-1.5 list-decimal list-inside text-[var(--muted-foreground)]">
-            <li>Explore immediately in <strong>Guest Preview</strong> mode, or click <strong>Sign in / Register</strong> to sync across devices via Cloud Firestore.</li>
-            <li>Sign in with <strong>Google</strong> (recommended for Gmail users) or <strong>Email &amp; Password</strong>.</li>
-            <li>Set your <strong>Island/Territory</strong> (all 11 OECS/CARICOM states), <strong>Parish</strong>, <strong>Role</strong> (Smallholder Farmer, Commercial Farmer, Extension Officer, Ministry Admin), and optional <strong>Buyer Account Type</strong> (Supermarket/Retail, Hotel/Restaurant, Exporter, Household).</li>
-            <li><strong>Returning users:</strong> If older records are detected in your browser’s local storage, click the gold <strong>“Migrate Local Data”</strong> banner once to transfer every farm, cycle, and entry safely to the cloud.</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] text-xs">
-        <strong>🌍 Switching Languages Anytime:</strong> Use the language selector in the top bar or sidebar to toggle instantly between <strong>English</strong>, <strong>Français</strong>, <strong>Español</strong>, and <strong>Kwéyòl Sent Lisi</strong> (St. Lucian Creole). Quick prompts, navigation tabs, and voice speech automatically adapt to your selected language.
-      </div>
-    </section>
-
-    <!-- CHAPTER 2 -->
-    <section id="ch2" data-roles="farmer extension" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">02</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Voice Commands, Hearing Captions &amp; Low-Vision Accessibility</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Tailored for older farmers, bright outdoor sunlight, and hands-free field work.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">Senior-Friendly</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-2">
-          <h3 class="font-bold text-sm">♿ Customizing Voice &amp; Vision (Top Bar → “♿ Voice &amp; Vision”)</h3>
-          <ul class="space-y-1.5 text-[var(--muted-foreground)]">
-            <li>• <strong>Text Size Slider:</strong> Scale all text smoothly from <strong>100%</strong> up to <strong>160%</strong> for effortless outdoor readability.</li>
-            <li>• <strong>High-Contrast Daylight Mode:</strong> Sharpens borders and text contrast under direct Caribbean sun.</li>
-            <li>• <strong>Senior Easy Mode:</strong> Enlarges all buttons and inputs to extra-large 52px+ tap targets.</li>
-            <li>• <strong>Auto-Read &amp; Hearing Captions:</strong> Adjust voice speed (0.7×–1.3×), pick your preferred voice, and enable the high-contrast scrolling <strong>Live Captions Bar</strong> so every spoken response is simultaneously readable on screen.</li>
-          </ul>
-        </div>
-
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-2">
-          <h3 class="font-bold text-sm">🎙️ Spoken Voice Command Cheat Sheet (Tap “🎙️ Speak”)</h3>
-          <div class="grid grid-cols-1 gap-1.5 text-[var(--muted-foreground)]">
-            <div class="flex justify-between gap-2 border-b border-[var(--border)] pb-1"><span>“Open Marketplace” / “Show buyers”</span><strong class="text-[var(--foreground)]">Opens Agri-Marketplace</strong></div>
-            <div class="flex justify-between gap-2 border-b border-[var(--border)] pb-1"><span>“Open Encyclopedia” / “Check diseases”</span><strong class="text-[var(--foreground)]">Opens Pest Encyclopedia</strong></div>
-            <div class="flex justify-between gap-2 border-b border-[var(--border)] pb-1"><span>“Open Scale” / “Weigh produce”</span><strong class="text-[var(--foreground)]">Launches Digital Scale POS</strong></div>
-            <div class="flex justify-between gap-2 border-b border-[var(--border)] pb-1"><span>“Open Farm Map” / “Show GIS”</span><strong class="text-[var(--foreground)]">Opens Island Plot Map</strong></div>
-            <div class="flex justify-between gap-2"><span><em>Any agricultural question…</em></span><strong class="text-[var(--foreground)]">Sends directly to Ask JACS</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 3 -->
-    <section id="ch3" data-roles="farmer extension ministry" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">03</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Using “Ask JACS” AI Extension &amp; Veterinary Diagnostics</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Authoritative 5-section field diagnostics backed by CABI, FAO, CARDI, WOAH &amp; YouTube.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">Tab 1 · Ask JACS</span>
-      </div>
-
-      <ol class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <li class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <strong class="text-[#124838] dark:text-[#c7ee8e]">Step 1 · Ask by Typing or Voice</strong>
-          <p class="text-[var(--muted-foreground)]">Type or speak symptoms (e.g., <em>“Dark brown water-soaked spots on dasheen leaves after heavy rain”</em> or <em>“Pale eyelids in black belly lambs”</em>). Your selected Island &amp; Role are sent automatically.</p>
-        </li>
-        <li class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <strong class="text-[#124838] dark:text-[#c7ee8e]">Step 2 · Review 5 Structured Sections</strong>
-          <p class="text-[var(--muted-foreground)]">Every diagnostic answer provides: (1) Likely Condition &amp; Pathogen, (2) Key Field Symptoms, (3) Biosecurity Containment, (4) Cultural/Biological/Approved Treatment + Withdrawal Notes, and (5) Credible Reference &amp; Video Card.</p>
-        </li>
-        <li class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <strong class="text-[#124838] dark:text-[#c7ee8e]">Step 3 · Save or Export Field Sheet</strong>
-          <p class="text-[var(--muted-foreground)]">Tap <strong>📌 Save to Encyclopedia / Field Notes</strong> to bookmark offline, <strong>🖨️ Print PDF Sheet</strong> for farm visits/class reports, <strong>⬇ Export .txt</strong>, or <strong>🔊 Read Aloud</strong>.</p>
-        </li>
-      </ol>
-      <p class="text-xs text-[var(--muted-foreground)]">
-        <strong>Usage Allowances:</strong> Free accounts include <strong>3 Ask JACS AI consultations per Caribbean calendar day</strong> (plus unlimited offline field guide access). Pro Farmer and Ministry/Co-op Sponsored accounts unlock <strong>unlimited daily consultations</strong>.
-      </p>
-    </section>
-
-    <!-- CHAPTER 4 -->
-    <section id="ch4" data-roles="farmer extension" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">04</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Offline Disease &amp; Pest Encyclopedia &amp; Camera Comparison</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Rapid field triage across Caribbean crops, poultry, and livestock.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">Tab 2 · Encyclopedia</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">🔍 Filtering &amp; Offline Search</h3>
-          <p class="text-[var(--muted-foreground)]">Switch between <strong>Crops</strong> (Bananas/Plantains, Cocoa, Dasheen, Sweet Potato, Tomatoes, Peppers, Citrus, Breadfruit, Yam, Cabbage, Leafy Greens) and <strong>Livestock &amp; Poultry</strong> (Broilers, Layers, Cattle, Sheep, Goats, Pigs, Rabbits). Filter by Category (Fungal, Bacterial, Viral, Pest/Parasite, Nutritional) or Territory.</p>
-        </div>
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">📷 Live “Compare with Camera” &amp; Verified Manuals</h3>
-          <p class="text-[var(--muted-foreground)]">Open any disease card to inspect <strong>Early vs. Advanced symptoms</strong>, launch your device camera to compare live foliage or flock signs side-by-side, watch curated CARDI/FAO/UWI YouTube demonstrations, or tap <strong>“Ask JACS About This Disease”</strong>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 5 -->
-    <section id="ch5" data-roles="farmer buyer ministry" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">05</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Caribbean Agri-Marketplace, Supermarket AI Scanner &amp; Reservations</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Connecting farm harvests directly to Massy, RAM’s, Glace, Foodland, Epicurean &amp; hotels.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">Tab 3 · Marketplace</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">🏪 For All Users: Supermarket DB &amp; AI Scanner</h3>
-          <p class="text-[var(--muted-foreground)]">Open the <strong>🏪 Supermarket DB &amp; AI Scanner</strong> sub-tab to browse 24+ authentic supermarket produce items (with real photography, wholesale/retail XCD &amp; USD benchmarks, and receiving specs). Select Massy Stores, RAM’s, Glace (Glass), Huggins Foodland, Epicurean, or enter any supermarket URL and click <strong>✦ AI Scan Supermarket &amp; Update Database</strong> to discover new items into Firebase.</p>
-        </div>
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">🌾 For Farmers: Post Ready or Projected Harvests</h3>
-          <p class="text-[var(--muted-foreground)]">Click <strong>+ Post Harvest / List Product</strong>. Pick any product from the <strong>Firebase Supermarket Product Dropdown</strong> (auto-fills specs, wholesale price &amp; real produce photo) or click <strong>Pre-fill from Crop Cycle Ledger</strong>. Set Status (<em>Ready Now</em> or <em>Projected Harvest</em> + Ready Date), Qty, MOQ, Organic/GAP &amp; Cold-Chain badges, and publish.</p>
-        </div>
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">🛍️ For Buyers &amp; Farmers: Orders &amp; Auto Stock Sync</h3>
-          <p class="text-[var(--muted-foreground)]">Buyers set their account type (Supermarket/Retail, HoReCa, Exporter, Household), tap <strong>🤝 Contact / Reserve Supply</strong>, choose quantity, date, address &amp; optional <em>Recurring Weekly Order</em>. Farmers open <strong>📦 My Orders &amp; Inquiries</strong> to Accept (auto-decrementing stock), send Counter-Offers, mark Reserved/Sold Out, or message via In-App Chat &amp; WhatsApp.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 6 -->
-    <section id="ch6" data-roles="farmer ministry" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">06</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Seed-to-Bank Mobile Workflow, Digital Scale POS &amp; Farm Ledger</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Complete end-to-end farm accounting, scale weighing, cash reconciliation, and loan readiness.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">Tabs 4–6 · Workflow, Ledger &amp; Tasks</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-2">
-          <h3 class="font-bold text-sm">⚖️ Weighing &amp; Selling with a Digital Scale</h3>
-          <ol class="space-y-1 list-decimal list-inside text-[var(--muted-foreground)]">
-            <li>Open <strong>Farm Workflow &amp; Scale</strong> → Step 5 (<em>Weigh &amp; Sell</em>).</li>
-            <li>Connect a <strong>Bluetooth Scale</strong> or <strong>USB Serial Scale</strong> (or enter weight manually offline).</li>
-            <li>Set crate tare weight, select your crop &amp; buyer channel (Supermarket, Hotel, Municipal Market, Farm Gate), and enter price/lb.</li>
-            <li>Tap <strong>Log Sale &amp; Print/Share Receipt</strong> — automatically updates Cash/Receivables, Nutrition Impact (households fed), and Food Import-Bill Savings!</li>
-          </ol>
-        </div>
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-2">
-          <h3 class="font-bold text-sm">🏦 Cash Reconciliation, Loans &amp; Replanting Reserve</h3>
-          <ul class="space-y-1.5 text-[var(--muted-foreground)]">
-            <li>• <strong>Step 6 (Cash &amp; Bank):</strong> Enter physical cash counted at day’s end to check for exact balance, overage, or shortage, then log Bank Deposits directly.</li>
-            <li>• <strong>Step 7 (Loans &amp; Reserve):</strong> Record agricultural loan repayments and protect 20%–25% of revenue inside your <strong>Replanting Reserve</strong> so the next crop never starts in debt.</li>
-            <li>• <strong>Export CSV Ledger:</strong> Export clean crop-cycle profit/loss statements for Credit Unions, Development Banks, and Ministry grant audits.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 7 -->
-    <section id="ch7" data-roles="farmer extension ministry" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">07</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Island Farm GIS Maps, National Gardens &amp; AI Extension Academy</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Satellite land viewing, agro-weather, backyard/greenhouse launch blueprints, and student training.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">Tabs 7–10 · GIS, Hub, Standards &amp; Academy</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">🛰️ Farm Map &amp; GIS (Every Island)</h3>
-          <p class="text-[var(--muted-foreground)]">Drop a GPS pin on your exact parcel, view it in <strong>Google Maps Satellite</strong>, <strong>Google Earth 3D</strong>, or <strong>Street View</strong>, check live local agro-weather &amp; rainfall, and jump directly to free land/soil/climate portals (Copernicus Sentinel, FAO Hand-in-Hand, CIMH, SoilGrids).</p>
-        </div>
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">🏡 National Backyard &amp; Greenhouse Hub</h3>
-          <p class="text-[var(--muted-foreground)]">Inside <strong>Academy</strong>, access the National Backyard Gardening &amp; Greenhouse AI Blueprint — featuring container/hydroponic guides, climate-smart greenhouse fertigation, and a live Ministry Impact Simulator.</p>
-        </div>
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-1.5">
-          <h3 class="font-bold text-sm">🎓 AI Extension Academy &amp; QR Sharing</h3>
-          <p class="text-[var(--muted-foreground)]">Complete the modernized <strong>FAO Livestock AI Keynote</strong>, <strong>SALCC Agricultural Syllabus</strong>, and Extension Capacity modules. Use <strong>📲 Share &amp; QR</strong> in the top bar to share AskJACS via QR Code, WhatsApp, Gmail, Google Meet, or Microsoft Teams.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 8 -->
-    <section id="ch8" data-roles="farmer buyer extension ministry" class="chapter-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-3">
-          <span class="step-num w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm">08</span>
-          <div>
-            <h2 class="font-editorial text-xl font-semibold">Upgrading to Pro, Redeeming Ministry Vouchers &amp; Troubleshooting FAQ</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Unlocking unlimited AI consultations and working smoothly in low-connectivity rural areas.</p>
-          </div>
-        </div>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] font-semibold">Billing &amp; Support</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-2">
-          <h3 class="font-bold text-sm">🎟️ How to Upgrade or Redeem a Ministry / Co-op Voucher</h3>
-          <ol class="space-y-1 list-decimal list-inside text-[var(--muted-foreground)]">
-            <li>Click <strong>Upgrade to Pro</strong> in the top bar (or open <strong>Plans &amp; partners</strong>).</li>
-            <li>For commercial upgrades: choose <strong>WiPay Caribbean (XCD/USD)</strong> or <strong>Stripe</strong>.</li>
-            <li>For Government / Cooperative / Student sponsorships: enter your official voucher code (e.g., <code>SLU-MOA-2026</code>) and click <strong>Redeem Voucher</strong>. Your plan immediately upgrades to <strong>Sponsored (Unlimited)</strong>.</li>
-          </ol>
-        </div>
-        <div class="rounded-xl bg-[var(--background)] p-4 border border-[var(--border)] space-y-2">
-          <h3 class="font-bold text-sm">🛠️ Quick Offline &amp; Field Troubleshooting</h3>
-          <ul class="space-y-1.5 text-[var(--muted-foreground)]">
-            <li>• <strong>Lost signal in the hills?</strong> Keep logging ledger entries, tasks, scale weights, and encyclopedia lookups — IndexedDB saves everything locally and syncs automatically when signal returns.</li>
-            <li>• <strong>Microphone not picking up voice?</strong> Allow browser microphone permission and speak 15–20 cm from your phone mic.</li>
-            <li>• <strong>Need fresh app updates?</strong> Simply refresh the page once while connected to Wi-Fi or 4G; the Service Worker updates cleanly in the background.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4">
-      <strong>AskJACS · Caribbean Farm OS</strong> — Published by <strong>The OECS AI Institute · OECS Trading &amp; Investment Company LLC</strong> · Knowledge Lead: The OECS AI Institute · <span class="font-mono">https://askfordy.web.app</span>
-    </footer>
-  </main>
-
   <script>
-    let currentRole = "all";
-    function setRole(role, btn) {
-      currentRole = role;
-      document.querySelectorAll(".role-chip").forEach((b) => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      filterManual();
-    }
-    function filterManual() {
-      const q = (document.getElementById("manualSearch").value || "").trim().toLowerCase();
-      document.querySelectorAll(".chapter-card").forEach((sec) => {
-        const roles = (sec.getAttribute("data-roles") || "").split(" ");
-        const roleMatch = currentRole === "all" || roles.includes(currentRole);
-        const textMatch = !q || sec.textContent.toLowerCase().includes(q);
-        sec.style.display = roleMatch && textMatch ? "" : "none";
+    function filterChapters(query) {
+      const q = String(query || "").trim().toLowerCase();
+      document.querySelectorAll(".chapter").forEach((el) => {
+        el.style.display = !q || el.textContent.toLowerCase().includes(q) ? "" : "none";
       });
+    }
+    function downloadSelf() {
+      const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "GFP-Grow-Finance-Prosper-V4-User-Manual.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     }
   </script>
 </body>

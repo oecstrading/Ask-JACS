@@ -182,6 +182,8 @@
     </a>
     <div class="topbar-actions">
       <a class="btn btn-outline" href="../">← Back to Platform</a>
+      <a class="btn btn-outline" href="/launch/brochure.html">📄 Brochure</a>
+      <a class="btn btn-outline" href="/launch/index.html">📣 Launch Kit</a>
       <a class="btn btn-outline" href="./deck.html">📽️ Platform Presentation</a>
       <button type="button" class="btn btn-outline" onclick="downloadSelf()">⬇ Download Manual (.html)</button>
       <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ Print / Save PDF</button>
@@ -195,7 +197,7 @@
       <nav>
         <a href="#ch1">1. Quick Start &amp; Mobile PWA Install</a>
         <a href="#ch2">2. Autonomous AI Onboarding (17 Types)</a>
-        <a href="#ch3">3. 12-Module Sidebar &amp; 8 Workspaces</a>
+        <a href="#ch3">3. 7-Role Mobile/Laptop UI &amp; 8 Workspaces</a>
         <a href="#ch4">4. AskJACS AI, Encyclopedia &amp; Tele-Consult</a>
         <a href="#ch5">5. Vision-First Accessibility &amp; 4 Languages</a>
         <a href="#ch6">6. GFP-Grow, Finance Prosper Green (Crops &amp; Livestock)</a>
@@ -209,10 +211,10 @@
 
     <main>
       <section class="cover">
-        <span class="eyebrow">Official Operational Guide · Version 4.0 · Prompts 01–65</span>
+        <span class="eyebrow">Official Operational Guide · Version 4.0 · Prompts 01–65 + 7-Role Mobile &amp; Laptop UI</span>
         <h1>GFP-Grow, Finance Prosper Platform User Manual</h1>
         <p>
-          Complete step-by-step guide for Farmers, Fisherfolk, Aquaculture &amp; Seamoss Producers, Cooperatives, Hotels &amp; Supermarkets, Credit Unions, Extension Officers, and Ministries of Agriculture &amp; Fisheries across Saint Lucia, the OECS, CARICOM, and Small Island Developing States.
+          Complete step-by-step guide for Farmers, Agricultural Scientists, Extension Officers, Fisherfolk, Aquaculture &amp; Seamoss Producers, Cooperatives, Hotels &amp; Supermarkets, Credit Unions, Students, and Ministries of Agriculture &amp; Fisheries across Saint Lucia, the OECS, CARICOM, and Small Island Developing States.
         </p>
         <div class="meta-grid">
           <div class="meta-box"><strong>Developer</strong>The OECS Trading &amp; Investment Company LLC</div>
@@ -229,12 +231,12 @@
         <p>GFP-Grow, Finance Prosper runs in any modern smartphone or desktop browser and installs as an offline-ready Progressive Web App (PWA) so rural farmers and coastal fishers can keep working without continuous mobile data.</p>
         <h3>Installing GFP-Grow, Finance Prosper on Your Smartphone</h3>
         <ol class="steps">
-          <li><strong>Android (Chrome):</strong> Open the GFP-Grow, Finance Prosper URL, tap <strong>⋯ Tools → ⬇ Install Mobile App</strong> (or Chrome menu → <em>Add to Home screen</em>). Confirm installation to place the GFP-Grow, Finance Prosper forest-green icon on your home screen.</li>
+          <li><strong>Android (Chrome):</strong> Open the GFP-Grow, Finance Prosper URL, tap <strong>⋯ Tools → ⬇ Install Mobile App</strong> (or Chrome menu → <em>Add to Home screen</em>). Confirm installation to place the <strong>GFP</strong> forest-green &amp; harvest-gold icon on your home screen.</li>
           <li><strong>iPhone / iPad (Safari):</strong> Open the GFP-Grow, Finance Prosper URL in Safari, tap the <strong>Share</strong> icon (square with upward arrow), and select <strong>Add to Home Screen</strong>.</li>
-          <li><strong>Offline Sync Guarantee:</strong> Service Worker (<code>agriforte-shell-v31</code>) caches the interface and queues offline farm logs, fishing trips, expenses, and customer orders in an encrypted local vault with idempotency keys so reconnecting never creates duplicate journal entries.</li>
+          <li><strong>Offline Sync Guarantee:</strong> Service Worker (<code>gfp-shell-v37</code>) caches the interface and queues offline farm logs, fishing trips, expenses, and customer orders in an encrypted local vault with idempotency keys so reconnecting never creates duplicate journal entries.</li>
         </ol>
         <div class="callout">
-          <strong>Guest Preview vs. Signed-In Workspace:</strong> Visitors can immediately explore public AskJACS AI advisory, the 36-species Encyclopedia, the isolated 50-farm demo, and all 8 Commercial Workspaces without creating an account. Sign in with Email/Password or Google Sign-In to sync your own enterprise records privately in Cloud Firestore.
+          <strong>Regular User Role App vs. Executive Overview:</strong> By default, opening the platform launches the clean <strong>Regular User App View</strong> tailored to your role on both Laptop and Smartphone. Tap <strong>🏛️ Executive Overview &amp; Manuals</strong> at any time to view all 12 institutional modules, the 50-farm demo, and downloadable launch kits.
         </div>
       </article>
 
@@ -264,8 +266,27 @@
       <!-- CHAPTER 3 -->
       <article class="chapter" id="ch3">
         <div class="chapter-num">Chapter 3</div>
-        <h2>Navigating the 12-Module Sidebar &amp; 8 Commercial Workspaces</h2>
-        <p>Desktop users navigate via the collapsible dark-forest sidebar (click <code>«</code> to toggle compact icon mode). Mobile users access quick tabs along the bottom bar plus the <code>☰</code> drawer. GFP-Grow, Finance Prosper organizes commercial deployments into <strong>8 dedicated workspaces</strong> operating on one shared accounting and security engine:</p>
+        <h2>7-Role Mobile &amp; Laptop End-User Interfaces &amp; 8 Commercial Workspaces</h2>
+        <p>When a regular user opens GFP-Grow, Finance Prosper on a <strong>laptop</strong> or <strong>smartphone</strong>, the sidebar and 5-tab mobile bottom bar automatically adapt to their role so they see only the tools they need each day:</p>
+        <div class="tbl-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr><th>User Role</th><th>Direct URL</th><th>Mobile 5-Tab Bottom Bar</th><th>Daily Workspace Focus</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>🌱 Farmer</strong></td><td><code>?role=farmer</code></td><td>My Farm · AskJACS · Weigh &amp; Sell · Cash · Market</td><td>Crop countdowns, scale POS, offline ledger, Passport &amp; parish weather</td></tr>
+              <tr><td><strong>🔬 Scientist</strong></td><td><code>?role=scientist</code></td><td>Lab Desk · AskJACS · 36 Species · Climate · Analytics</td><td>Pathogen taxonomy AI, 14 repositories, peer-review queue &amp; APA/BibTeX</td></tr>
+              <tr><td><strong>📋 Extension Officer</strong></td><td><code>?role=extension</code></td><td>Field Desk · Triage · Verify · Guides · Alerts</td><td>Parish visits, independent Passport verification &amp; escalated cases</td></tr>
+              <tr><td><strong>⚓ Fisher / Blue</strong></td><td><code>?role=fisher</code></td><td>Dock Home · Trip &amp; Catch · Settlements · Hotels · Marine</td><td>Offline trip logs, crew share splits, seamoss drying &amp; Met Office notices</td></tr>
+              <tr><td><strong>🏦 Loan Officer</strong></td><td><code>?role=lender</code></td><td>Credit Desk · Pipeline · Credit Union · Passports · PAR Risk</td><td>Consent-gated Passports, stressed DSCR, Maker-Checker &amp; PAR 30/90</td></tr>
+              <tr><td><strong>🛒 Buyer / HoReCa</strong></td><td><code>?role=buyer</code></td><td>Sourcing · Harvests · Orders · Invoices · Suppliers</td><td>Ready-Now &amp; projected harvests, Farm/Boat POs &amp; cold-chain QR</td></tr>
+              <tr><td><strong>🎓 Student</strong></td><td><code>?role=student</code></td><td>Study Hub · AI Tutor · Encyclopedia · SALCC · Maps/GIS</td><td>AskJACS Tutor, 36-species guides, SALCC syllabus &amp; field calculators</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8 Commercial Sector Workspaces (Executive &amp; Institutional View)</h3>
+        <p>Desktop users can switch to <strong>Executive Overview (12)</strong> (<code>?mode=executive</code>) or jump directly into any of the <strong>8 dedicated commercial workspaces</strong> operating on one shared accounting and security engine:</p>
         <div class="tbl-wrap">
           <table>
             <thead>

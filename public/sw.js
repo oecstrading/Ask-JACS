@@ -1,9 +1,12 @@
-const CACHE_NAME = "gfp-shell-v36";
+const CACHE_NAME = "gfp-shell-v37";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/docs/manual.html",
   "/docs/deck.html",
+  "/launch/index.html",
+  "/launch/brochure.html",
+  "/launch/launch-letters.html",
   "/styles.css",
   "/manifest.webmanifest",
   "/icons/icon.svg",

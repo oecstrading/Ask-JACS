@@ -678,7 +678,7 @@ export function renderRegularUserWorkspace(ctx = {}) {
         <div class="gfp-ask-bar-actions">
           <button type="button" class="af-btn-gold" onclick="__AF.go(0)">Ask a Question →</button>
           <button type="button" class="ghost" onclick="__AF.openTeleConsult()">🩺 Camera Exam</button>
-          <button type="button" class="ghost" onclick="__AF.setUiMode('executive')">📚 Manuals &amp; QR</button>
+          <a class="ghost" href="/launch/index.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,0.28);">📣 Brochure &amp; Manual</a>
         </div>
       </section>
     </div>

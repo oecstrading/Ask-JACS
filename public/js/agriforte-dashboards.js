@@ -589,29 +589,50 @@ export function renderAgriForteLandingAndDashboard(ctx) {
       : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
   const manualFullUrl = `${docOrigin}/docs/manual.html`;
   const deckFullUrl = `${docOrigin}/docs/deck.html`;
+  const launchFullUrl = `${docOrigin}/launch/index.html`;
   const manualQrSvg = renderQrSvg(manualFullUrl, 128, "#103D30");
   const deckQrSvg = renderQrSvg(deckFullUrl, 128, "#0E4D64");
+  const launchQrSvg = renderQrSvg(launchFullUrl, 128, "#7C5808");
 
   const docsDownloadHub = `
-    <section id="afDocsQrHub" class="surface-card" aria-label="GFP-Grow, Finance Prosper User Manual and Platform Presentation Downloads and QR Codes" style="margin:14px 0;padding:18px;border:1px solid #D5E2DA;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAF8 100%);">
+    <section id="afDocsQrHub" class="surface-card" aria-label="GFP-Grow, Finance Prosper User Manual, Brochure, Launch Kit and Platform Presentation Downloads and QR Codes" style="margin:14px 0;padding:18px;border:1px solid #D5E2DA;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAF8 100%);">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
         <div>
-          <span class="tag" style="background:#EEF5F1;color:#103D30;">Official Launch &amp; Training Kit · V4.0 (Prompts 01–65)</span>
-          <h2 style="margin:5px 0 2px;font-size:19px;color:#103D30;">📚 Platform User Manual &amp; Executive Feature Presentation</h2>
-          <small style="color:var(--muted);">Open online, download offline copies (Print / Save as PDF), or scan the QR codes on any phone to share with farmers, fishers, credit unions &amp; ministries.</small>
+          <span class="tag" style="background:#EEF5F1;color:#103D30;">Official Launch, Brochure &amp; Training Kit · V4.0</span>
+          <h2 style="margin:5px 0 2px;font-size:19px;color:#103D30;">📚 Brochure, User Manual, Launch Letters &amp; Executive Presentation</h2>
+          <small style="color:var(--muted);">Open online, print/save PDFs, download offline copies, or scan the QR codes on any phone to share with farmers, fishers, credit unions, hotels &amp; ministries.</small>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+        <article style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid #EAD7A1;border-radius:14px;padding:14px;background:#fff;">
+          <div style="flex:0 0 auto;background:#fff;border:1px solid #EAD7A1;border-radius:12px;padding:6px;text-align:center;">
+            ${launchQrSvg}
+            <div style="font-size:10px;font-weight:800;color:#7C5808;margin-top:3px;letter-spacing:.03em;">SCAN LAUNCH KIT</div>
+          </div>
+          <div style="flex:1 1 175px;min-width:0;">
+            <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#FDF3D7;color:#7C5808;padding:2px 8px;border-radius:999px;margin-bottom:5px;">BROCHURE · LETTERS · PRESS · RADIO</span>
+            <h3 style="margin:0 0 5px;font-size:16px;color:#103D30;">📣 Brochure &amp; Launch Center</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
+              Magazine-grade GFP brochure, customizable Ministerial, Credit Union &amp; Corporate Buyer letters, press release, and English/Kwéyòl WhatsApp &amp; radio scripts.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              <a class="go" href="/launch/brochure.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#103D30;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📄 Open Brochure</a>
+              <a class="ghost" href="/launch/launch-letters.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#FDF7E6;color:#7C5808;border:1px solid #E5CC86;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">✉️ Executive Letters</a>
+              <a class="ghost" href="/launch/index.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#EEF5F1;color:#103D30;border:1px solid #BDD4C7;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📣 Launch Center</a>
+            </div>
+          </div>
+        </article>
+
         <article style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid #DCE5DF;border-radius:14px;padding:14px;background:#fff;">
           <div style="flex:0 0 auto;background:#fff;border:1px solid #DCE5DF;border-radius:12px;padding:6px;text-align:center;">
             ${manualQrSvg}
             <div style="font-size:10px;font-weight:800;color:#103D30;margin-top:3px;letter-spacing:.03em;">SCAN USER MANUAL</div>
           </div>
           <div style="flex:1 1 175px;min-width:0;">
-            <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#E8F4EE;color:#103D30;padding:2px 8px;border-radius:999px;margin-bottom:5px;">11 CHAPTERS · MOBILE &amp; DESKTOP</span>
+            <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#E8F4EE;color:#103D30;padding:2px 8px;border-radius:999px;margin-bottom:5px;">11 CHAPTERS · 7 ROLE UIS · PWA</span>
             <h3 style="margin:0 0 5px;font-size:16px;color:#103D30;">📖 GFP-Grow, Finance Prosper V4.0 User Manual</h3>
             <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
-              Step-by-step operational guide covering PWA install, Autonomous Onboarding, 8 Workspaces, AskJACS AI, Kwéyòl Voice OS, Fisheries/Seamoss ERP, Double-Entry GL, Credit Unions, Co-ops, IoT &amp; Compliance.
+              Step-by-step operational guide covering PWA install, all 7 Mobile &amp; Laptop Role UIs, Autonomous Onboarding, AskJACS AI, Kwéyòl Voice OS, Fisheries/Seamoss ERP, Double-Entry GL &amp; Credit Unions.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:7px;">
               <a class="go" href="/docs/manual.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#103D30;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📖 Open Manual</a>
@@ -629,7 +650,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
             <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#E6F3F8;color:#0E4D64;padding:2px 8px;border-radius:999px;margin-bottom:5px;">18 INTERACTIVE SLIDES · BOARDROOM READY</span>
             <h3 style="margin:0 0 5px;font-size:16px;color:#0E4D64;">📽️ Executive Platform Presentation</h3>
             <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
-              Complete institutional deck detailing all Green &amp; Blue Economy features, real Caribbean use cases, 50-farm &amp; 1,537-tenant SaaS economics, 10-competitor benchmarks &amp; Saint Lucia pilot roadmap.
+              Complete institutional deck detailing all Green &amp; Blue Economy features, 7 Role UIs, real Caribbean use cases, 50-farm &amp; 1,537-tenant SaaS economics &amp; Saint Lucia pilot roadmap.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:7px;">
               <a class="go" href="/docs/deck.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#0E4D64;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📽️ Open Presentation</a>
