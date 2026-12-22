@@ -104,6 +104,14 @@ import {
   SEAMOSS_TRAINING_MODULES,
 } from "./seamoss-academy-data.js";
 import {
+  applyPlatformUpdateNow,
+  checkForPlatformUpdates,
+  CLIENT_RELEASE,
+  createReleaseUpdateState,
+  renderLiveUpdateBanner,
+  renderPublishUpdateModal,
+} from "./gfp-release-updater.js";
+import {
   BUYER_CHANNELS,
   computeNutritionAndImportImpact,
   computeScaleSale,
@@ -633,6 +641,8 @@ const state = {
   academyTrack: "all",
   academyQuery: "",
   seaMossRepoFilter: "all",
+  releaseUpdate: createReleaseUpdateState(),
+  swRegistration: null,
   activeModuleId: null,
   labScenarioIdx: 0,
   labPromptModuleId: "02",
@@ -1304,6 +1314,13 @@ function renderChrome() {
   if (demoTop) {
     demoTop.className = state.afDemoMode || !state.user ? "af-topbar-chip on" : "af-topbar-chip";
     demoTop.textContent = state.afDemoMode || !state.user ? "🏛️ Demo: ON" : "🏛️ Demo";
+  }
+
+  const updateTop = $("updateTopBtn");
+  if (updateTop) {
+    const hasUpd = Boolean(state.releaseUpdate?.updateAvailable);
+    updateTop.className = hasUpd ? "af-topbar-accent" : "af-topbar-chip";
+    updateTop.textContent = hasUpd ? "✨ Update Ready" : "🔄 Update";
   }
 
   const toolsPop = $("afToolsPopover");
@@ -6663,6 +6680,11 @@ function renderModal() {
     return;
   }
 
+  if (state.modal === "publishCenter") {
+    root.innerHTML = renderPublishUpdateModal(state.releaseUpdate, { user: state.user, profile: state.profile });
+    return;
+  }
+
   if (state.modal === "a11y") {
     const p = state.a11y;
     const activeTheme = normalizeContrastTheme(p.contrast);
@@ -9126,10 +9148,72 @@ function render() {
   ];
 
   const viewFn = views[state.page] || renderDashboard;
-  mainEl.innerHTML = renderTopBanners() + viewFn();
+  mainEl.innerHTML = renderLiveUpdateBanner(state.releaseUpdate) + renderTopBanners() + viewFn();
   if (state.page === 10) actions.forecast();
   renderModal();
 }
+
+// Live Platform Update & Authorized Publish Center Actions
+actions.openPublishCenter = (tab = "update") => {
+  state.releaseUpdate.tab = tab === "publish" ? "publish" : "update";
+  state.releaseUpdate.statusMsg = "";
+  state.modal = "publishCenter";
+  renderModal();
+  actions.checkPlatformUpdate(false);
+};
+
+actions.setPublishTab = (tab) => {
+  state.releaseUpdate.tab = tab === "publish" ? "publish" : "update";
+  if (state.modal === "publishCenter") renderModal();
+};
+
+actions.checkPlatformUpdate = async (showFeedback = false) => {
+  state.releaseUpdate.checking = true;
+  state.releaseUpdate.error = "";
+  if (state.modal === "publishCenter") renderModal();
+  const res = await checkForPlatformUpdates(state.swRegistration);
+  state.releaseUpdate.checking = false;
+  state.releaseUpdate.checkedAt = res.checkedAt;
+  state.releaseUpdate.swWaiting = res.swWaiting;
+  state.releaseUpdate.updateAvailable = res.updateAvailable;
+  state.releaseUpdate.serverManifest = res.serverManifest || state.releaseUpdate.serverManifest;
+  state.releaseUpdate.error = res.error || "";
+  if (res.updateAvailable) {
+    state.releaseUpdate.statusMsg = `New release v${res.serverManifest?.version || CLIENT_RELEASE.version} is ready — click "Apply Latest Update & Reload App".`;
+    if (showFeedback) showToast("✨ New platform update detected — ready to apply!");
+  } else if (!res.error) {
+    state.releaseUpdate.statusMsg = `You are running the latest version (v${CLIENT_RELEASE.version} · ${CLIENT_RELEASE.buildId}).`;
+    if (showFeedback) showToast(`✅ You are on the latest version (v${CLIENT_RELEASE.version}).`);
+  }
+  renderChrome();
+  if (state.modal === "publishCenter") renderModal();
+  else if (res.updateAvailable) render();
+};
+
+actions.applyPlatformUpdate = async () => {
+  state.releaseUpdate.applying = true;
+  state.releaseUpdate.statusMsg = "Refreshing app shell while keeping your offline farm & catch data safe…";
+  if (state.modal === "publishCenter") renderModal();
+  showToast("🔄 Applying latest platform update…");
+  await applyPlatformUpdateNow(state.swRegistration);
+};
+
+actions.copyPublishCmd = async (kind) => {
+  const cmds = {
+    staging: "npx firebase-tools hosting:channel:deploy agriforte-staging --project askfordy --expires 30d",
+    production: "git checkout main && git merge --no-ff agriforte-dev && npx firebase-tools deploy --only hosting,firestore:rules,functions --project askfordy",
+    rollback: "git checkout pre-agriforte-cutover && npx firebase-tools deploy --only hosting --project askfordy",
+  };
+  const cmd = cmds[kind] || cmds.staging;
+  try {
+    await navigator.clipboard?.writeText(cmd);
+    state.releaseUpdate.statusMsg = `Copied ${kind} publish command to clipboard.`;
+    showToast(`📋 Copied ${kind} command!`);
+    if (state.modal === "publishCenter") renderModal();
+  } catch {
+    showToast("Select and copy the command shown above.");
+  }
+};
 
 // Saint Lucia Sea Moss Traceability Demonstration Actions (BE-CLME+ Activity 1.1.2.3)
 actions.smSetTab = (tabId) => {
@@ -16315,10 +16399,45 @@ async function boot() {
   });
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {
-      // ignore in restricted environments
-    });
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((reg) => {
+        state.swRegistration = reg;
+        if (reg.waiting) {
+          state.releaseUpdate.swWaiting = true;
+          state.releaseUpdate.updateAvailable = true;
+          renderChrome();
+        }
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              state.releaseUpdate.swWaiting = true;
+              state.releaseUpdate.updateAvailable = true;
+              render();
+            }
+          });
+        });
+      })
+      .catch(() => {
+        // ignore in restricted environments
+      });
   }
+
+  // Automatic silent release check on load, reconnect, focus, and every 15 minutes
+  setTimeout(() => actions.checkPlatformUpdate(false).catch(() => {}), 3500);
+  window.addEventListener("online", () => actions.checkPlatformUpdate(false).catch(() => {}));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && state.online) {
+      actions.checkPlatformUpdate(false).catch(() => {});
+    }
+  });
+  setInterval(() => {
+    if (state.online && state.releaseUpdate.autoCheckEnabled) {
+      actions.checkPlatformUpdate(false).catch(() => {});
+    }
+  }, 15 * 60 * 1000);
 
   const params = new URLSearchParams(window.location.search);
   const langParam = params.get("lang");
@@ -16495,6 +16614,10 @@ async function boot() {
   }
   if ((params.get("view") === "consult" || params.get("modal") === "consult") && !state.modal) {
     state.modal = "teleConsult";
+  }
+  if ((params.get("modal") === "publish" || params.get("view") === "update" || params.get("view") === "publish") && !state.modal) {
+    state.releaseUpdate.tab = params.get("tab") === "publish" || params.get("view") === "publish" ? "publish" : "update";
+    state.modal = "publishCenter";
   }
 
   const bootGeo = getIslandGeo(getSelectedCountry().id);

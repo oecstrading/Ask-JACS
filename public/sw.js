@@ -1,4 +1,4 @@
-const CACHE_NAME = "gfp-shell-v42";
+const CACHE_NAME = "gfp-shell-v43";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -17,6 +17,7 @@ const APP_SHELL = [
   "/js/gfp-role-experience.js",
   "/js/gfp-zero-effort-field.js",
   "/js/gfp-seamoss-traceability.js",
+  "/js/gfp-release-updater.js",
   "/js/seamoss-academy-data.js",
   "/js/agriforte-dashboards.js",
   "/js/agriforte-credit-union.js",
@@ -99,6 +100,17 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  const type = event?.data?.type;
+  if (type === "SKIP_WAITING") {
+    self.skipWaiting();
+  } else if (type === "CLEAR_SHELL_CACHE") {
+    event.waitUntil(
+      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
+  }
+});
+
 // Network-first with ETag revalidation for same-origin shell assets so deployed
 // updates appear immediately, falling back seamlessly to offline cache in rural areas.
 self.addEventListener("fetch", (event) => {
@@ -107,6 +119,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (
+    url.pathname === "/version.json" ||
     url.pathname.startsWith("/askJacs") || url.pathname.startsWith("/askFordy") ||
     url.pathname.startsWith("/createCheckout") ||
     url.pathname.startsWith("/redeemVoucher") ||

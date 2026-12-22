@@ -1,0 +1,91 @@
+name: Publish GFP-Grow, Finance Prosper
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Publish target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+      release_version:
+        description: "Semantic release version (e.g. 4.2.1)"
+        required: true
+        default: "4.2.0"
+        type: string
+      confirm_production:
+        description: "Type PUBLISH-PRODUCTION to authorize live production cutover (ignored for staging)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify_and_publish:
+    name: Test, Stamp Version & Publish (${{ inputs.target }})
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Guard Production Cutover
+        if: ${{ inputs.target == 'production' }}
+        run: |
+          if [ "${{ inputs.confirm_production }}" != "PUBLISH-PRODUCTION" ]; then
+            echo "ERROR: Production cutover requires typing PUBLISH-PRODUCTION in confirm_production."
+            exit 1
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Cloud Functions dependencies
+        run: npm --prefix functions ci
+
+      - name: Run Full Automated Test Suite
+        run: |
+          node test.cjs
+          node scripts/test-staging-isolation.mjs
+          npm --prefix functions test
+
+      - name: Stamp Live Release Manifest (public/version.json)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "public/version.json";
+            const data = JSON.parse(fs.readFileSync(p, "utf8"));
+            data.version = process.env.REL_VER;
+            data.buildId = new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + process.env.GITHUB_SHA.slice(0,7);
+            data.releasedAt = new Date().toISOString();
+            data.branch = process.env.GITHUB_REF_NAME;
+            fs.writeFileSync(p, JSON.stringify(data, null, 2) + "\n");
+            console.log("Stamped public/version.json:", data.version, data.buildId);
+          '
+        env:
+          REL_VER: ${{ inputs.release_version }}
+
+      - name: Publish to Isolated Staging Preview (agriforte-staging)
+        if: ${{ inputs.target == 'staging' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: "${{ secrets.GITHUB_TOKEN }}"
+          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_ASKFORDY }}"
+          projectId: askfordy
+          channelId: agriforte-staging
+          expires: 30d
+
+      - name: Publish to Live Production Hosting (Authorized Only)
+        if: ${{ inputs.target == 'production' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: "${{ secrets.GITHUB_TOKEN }}"
+          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_ASKFORDY }}"
+          projectId: askfordy
+          channelId: live

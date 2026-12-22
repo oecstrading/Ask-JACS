@@ -1805,5 +1805,24 @@ const { pathToFileURL } = require("node:url");
   }
   assert.ok(smAcad.SEAMOSS_GLOBAL_REPOSITORIES.every((r) => /^https:\/\//.test(r.url)), "All Sea Moss Repository links must use valid HTTPS URLs");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss Traceability & Academy + AskJACS Parity smoke tests passed!");
+  // 14q. Live Platform Update Checker & Authorized Publish / Release Center
+  const relMod = await import("./public/js/gfp-release-updater.js");
+  const verJson = JSON.parse(fs.readFileSync(path.join(__dirname, "public", "version.json"), "utf8"));
+  assert.strictEqual(verJson.version, relMod.CLIENT_RELEASE.version, "public/version.json version must match CLIENT_RELEASE.version");
+  assert.strictEqual(verJson.buildId, relMod.CLIENT_RELEASE.buildId, "public/version.json buildId must match CLIENT_RELEASE.buildId");
+  assert.strictEqual(relMod.isNewerManifest(verJson, relMod.CLIENT_RELEASE), false, "Matching manifest must report up-to-date");
+  assert.strictEqual(relMod.isNewerManifest({ ...verJson, buildId: "20261223-next99" }, relMod.CLIENT_RELEASE), true, "Newer buildId must flag updateAvailable");
+  const relState = relMod.createReleaseUpdateState();
+  const relModalHtml = relMod.renderPublishUpdateModal(relState);
+  assert.ok(relModalHtml.includes("Platform Update &amp; Publish Center") && relModalHtml.includes("Apply Latest Update &amp; Reload App"), "Update modal must render live updater controls");
+  const pubTabHtml = relMod.renderPublishUpdateModal({ ...relState, tab: "publish" });
+  assert.ok(pubTabHtml.includes("GitHub Actions Automated Release") && pubTabHtml.includes("pre-agriforte-cutover"), "Publish tab must link GitHub Actions CI/CD and rollback tag");
+  const updBannerHtml = relMod.renderLiveUpdateBanner({ ...relState, updateAvailable: true, serverManifest: { version: "4.3.0", buildId: "next" } });
+  assert.ok(updBannerHtml.includes("New Platform Update Available") && updBannerHtml.includes("Update Now"), "Live update banner must render when newer build is available");
+  const idxHtml = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
+  assert.ok(idxHtml.includes('id="updateTopBtn"') && idxHtml.includes("__AF.openPublishCenter()"), "index.html must expose visible Update / Publish button");
+  const wfYml = fs.readFileSync(path.join(__dirname, ".github", "workflows", "publish-platform.yml"), "utf8");
+  assert.ok(wfYml.includes("PUBLISH-PRODUCTION") && wfYml.includes("agriforte-staging") && wfYml.includes("public/version.json"), "GitHub Actions workflow must guard production, stamp version.json, and support staging");
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss Traceability & Academy + Update/Publish Center + AskJACS Parity smoke tests passed!");
 })();
