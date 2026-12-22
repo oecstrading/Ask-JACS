@@ -1,10 +1,10 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.2.1",
-  "buildId": "20261222-gfp421",
-  "cacheName": "gfp-shell-v44",
-  "releasedAt": "2026-12-22T21:30:00Z",
+  "version": "4.2.2",
+  "buildId": "20261222-gfp422",
+  "cacheName": "gfp-shell-v45",
+  "releasedAt": "2026-12-22T21:42:00Z",
   "branch": "agriforte-dev",
   "channels": {
     "staging": "https://askfordy--agriforte-staging-lxnac1a5.web.app/",
@@ -13,10 +13,10 @@
     "publishWorkflow": "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml"
   },
   "highlights": [
+    "🗂️ All 28 Platform Modules, Hubs & Launch Docs Visible — Zero hidden tabs: every workspace (Blue & Green Hub, Commercial V4, Laborie Credit Union, Sea Moss, 36-Species Encyclopedia, Standards, OECS Hub, Field Tasks & Manuals) is now 1-tap accessible from both the sidebar and Home screen.",
     "🔄 Live Update & Publish Center — One-tap PWA update checker, automatic background update detection, safe cache refresh preserving offline data, and GitHub Actions CI/CD publish workflow.",
     "🪸 Sea Moss Academy & 15-Org Credible Global Repository — 6 training modules plus FAO, CRFM, CANARI, UWI CERMES, IICA, Safe Seaweed Coalition, Codex, SLBS, World Bank & Export Saint Lucia.",
     "🪸 Saint Lucia Sea Moss Traceability System (BE-CLME+ Activity 1.1.2.3) — 10 CTE stages, zero-fee internal ISO QR labels, multi-plot lineage, and sub-second mock recall.",
-    "🗣️ Zero-Effort Accessible Field & Water Mode — 1-word/Kwéyòl voice commands and giant 3-tap workflows for visually impaired or vocally challenged farmers and fishers.",
-    "👥 7-Role Smartphone & Laptop Experience — Dedicated views for Farmers, Fishers, Scientists, Extension Officers, Loan Officers, Buyers & Students."
+    "🗣️ Zero-Effort Accessible Field & Water Mode — 1-word/Kwéyòl voice commands and giant 3-tap workflows for visually impaired or vocally challenged farmers and fishers."
   ]
 }

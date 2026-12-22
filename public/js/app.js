@@ -111,6 +111,7 @@ import {
   renderLiveUpdateBanner,
   renderPublishUpdateModal,
 } from "./gfp-release-updater.js";
+import { renderAllModulesDirectory } from "./gfp-all-modules-hub.js";
 import {
   BUYER_CHANNELS,
   computeNutritionAndImportImpact,
@@ -641,6 +642,7 @@ const state = {
   academyTrack: "all",
   academyQuery: "",
   seaMossRepoFilter: "all",
+  directoryCategory: "all",
   releaseUpdate: createReleaseUpdateState(),
   swRegistration: null,
   activeModuleId: null,
@@ -1337,6 +1339,10 @@ function renderChrome() {
     const visibleMods = allowedIds
       ? AGRIFORTE_SIDEBAR_MODULES.filter((m) => allowedIds.includes(m.id))
       : AGRIFORTE_SIDEBAR_MODULES;
+    const moreCoreMods = allowedIds
+      ? AGRIFORTE_SIDEBAR_MODULES.filter((m) => !allowedIds.includes(m.id))
+      : [];
+    const dedicatedPages = new Set([1, 5, 7, 8, 16, 17, 18, 19, 20]);
     let lastGroup = "";
     const parts = [];
     for (const mod of visibleMods) {
@@ -1344,7 +1350,7 @@ function renderChrome() {
         parts.push(`<div class="af-nav-group-label" aria-hidden="true">${esc(mod.group)}</div>`);
         lastGroup = mod.group;
       }
-      const isOn = activeMod && activeMod.id === mod.id && state.page !== 20;
+      const isOn = activeMod && activeMod.id === mod.id && !dedicatedPages.has(state.page) && !(state.page === 9 && state.academyTab === "seamoss");
       parts.push(
         `<button type="button" class="${isOn ? "on" : ""}" data-module="${esc(mod.id)}" title="${esc(mod.label)}" aria-current="${isOn ? "page" : "false"}" onclick="__AF.go(${mod.page})">
           <span class="nav-ic" aria-hidden="true">${mod.icon}</span>
@@ -1352,21 +1358,40 @@ function renderChrome() {
         </button>`
       );
     }
-    const smTraceOn = state.page === 20;
-    const smAcadOn = state.page === 9 && state.academyTab === "seamoss";
-    parts.push(`<div class="af-nav-group-label" aria-hidden="true">Blue Economy · Sea Moss</div>`);
-    parts.push(
-      `<button type="button" class="${smTraceOn ? "on" : ""}" data-module="seamoss" title="Saint Lucia Sea Moss Traceability (BE-CLME+)" aria-current="${smTraceOn ? "page" : "false"}" onclick="__AF.go(20)">
-        <span class="nav-ic" aria-hidden="true">🪸</span>
-        <span class="af-nav-label">Sea Moss Traceability</span>
-      </button>`
-    );
-    parts.push(
-      `<button type="button" class="${smAcadOn ? "on" : ""}" data-module="seamoss-academy" title="Sea Moss Training Academy & Credible Global Repo" aria-current="${smAcadOn ? "page" : "false"}" onclick="__AF.openSeaMossAcademy(false)">
-        <span class="nav-ic" aria-hidden="true">🌊</span>
-        <span class="af-nav-label">Sea Moss Academy &amp; Repo</span>
-      </button>`
-    );
+    if (moreCoreMods.length) {
+      parts.push(`<div class="af-nav-group-label" aria-hidden="true">More Core Modules</div>`);
+      for (const mod of moreCoreMods) {
+        const isOn = activeMod && activeMod.id === mod.id && !dedicatedPages.has(state.page);
+        parts.push(
+          `<button type="button" class="${isOn ? "on" : ""}" data-module="${esc(mod.id)}" title="${esc(mod.label)}" aria-current="${isOn ? "page" : "false"}" onclick="__AF.go(${mod.page})">
+            <span class="nav-ic" aria-hidden="true">${mod.icon}</span>
+            <span class="af-nav-label">${esc(mod.label)}</span>
+          </button>`
+        );
+      }
+    }
+
+    const specializedItems = [
+      { id: "seamoss", icon: "🪸", label: "Sea Moss Traceability", title: "Saint Lucia Sea Moss Traceability (BE-CLME+)", active: state.page === 20, action: "__AF.go(20)" },
+      { id: "seamoss-academy", icon: "🌊", label: "Sea Moss Academy & Repo", title: "Sea Moss Training Academy & Credible Global Repo", active: state.page === 9 && state.academyTab === "seamoss", action: "__AF.openSeaMossAcademy(false)" },
+      { id: "blue-green", icon: "⛵", label: "Blue & Green Hub", title: "Blue & Green Economy Hub (Prompts 36–55)", active: state.page === 17, action: "__AF.go(17)" },
+      { id: "commercial-v4", icon: "🏢", label: "Commercial V4 Hub", title: "Commercial V4 · 8 Workspaces (Prompts 56–65)", active: state.page === 18, action: "__AF.go(18)" },
+      { id: "laborie-cu", icon: "🏦", label: "Laborie CU Pilot", title: "Credit Union Edition · Laborie Pilot Demo", active: state.page === 16, action: "__AF.go(16)" },
+      { id: "encyclopedia", icon: "📖", label: "36-Species Encyclopedia", title: "Crop & Livestock Encyclopedia + Calculators", active: state.page === 1, action: "__AF.go(1)" },
+      { id: "field-tasks", icon: "✅", label: "Field Tasks & Crew", title: "Daily Field Tasks & Crew Checklist", active: state.page === 5, action: "__AF.go(5)" },
+      { id: "oecs-standards", icon: "🛡️", label: "OECS Standards", title: "OECS Standards, Biosecurity & Food Safety", active: state.page === 8, action: "__AF.go(8)" },
+      { id: "oecs-hub", icon: "🌐", label: "OECS Ag Hub", title: "OECS & CARICOM Agricultural Institutions Hub", active: state.page === 7, action: "__AF.go(7)" },
+      { id: "easy-field", icon: "🗣️", label: "Easy Field & Water", title: "Zero-Effort Voice & Giant-Tap Field/Water Mode", active: state.page === 19, action: "__AF.zeOpen()" },
+    ];
+    parts.push(`<div class="af-nav-group-label" aria-hidden="true">Blue Economy &amp; Specialized Hubs</div>`);
+    for (const sp of specializedItems) {
+      parts.push(
+        `<button type="button" class="${sp.active ? "on" : ""}" data-module="${esc(sp.id)}" title="${esc(sp.title)}" aria-current="${sp.active ? "page" : "false"}" onclick="${sp.action}">
+          <span class="nav-ic" aria-hidden="true">${sp.icon}</span>
+          <span class="af-nav-label">${esc(sp.label)}</span>
+        </button>`
+      );
+    }
     parts.push(`<div class="af-nav-group-label" aria-hidden="true">View Mode</div>`);
     if (state.uiMode === "user") {
       parts.push(
@@ -9003,68 +9028,72 @@ function renderDashboard() {
     const activeExpRole = state.user && !state._manualRoleOverride
       ? mapUserProfileToExperienceRole(getActiveRole())
       : state.experienceRole || "farmer";
-    return renderRegularUserWorkspace({
-      activeExperienceRole: activeExpRole,
+    return (
+      renderRegularUserWorkspace({
+        activeExperienceRole: activeExpRole,
+        isAuthenticated: Boolean(state.user),
+        userName: state.profile?.name || state.user?.displayName || "",
+        territoryName: country.name,
+        countryFlag: country.flag,
+        statements: statementsSummary,
+        readiness: cri,
+        portfolio: {
+          ...portfolio,
+          totalOutstandingXcd: Math.round((portfolio.totalOutstandingMinor ?? 140330000) / 100),
+        },
+        fieldVisitsCount: (state.afFieldVisits || []).length,
+        marketplaceCount: (state.marketplaceListings || []).length,
+        encyclopediaCount: (state.speciesProfiles || []).length,
+        completedTasks: state.completedRoleTasks,
+      }) + `<div style="margin-top:16px;">${renderAllModulesDirectory(state.directoryCategory)}</div>`
+    );
+  }
+
+  return (
+    renderAgriForteLandingAndDashboard({
       isAuthenticated: Boolean(state.user),
-      userName: state.profile?.name || state.user?.displayName || "",
+      isDemoMode: Boolean(state.afDemoMode || !state.user),
+      activeDashboardRole: state.afDashboardRole || "farmer",
+      serverRoleLabel: state.user ? getRoleLabel(getActiveRole()) : "Guest / Demo Preview",
       territoryName: country.name,
       countryFlag: country.flag,
       statements: statementsSummary,
+      passportSummary: {
+        verifiedCount,
+        totalChecks,
+        pctComplete: Math.round((verifiedCount / totalChecks) * 100),
+        consentActive: canLenderAccessPassport(demo.passport, "lender-piton-cu"),
+      },
       readiness: cri,
       portfolio: {
         ...portfolio,
-        totalOutstandingXcd: Math.round((portfolio.totalOutstandingMinor ?? 140330000) / 100),
+        borrowerCount: (demo.farms || []).length,
+        borrowers: demo.farms || [],
+      },
+      budget,
+      climateEval,
+      pilotKpis,
+      investmentSummary: {
+        pilotEnvelopeUsd: inv.fundingEnvelopeUsd,
+        year3RevenueUsd: inv.year3RevenueUsd,
+        year3SurplusUsd: inv.year3SurplusUsd,
+        years: inv.years.map((y) => ({
+          year: y.year,
+          revenueUsd: y.revenueUsd,
+          operatingCostsUsd: y.costUsd,
+          operatingSurplusUsd: y.surplusUsd,
+        })),
+      },
+      procurementSummary: {
+        orderedQtyLb: po.orderedQty || 600,
+        acceptedQtyLb: po.acceptedQty || 0,
+        rejectedQtyLb: po.rejectedQty || 0,
       },
       fieldVisitsCount: (state.afFieldVisits || []).length,
       marketplaceCount: (state.marketplaceListings || []).length,
       encyclopediaCount: (state.speciesProfiles || []).length,
-      completedTasks: state.completedRoleTasks,
-    });
-  }
-
-  return renderAgriForteLandingAndDashboard({
-    isAuthenticated: Boolean(state.user),
-    isDemoMode: Boolean(state.afDemoMode || !state.user),
-    activeDashboardRole: state.afDashboardRole || "farmer",
-    serverRoleLabel: state.user ? getRoleLabel(getActiveRole()) : "Guest / Demo Preview",
-    territoryName: country.name,
-    countryFlag: country.flag,
-    statements: statementsSummary,
-    passportSummary: {
-      verifiedCount,
-      totalChecks,
-      pctComplete: Math.round((verifiedCount / totalChecks) * 100),
-      consentActive: canLenderAccessPassport(demo.passport, "lender-piton-cu"),
-    },
-    readiness: cri,
-    portfolio: {
-      ...portfolio,
-      borrowerCount: (demo.farms || []).length,
-      borrowers: demo.farms || [],
-    },
-    budget,
-    climateEval,
-    pilotKpis,
-    investmentSummary: {
-      pilotEnvelopeUsd: inv.fundingEnvelopeUsd,
-      year3RevenueUsd: inv.year3RevenueUsd,
-      year3SurplusUsd: inv.year3SurplusUsd,
-      years: inv.years.map((y) => ({
-        year: y.year,
-        revenueUsd: y.revenueUsd,
-        operatingCostsUsd: y.costUsd,
-        operatingSurplusUsd: y.surplusUsd,
-      })),
-    },
-    procurementSummary: {
-      orderedQtyLb: po.orderedQty || 600,
-      acceptedQtyLb: po.acceptedQty || 0,
-      rejectedQtyLb: po.rejectedQty || 0,
-    },
-    fieldVisitsCount: (state.afFieldVisits || []).length,
-    marketplaceCount: (state.marketplaceListings || []).length,
-    encyclopediaCount: (state.speciesProfiles || []).length,
-  });
+    }) + `<div style="margin-top:16px;">${renderAllModulesDirectory(state.directoryCategory)}</div>`
+  );
 }
 
 function renderProductionHarvest() {
@@ -9229,6 +9258,20 @@ actions.copyPublishCmd = async (kind) => {
   } catch {
     showToast("Select and copy the command shown above.");
   }
+};
+
+actions.setDirectoryCategory = (cat) => {
+  state.directoryCategory = cat || "all";
+  render();
+};
+
+actions.jumpToAllModules = () => {
+  if (state.page !== 14) {
+    actions.go(14);
+  }
+  setTimeout(() => {
+    document.getElementById("gfpAllModulesHub")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 80);
 };
 
 // Saint Lucia Sea Moss Traceability Demonstration Actions (BE-CLME+ Activity 1.1.2.3)

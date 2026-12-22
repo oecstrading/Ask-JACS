@@ -572,8 +572,9 @@ export function renderRegularUserWorkspace(ctx = {}) {
           </div>
           <div class="gfp-mode-actions">
             <button type="button" class="gfp-mode-btn" style="background:linear-gradient(135deg,#0B3242,#0E4D64);color:#fff;border-color:#0E4D64;" onclick="__AF.go(20)">🪸 Sea Moss Traceability</button>
-            <button type="button" class="gfp-mode-btn" onclick="__AF.setUiMode('executive')">🏛️ Executive Overview &amp; Manuals</button>
-            <button type="button" class="gfp-mode-btn ghost" onclick="__AF.openShare()">📲 Share App QR</button>
+            <button type="button" class="gfp-mode-btn" onclick="__AF.jumpToAllModules()">🗂️ All 28 Modules &amp; Docs</button>
+            <button type="button" class="gfp-mode-btn" onclick="__AF.setUiMode('executive')">🏛️ Executive Overview</button>
+            <button type="button" class="gfp-mode-btn ghost" onclick="__AF.openShare()">📲 Share QR</button>
           </div>
         </div>
         <div class="gfp-role-pill-bar" role="tablist" aria-label="Select User Role Workspace">

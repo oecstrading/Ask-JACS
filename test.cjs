@@ -1824,5 +1824,15 @@ const { pathToFileURL } = require("node:url");
   const wfYml = fs.readFileSync(path.join(__dirname, ".github", "workflows", "publish-platform.yml"), "utf8");
   assert.ok(wfYml.includes("PUBLISH-PRODUCTION") && wfYml.includes("agriforte-staging") && wfYml.includes("public/version.json"), "GitHub Actions workflow must guard production, stamp version.json, and support staging");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss Traceability & Academy + Update/Publish Center + AskJACS Parity smoke tests passed!");
+  // 14r. Complete All-Modules & Cards Accessibility Directory (All 21 Pages + Tools + Launch Docs)
+  const dirMod = await import("./public/js/gfp-all-modules-hub.js");
+  assert.ok(dirMod.ALL_PLATFORM_DIRECTORY_ITEMS.length >= 28, "Platform directory must expose all 28 modules, hubs, tools, and launch docs");
+  const dirActions = dirMod.ALL_PLATFORM_DIRECTORY_ITEMS.map((i) => i.action || i.href || "").join(" | ");
+  for (const requiredRef of ["__AF.go(0)", "__AF.go(1)", "__AF.go(2)", "__AF.go(3)", "__AF.go(4)", "__AF.go(5)", "__AF.go(6)", "__AF.go(7)", "__AF.go(8)", "__AF.go(9)", "__AF.go(10)", "__AF.go(11)", "__AF.go(12)", "__AF.go(13)", "__AF.go(15)", "__AF.go(16)", "__AF.go(17)", "__AF.go(18)", "__AF.go(20)", "__AF.zeOpen()", "__AF.openSeaMossAcademy(false)", "__AF.openTeleConsult()", "__AF.openContributorStudio()", "__AF.openPublishCenter()", "/docs/manual.html", "/docs/deck.html", "/launch/index.html", "/docs/seamoss-rfp-proposal.html"]) {
+    assert.ok(dirActions.includes(requiredRef), `All-Modules Directory must expose 1-tap access to ${requiredRef}`);
+  }
+  const dirHtml = dirMod.renderAllModulesDirectory("all");
+  assert.ok(dirHtml.includes("gfpAllModulesHub") && dirHtml.includes("Saint Lucia Sea Moss Traceability") && dirHtml.includes("Blue &amp; Green Economy Hub") && dirHtml.includes("Credit Union Edition"), "Rendered All-Modules Directory must display all major hubs");
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + All-Modules Directory + Update/Publish Center + AskJACS Parity smoke tests passed!");
 })();
