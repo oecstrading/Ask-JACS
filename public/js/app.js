@@ -8911,7 +8911,7 @@ function renderCommercialV4Hub() {
 }
 
 function renderZeroEffortFieldMode() {
-  const country = getCountry();
+  const country = getSelectedCountry();
   const stmts = computeFinancialStatements(state.afDemo.book);
   return renderZeroEffortFieldUi(state.zeroEffort, {
     territoryName: country.name,
@@ -9178,7 +9178,7 @@ actions.zeAskSymptom = (chipId) => {
 
 actions.zeSpeakBriefing = () => {
   zeVibrate([40]);
-  const country = getCountry();
+  const country = getSelectedCountry();
   const stmts = computeFinancialStatements(state.afDemo.book);
   const text = buildBriefingSpeech(state.zeroEffort, {
     territoryName: country.name,
@@ -9201,7 +9201,7 @@ actions.zeSpeakRecent = () => {
 
 actions.zeSendSafeCheckIn = () => {
   zeVibrate([80, 40, 80]);
-  const territory = getCountry().name;
+  const territory = getSelectedCountry().name;
   const msg = encodeURIComponent(
     `GFP Shore Check-In (${territory}): I AM SAFE. Logged via GFP-Grow, Finance Prosper Easy Water Mode at ${new Date().toLocaleTimeString()}.`
   );

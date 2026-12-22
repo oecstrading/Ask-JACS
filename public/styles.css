@@ -6311,10 +6311,12 @@ button.gfp-role-pill.active:focus {
   }
   .gfp-greeting-voice {
     width: 100%;
-    flex-direction: row;
+    flex-direction: column;
   }
-  .gfp-voice-cta {
-    flex: 1;
+  .gfp-voice-cta,
+  .gfp-vision-cta {
+    width: 100%;
+    justify-content: center;
   }
   .gfp-quick-card {
     flex-direction: column;
