@@ -1814,13 +1814,13 @@ const { pathToFileURL } = require("node:url");
   assert.strictEqual(relMod.isNewerManifest({ ...verJson, buildId: "20261223-next99" }, relMod.CLIENT_RELEASE), true, "Newer buildId must flag updateAvailable");
   const relState = relMod.createReleaseUpdateState();
   const relModalHtml = relMod.renderPublishUpdateModal(relState);
-  assert.ok(relModalHtml.includes("Platform Update &amp; Publish Center") && relModalHtml.includes("Apply Latest Update &amp; Reload App"), "Update modal must render live updater controls");
+  assert.ok(relModalHtml.includes("Platform Update &amp; Publish Center") && relModalHtml.includes("Apply Latest Update & Reload App"), "Update modal must render live updater controls");
   const pubTabHtml = relMod.renderPublishUpdateModal({ ...relState, tab: "publish" });
   assert.ok(pubTabHtml.includes("GitHub Actions Automated Release") && pubTabHtml.includes("pre-agriforte-cutover"), "Publish tab must link GitHub Actions CI/CD and rollback tag");
   const updBannerHtml = relMod.renderLiveUpdateBanner({ ...relState, updateAvailable: true, serverManifest: { version: "4.3.0", buildId: "next" } });
   assert.ok(updBannerHtml.includes("New Platform Update Available") && updBannerHtml.includes("Update Now"), "Live update banner must render when newer build is available");
-  const idxHtml = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
-  assert.ok(idxHtml.includes('id="updateTopBtn"') && idxHtml.includes("__AF.openPublishCenter()"), "index.html must expose visible Update / Publish button");
+  const releaseIdxHtml = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
+  assert.ok(releaseIdxHtml.includes('id="updateTopBtn"') && releaseIdxHtml.includes("__AF.openPublishCenter()"), "index.html must expose visible Update / Publish button");
   const wfYml = fs.readFileSync(path.join(__dirname, ".github", "workflows", "publish-platform.yml"), "utf8");
   assert.ok(wfYml.includes("PUBLISH-PRODUCTION") && wfYml.includes("agriforte-staging") && wfYml.includes("public/version.json"), "GitHub Actions workflow must guard production, stamp version.json, and support staging");
 
