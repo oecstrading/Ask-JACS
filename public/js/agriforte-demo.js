@@ -1,5 +1,5 @@
 /**
- * AgriForté — Editable 3-Year USD Investment Model (Prompt 24) &
+ * GFP-Grow, Finance Prosper — Editable 3-Year USD Investment Model (Prompt 24) &
  * Isolated No-Registration Public Demo Dataset (Prompt 25).
  *
  * Includes 50 internally consistent fictional Caribbean farms anchored by:
@@ -219,7 +219,7 @@ export function generateFictionalDemoFarms() {
 }
 
 /**
- * Creates a clean, isolated, 1-click-resettable AgriForté demo workspace anchored on Green Valley Farm.
+ * Creates a clean, isolated, 1-click-resettable GFP-Grow, Finance Prosper demo workspace anchored on Green Valley Farm.
  */
 export function createIsolatedDemoState() {
   const book = createAccountingBook({

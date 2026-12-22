@@ -1,5 +1,5 @@
 /**
- * AgriForté Green & Blue Economy — Core Blue ERP, Aquaculture, Enterprise Passport,
+ * GFP-Grow, Finance Prosper Green & Blue Economy — Core Blue ERP, Aquaculture, Enterprise Passport,
  * Marine Assets & Crew, Marine Weather/Safety, and Saint Lucia 50-Enterprise Pilot Dataset
  * (Development Bible V3.0 · Prompts 36–41)
  *
@@ -120,7 +120,7 @@ export function createSaintLuciaGreenBluePilotDataset() {
 
   return {
     jurisdiction: "Saint Lucia",
-    pilotTitle: "AgriForté Green & Blue Economy — Saint Lucia 50-Enterprise Pilot Dataset (Fictional Demo)",
+    pilotTitle: "GFP-Grow, Finance Prosper Green & Blue Economy — Saint Lucia 50-Enterprise Pilot Dataset (Fictional Demo)",
     greenCount: 30,
     blueCount: 20,
     totalCount: enterprises.length,
@@ -146,7 +146,7 @@ export function createSaintLuciaGreenBluePilotDataset() {
 }
 
 /**
- * Prompt 37: AgriForté Blue — Fisheries ERP State & Atomic Trip Recording to Double-Entry GL
+ * Prompt 37: GFP-Grow, Finance Prosper Blue — Fisheries ERP State & Atomic Trip Recording to Double-Entry GL
  */
 export function createInitialFisheriesState() {
   return {
@@ -573,7 +573,7 @@ export function createMarineSafetyState() {
       },
     ],
     legalDisclaimer:
-      "AgriForté is NOT a marine navigation system, emergency rescue service, or guarantee of safe sea conditions. Call Marine Police / Coast Guard directly in emergencies.",
+      "GFP-Grow, Finance Prosper is NOT a marine navigation system, emergency rescue service, or guarantee of safe sea conditions. Call Marine Police / Coast Guard directly in emergencies.",
   };
 }
 

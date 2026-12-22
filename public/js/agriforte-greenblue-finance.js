@@ -1,5 +1,5 @@
 /**
- * AgriForté Green & Blue Economy — Insurance Marketplace, Fisheries Finance,
+ * GFP-Grow, Finance Prosper Green & Blue Economy — Insurance Marketplace, Fisheries Finance,
  * Cooperative ERP, Farm/Boat-to-Hotel Marketplace, Cold-Chain Traceability,
  * Multilingual Conversational Accounting (Kwéyòl/EN/FR/ES + WhatsApp Sandbox),
  * and Encrypted Offline-First Sync Engine (Development Bible V3.0 · Prompts 42–48)
@@ -39,7 +39,7 @@ export function createInsuranceReferralRequest({
       ok: false,
       code: "INSURANCE_BINDING_FORBIDDEN_WITHOUT_LICENSE",
       disclosure:
-        "AgriForté operates strictly as an insurance readiness & referral gateway. Coverage cannot be bound, premiums collected, or claims guaranteed without an authorized licensed insurer integration.",
+        "GFP-Grow, Finance Prosper operates strictly as an insurance readiness & referral gateway. Coverage cannot be bound, premiums collected, or claims guaranteed without an authorized licensed insurer integration.",
     };
   }
   const capped = Math.min(product.coverageCapXcd, Math.max(1000, Number(sumInsuredXcd || 0)));
@@ -248,7 +248,7 @@ export function createInitialTraceabilityBatches() {
         { stage: "Reefer Van Delivery", tempC: 2.4, recordedAt: "2026-12-21T06:15:00Z" },
       ],
       recallStatus: "active_safe",
-      certificationNotice: "Traceability log maintained in AgriForté — does NOT constitute statutory HACCP or Ministry food-safety certification without official inspection.",
+      certificationNotice: "Traceability log maintained in GFP-Grow, Finance Prosper — does NOT constitute statutory HACCP or Ministry food-safety certification without official inspection.",
     },
     {
       batchId: "LOT-SLU-GRN-20261220-02",
@@ -268,7 +268,7 @@ export function createInitialTraceabilityBatches() {
         { stage: "Delivery Van", tempC: 10.8, recordedAt: "2026-12-21T06:30:00Z" },
       ],
       recallStatus: "active_safe",
-      certificationNotice: "Traceability log maintained in AgriForté — does NOT constitute statutory GAP or Ministry food-safety certification without official inspection.",
+      certificationNotice: "Traceability log maintained in GFP-Grow, Finance Prosper — does NOT constitute statutory GAP or Ministry food-safety certification without official inspection.",
     },
   ];
 }

@@ -1,5 +1,5 @@
 /**
- * AgriForté — Saint Lucia Pilot, AgriConnect Marketplace Interoperability,
+ * GFP-Grow, Finance Prosper — Saint Lucia Pilot, AgriConnect Marketplace Interoperability,
  * Vendor-Neutral Specialist Integration Registry, Pilot Impact KPIs,
  * Partner Governance Register & Release Readiness Checklist.
  * Prompts 29, 30, 31, 32, 33, 34.
@@ -58,7 +58,7 @@ export const INTEROP_PARTNER_ADAPTERS = [
   },
   {
     id: "canonical-json-sandbox",
-    name: "AgriForté Canonical Interop Sandbox (CSV/JSON)",
+    name: "GFP-Grow, Finance Prosper Canonical Interop Sandbox (CSV/JSON)",
     mode: "active_sandbox",
     liveConnectorStatus: "READY (Fictional Sandbox Testing Only)",
     scrapingAllowed: false,
@@ -124,7 +124,7 @@ export const SPECIALIST_ADAPTER_REGISTRY = [
   { domain: "Satellite / Remote Sensing", activeAdapter: "ESA Sentinel-2 / USGS Landsat-9 (Open Evaluation)", alternatives: ["Cropin (Commercial — Requires SLA, licensing & lock-in review)"], circuitBreaker: "Stale-date warning > 15 days", ledgerCoupling: "None (imagery never verifies yield)" },
   { domain: "Maps & Parcel GIS", activeAdapter: "OpenStreetMap / Google Maps & Earth Deep Links", alternatives: ["Mapbox", "QGIS GeoJSON Export"], circuitBreaker: "Offline coordinate cache", ledgerCoupling: "None" },
   { domain: "AI Reasoning", activeAdapter: "Gemini Server-Side Adapter (via Secret Manager)", alternatives: ["OpenAI GPT Adapter", "Deterministic Offline Rule Fallback"], circuitBreaker: "Timeout 15s + automatic offline fallback", ledgerCoupling: "Proposals only; never posts autonomously" },
-  { domain: "Accounting Export", activeAdapter: "AgriForté QuickBooks CSV / IIF Adapter", alternatives: ["OECS Trading QuickBooks Utility (pending code/license review)"], circuitBreaker: "Deterministic local export", ledgerCoupling: "Read-only export from canonical minor-unit ledger" },
+  { domain: "Accounting Export", activeAdapter: "GFP-Grow, Finance Prosper QuickBooks CSV / IIF Adapter", alternatives: ["OECS Trading QuickBooks Utility (pending code/license review)"], circuitBreaker: "Deterministic local export", ledgerCoupling: "Read-only export from canonical minor-unit ledger" },
   { domain: "Payroll & ERP Reuse", activeAdapter: "Built-in Farm Labor Accrual", alternatives: ["Caribbean Payroll / IslandBuild ERP (gated on code, license & security review)"], circuitBreaker: "Manual accrual fallback", ledgerCoupling: "Posts via canonical idempotent journal interface" },
   { domain: "Payments & Bank Feeds", activeAdapter: "Authorized CSV Bank Rec + WiPay/Stripe Sandbox", alternatives: ["Consent-based Open Banking APIs (pending bank agreement)"], circuitBreaker: "Idempotent webhook queue; never stores raw cards/passwords", ledgerCoupling: "Strictly separated from SaaS billing" },
 ];

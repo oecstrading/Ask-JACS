@@ -1,5 +1,5 @@
 /**
- * AgriForté — Academy Pathways, Multi-Agent AI Orchestration, Automated Onboarding,
+ * GFP-Grow, Finance Prosper — Academy Pathways, Multi-Agent AI Orchestration, Automated Onboarding,
  * CARICOM FX Localization, SaaS Billing Sandbox, Security & Load/Cost Estimator.
  * Prompts 19, 20, 21, 22, 23, 26, 27.
  *

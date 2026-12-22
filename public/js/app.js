@@ -630,7 +630,7 @@ const state = {
   wakeListening: false,
   audioGuideCue: "",
   lastSpokenAnswer: "",
-  // AgriForté Double-Entry Finance, Digital Farm Passport, Capital, Lender Portfolio & Isolated Demo state
+  // GFP-Grow, Finance Prosper Double-Entry Finance, Digital Farm Passport, Capital, Lender Portfolio & Isolated Demo state
   afDemo: createIsolatedDemoState(),
   afFinanceSubTab: "double_entry", // double_entry | statements | bank_rec | legacy_ledger
   afFinanceBasis: "accrual", // accrual | cash
@@ -669,7 +669,7 @@ const state = {
   afGbLastConv: null,
   afGbLastInsurance: null,
   afGbLastGrant: null,
-  // AgriForté V4.0 Commercial Edition (Prompts 56–65) state
+  // GFP-Grow, Finance Prosper V4.0 Commercial Edition (Prompts 56–65) state
   afV4: {
     activeWorkspaceSlug: null,
     activeSubTab: "workspaces", // workspaces | onboarding | commerce | growth | benchmarks
@@ -1223,11 +1223,11 @@ function renderChrome() {
   const upgradeBtn = $("upgradeBtn");
   if (upgradeBtn) {
     if (state.user && plan === "pro") {
-      upgradeBtn.textContent = "★ AgriForté Pro Active";
+      upgradeBtn.textContent = "★ GFP-Grow, Finance Prosper Pro Active";
     } else if (state.user && plan === "sponsored") {
       upgradeBtn.textContent = "★ Ministry Sponsored";
     } else {
-      upgradeBtn.textContent = "★ Upgrade to AgriForté Pro";
+      upgradeBtn.textContent = "★ Upgrade to GFP-Grow, Finance Prosper Pro";
     }
   }
 
@@ -1315,7 +1315,7 @@ function renderChrome() {
         ? 100
         : Math.round(((FREE_DAILY_LIMIT - remaining) / FREE_DAILY_LIMIT) * 100);
     const displayName = state.user
-      ? state.profile?.name || state.user.displayName || "AgriForté Member"
+      ? state.profile?.name || state.user.displayName || "GFP-Grow, Finance Prosper Member"
       : "Isolated Demo";
     const subLabel = state.user
       ? `${getRoleLabel(getActiveRole())} · ${plan.toUpperCase()}`
@@ -1340,7 +1340,7 @@ function renderChrome() {
         <div class="meter-track"><div class="meter-fill" style="width:${plan === "pro" || plan === "sponsored" ? 100 : Math.max(8, 100 - pctUsed)}%"></div></div>
         ${
           plan === "free"
-            ? `<button type="button" class="af-btn-gold" style="width:100%;padding:7px 10px;font-size:12px" onclick="__AF.openPricing()">Upgrade to AgriForté Pro</button>`
+            ? `<button type="button" class="af-btn-gold" style="width:100%;padding:7px 10px;font-size:12px" onclick="__AF.openPricing()">Upgrade to GFP-Grow, Finance Prosper Pro</button>`
             : `<small style="font-size:11.5px">Active via ${(getSubscription().provider || "cloud").toUpperCase()}</small>`
         }
       </div>
@@ -1525,7 +1525,7 @@ function renderTopBanners() {
     );
   }
 
-  // Page 14 (AgriForté Dashboard) and Page 16 (Laborie Credit Union Demo) render their own dedicated disclaimer banners
+  // Page 14 (GFP-Grow, Finance Prosper Dashboard) and Page 16 (Laborie Credit Union Demo) render their own dedicated disclaimer banners
   if (state.page === 14) {
     return banners.join("");
   }
@@ -1548,7 +1548,7 @@ function renderTopBanners() {
   if (state.page === 15 || state.page === 17 || state.page === 18) {
     banners.push(
       `<nav class="af-submod-bar" aria-label="Green, Blue and Commercial V4 workspaces">
-        <button type="button" class="${state.page === 15 ? "go" : "ghost"}" onclick="__AF.go(15)">🌿 AgriForté Green · Crop Budgets</button>
+        <button type="button" class="${state.page === 15 ? "go" : "ghost"}" onclick="__AF.go(15)">🌿 GFP-Grow, Finance Prosper Green · Crop Budgets</button>
         <button type="button" class="${state.page === 17 ? "go" : "ghost"}" onclick="__AF.go(17)">🌊 Blue &amp; Green Hub (P36–55)</button>
         <button type="button" class="${state.page === 18 ? "go" : "ghost"}" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces (P56–65)</button>
         <button type="button" class="ghost" onclick="__AF.go(16)">🏦 Laborie CU Demo →</button>
@@ -3241,10 +3241,10 @@ function renderErpEconomicsSection() {
     costShockPct: bi.costShockPct,
   });
 
-  return `<section class="tint" aria-label="AgriForté Farm ERP and Production Economics">
+  return `<section class="tint" aria-label="GFP-Grow, Finance Prosper Farm ERP and Production Economics">
     <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
       <div>
-        <b class="tag">AgriForté Farm ERP &amp; Production Economics (Prompts 06 &amp; 07)</b>
+        <b class="tag">GFP-Grow, Finance Prosper Farm ERP &amp; Production Economics (Prompts 06 &amp; 07)</b>
         <h2 style="margin:4px 0 0">🚜 Warehouse Inventory, Atomic Sale Linkage &amp; Seasonal Budget</h2>
       </div>
       <button type="button" class="go" onclick="__AF.runAtomicErpSale()">⚡ Record Atomic Sale (100 lb Tomatoes → Stock + AR + GL)</button>
@@ -3964,7 +3964,7 @@ function renderAgriForteFinanceSection() {
       <article>
         <b class="tag">Bank Reconciliation Engine (Prompt 11)</b>
         <h3 style="margin:4px 0">🏦 Authorized Bank CSV Import &amp; Deterministic Match</h3>
-        <p style="font-size:13px">Paste an authorized bank CSV export (Date,Description,Amount,Reference). AgriForté deduplicates rows, matches against Bank GL (Account 1010), and never collects banking passwords.</p>
+        <p style="font-size:13px">Paste an authorized bank CSV export (Date,Description,Amount,Reference). GFP-Grow, Finance Prosper deduplicates rows, matches against Bank GL (Account 1010), and never collects banking passwords.</p>
         <textarea id="afBankCsvInput" rows="4" oninput="__AF.setAfBankCsv(this.value)">${esc(demo.bankCsvDraft)}</textarea>
         <div class="row" style="margin-top:8px;gap:8px">
           <button type="button" class="go" onclick="__AF.runAfBankReconciliation()">✓ Run Deterministic Bank Reconciliation</button>
@@ -3985,10 +3985,10 @@ function renderAgriForteFinanceSection() {
       </article>`;
   }
 
-  return `<section class="tint" aria-label="AgriForté Double-Entry Accounting and Financial Intelligence">
+  return `<section class="tint" aria-label="GFP-Grow, Finance Prosper Double-Entry Accounting and Financial Intelligence">
     <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
       <div>
-        <b class="tag">AgriForté Finance · Integer Minor-Unit Double-Entry Engine (Prompts 08–11)</b>
+        <b class="tag">GFP-Grow, Finance Prosper Finance · Integer Minor-Unit Double-Entry Engine (Prompts 08–11)</b>
         <h2 style="margin:4px 0 0">${esc(book.farmName)} · Financial Intelligence</h2>
       </div>
       <div class="row" style="gap:6px;flex-wrap:wrap">
@@ -4264,7 +4264,7 @@ function renderClimateResilienceSection() {
     acres: state.afDemo.passport.acres,
   });
 
-  return `<section class="tint" aria-label="AgriForté Climate Resilience, Satellite Provenance and Green Analytics">
+  return `<section class="tint" aria-label="GFP-Grow, Finance Prosper Climate Resilience, Satellite Provenance and Green Analytics">
     <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">
       <div>
         <b class="tag">Climate &amp; Resilience Risk Engine · Forecast Only (Prompt 18)</b>
@@ -5254,7 +5254,7 @@ function renderAcademy() {
   </section>
 
   ${bodyHtml}
-  <section class="tint" aria-label="AgriForté Role Pathways and Extension Field Visits">
+  <section class="tint" aria-label="GFP-Grow, Finance Prosper Role Pathways and Extension Field Visits">
     <b class="tag">OECS AI Institute Role Pathways &amp; Extension Field Visits (Prompt 19)</b>
     <h2 style="margin:4px 0 8px">🎓 Role-Specific Capacity Pathways &amp; Scoped Field Verification Visits</h2>
     <div class="split">
@@ -5305,7 +5305,7 @@ function renderPlans() {
   const a = inv.assumptions;
 
   return `<section class="af-capital-hero">
-    <b class="tag">AgriForté Investment &amp; Commercial Roadmap · USD (Prompt 23 &amp; 24)</b>
+    <b class="tag">GFP-Grow, Finance Prosper Investment &amp; Commercial Roadmap · USD (Prompt 23 &amp; 24)</b>
     <h2 style="margin:6px 0 4px">Three-Year Operating Projection &amp; US$250,000 Pilot Envelope</h2>
     <p style="margin:0 0 12px;opacity:0.92;font-size:13.5px">${esc(inv.disclosure)}</p>
     <div class="kpi-grid">
@@ -5374,7 +5374,7 @@ function renderPlans() {
         </table>
         <div class="banner info" style="margin-top:10px">
           <div>
-            <strong>Illustrative AgriForté SaaS Tiers (Editable):</strong> Basic Farmer Free · Pro Farmer US$10/mo · Cooperative US$250–$750/mo · Credit Union US$500–$1,500/mo · Bank US$1,500–$5,000/mo · Loan Package US$25–$100 · Implementation US$5k–$25k. SaaS billing is strictly separated from loan funds &amp; buyer payments.
+            <strong>Illustrative GFP-Grow, Finance Prosper SaaS Tiers (Editable):</strong> Basic Farmer Free · Pro Farmer US$10/mo · Cooperative US$250–$750/mo · Credit Union US$500–$1,500/mo · Bank US$1,500–$5,000/mo · Loan Package US$25–$100 · Implementation US$5k–$25k. SaaS billing is strictly separated from loan funds &amp; buyer payments.
           </div>
         </div>
       </article>
@@ -5382,9 +5382,9 @@ function renderPlans() {
   </section>
 
   <section class="tint">
-    <b class="tag">AgriForté SaaS Subscriptions &amp; Ministry Sponsorships</b>
+    <b class="tag">GFP-Grow, Finance Prosper SaaS Subscriptions &amp; Ministry Sponsorships</b>
     <h2>Upgrade your farm or redeem a Ministry voucher</h2>
-    <p>Current tier: <strong>${plan === "pro" ? "AgriForté Pro" : plan === "sponsored" ? "Ministry / Co-op Sponsored" : "Free Basic Tier (3 AskJACS AI consultations/day · 2 Tele-Consults/month)"}</strong>. Unlock unlimited consultations with WiPay Caribbean (XCD/USD), Stripe (USD), or a Ministry/Cooperative sponsorship code.</p>
+    <p>Current tier: <strong>${plan === "pro" ? "GFP-Grow, Finance Prosper Pro" : plan === "sponsored" ? "Ministry / Co-op Sponsored" : "Free Basic Tier (3 AskJACS AI consultations/day · 2 Tele-Consults/month)"}</strong>. Unlock unlimited consultations with WiPay Caribbean (XCD/USD), Stripe (USD), or a Ministry/Cooperative sponsorship code.</p>
     <div class="row">
       <button type="button" class="go" onclick="__AF.openPricing()">Open Pricing &amp; Voucher Modal</button>
       ${!state.user ? `<button type="button" onclick="__AF.openAuth('register')">Create Account First</button>` : ""}
@@ -5554,7 +5554,7 @@ function renderCapital() {
   const hasConsent = canLenderAccessPassport(demo.passport, "lender-piton-cu");
 
   return `<section class="af-capital-hero">
-    <b class="tag">AgriForté Capital · Loan Origination, Credit Readiness &amp; Live Lender Portfolio (Prompts 14–16)</b>
+    <b class="tag">GFP-Grow, Finance Prosper Capital · Loan Origination, Credit Readiness &amp; Live Lender Portfolio (Prompts 14–16)</b>
     <h2 style="margin:6px 0 4px">🏛️ Green Valley Farm Loan Assessment &amp; Multi-Borrower Portfolio</h2>
     <p style="margin:0 0 12px;font-size:13.5px;opacity:0.92">${esc(cri.disclosure)}</p>
     <div class="kpi-grid">
@@ -5917,7 +5917,7 @@ function renderPilotGovernance() {
   }
 
   return `<section class="af-capital-hero">
-    <b class="tag">AgriForté Operations, Interoperability, Pilot &amp; Governance (Prompts 20–34)</b>
+    <b class="tag">GFP-Grow, Finance Prosper Operations, Interoperability, Pilot &amp; Governance (Prompts 20–34)</b>
     <h2 style="margin:6px 0 4px">🇱🇨 Saint Lucia Pilot, AgriConnect Sandbox, Localization &amp; Release Gates</h2>
     <p style="margin:0 0 12px;font-size:13.5px;opacity:0.92">Vendor-neutral interoperability, multi-role onboarding with rollback, true CARICOM FX conversion, 12-agent guardrails, reproducible KPIs, and owner-gated production cutover.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap">
@@ -9270,7 +9270,7 @@ actions.draftGbGrantConcept = (grantId) => {
   );
 };
 
-// ── AGRIFORTÉ V4.0 COMMERCIAL EDITION HANDLERS (PROMPTS 56–65) ───────────────
+// ── GFP-GROW, FINANCE PROSPER V4.0 COMMERCIAL EDITION HANDLERS (PROMPTS 56–65) ───────────────
 actions.v4SetSubTab = (tabId) => {
   state.afV4.activeSubTab = tabId;
   render();
@@ -9281,7 +9281,7 @@ actions.v4SelectWorkspace = (slug) => {
   state.afV4.activeSubTab = "workspaces";
   state.page = 18;
   render();
-  if (slug) showToast(`🏢 Opened Commercial Workspace: AgriForté ${slug.toUpperCase()} (?workspace=${slug})`);
+  if (slug) showToast(`🏢 Opened Commercial Workspace: GFP-Grow, Finance Prosper ${slug.toUpperCase()} (?workspace=${slug})`);
 };
 
 actions.v4RunAutonomousOnboarding = () => {
@@ -13793,7 +13793,7 @@ actions.closeModal = () => {
 };
 
 // ============================================================
-// AGRIFORTÉ — ROLE JOURNEYS, DOUBLE-ENTRY, PASSPORT, CAPITAL & INVESTMENT ACTIONS
+// GFP-GROW, FINANCE PROSPER — ROLE JOURNEYS, DOUBLE-ENTRY, PASSPORT, CAPITAL & INVESTMENT ACTIONS
 // ============================================================
 
 actions.startRoleJourney = (journeyId, pageIdx) => {
@@ -13807,13 +13807,13 @@ actions.startRoleJourney = (journeyId, pageIdx) => {
     investor: "Investor 3-Year USD Financial Model & Pilot Roadmap",
     public_qa: "AskJACS AI Public Q&A (No Account Required)",
   };
-  showToast(`AgriForté Journey: ${labels[journeyId] || journeyId}`);
+  showToast(`GFP-Grow, Finance Prosper Journey: ${labels[journeyId] || journeyId}`);
 };
 
 actions.toggleDemoWorkspace = () => {
   state.afActiveRoleJourney = "lender";
   actions.go(12);
-  showToast("🏛️ Isolated AgriForté Demo: Green Valley Farm & 50 Fictional Farms (no production impact).");
+  showToast("🏛️ Isolated GFP-Grow, Finance Prosper Demo: Green Valley Farm & 50 Fictional Farms (no production impact).");
 };
 
 actions.resetIsolatedDemo = () => {
@@ -13823,8 +13823,8 @@ actions.resetIsolatedDemo = () => {
   state.afLenderFilter = "all";
   triggerHaptic("confirm", state.a11y.hapticsEnabled !== false);
   render();
-  showToast("↺ Isolated AgriForté sample dataset reset to clean Green Valley Farm baseline.");
-  announceScreenReader("Isolated AgriForte demo workspace reset to baseline.", "polite");
+  showToast("↺ Isolated GFP-Grow, Finance Prosper sample dataset reset to clean Green Valley Farm baseline.");
+  announceScreenReader("Isolated GFP-Grow, Finance Prosper demo workspace reset to baseline.", "polite");
 };
 
 actions.setAfFinanceSubTab = (tab) => {
@@ -13906,7 +13906,7 @@ actions.reverseAfJournal = (journalId) => {
 
 actions.exportAfQuickBooks = () => {
   const csv = exportQuickBooksJournalCsv(state.afDemo.book);
-  downloadFile("AgriForte-QuickBooks-Journals.csv", csv);
+  downloadFile("GFP-Grow-Finance-Prosper-QuickBooks-Journals.csv", csv);
   showToast("⬇ Exported QuickBooks-compatible double-entry CSV.");
 };
 

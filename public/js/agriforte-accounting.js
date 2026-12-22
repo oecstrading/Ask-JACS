@@ -1,5 +1,5 @@
 /**
- * AgriForté — Portable Double-Entry Accounting, Financial Reporting, AI Draft Extractor & Bank Reconciliation Engine
+ * GFP-Grow, Finance Prosper — Portable Double-Entry Accounting, Financial Reporting, AI Draft Extractor & Bank Reconciliation Engine
  * Prompts 08, 09, 10, 11.
  *
  * Pure deterministic JavaScript (zero Firebase dependency) using integer minor units (cents)

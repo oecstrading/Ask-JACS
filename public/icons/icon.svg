@@ -8,5 +8,5 @@
   <rect width="512" height="512" rx="112" fill="url(#afbg)"/>
   <circle cx="388" cy="126" r="62" fill="#D5B66B" opacity="0.24"/>
   <path d="M128 364 C162 214 252 138 384 128 C362 246 290 342 154 378 Z" fill="#80AD77" opacity="0.28"/>
-  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="224" fill="#D5B66B">AF</text>
+  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="168" fill="#D5B66B">GFP</text>
 </svg>

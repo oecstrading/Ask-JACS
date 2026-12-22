@@ -1,6 +1,6 @@
 # AgriForté — Transformation Progress & Delivery Gate Tracker (All Prompts 01–34)
 
-**Platform:** AgriForté · *Grow. Finance. Prosper.* (powered by **AskJACS AI** · Knowledge Lead: **The OECS AI Institute**)
+**Platform:** GFP-Grow, Finance Prosper (powered by **AskJACS AI** · Knowledge Lead: **The OECS AI Institute**)
 **Development Branch:** `agriforte-dev` (branched from clean AskFordy baseline commit `01a06d4` on `main`)
 **Recoverable Backup:** `/home/antigravity/AskFordy-baseline-backup-20261220.tar.gz` (`2.5 MB`)
 **Verified Production Firestore:** `projects/askfordy/databases/(default)` · Location `nam5` · `FIRESTORE_NATIVE` · `STANDARD` (**untouched** — production hosting `https://askfordy.web.app` preserved untouched pending explicit owner cutover approval).
@@ -145,7 +145,8 @@
 - **Brand Rename:** Renamed all user-facing occurrences of `AskFordy` / `Ask Fordy` / `Hey Fordy` → **`AskJACS`** / **`Ask JACS`** / **`Hey JACS`** across frontend UI, 4-language i18n (`EN`, `FR`, `ES`, Saint Lucian `Kwéyòl`), Voice Command Router (retaining silent backwards-compatible wake-phrase fallback), PDF/print exports, User Manual, 18-Slide Deck, Launch Kit, PWA manifest, and Cloud Function AI prompts.
 - **Knowledge Lead Attribution:** Replaced all occurrences of `Leandre "Fordy" Rufus` (and citation/email variants) with **`The OECS AI Institute`** across code, citations, AI prompts, docs, and contributor defaults.
 - **Zero Downtime / Zero Performance Regression:** Exported `/askJacs` Cloud Function route & Firebase Hosting rewrite alongside backwards-compatible `/askFordy` alias; preserved immutable GCP/Firebase project ID (`askfordy`), staging isolation guards, and legacy `localStorage` migration keys.
-- **Verification:** `node test.cjs` (PASS, `0.36s`), `npm --prefix functions test` (**38/38 PASS**), `npm run test:rules` (**16/16 Firebase Firestore Rules Emulator PASS**), `scripts/test-staging-isolation.mjs` (**7/7 PASS**), plus all 3 financial/V3/V4 reconciliation scripts PASS.
+- **Platform Name Transition (`GFP-Grow, Finance Prosper`):** Renamed all user-facing occurrences of `AgriForté` / `AgriForte` across the Home Page Hero, collapsible sidebar, PWA icon (`GFP`), PWA manifest, all 12 core modules, 8 Commercial V4 workspaces, Green & Blue Economy hubs, downloadable QuickBooks/User Manual/18-Slide Presentation files, and documentation to **`GFP-Grow, Finance Prosper`**, while preserving internal module paths, staging isolation guards, and zero performance impact (`gfp-shell-v34`).
+- **Verification:** `node test.cjs` (PASS, `0.38s`), `npm --prefix functions test` (**38/38 PASS**), `npm run test:rules` (**16/16 Firebase Firestore Rules Emulator PASS**), `scripts/test-staging-isolation.mjs` (**7/7 PASS**), plus all 3 financial/V3/V4 reconciliation scripts PASS.
 
 
 

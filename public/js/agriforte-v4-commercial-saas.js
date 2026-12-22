@@ -1,5 +1,5 @@
 // ============================================================================
-// AGRIFORTÉ V4.0 — PROMPTS 62, 63 & 64
+// GFP-GROW, FINANCE PROSPER V4.0 — PROMPTS 62, 63 & 64
 // Prompt 62: Multilingual AI Customer Support & Knowledge Centre + Ticketing
 // Prompt 63: 6 AI Marketing, Sales & Partner Acquisition Agents + CRM Governance
 // Prompt 64: SaaS Subscription, Infrastructure Cost & Profitability Engine
@@ -15,10 +15,10 @@ export const SUPPORT_KNOWLEDGE_BASE = [
     roles: ["farmer", "fisher", "cooperative", "credit_officer", "buyer", "government"],
     keywords: ["onboard", "start", "setup", "register", "account", "chart of accounts", "bulk import", "komansé", "démarrer", "comenzar"],
     title: "Autonomous AI Onboarding & Enterprise Configuration",
-    answerEn: "Open the V4 Commercial Onboarding Studio to choose your enterprise type (17 types supported). AgriForté automatically prepares your Chart of Accounts, tax rules, passport skeleton, and dashboards for your review and confirmation before activation.",
-    answerLc: "Ouvè Onboarding Studio AgriForté pou chwazi kalité biznis ou. Sistèm-lan ka préparé kontabilité-ou épi tablo-ou avan ou konfimé.",
-    answerFr: "Ouvrez le studio d'intégration autonome pour choisir votre type d'entreprise. AgriForté prépare votre plan comptable et vos tableaux avant confirmation.",
-    answerEs: "Abra el estudio de incorporación autónoma para elegir su tipo de empresa. AgriForté prepara su plan contable y paneles antes de confirmar.",
+    answerEn: "Open the V4 Commercial Onboarding Studio to choose your enterprise type (17 types supported). GFP-Grow, Finance Prosper automatically prepares your Chart of Accounts, tax rules, passport skeleton, and dashboards for your review and confirmation before activation.",
+    answerLc: "Ouvè Onboarding Studio GFP-Grow, Finance Prosper pou chwazi kalité biznis ou. Sistèm-lan ka préparé kontabilité-ou épi tablo-ou avan ou konfimé.",
+    answerFr: "Ouvrez le studio d'intégration autonome pour choisir votre type d'entreprise. GFP-Grow, Finance Prosper prépare votre plan comptable et vos tableaux avant confirmation.",
+    answerEs: "Abra el estudio de incorporación autónoma para elegir su tipo de empresa. GFP-Grow, Finance Prosper prepara su plan contable y paneles antes de confirmar.",
   },
   {
     id: "kb-accounting-02",
@@ -36,8 +36,8 @@ export const SUPPORT_KNOWLEDGE_BASE = [
     category: "fisheries",
     roles: ["fisher", "vessel_owner", "cooperative", "government"],
     keywords: ["catch", "trip", "vessel", "crew split", "seamoss", "tilapia", "aquaculture", "fcr", "float plan", "marine weather", "pwason", "pêche", "pesca"],
-    title: "AgriForté Blue — Fisheries ERP, Seamoss & Marine Safety",
-    answerEn: "Record trips offline in AgriForté Blue to calculate fuel/ice, crew shares, and maintenance reserves automatically. Official Met Office warnings are strictly separated from AI operational summaries; AgriForté is not a navigation or emergency rescue service.",
+    title: "GFP-Grow, Finance Prosper Blue — Fisheries ERP, Seamoss & Marine Safety",
+    answerEn: "Record trips offline in GFP-Grow, Finance Prosper Blue to calculate fuel/ice, crew shares, and maintenance reserves automatically. Official Met Office warnings are strictly separated from AI operational summaries; GFP-Grow, Finance Prosper is not a navigation or emergency rescue service.",
     answerLc: "Anréjistré vwayaj lapèch ou menm san entènèt. Sistèm-lan ka kalkilé gaz, glas épi pataj ékipaj otomatikman. Météo ofisyèl séparé di rézimé AI.",
     answerFr: "Enregistrez vos sorties de pêche hors ligne avec partage d'équipage automatique. Les avis météo officiels restent distincts des résumés IA.",
     answerEs: "Registre viajes de pesca sin conexión con reparto automático de tripulación. Las alertas meteorológicas oficiales se separan de los resúmenes de IA.",
@@ -70,10 +70,10 @@ export const SUPPORT_KNOWLEDGE_BASE = [
     roles: ["farmer", "fisher", "buyer", "cooperative"],
     keywords: ["payment", "wipay", "stripe", "invoice", "refund", "credit note", "deposit", "partial", "receipt", "péyé", "paiement", "pago"],
     title: "Integrated Payments, Partial Settlements & Refunds",
-    answerEn: "Accept cash, bank/credit union transfers, cards, wallets, and payment links via provider-hosted checkouts. AgriForté does not store raw card numbers or act as a bank/escrow; refunds require dual-user approval.",
-    answerLc: "Risévwè lajan kach, transfè labank oben lyen péman sékirizé. AgriForté pa ka kenbé niméro kat labank ou.",
-    answerFr: "Recevez paiements par lien hébergé, virement ou espèces. AgriForté ne stocke aucune carte bancaire et les remboursements exigent une double validation.",
-    answerEs: "Reciba pagos por enlace alojado, transferencia o efectivo. AgriForté no almacena tarjetas y los reembolsos requieren doble aprobación.",
+    answerEn: "Accept cash, bank/credit union transfers, cards, wallets, and payment links via provider-hosted checkouts. GFP-Grow, Finance Prosper does not store raw card numbers or act as a bank/escrow; refunds require dual-user approval.",
+    answerLc: "Risévwè lajan kach, transfè labank oben lyen péman sékirizé. GFP-Grow, Finance Prosper pa ka kenbé niméro kat labank ou.",
+    answerFr: "Recevez paiements par lien hébergé, virement ou espèces. GFP-Grow, Finance Prosper ne stocke aucune carte bancaire et les remboursements exigent une double validation.",
+    answerEs: "Reciba pagos por enlace alojado, transferencia o efectivo. GFP-Grow, Finance Prosper no almacena tarjetas y los reembolsos requieren doble aprobación.",
   },
   {
     id: "kb-accessibility-07",
@@ -92,7 +92,7 @@ export const SUPPORT_KNOWLEDGE_BASE = [
     roles: ["farmer", "fisher", "cooperative"],
     keywords: ["offline", "sync", "pwa", "install", "sensor", "iot", "moisture", "oxygen", "chiller", "vat", "tax", "compliance", "san entènèt", "hors ligne", "sin conexión"],
     title: "Offline PWA Sync, IoT Telemetry & Caribbean Tax Compliance",
-    answerEn: "Install AgriForté as a mobile PWA to log farm/fishing trips offline in the encrypted sync vault with automatic duplicate prevention. IoT feeds monitor soil moisture, pond oxygen, and chiller temps while masking private GPS locations.",
+    answerEn: "Install GFP-Grow, Finance Prosper as a mobile PWA to log farm/fishing trips offline in the encrypted sync vault with automatic duplicate prevention. IoT feeds monitor soil moisture, pond oxygen, and chiller temps while masking private GPS locations.",
     answerLc: "Enstalé aplikasyon-an sou téléfòn ou pou travay san entènèt. Lè rézo-a vini, tout doné ka senkronizé san doublon.",
     answerFr: "Installez la PWA mobile pour travailler hors ligne avec synchronisation chiffrée sans doublon et alertes IoT protégées.",
     answerEs: "Instale la PWA móvil para trabajar sin conexión con sincronización cifrada sin duplicados y alertas IoT con ubicación protegida.",
@@ -151,7 +151,7 @@ export function answerSupportQuestion(supportState, { question = "", role = "far
       escalatedToHuman: true,
       ticketId: ticket.ticketId,
       answer:
-        "For your security and strict tenant isolation, AgriForté AI Support cannot access another customer's records or override security controls. Your inquiry has been logged for authorized human review.",
+        "For your security and strict tenant isolation, GFP-Grow, Finance Prosper AI Support cannot access another customer's records or override security controls. Your inquiry has been logged for authorized human review.",
     };
   }
 
@@ -179,7 +179,7 @@ export function answerSupportQuestion(supportState, { question = "", role = "far
       financialMutationBlocked: true,
       ticketId: ticket.ticketId,
       answer:
-        "AgriForté AI Support never modifies financial records, issues unapproved refunds, or resets security controls independently. I have created priority ticket " +
+        "GFP-Grow, Finance Prosper AI Support never modifies financial records, issues unapproved refunds, or resets security controls independently. I have created priority ticket " +
         ticket.ticketId +
         " for an authorized human specialist.",
     };
@@ -431,10 +431,10 @@ export function generateDigitalMarketingCampaignDraft(crmState, { workspace = "g
   const supportedChannels = ["Facebook", "Instagram", "LinkedIn", "WhatsApp", "YouTube", "Email", "Website", "SEM"];
   const ch = supportedChannels.includes(channel) ? channel : "WhatsApp";
   const headlines = {
-    en: `AgriForté ${workspace.toUpperCase()} — Caribbean Green & Blue Enterprise OS`,
-    lc: `AgriForté ${workspace.toUpperCase()} — Zouti Dijital pou Agrikiltè épi Péchè Sent Lisi`,
-    fr: `AgriForté ${workspace.toUpperCase()} — Plateforme Caraïbe pour l'Économie Verte et Bleue`,
-    es: `AgriForté ${workspace.toUpperCase()} — Plataforma Caribeña para la Economía Verde y Azul`,
+    en: `GFP-Grow, Finance Prosper ${workspace.toUpperCase()} — Caribbean Green & Blue Enterprise OS`,
+    lc: `GFP-Grow, Finance Prosper ${workspace.toUpperCase()} — Zouti Dijital pou Agrikiltè épi Péchè Sent Lisi`,
+    fr: `GFP-Grow, Finance Prosper ${workspace.toUpperCase()} — Plateforme Caraïbe pour l'Économie Verte et Bleue`,
+    es: `GFP-Grow, Finance Prosper ${workspace.toUpperCase()} — Plataforma Caribeña para la Economía Verde y Azul`,
   };
   const draft = {
     campaignId: `CMP-${Date.now().toString(36).toUpperCase()}-${crmState.campaignDrafts.length + 1}`,
@@ -678,7 +678,7 @@ export function postSubscriptionBillingToGL(book, { invoiceRef = "SUB-2026-12", 
   return postJournal(book, {
     entryDate: date,
     description: `SaaS Subscription Billing & Deferred Revenue (${invoiceRef})`,
-    party: "AgriForté Subscribers",
+    party: "GFP-Grow, Finance Prosper Subscribers",
     source: "ai_confirmed",
     lines,
     idempotencyKey: `saas-sub:${invoiceRef}`,

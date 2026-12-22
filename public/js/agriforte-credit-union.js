@@ -1,5 +1,5 @@
 /**
- * AgriForté Credit Union Edition & Core Banking Integration Gateway (Prompt 35 / Checkpoints 36.3 & 36.4)
+ * GFP-Grow, Finance Prosper Credit Union Edition & Core Banking Integration Gateway (Prompt 35 / Checkpoints 36.3 & 36.4)
  *
  * Portable pure-JS domain engine (ZERO Firebase SDK dependency):
  * - Configurable Caribbean Credit Union agricultural loan products (6 sub-sectors)
@@ -891,7 +891,7 @@ export function renderCreditUnionLaboriePage(tenant, activeRole = "farmer", parC
     <section class="af-capital-hero">
       <div class="row between" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
         <div>
-          <b class="tag">AgriForté Credit Union Edition · Prompt 35 · Tenant: ${escHtml(tenant.tenantId)}</b>
+          <b class="tag">GFP-Grow, Finance Prosper Credit Union Edition · Prompt 35 · Tenant: ${escHtml(tenant.tenantId)}</b>
           <h2 style="margin:6px 0 4px">🏦 ${escHtml(tenant.institutionName)}</h2>
           <p style="margin:0 0 12px;font-size:13.5px;opacity:0.94">Isolated 50-member southern Saint Lucia agricultural pilot tenant (Crop Production, Livestock, Fisheries, Equipment, Climate-Smart &amp; Agro-Processing) integrated via a vendor-neutral Core Banking Gateway &amp; Mock Emortelle Sandbox.</p>
         </div>

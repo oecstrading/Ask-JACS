@@ -1,7 +1,7 @@
 {
-  "name": "AgriForté · Grow. Finance. Prosper.",
-  "short_name": "AgriForté",
-  "description": "AgriForté — Grow. Finance. Prosper. Powered by AskJACS AI with Knowledge Lead: The OECS AI Institute. Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
+  "name": "GFP-Grow, Finance Prosper",
+  "short_name": "GFP",
+  "description": "GFP-Grow, Finance Prosper — Powered by AskJACS AI with Knowledge Lead: The OECS AI Institute. Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -43,7 +43,7 @@
       "description": "Loan origination, DSCR stress testing, Credit Readiness Index, and PAR portfolio"
     },
     {
-      "name": "AgriForté Market & Procurement",
+      "name": "GFP-Grow, Finance Prosper Market & Procurement",
       "short_name": "Market",
       "url": "/?view=marketplace",
       "description": "Forward harvest listings, buyer demand, and purchase commitments"

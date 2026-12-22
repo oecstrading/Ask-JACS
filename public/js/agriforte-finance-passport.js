@@ -1,5 +1,5 @@
 /**
- * AgriForté — Portable Digital Farm Passport, Independent Verification, Loan Servicing,
+ * GFP-Grow, Finance Prosper — Portable Digital Farm Passport, Independent Verification, Loan Servicing,
  * Explainable Credit Readiness Index & Multi-Borrower Lender Portfolio Engine.
  * Prompts 12, 13, 14, 15, 16.
  *

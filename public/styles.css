@@ -4727,8 +4727,8 @@ html[data-vision-first="on"] .hey-fordy-dock {
 
 .af-dark-sidebar .brand-text {
   color: #ffffff;
-  font-size: 21px;
-  line-height: 1.1;
+  font-size: 13.5px;
+  line-height: 1.18;
 }
 
 .af-dark-sidebar .brand-text i {
@@ -4738,18 +4738,18 @@ html[data-vision-first="on"] .hey-fordy-dock {
 
 .af-dark-sidebar .brand-slogan {
   display: block;
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.03em;
   color: rgba(225, 199, 125, 0.88);
   font-weight: 600;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .af-dark-sidebar .brand-emblem.af-gold-emblem {
   background: linear-gradient(145deg, #E1C77D 0%, #B8933F 100%);
   color: #0D3429;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 12.5px;
   letter-spacing: -0.02em;
   width: 36px;
   height: 36px;
@@ -5170,9 +5170,9 @@ html[data-vision-first="on"] .hey-fordy-dock {
 
 .af-exec-title {
   font-family: var(--font-serif);
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 4.1vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   margin: 0;
   color: #ffffff;
 }

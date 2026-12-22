@@ -1,5 +1,5 @@
 /**
- * AgriForté Green & Blue Economy — Business Advisor & Household Resilience,
+ * GFP-Grow, Finance Prosper Green & Blue Economy — Business Advisor & Household Resilience,
  * Government & Fisheries Officer Portal, Disaster Recovery, Grant Intelligence,
  * Environmental Sustainability & MRV, Commercialization Portal, and Unified Workspace UI
  * (Development Bible V3.0 · Prompts 49–55)
@@ -67,7 +67,7 @@ export function buildBusinessResilienceAdvice({
       `Keep NIC voluntary contributions current (EC$${nicMonthlyContributionXcd}/mo) for long-term retirement & sickness protection.`,
     ],
     disclosure:
-      "Educational AI business planning estimate only — NOT regulated financial/investment advice; AgriForté never automatically transfers funds.",
+      "Educational AI business planning estimate only — NOT regulated financial/investment advice; GFP-Grow, Finance Prosper never automatically transfers funds.",
   };
 }
 
@@ -236,7 +236,7 @@ export function generateDraftGrantConceptNote(grantId, enterpriseName = "Soufri�
     isApprovedGrant: false,
     sections: [
       "1. Problem Statement: Post-harvest spoilage (15–22%) and lack of verifiable financial records limit OECS farmers and fisherfolk access to adaptation capital.",
-      "2. Objectives & MRV Targets: Deploy solar chillers, drip irrigation, and AgriForté digital traceability across 50 Saint Lucia Green & Blue enterprises.",
+      "2. Objectives & MRV Targets: Deploy solar chillers, drip irrigation, and GFP-Grow, Finance Prosper digital traceability across 50 Saint Lucia Green & Blue enterprises.",
       "3. Indicative Budget & Co-Financing: 60% equipment/cold-chain, 20% capacity training (OECS AI Institute), 10% MRV/audit, 10% beneficiary in-kind.",
       "4. Monitoring Framework: Track monthly active users, spoilage reduction %, bycatch compliance, and stressed DSCR.",
     ],
@@ -277,7 +277,7 @@ export function computeSustainabilityMrvReport({
     verifiedCarbonRevenueUsd: 0,
     blueCarbonReadinessStatus: "PRE_FEASIBILITY_BASELINE_ONLY",
     disclosure:
-      "Evidence-based sustainability screening estimate ONLY. AgriForté does NOT issue carbon credits or claim verified carbon revenue without independent third-party methodology validation and registry registration.",
+      "Evidence-based sustainability screening estimate ONLY. GFP-Grow, Finance Prosper does NOT issue carbon credits or claim verified carbon revenue without independent third-party methodology validation and registry registration.",
   };
 }
 
@@ -286,7 +286,7 @@ export function computeSustainabilityMrvReport({
  */
 export const COMMERCIAL_SECTOR_LANDINGS = [
   { id: "farmers", label: "Farmers (Green)", headline: "From Seed to Credit-Ready Balance Sheet", cta: "Launch Farmer Demo", targetPage: 14, role: "farmer" },
-  { id: "fisherfolk", label: "Fisherfolk & Seamoss (Blue)", headline: "Trip Profitability, Crew Splits & Marine Safety", cta: "Open AgriForté Blue", targetPage: 17, role: null },
+  { id: "fisherfolk", label: "Fisherfolk & Seamoss (Blue)", headline: "Trip Profitability, Crew Splits & Marine Safety", cta: "Open GFP-Grow, Finance Prosper Blue", targetPage: 17, role: null },
   { id: "cooperatives", label: "Cooperatives", headline: "Transparent Aggregation, Bulk Buying & Member Payouts", cta: "Explore Co-op ERP", targetPage: 17, role: null },
   { id: "financial_institutions", label: "Credit Unions & Banks", headline: "Verified Enterprise Passports & PAR Portfolio Control", cta: "Open Laborie CU Demo", targetPage: 16, role: null },
   { id: "hotels", label: "Hotels & Supermarkets", headline: "Farm-to-Hotel & Boat-to-Hotel Cold-Chain Supply", cta: "View Hotel Buyer Desk", targetPage: 14, role: "buyer" },
@@ -302,7 +302,7 @@ const esc = (s) =>
     .replaceAll('"', "&quot;");
 
 /**
- * Unified AgriForté Green & Blue Economy Workspace Renderer (Page 17)
+ * Unified GFP-Grow, Finance Prosper Green & Blue Economy Workspace Renderer (Page 17)
  */
 export function renderGreenBlueWorkspacePage(ctx) {
   const {
@@ -332,7 +332,7 @@ export function renderGreenBlueWorkspacePage(ctx) {
   const header = `
     <div class="af-demo-strip" role="note">
       <div class="af-demo-strip-text">
-        <span class="af-demo-pill">AGRIFORTÉ GREEN &amp; BLUE · FICTIONAL PILOT SANDBOX</span>
+        <span class="af-demo-pill">GFP-GROW, FINANCE PROSPER GREEN &amp; BLUE · FICTIONAL PILOT SANDBOX</span>
         <span>Saint Lucia 50-Enterprise Pilot Dataset (<strong>${pilotDataset.greenCount} Farmers + ${pilotDataset.blueCount} Fisheries/Aquaculture</strong>) · Shared double-entry GL · Mock Insurer &amp; Mock Emortelle only — zero live external systems connected.</span>
       </div>
       <div class="row" style="gap:6px;flex-wrap:wrap">
@@ -343,7 +343,7 @@ export function renderGreenBlueWorkspacePage(ctx) {
 
     <section class="af-capital-hero">
       <b class="tag">Development Bible V3.0 · Prompts 36–55 · Shared Green &amp; Blue Infrastructure</b>
-      <h2 style="margin:6px 0 4px">🌊 AgriForté Blue &amp; 🌿 Green Economy Command Hub</h2>
+      <h2 style="margin:6px 0 4px">🌊 GFP-Grow, Finance Prosper Blue &amp; 🌿 Green Economy Command Hub</h2>
       <p style="margin:0 0 12px;font-size:13.5px;opacity:0.94">Fisheries ERP, Aquaculture &amp; Seamoss, Digital Blue Enterprise Passport, Marine Safety, Cooperative Settlements, Boat-to-Hotel Cold-Chain Traceability, Multilingual Kwéyòl AI Accounting, Insurance Readiness, Disaster Recovery, Grant Intelligence &amp; MRV.</p>
       <div class="kpi-grid">
         <div class="kpi-tile highlight"><small>Saint Lucia Pilot Dataset</small><div class="num">${pilotDataset.greenCount} Green · ${pilotDataset.blueCount} Blue</div></div>
@@ -366,7 +366,7 @@ export function renderGreenBlueWorkspacePage(ctx) {
     body = `
       <div class="af-dash-grid-2">
         <section class="af-table-card">
-          <span class="tag">Prompt 37 · AgriForté Blue Fisheries ERP</span>
+          <span class="tag">Prompt 37 · GFP-Grow, Finance Prosper Blue Fisheries ERP</span>
           <h3 style="margin:4px 0 8px">🚤 Vessels, Trips &amp; Atomic Crew-Split Settlement to GL</h3>
           <p style="font-size:12.5px;margin:0 0 8px">Active Vessel: <strong>${esc(fisheries.vessels[0].name)}</strong> (${esc(fisheries.vessels[0].registrationNo)} · ${esc(fisheries.vessels[0].engineSpec)}) · Crew Split: 40% Vessel / 20% Captain / 30% Crew / 10% Maintenance Reserve.</p>
           <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">
@@ -528,7 +528,7 @@ export function renderGreenBlueWorkspacePage(ctx) {
             </tbody>
           </table>
         </div>
-        <small style="margin-top:8px">Records maintained in AgriForté do NOT constitute statutory HACCP, GAP, or Ministry certification without official inspection.</small>
+        <small style="margin-top:8px">Records maintained in GFP-Grow, Finance Prosper do NOT constitute statutory HACCP, GAP, or Ministry certification without official inspection.</small>
       </section>`;
   } else if (subTab === "finance_advisor") {
     body = `

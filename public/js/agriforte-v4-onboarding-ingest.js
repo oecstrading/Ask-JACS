@@ -1,5 +1,5 @@
 // ============================================================================
-// AGRIFORTÉ V4.0 — PROMPTS 56 & 57
+// GFP-GROW, FINANCE PROSPER V4.0 — PROMPTS 56 & 57
 // Prompt 56: Autonomous AI Customer Onboarding Agent (17 Enterprise Types +
 //            50-Member Institutional Bulk Import + Duplicate & Rollback Guard)
 // Prompt 57: Intelligent Document Ingestion, OCR/AI Mapping, QuickBooks/Sage/

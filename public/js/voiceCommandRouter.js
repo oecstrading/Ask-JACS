@@ -414,7 +414,7 @@ export function routeVoiceCommand(
     return { type: "voice_ledger_log", entry: ledgerEntry };
   }
 
-  // 5. Direct Navigation Commands (AgriForté Modules + AskJACS Parity)
+  // 5. Direct Navigation Commands (GFP-Grow, Finance Prosper Modules + AskJACS Parity)
   if (/\b(start field consult|open field consult|live field consult|tele.?consult|open camera|inspect plant|inspect animal|examine leaf|examine crop)\b/i.test(lower)) {
     return { type: "open_tele_consult" };
   }
@@ -422,7 +422,7 @@ export function routeVoiceCommand(
     return { type: "navigate", page: 1, label: "Agricultural Encyclopedia" };
   }
   if (/\b(open|go to|show)\s+(?:the\s+)?(marketplace|market|buyers|supermarket|procurement)\b/i.test(lower)) {
-    return { type: "navigate", page: 2, label: "AgriForté Market" };
+    return { type: "navigate", page: 2, label: "GFP-Grow, Finance Prosper Market" };
   }
   if (/\b(open|go to|show)\s+(?:the\s+)?(scale|weigh|workflow|sell produce|farm erp)\b/i.test(lower)) {
     return { type: "navigate", page: 3, label: "Farm ERP and Digital Scale" };

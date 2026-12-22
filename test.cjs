@@ -1188,7 +1188,7 @@ const { pathToFileURL } = require("node:url");
 
   // 14i. AgriForté Transformation Suite (Prompts 01, 02, 04, 05, 08–16, 24, 25)
   assert.ok(fs.existsSync("AGRIFORTE_PROGRESS.md") && fs.existsSync("ARCHITECTURE_ADR.md"), "Prompt 01 requires AGRIFORTE_PROGRESS.md and ARCHITECTURE_ADR.md");
-  assert.ok(indexHtml.includes("AgriForté") && indexHtml.includes("Grow. Finance. Prosper.") && indexHtml.includes("AskJACS AI") && indexHtml.includes('class="skip-link"'), "Prompt 02/04 require AgriForté brand, slogan, AskJACS AI, and skip-link");
+  assert.ok(indexHtml.includes("GFP-Grow, Finance Prosper") && indexHtml.includes("AskJACS AI") && indexHtml.includes('class="skip-link"'), "Prompt 02/04 require GFP-Grow, Finance Prosper brand, AskJACS AI, and skip-link");
   const cssText = fs.readFileSync("public/styles.css", "utf8");
   assert.ok(cssText.includes("#103D30") && cssText.includes("#D5B66B") && cssText.includes("#80AD77") && cssText.includes("#173B56") && cssText.includes("#F4F5EF"), "Prompt 02 official AgriForté color tokens must be present in styles.css");
   assert.ok(smRulesText.includes("match /organizations/{orgId}") && smRulesText.includes("match /farms/{farmId}/journals/{journalId}") && smRulesText.includes("match /farms/{farmId}/verifications/{verId}") && smRulesText.includes("match /farms/{farmId}/consents/{consentId}"), "Prompt 05 multi-tenant rules must cover organizations, immutable journals, segregation-of-duties verifications, and revocable consents");

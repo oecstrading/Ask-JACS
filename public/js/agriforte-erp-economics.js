@@ -1,5 +1,5 @@
 /**
- * AgriForté — Farm ERP, Production Economics, Commercial Buyer Procurement & Climate Resilience Engine
+ * GFP-Grow, Finance Prosper — Farm ERP, Production Economics, Commercial Buyer Procurement & Climate Resilience Engine
  * Prompts 06, 07, 17, 18.
  *
  * Pure deterministic JavaScript (zero Firebase dependency) so operational events link

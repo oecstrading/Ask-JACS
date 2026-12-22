@@ -1,5 +1,5 @@
 // ============================================================================
-// AGRIFORTÉ V4.0 — PROMPT 65 & COMMERCIAL EDITION WORKSPACE UI
+// GFP-GROW, FINANCE PROSPER V4.0 — PROMPT 65 & COMMERCIAL EDITION WORKSPACE UI
 // Part A: Authoritative Competitive Benchmarking Matrix (10 Platforms × 16 Dims)
 // Part B: 8 Differentiated Commercial Product Workspaces (Direct URLs)
 // Part C: Integrated Saint Lucia Demonstration Ecosystem (Preserving 50-Farm Set)
@@ -282,7 +282,7 @@ export const COMPETITIVE_BENCHMARK_MATRIX = [
     },
   },
   {
-    platform: "AgriForté V4.0 (Staging — OECS)",
+    platform: "GFP-Grow, Finance Prosper V4.0 (Staging — OECS)",
     primaryFocus: "Unified Caribbean Green & Blue Economy OS + Accounting + Credit Union Readiness",
     pricingNote: "Illustrative: Free Community, US$5 Producer, US$15 Pro, Negotiated Institutional",
     sourceUrl: STAGING_BASE,
@@ -333,7 +333,7 @@ export const IDENTIFIED_COMPETITIVE_GAPS = [
 export const EIGHT_COMMERCIAL_WORKSPACES = [
   {
     slug: "green",
-    name: "AgriForté Green",
+    name: "GFP-Grow, Finance Prosper Green",
     icon: "🌿",
     tagline: "Climate-Smart Crop, Root Crop, Greenhouse & Livestock Enterprise OS",
     audience: "Smallholder Farmers, Commercial Estates & Livestock Producers",
@@ -351,7 +351,7 @@ export const EIGHT_COMMERCIAL_WORKSPACES = [
   },
   {
     slug: "blue",
-    name: "AgriForté Blue",
+    name: "GFP-Grow, Finance Prosper Blue",
     icon: "⚓",
     tagline: "Fisheries ERP, Vessel Assets, Saint Lucia Seamoss & Aquaculture OS",
     audience: "Fishers, Vessel Owners, Seamoss & Tilapia Aquaculture Operators",
@@ -369,7 +369,7 @@ export const EIGHT_COMMERCIAL_WORKSPACES = [
   },
   {
     slug: "finance",
-    name: "AgriForté Finance",
+    name: "GFP-Grow, Finance Prosper Finance",
     icon: "🏦",
     tagline: "Credit Union Edition, Digital Passports, Stress Testing & Mock Emortelle Gateway",
     audience: "Credit Unions, Development Banks & Parametric Insurers",
@@ -387,7 +387,7 @@ export const EIGHT_COMMERCIAL_WORKSPACES = [
   },
   {
     slug: "cooperative",
-    name: "AgriForté Cooperative",
+    name: "GFP-Grow, Finance Prosper Cooperative",
     icon: "🤝",
     tagline: "Multipurpose Agro-Fishers Co-op Settlements, Shared Machinery & Bulk Inputs",
     audience: "Agricultural Cooperatives & Fishing Cooperatives",
@@ -405,7 +405,7 @@ export const EIGHT_COMMERCIAL_WORKSPACES = [
   },
   {
     slug: "market",
-    name: "AgriForté Market",
+    name: "GFP-Grow, Finance Prosper Market",
     icon: "🛒",
     tagline: "Farm-to-Hotel, Boat-to-Hotel, Cold-Chain Traceability & Equipment Sharing",
     audience: "Hotels, Restaurants (HoReCa), Supermarkets, Exporters & Processors",
@@ -423,7 +423,7 @@ export const EIGHT_COMMERCIAL_WORKSPACES = [
   },
   {
     slug: "government",
-    name: "AgriForté Government",
+    name: "GFP-Grow, Finance Prosper Government",
     icon: "🏛️",
     tagline: "Ministry of Agriculture & Fisheries Portal, Subsidies & 12-Jurisdiction Compliance",
     audience: "Ministries of Agriculture, Departments of Fisheries & Extension Officers",
@@ -441,7 +441,7 @@ export const EIGHT_COMMERCIAL_WORKSPACES = [
   },
   {
     slug: "climate",
-    name: "AgriForté Climate",
+    name: "GFP-Grow, Finance Prosper Climate",
     icon: "🌦️",
     tagline: "Marine Safety, Disaster Loss Packages, Precision IoT, Grants & Pre-Audit MRV",
     audience: "Development Programmes, Climate Funds (GCF/GEF/CBF/CDB/FAO) & Resilience Leads",
@@ -459,7 +459,7 @@ export const EIGHT_COMMERCIAL_WORKSPACES = [
   },
   {
     slug: "academy",
-    name: "AgriForté Academy",
+    name: "GFP-Grow, Finance Prosper Academy",
     icon: "🎓",
     tagline: "AskJACS AI Extension, 36-Profile Encyclopedia, Tele-Consult & SALCC Curriculum",
     audience: "Farmers, Fisherfolk, Students, Extension Officers & Agricultural Scientists",
@@ -550,7 +550,7 @@ export const MARKETING_CLAIMS_TRACEABILITY_MATRIX = [
   },
   {
     claimId: "CLM-03",
-    claim: "AgriForté Blue Fisheries ERP, Seamoss & Tilapia Economics, Marine Asset Reserves & Offline Sync Vault",
+    claim: "GFP-Grow, Finance Prosper Blue Fisheries ERP, Seamoss & Tilapia Economics, Marine Asset Reserves & Offline Sync Vault",
     prompt: "Prompts 37–41, 48",
     module: "agriforte-blue-core.js & agriforte-greenblue-finance.js",
     sourceRef: "public/js/agriforte-blue-core.js",
@@ -762,7 +762,7 @@ export function renderCommercialV4WorkspacePage({
       <div class="card" style="margin-bottom:14px;">
         <h3 style="margin:0 0 6px;">🏢 Eight Differentiated Commercial Workspaces (Prompt 65B)</h3>
         <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
-          Every workspace operates on the single shared AgriForté GL, identity, security, and accessibility architecture with its own landing page, KPIs, guided onboarding, training track, pricing, and direct URL.
+          Every workspace operates on the single shared GFP-Grow, Finance Prosper GL, identity, security, and accessibility architecture with its own landing page, KPIs, guided onboarding, training track, pricing, and direct URL.
         </p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
           ${EIGHT_COMMERCIAL_WORKSPACES.map(
@@ -1044,7 +1044,7 @@ export function renderCommercialV4WorkspacePage({
       <div class="card" style="margin-bottom:14px;">
         <h3 style="margin:0 0 6px;">🏆 Global Competitive Benchmarking Matrix (Prompt 65A · Verified ${COMPETITIVE_BENCHMARK_DATE})</h3>
         <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
-          Evidence-based comparison across 10 reference platforms and AgriForté V4.0 Staging. No superiority claimed without verified evidence; honest gaps listed below.
+          Evidence-based comparison across 10 reference platforms and GFP-Grow, Finance Prosper V4.0 Staging. No superiority claimed without verified evidence; honest gaps listed below.
         </p>
         <div class="af-tbl-wrap" style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:760px;">
@@ -1060,7 +1060,7 @@ export function renderCommercialV4WorkspacePage({
             </thead>
             <tbody>
               ${COMPETITIVE_BENCHMARK_MATRIX.map(
-                (b) => `<tr style="border-bottom:1px solid #eee;${b.platform.startsWith("AgriForté") ? "background:#EEF7F2;font-weight:600;" : ""}">
+                (b) => `<tr style="border-bottom:1px solid #eee;${b.platform.startsWith("GFP-Grow, Finance Prosper") ? "background:#EEF7F2;font-weight:600;" : ""}">
                   <td style="padding:7px;"><strong>${esc(b.platform)}</strong></td>
                   <td style="padding:7px;">${esc(b.pricingNote)}</td>
                   <td style="padding:7px;">Farm: ${esc(b.scores.farmMgmt)} · Fish: ${esc(b.scores.fisheriesMgmt)}</td>
@@ -1109,7 +1109,7 @@ export function renderCommercialV4WorkspacePage({
     <div style="max-width:1180px;margin:0 auto;">
       <div style="background:#FFF8E6;border:1px solid #E9D08A;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:#5C4200;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
         <div>
-          <strong style="background:#7A5600;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;margin-right:6px;">AGRIFORTÉ V4.0 COMMERCIAL EDITION · STAGING SANDBOX</strong>
+          <strong style="background:#7A5600;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;margin-right:6px;">GFP-GROW, FINANCE PROSPER V4.0 COMMERCIAL EDITION · STAGING SANDBOX</strong>
           Prompts 56–65 · Fictional Saint Lucia Commercial Ecosystem · Mock Payments, Mock Emortelle &amp; Simulated IoT — Production (<code>askfordy.web.app</code>) Untouched.
         </div>
         <div style="display:flex;gap:6px;">

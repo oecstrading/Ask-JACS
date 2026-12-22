@@ -1,5 +1,5 @@
 // ============================================================================
-// AGRIFORTÉ V4.0 — PROMPTS 58, 59, 60 & 61
+// GFP-GROW, FINANCE PROSPER V4.0 — PROMPTS 58, 59, 60 & 61
 // Prompt 58: Green & Blue Economy Equipment Sharing Marketplace (15 Asset Types)
 // Prompt 59: Integrated Payments, Collections & Reconciliation (8 Channels)
 // Prompt 60: Caribbean Regulatory & Statutory Compliance Engine (12 Jurisdictions)
@@ -293,7 +293,7 @@ export function createInitialPaymentGatewayState() {
     isLicensedBankOrCustodian: false,
     storesRawCardPan: false,
     complianceStatement:
-      "AgriForté uses provider-hosted payment interfaces and does NOT operate as an unlicensed bank, payment custodian, money transmitter, or escrow provider.",
+      "GFP-Grow, Finance Prosper uses provider-hosted payment interfaces and does NOT operate as an unlicensed bank, payment custodian, money transmitter, or escrow provider.",
     invoices: [
       {
         invoiceId: "INV-2026-1001",

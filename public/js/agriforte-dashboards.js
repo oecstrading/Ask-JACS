@@ -1,5 +1,5 @@
 /**
- * AgriForté · Grow. Finance. Prosper.
+ * GFP-Grow, Finance Prosper
  * Portable Executive UI Shell, 12-Module Sidebar Registry, Public Landing,
  * 6 Role-Based Dashboards, Interactive Vector Charts, and Production & Harvest Module.
  *
@@ -491,7 +491,7 @@ export function renderPilotProgressSvgChart(kpis) {
 }
 
 /**
- * Public-Facing AgriForté Landing Hero + 6 Distinct Role-Based Dashboards (Page 14)
+ * Public-Facing GFP-Grow, Finance Prosper Landing Hero + 6 Distinct Role-Based Dashboards (Page 14)
  */
 export function renderAgriForteLandingAndDashboard(ctx) {
   const {
@@ -549,7 +549,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
 
   // Hero Landing Banner with bespoke Caribbean agricultural photography
   const heroLanding = `
-    <section class="af-exec-hero" aria-label="AgriForté Executive Landing">
+    <section class="af-exec-hero" aria-label="GFP-Grow, Finance Prosper Executive Landing">
       <div class="af-exec-hero-media">
         <img src="/images/hero-caribbean-farm.jpg" alt="Lush Caribbean rows of trellised tomatoes and sweet peppers in Saint Lucia at golden hour with tropical peaks behind" loading="eager">
         <div class="af-exec-hero-scrim" aria-hidden="true"></div>
@@ -559,14 +559,14 @@ export function renderAgriForteLandingAndDashboard(ctx) {
           <span>THE OECS AI INSTITUTE · OECS TRADING &amp; INVESTMENT COMPANY LLC</span>
           <span class="af-exec-pill">${isAuthenticated && !isDemoMode ? "● LIVE WORKSPACE" : "● ISOLATED STAGING DEMO"}</span>
         </div>
-        <h1 class="af-exec-title">Agri<span>Forté</span></h1>
-        <p class="af-exec-tagline">Grow. Finance. Prosper.</p>
+        <h1 class="af-exec-title">GFP-<span>Grow, Finance Prosper</span></h1>
+        <p class="af-exec-tagline">Caribbean Green &amp; Blue Economy Digital Enterprise Platform</p>
         <p class="af-exec-sub">
           Caribbean agricultural ERP, immutable double-entry accounting, Digital Farm Passport, Credit Readiness, commercial offtake, climate intelligence, and <strong>AskJACS AI</strong> (Knowledge Lead: <strong>The OECS AI Institute</strong>).
         </p>
         <div class="af-exec-actions">
           <button type="button" class="af-btn-gold" onclick="__AF.launchIsolatedDemo()">🏛️ Explore Isolated Demo (50 Farms)</button>
-          <button type="button" class="af-btn-outline-light" onclick="__AF.go(17)">🌊 AgriForté Blue &amp; Green Hub</button>
+          <button type="button" class="af-btn-outline-light" onclick="__AF.go(17)">🌊 GFP Blue &amp; Green Hub</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(16)">🏦 Laborie Credit Union Pilot Demo</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(0)">✦ AskJACS AI (Public Q&amp;A)</button>
@@ -592,7 +592,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
   const deckQrSvg = renderQrSvg(deckFullUrl, 128, "#0E4D64");
 
   const docsDownloadHub = `
-    <section id="afDocsQrHub" class="surface-card" aria-label="AgriForté User Manual and Platform Presentation Downloads and QR Codes" style="margin:14px 0;padding:18px;border:1px solid #D5E2DA;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAF8 100%);">
+    <section id="afDocsQrHub" class="surface-card" aria-label="GFP-Grow, Finance Prosper User Manual and Platform Presentation Downloads and QR Codes" style="margin:14px 0;padding:18px;border:1px solid #D5E2DA;background:linear-gradient(180deg,#FFFFFF 0%,#F7FAF8 100%);">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
         <div>
           <span class="tag" style="background:#EEF5F1;color:#103D30;">Official Launch &amp; Training Kit · V4.0 (Prompts 01–65)</span>
@@ -608,13 +608,13 @@ export function renderAgriForteLandingAndDashboard(ctx) {
           </div>
           <div style="flex:1 1 175px;min-width:0;">
             <span style="display:inline-block;font-size:10.5px;font-weight:800;background:#E8F4EE;color:#103D30;padding:2px 8px;border-radius:999px;margin-bottom:5px;">11 CHAPTERS · MOBILE &amp; DESKTOP</span>
-            <h3 style="margin:0 0 5px;font-size:16px;color:#103D30;">📖 AgriForté V4.0 User Manual</h3>
+            <h3 style="margin:0 0 5px;font-size:16px;color:#103D30;">📖 GFP-Grow, Finance Prosper V4.0 User Manual</h3>
             <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
               Step-by-step operational guide covering PWA install, Autonomous Onboarding, 8 Workspaces, AskJACS AI, Kwéyòl Voice OS, Fisheries/Seamoss ERP, Double-Entry GL, Credit Unions, Co-ops, IoT &amp; Compliance.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:7px;">
               <a class="go" href="/docs/manual.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#103D30;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📖 Open Manual</a>
-              <a class="ghost" href="/docs/manual.html" download="AgriForte-V4-User-Manual.html" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#EEF5F1;color:#103D30;border:1px solid #BDD4C7;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">⬇ Download (.html / PDF)</a>
+              <a class="ghost" href="/docs/manual.html" download="GFP-Grow-Finance-Prosper-V4-User-Manual.html" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#EEF5F1;color:#103D30;border:1px solid #BDD4C7;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">⬇ Download (.html / PDF)</a>
             </div>
           </div>
         </article>
@@ -632,7 +632,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:7px;">
               <a class="go" href="/docs/deck.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#0E4D64;color:#FFFFFF;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">📽️ Open Presentation</a>
-              <a class="ghost" href="/docs/deck.html" download="AgriForte-V4-Platform-Presentation.html" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#EBF5F9;color:#0E4D64;border:1px solid #B6D4E0;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">⬇ Download (.html / PDF)</a>
+              <a class="ghost" href="/docs/deck.html" download="GFP-Grow-Finance-Prosper-V4-Presentation.html" style="text-decoration:none;font-size:12.5px;padding:8px 12px;background:#EBF5F9;color:#0E4D64;border:1px solid #B6D4E0;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;">⬇ Download (.html / PDF)</a>
             </div>
           </div>
         </article>
@@ -963,7 +963,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
           <div>
             <span class="tag">Institutional Investment Thesis</span>
             <h3>Scalable Caribbean Agri-Fintech Infrastructure</h3>
-            <p>AgriForté pairs field-first AI agronomy (AskJACS AI) with verifiable double-entry farm accounting, unlocking institutional lending across OECS and CARICOM while keeping domain engines 100% cloud-portable.</p>
+            <p>GFP-Grow, Finance Prosper pairs field-first AI agronomy (AskJACS AI) with verifiable double-entry farm accounting, unlocking institutional lending across OECS and CARICOM while keeping domain engines 100% cloud-portable.</p>
             <ul class="af-checklist">
               <li><strong>Revenue Diversification:</strong> 7 SaaS &amp; institutional tiers (Smallholder Free/Pro, Commercial ERP, Lender Seats, Buyer Portal, Ministry Licensing)</li>
               <li><strong>Zero Unauthorized Partner Claims:</strong> All 10 ecosystem institutions tracked transparently in the Governance Register</li>

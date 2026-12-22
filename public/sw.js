@@ -1,4 +1,4 @@
-const CACHE_NAME = "agriforte-shell-v33";
+const CACHE_NAME = "gfp-shell-v34";
 const APP_SHELL = [
   "/",
   "/index.html",

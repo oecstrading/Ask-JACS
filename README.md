@@ -1,11 +1,11 @@
-# AskJACS · AgriForté Caribbean Farm Companion (SaaS)
+# AskJACS · GFP-Grow, Finance Prosper Caribbean Farm Companion (SaaS)
 
 Agricultural extension AI and seasonal farm accounting for OECS and CARICOM growers, built by **The OECS AI Institute · OECS Trading & Investment Company LLC**.  
 Knowledge lead: **The OECS AI Institute**.
 
 ## Architecture
 
-- **Frontend (`public/`)**: Responsive modular ES web app hosted on **Firebase Hosting**, preserving AgriForté & AskJACS's Caribbean botanical design aesthetic while adding:
+- **Frontend (`public/`)**: Responsive modular ES web app hosted on **Firebase Hosting**, preserving GFP-Grow, Finance Prosper & AskJACS's Caribbean botanical design aesthetic while adding:
   - **Firebase Authentication** (Email/Password, Google Sign-In, and Guest Preview mode) with full grower profiles (`users/{userId}`).
   - **Cloud Firestore** real-time sync (`onSnapshot`) with **IndexedDB offline persistence** (`enableIndexedDbPersistence`) for low-connectivity rural plots.
   - **One-click Legacy Migration** (`Migrate Local Data`) to move existing `askfordy-v1` `localStorage` records into Cloud Firestore without data loss.

@@ -3,7 +3,7 @@
 **The OECS AI Institute · OECS Trading & Investment Company LLC**  
 Knowledge lead: The OECS AI Institute
 
-This guide provides the exact commands and configuration steps to deploy **AskJACS** (AgriForté) as a production Firebase SaaS application with Firebase Authentication, Cloud Firestore (offline persistence + strict security rules), Cloud Functions v2 (Gemini API, rate limiting, WiPay/Stripe hooks, and Ministry sponsorship vouchers), and Firebase Hosting.
+This guide provides the exact commands and configuration steps to deploy **AskJACS** (GFP-Grow, Finance Prosper) as a production Firebase SaaS application with Firebase Authentication, Cloud Firestore (offline persistence + strict security rules), Cloud Functions v2 (Gemini API, rate limiting, WiPay/Stripe hooks, and Ministry sponsorship vouchers), and Firebase Hosting.
 
 ---
 
