@@ -1837,5 +1837,19 @@ const { pathToFileURL } = require("node:url");
   assert.strictEqual(bgDirItems.length, 6, "Blue & Green Economy category must group all 6 Blue & Green cards cleanly");
   assert.ok(fs.readFileSync(path.join(__dirname, "public", "js", "agriforte-greenblue-ecosystem.js"), "utf8").includes("BLUE ECONOMY CARDS") && fs.readFileSync(path.join(__dirname, "public", "js", "agriforte-greenblue-ecosystem.js"), "utf8").includes("GREEN ECONOMY CARDS"), "Blue & Green Economy tab must render both Blue Economy and Green Economy card groups");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + All-Modules Directory + Update/Publish Center + AskJACS Parity smoke tests passed!");
+  // 14s. Full-Length, Full-Width End-User Mobile Device PWA UI
+  const mpwaMod = await import("./public/js/gfp-mobile-pwa.js");
+  assert.strictEqual(mpwaMod.MOBILE_PWA_TABS.length, 5, "Mobile PWA must provide 5 pinned bottom tabs");
+  const manifestObj = JSON.parse(fs.readFileSync(path.join(__dirname, "public", "manifest.webmanifest"), "utf8"));
+  assert.strictEqual(manifestObj.display, "standalone", "PWA manifest must launch in standalone full-screen mode");
+  assert.ok(manifestObj.start_url.includes("view=mobile"), "PWA start_url must open directly into the Mobile PWA interface");
+  const mpwaState = mpwaMod.createMobilePwaState();
+  for (const t of ["home", "ask", "cash", "bluegreen", "menu"]) {
+    const html = mpwaMod.renderMobilePwaApp({ ...mpwaState, tab: t }, { seaMossTrace: smState, seaMossRepos: smAcad.SEAMOSS_GLOBAL_REPOSITORIES });
+    assert.ok(html.includes("mpwa-topbar") && html.includes("mpwa-bottom-bar") && html.includes("GFP-Grow, Finance Prosper"), `Mobile PWA tab '${t}' must render native header, bottom bar, and approved GFP branding`);
+  }
+  const stylesCss = fs.readFileSync(path.join(__dirname, "public", "styles.css"), "utf8");
+  assert.ok(stylesCss.includes('html[data-mobile-pwa="on"]') && stylesCss.includes("100vw") && stylesCss.includes("100dvh"), "styles.css must enforce edge-to-edge 100vw x 100dvh mobile device layout");
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + Full-Screen Mobile PWA + Update/Publish Center + AskJACS Parity smoke tests passed!");
 })();

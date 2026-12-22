@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261221gfp5">
+  <link rel="stylesheet" href="/styles.css?v=20261222gfp430">
 </head>
 <body>
   <a href="#appMain" class="skip-link">Skip to main workspace</a>
@@ -62,6 +62,7 @@
           </div>
         </div>
         <div class="topbar-right af-topbar-controls">
+          <button id="mobilePwaTopBtn" class="af-topbar-chip" type="button" aria-label="Open Full-Screen Mobile Phone PWA Interface" title="Full-Length & Full-Width Smartphone PWA UI" onclick="__AF.openMobilePwa()">📱 Phone App</button>
           <button id="easyFieldTopBtn" class="af-topbar-accent" type="button" aria-label="Open Zero-Effort Accessible Field and Water Mode with no typing" title="Zero-Effort Voice and Giant-Tap Mode for Farm and Water" onclick="__AF.zeOpen()">🗣️ Easy Mode</button>
           <button id="demoModeTopBtn" class="af-topbar-chip" type="button" aria-label="Toggle Isolated GFP-Grow, Finance Prosper Demo Workspace" title="Switch between Isolated Demo (50 fictional farms) and Live Workspace" onclick="__AF.launchIsolatedDemo()">🏛️ Demo</button>
           <button id="teleConsultTopBtn" class="af-topbar-chip" type="button" aria-label="Start Live Tele-Agronomy and Tele-Vet Field Consultation" title="Open Live Tele-Agronomy & Tele-Vet Consultation Room" onclick="__AF.openTeleConsult()">🩺 Field Consult</button>
@@ -73,6 +74,7 @@
           <div class="af-tools-menu-wrap">
             <button id="toolsMenuBtn" class="af-topbar-chip" type="button" aria-expanded="false" aria-controls="afToolsPopover" aria-label="More tools, accessibility, share and plans" onclick="__AF.toggleToolsPopover()">⋯ Tools</button>
             <div id="afToolsPopover" class="af-tools-popover" role="menu" hidden>
+              <button type="button" role="menuitem" id="mobilePwaMenuBtn" onclick="__AF.toggleToolsPopover(false);__AF.openMobilePwa()">📱 Full-Screen Mobile Phone PWA</button>
               <button type="button" role="menuitem" id="allModsMenuBtn" onclick="__AF.toggleToolsPopover(false);__AF.jumpToAllModules()">🗂️ All Modules, Hubs &amp; Docs</button>
               <button type="button" role="menuitem" id="blueGreenMenuBtn" onclick="__AF.toggleToolsPopover(false);__AF.go(17)">🌊🌿 Blue &amp; Green Economy (Sea Moss · Green · Blue)</button>
               <button type="button" role="menuitem" id="commV4MenuBtn" onclick="__AF.toggleToolsPopover(false);__AF.go(18)">🏢 Commercial V4 · 8 Workspaces</button>
@@ -103,7 +105,7 @@
           <strong>GFP-Grow, Finance Prosper</strong>
           <span> · Powered by <strong>The OECS AI Institute</strong> · OECS Trading &amp; Investment Company LLC</span>
           <span> · Featuring <strong>AskJACS AI</strong></span>
-          <span> · <a href="#publish" onclick="event.preventDefault();__AF.openPublishCenter()" style="color:inherit;font-weight:700;">v4.2.3 · Check for Updates / Publish</a></span>
+          <span> · <a href="#publish" onclick="event.preventDefault();__AF.openPublishCenter()" style="color:inherit;font-weight:700;">v4.3.0 · Check for Updates / Publish</a></span>
         </div>
         <div class="footer-note">
           Caribbean agricultural ERP, double-entry accounting, Digital Farm Passport, Credit Readiness Index, lender portfolio, commercial marketplace, climate intelligence, and Academy — with Vision-First Accessibility &amp; offline IndexedDB sync. Unaudited management drafts until external accountant review; Credit Readiness Index requires human credit review.

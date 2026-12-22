@@ -1,12 +1,13 @@
 {
   "name": "GFP-Grow, Finance Prosper",
-  "short_name": "GFP",
-  "description": "GFP-Grow, Finance Prosper — Powered by The OECS AI Institute (featuring AskJACS AI). Farm ERP, double-entry accounting, Digital Farm Passport, Credit Readiness, lender portfolios, buyer procurement, climate intelligence, and agricultural extension.",
-  "start_url": "/?source=pwa",
+  "short_name": "GFP Mobile",
+  "description": "GFP-Grow, Finance Prosper — Powered by The OECS AI Institute (featuring AskJACS AI). Full-screen mobile PWA for Caribbean farmers, fishers, sea moss producers, buyers & credit unions.",
+  "start_url": "/?view=mobile&source=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#F4F5EF",
+  "background_color": "#103D30",
   "theme_color": "#103D30",
   "categories": ["business", "finance", "productivity", "education"],
   "icons": [
@@ -19,34 +20,28 @@
   ],
   "shortcuts": [
     {
-      "name": "AskJACS AI (Public Q&A)",
+      "name": "AskJACS AI Assistant",
       "short_name": "AskJACS AI",
-      "url": "/?view=home",
-      "description": "Ask Caribbean agricultural extension questions (no account required)"
+      "url": "/?view=mobile&tab=ask",
+      "description": "Voice & camera Caribbean agricultural and fisheries advisor"
     },
     {
-      "name": "Farm Finance & Double-Entry Ledger",
-      "short_name": "Finance",
-      "url": "/?view=ledger",
-      "description": "Double-entry accounting, AI drafts, financial statements, and bank reconciliation"
+      "name": "Blue & Green Economy (Sea Moss)",
+      "short_name": "Blue & Green",
+      "url": "/?view=mobile&tab=bluegreen",
+      "description": "Saint Lucia Sea Moss Traceability, 15-Org Repo, Fisheries & Green Crops"
     },
     {
-      "name": "Digital Farm Passport",
-      "short_name": "Passport",
-      "url": "/?view=passport",
-      "description": "Verified evidence profile, consent grants, and audit trail"
+      "name": "Weigh & Sell + Cash Book",
+      "short_name": "Cash & POS",
+      "url": "/?view=mobile&tab=cash",
+      "description": "Record farm/catch sales, weigh produce & update double-entry ledger"
     },
     {
-      "name": "Capital & Lender Portfolio",
-      "short_name": "Capital",
-      "url": "/?view=capital",
-      "description": "Loan origination, DSCR stress testing, Credit Readiness Index, and PAR portfolio"
-    },
-    {
-      "name": "GFP-Grow, Finance Prosper Market & Procurement",
-      "short_name": "Market",
-      "url": "/?view=marketplace",
-      "description": "Forward harvest listings, buyer demand, and purchase commitments"
+      "name": "Zero-Effort Field & Water Mode",
+      "short_name": "Easy Mode",
+      "url": "/?view=field",
+      "description": "1-word voice & giant-tap accessibility mode for field and boat use"
     }
   ]
 }

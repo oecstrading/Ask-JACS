@@ -113,6 +113,12 @@ import {
 } from "./gfp-release-updater.js";
 import { renderAllModulesDirectory } from "./gfp-all-modules-hub.js";
 import {
+  createMobilePwaState,
+  MOBILE_EXPENSE_CATS,
+  MOBILE_POS_ITEMS,
+  renderMobilePwaApp,
+} from "./gfp-mobile-pwa.js";
+import {
   BUYER_CHANNELS,
   computeNutritionAndImportImpact,
   computeScaleSale,
@@ -643,6 +649,7 @@ const state = {
   academyQuery: "",
   seaMossRepoFilter: "all",
   directoryCategory: "all",
+  mobilePwa: createMobilePwaState(),
   releaseUpdate: createReleaseUpdateState(),
   swRegistration: null,
   activeModuleId: null,
@@ -1388,6 +1395,7 @@ function renderChrome() {
     );
 
     const specializedItems = [
+      { id: "mobile-pwa", icon: "📱", label: "Mobile Phone App", title: "Full-Length, Full-Width Smartphone PWA Interface", active: state.page === 21, action: "__AF.openMobilePwa()" },
       { id: "commercial-v4", icon: "🏢", label: "Commercial V4 Hub", title: "Commercial V4 · 8 Workspaces (Prompts 56–65)", active: state.page === 18, action: "__AF.go(18)" },
       { id: "laborie-cu", icon: "🏦", label: "Laborie CU Pilot", title: "Credit Union Edition · Laborie Pilot Demo", active: state.page === 16, action: "__AF.go(16)" },
       { id: "encyclopedia", icon: "📖", label: "36-Species Encyclopedia", title: "Crop & Livestock Encyclopedia + Calculators", active: state.page === 1, action: "__AF.go(1)" },
@@ -1422,6 +1430,10 @@ function renderChrome() {
       );
     }
     navEl.innerHTML = parts.join("");
+  }
+
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.dataset.mobilePwa = state.page === 21 ? "on" : "off";
   }
 
   const shellEl = $("appShell");
@@ -9180,6 +9192,33 @@ function renderSeaMossTraceabilityModule() {
   });
 }
 
+function renderMobilePwaPage() {
+  const country = getSelectedCountry();
+  const stmts = computeFinancialStatements(state.afDemo.book, { basis: state.afFinanceBasis });
+  return renderMobilePwaApp(state.mobilePwa, {
+    experienceRole: state.experienceRole || "farmer",
+    userName: state.profile?.name || state.user?.displayName || "",
+    isAuthenticated: Boolean(state.user),
+    country,
+    language: state.language,
+    online: state.online,
+    visionFirstMode: Boolean(state.a11y?.visionFirstMode),
+    updateAvailable: Boolean(state.releaseUpdate?.updateAvailable),
+    canInstallPwa: Boolean(state.deferredInstallPrompt),
+    pwaInstalled: Boolean(state.pwaInstalled),
+    completedTasks: state.completedRoleTasks,
+    statements: {
+      revenueXcd: Math.round((stmts.incomeStatement?.revenueMinor ?? 12000000) / 100),
+      netIncomeXcd: Math.round((stmts.incomeStatement?.netIncomeMinor ?? 3500000) / 100),
+      cashXcd: Math.round((stmts.balanceSheet?.cashMinor ?? 6000000) / 100),
+    },
+    criScore: 78,
+    seaMossTrace: state.seaMossTrace,
+    seaMossRepos: SEAMOSS_GLOBAL_REPOSITORIES,
+    fisheries: state.afGbFisheries,
+  });
+}
+
 function render() {
   renderChrome();
   const mainEl = $("appMain");
@@ -9207,13 +9246,178 @@ function render() {
     renderCommercialV4Hub,
     renderZeroEffortFieldMode,
     renderSeaMossTraceabilityModule,
+    renderMobilePwaPage,
   ];
 
   const viewFn = views[state.page] || renderDashboard;
-  mainEl.innerHTML = renderLiveUpdateBanner(state.releaseUpdate) + renderTopBanners() + viewFn();
+  mainEl.innerHTML =
+    state.page === 21
+      ? viewFn()
+      : renderLiveUpdateBanner(state.releaseUpdate) + renderTopBanners() + viewFn();
   if (state.page === 10) actions.forecast();
   renderModal();
 }
+
+// Full-Screen End-User Mobile PWA Actions
+actions.openMobilePwa = (tabId = "") => {
+  if (tabId) state.mobilePwa.tab = tabId;
+  state.page = 21;
+  render();
+};
+
+actions.exitMobileToPage = (pageIdx = 14) => {
+  actions.go(pageIdx);
+};
+
+actions.mpwaSetTab = (tabId) => {
+  state.mobilePwa.tab = tabId || "home";
+  try {
+    navigator.vibrate?.(10);
+  } catch {}
+  render();
+};
+
+actions.mpwaSetBgSub = (sub) => {
+  state.mobilePwa.blueGreenSub = sub || "seamoss";
+  render();
+};
+
+actions.mpwaSetCashSub = (sub) => {
+  state.mobilePwa.cashSub = sub || "sale";
+  render();
+};
+
+actions.mpwaSetDesktopFrame = (mode) => {
+  state.mobilePwa.desktopFrame = mode === "phone" ? "phone" : "full";
+  render();
+};
+
+actions.mpwaSelectPosItem = (itemId) => {
+  const it = MOBILE_POS_ITEMS.find((x) => x.id === itemId);
+  if (!it) return;
+  state.mobilePwa.selectedItemId = it.id;
+  state.mobilePwa.unitPriceXcd = it.priceXcd;
+  render();
+};
+
+actions.mpwaStepQty = (delta) => {
+  state.mobilePwa.qty = Math.max(1, Number(state.mobilePwa.qty || 1) + Number(delta || 0));
+  render();
+};
+
+actions.mpwaSetQty = (val) => {
+  state.mobilePwa.qty = Math.max(1, Number(val || 1));
+  render();
+};
+
+actions.mpwaStepPrice = (delta) => {
+  state.mobilePwa.unitPriceXcd = Math.max(0.5, Number((Number(state.mobilePwa.unitPriceXcd || 1) + Number(delta || 0)).toFixed(2)));
+  render();
+};
+
+actions.mpwaRecordSale = () => {
+  const it = MOBILE_POS_ITEMS.find((x) => x.id === state.mobilePwa.selectedItemId) || MOBILE_POS_ITEMS[0];
+  const qty = Number(state.mobilePwa.qty || 1);
+  const price = Number(state.mobilePwa.unitPriceXcd || it.priceXcd);
+  const total = Number((qty * price).toFixed(2));
+  state.mobilePwa.recentEntries.unshift({
+    id: `TX-${Date.now().toString().slice(-4)}`,
+    kind: "sale",
+    title: `${it.name} (${qty} ${it.unit})`,
+    amountXcd: total,
+    time: "Just now",
+    sessionAdded: true,
+  });
+  try {
+    navigator.vibrate?.([15, 30, 15]);
+  } catch {}
+  showToast(`✅ Recorded EC$${total.toLocaleString()} sale (${it.name}) to double-entry cash book!`);
+  render();
+};
+
+actions.mpwaSelectExpenseCat = (catId) => {
+  state.mobilePwa.expenseCatId = catId;
+  render();
+};
+
+actions.mpwaStepExpense = (delta) => {
+  state.mobilePwa.expenseAmountXcd = Math.max(5, Number(state.mobilePwa.expenseAmountXcd || 50) + Number(delta || 0));
+  render();
+};
+
+actions.mpwaSetExpense = (val) => {
+  state.mobilePwa.expenseAmountXcd = Math.max(5, Number(val || 50));
+  render();
+};
+
+actions.mpwaRecordExpense = () => {
+  const cat = MOBILE_EXPENSE_CATS.find((c) => c.id === state.mobilePwa.expenseCatId) || MOBILE_EXPENSE_CATS[0];
+  const amt = Number(state.mobilePwa.expenseAmountXcd || 50);
+  state.mobilePwa.recentEntries.unshift({
+    id: `TX-${Date.now().toString().slice(-4)}`,
+    kind: "expense",
+    title: cat.label,
+    amountXcd: amt,
+    time: "Just now",
+    sessionAdded: true,
+  });
+  try {
+    navigator.vibrate?.(18);
+  } catch {}
+  showToast(`💾 Saved EC$${amt.toLocaleString()} expense (${cat.label}) to double-entry ledger!`);
+  render();
+};
+
+actions.mpwaAskQuick = (qText) => {
+  const input = $("mpwaChatInput");
+  if (input) input.value = qText;
+  actions.mpwaSubmitChat(qText);
+};
+
+actions.mpwaSubmitChat = async (forcedText = "") => {
+  const input = $("mpwaChatInput");
+  const question = String(forcedText || input?.value || "").trim();
+  if (!question) return;
+  if (input) input.value = "";
+
+  state.mobilePwa.chatHistory.push({ role: "user", text: question });
+  state.mobilePwa.chatBusy = true;
+  render();
+
+  const c = getSelectedCountry();
+  let reply = "";
+  try {
+    if (state.online && typeof callAskFordy === "function") {
+      const token = await getIdToken().catch(() => null);
+      const res = await callAskFordy(
+        {
+          question,
+          territory: c.name,
+          role: getActiveRole(),
+          language: state.language,
+        },
+        token
+      );
+      reply = res?.reply || "";
+    }
+  } catch {
+    reply = "";
+  }
+
+  if (!reply) {
+    reply =
+      offlineFieldGuide(question, c) ||
+      `AskJACS Field Advisory (${c.name}): For "${question}", verify drainage/biosecurity first, log any inputs or symptoms in your offline Farm/Sea Moss record, and confirm regulated inputs with your local Ministry of Agriculture / Department of Fisheries.`;
+  }
+
+  state.mobilePwa.chatBusy = false;
+  state.mobilePwa.chatHistory.push({ role: "assistant", text: reply });
+  render();
+  setTimeout(() => {
+    const feed = $("mpwaChatFeed");
+    if (feed) feed.scrollTop = feed.scrollHeight;
+  }, 40);
+};
 
 // Live Platform Update & Authorized Publish Center Actions
 actions.openPublishCenter = (tab = "update") => {
@@ -16676,10 +16880,31 @@ async function boot() {
     }
   } else if (viewParam === "capital" || viewParam === "loans" || viewParam === "lender" || viewParam === "demo") {
     state.page = 12;
+  } else if (viewParam === "mobile" || viewParam === "pwa" || params.get("source") === "pwa") {
+    state.page = 21;
+    const mTab = (params.get("tab") || "").trim().toLowerCase();
+    if (["home", "ask", "cash", "bluegreen", "menu"].includes(mTab)) {
+      state.mobilePwa.tab = mTab;
+    }
+    const mFrame = (params.get("frame") || "").trim().toLowerCase();
+    if (mFrame === "phone" || mFrame === "full") {
+      state.mobilePwa.desktopFrame = mFrame;
+    }
   } else if (viewParam === "pilot" || viewParam === "governance" || viewParam === "interop" || viewParam === "admin") {
     state.page = 13;
     if (viewParam === "interop") state.afPilotSubTab = "interop";
     if (viewParam === "governance") state.afPilotSubTab = "governance";
+  } else if (
+    !viewParam &&
+    !workspaceParam &&
+    !diseaseParam &&
+    !listingParam &&
+    typeof window !== "undefined" &&
+    (window.innerWidth <= 768 ||
+      window.matchMedia?.("(display-mode: standalone)")?.matches ||
+      window.navigator?.standalone === true)
+  ) {
+    state.page = 21;
   }
 
   if ((inviteParam === "1" || inviteParam === "true" || voucherParam) && !state.modal) {
