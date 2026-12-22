@@ -1719,6 +1719,7 @@ const { pathToFileURL } = require("node:url");
     "public/js/accessibility-voice.js",
     "public/js/voiceCommandRouter.js",
     "public/js/qr-share.js",
+    "public/js/gfp-role-experience.js",
   ];
   for (const file of publicFiles) {
     const content = fs.readFileSync(file, "utf8");
@@ -1726,5 +1727,26 @@ const { pathToFileURL } = require("node:url");
     assert.ok(!content.includes("generativelanguage.googleapis.com"), `${file} must not call Gemini directly from browser`);
   }
 
-  console.log("ALL AgriForté Prompts 01–34 + UI Acceptance (12-Module Collapsible Sidebar, 6 Role Dashboards, Vector Charts, Hero Imagery, Server RBAC) + AskJACS Parity smoke tests passed!");
+  // 14m. GFP-Grow, Finance Prosper — 7-Role Regular User Mobile & Laptop UI Engine
+  const roleExpMod = await import("./public/js/gfp-role-experience.js");
+  assert.strictEqual(roleExpMod.USER_EXPERIENCE_ROLES.length, 7, "Must provide 7 distinct regular user role workspaces");
+  for (const role of ["farmer", "scientist", "extension", "fisher", "lender", "buyer", "student"]) {
+    const cfg = roleExpMod.getRoleExperienceConfig(role);
+    assert.strictEqual(cfg.id, role, `Role config must resolve for ${role}`);
+    assert.strictEqual(cfg.mobileTabs.length, 5, `${role} mobile bottom nav must expose 5 role-tailored tabs`);
+    assert.strictEqual(cfg.quickActions.length, 4, `${role} workspace must expose 4 quick actions`);
+    const sideMods = roleExpMod.getVisibleSidebarModuleIds(role, "user");
+    assert.ok(Array.isArray(sideMods) && sideMods.length >= 5 && sideMods.length <= 9, `${role} laptop sidebar must filter to role-relevant modules`);
+    const html = roleExpMod.renderRegularUserWorkspace({ activeExperienceRole: role, territoryName: "Saint Lucia", countryFlag: "🇱🇨" });
+    assert.ok(html.includes(cfg.personaName) && html.includes("AskJACS AI") && html.includes("The OECS AI Institute"), `${role} rendered workspace must include persona, AskJACS AI, and OECS AI Institute`);
+    assert.ok(!/AgriFort[eé]|Leandre|Rufus|AskFordy/i.test(html), `${role} rendered workspace must have zero legacy brand strings`);
+    const mobHtml = roleExpMod.renderRoleMobileBottomNav(role, 14);
+    assert.ok(mobHtml.includes(cfg.mobileTabs[0].label), `${role} mobile bottom bar must render primary tab label`);
+  }
+  assert.strictEqual(roleExpMod.getVisibleSidebarModuleIds("farmer", "executive"), null, "Executive mode must restore all 12 sidebar modules");
+  assert.strictEqual(roleExpMod.mapUserProfileToExperienceRole("scientist"), "scientist");
+  assert.strictEqual(roleExpMod.mapUserProfileToExperienceRole("extension_officer"), "extension");
+  assert.strictEqual(roleExpMod.mapUserProfileToExperienceRole("loan_officer"), "lender");
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role Mobile & Laptop UI + AskJACS Parity smoke tests passed!");
 })();

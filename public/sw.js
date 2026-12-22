@@ -1,4 +1,4 @@
-const CACHE_NAME = "gfp-shell-v34";
+const CACHE_NAME = "gfp-shell-v35";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -10,6 +10,7 @@ const APP_SHELL = [
   "/images/hero-caribbean-farm.jpg",
   "/images/hero-greenhouse-agtech.jpg",
   "/js/app.js",
+  "/js/gfp-role-experience.js",
   "/js/agriforte-dashboards.js",
   "/js/agriforte-credit-union.js",
   "/js/agriforte-blue-core.js",

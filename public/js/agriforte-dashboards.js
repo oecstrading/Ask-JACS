@@ -565,7 +565,8 @@ export function renderAgriForteLandingAndDashboard(ctx) {
           Caribbean agricultural ERP, immutable double-entry accounting, Digital Farm Passport, Credit Readiness, commercial offtake, climate intelligence, and <strong>AskJACS AI</strong> (Knowledge Lead: <strong>The OECS AI Institute</strong>).
         </p>
         <div class="af-exec-actions">
-          <button type="button" class="af-btn-gold" onclick="__AF.launchIsolatedDemo()">🏛️ Explore Isolated Demo (50 Farms)</button>
+          <button type="button" class="af-btn-gold" onclick="__AF.setUiMode('user')">📱 Regular User App View (By Role)</button>
+          <button type="button" class="af-btn-outline-light" onclick="__AF.launchIsolatedDemo()">🏛️ Explore Isolated Demo (50 Farms)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(17)">🌊 GFP Blue &amp; Green Hub</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(16)">🏦 Laborie Credit Union Pilot Demo</button>

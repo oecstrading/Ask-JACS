@@ -348,6 +348,14 @@ import {
   renderCreditPillarSvgChart,
 } from "./agriforte-dashboards.js";
 import {
+  USER_EXPERIENCE_ROLES,
+  getRoleExperienceConfig,
+  mapUserProfileToExperienceRole,
+  getVisibleSidebarModuleIds,
+  renderRoleMobileBottomNav,
+  renderRegularUserWorkspace,
+} from "./gfp-role-experience.js";
+import {
   CORE_BANKING_ADAPTERS,
   appraiseCuLoanApplication,
   createLaborieDemoTenant,
@@ -575,6 +583,9 @@ const state = {
   sidebarOpen: false,
   sidebarCollapsed: typeof localStorage !== "undefined" && localStorage.getItem("agriforte_sidebar_collapsed") === "1",
   toolsPopoverOpen: false,
+  uiMode: "user", // "user" (Regular Role-Based Mobile & Laptop App) | "executive" (Executive Overview & Demo)
+  experienceRole: "farmer", // farmer | scientist | extension | fisher | lender | buyer | student
+  completedRoleTasks: new Set(),
   afDashboardRole: "farmer",
   afDemoMode: true,
   // Geospatial / Map state
@@ -1273,9 +1284,13 @@ function renderChrome() {
   const navEl = $("tabsNav");
   if (navEl) {
     const activeMod = getActiveSidebarModule(state.page);
+    const allowedIds = getVisibleSidebarModuleIds(state.experienceRole, state.uiMode);
+    const visibleMods = allowedIds
+      ? AGRIFORTE_SIDEBAR_MODULES.filter((m) => allowedIds.includes(m.id))
+      : AGRIFORTE_SIDEBAR_MODULES;
     let lastGroup = "";
     const parts = [];
-    for (const mod of AGRIFORTE_SIDEBAR_MODULES) {
+    for (const mod of visibleMods) {
       if (mod.group !== lastGroup) {
         parts.push(`<div class="af-nav-group-label" aria-hidden="true">${esc(mod.group)}</div>`);
         lastGroup = mod.group;
@@ -1285,6 +1300,22 @@ function renderChrome() {
         `<button type="button" class="${isOn ? "on" : ""}" data-module="${esc(mod.id)}" title="${esc(mod.label)}" aria-current="${isOn ? "page" : "false"}" onclick="__AF.go(${mod.page})">
           <span class="nav-ic" aria-hidden="true">${mod.icon}</span>
           <span class="af-nav-label">${esc(mod.label)}</span>
+        </button>`
+      );
+    }
+    parts.push(`<div class="af-nav-group-label" aria-hidden="true">View Mode</div>`);
+    if (state.uiMode === "user") {
+      parts.push(
+        `<button type="button" title="Executive Overview (All 12 Modules)" onclick="__AF.setUiMode('executive')">
+          <span class="nav-ic" aria-hidden="true">🏛️</span>
+          <span class="af-nav-label">Executive Overview (12)</span>
+        </button>`
+      );
+    } else {
+      parts.push(
+        `<button type="button" title="Regular User App View" onclick="__AF.setUiMode('user')">
+          <span class="nav-ic" aria-hidden="true">📱</span>
+          <span class="af-nav-label">Regular User App</span>
         </button>`
       );
     }
@@ -1314,12 +1345,17 @@ function renderChrome() {
       plan === "pro" || plan === "sponsored"
         ? 100
         : Math.round(((FREE_DAILY_LIMIT - remaining) / FREE_DAILY_LIMIT) * 100);
+    const roleCfg = getRoleExperienceConfig(state.experienceRole);
     const displayName = state.user
       ? state.profile?.name || state.user.displayName || "GFP-Grow, Finance Prosper Member"
-      : "Isolated Demo";
+      : state.uiMode === "user"
+        ? roleCfg.personaName
+        : "Isolated Demo";
     const subLabel = state.user
       ? `${getRoleLabel(getActiveRole())} · ${plan.toUpperCase()}`
-      : "50 Fictional Farms · No Real PII";
+      : state.uiMode === "user"
+        ? `${roleCfg.icon} ${roleCfg.label} View`
+        : "50 Fictional Farms · No Real PII";
     const initials = displayName
       .split(" ")
       .map((s) => s[0])
@@ -1345,7 +1381,7 @@ function renderChrome() {
         }
       </div>
       <button type="button" class="sidebar-user-btn" title="${esc(displayName)}" onclick="${state.user ? "__AF.openProfile()" : "__AF.openAuth('login')"}">
-        <span class="avatar">${esc(initials || "AF")}</span>
+        <span class="avatar">${esc(initials || "GF")}</span>
         <span class="user-meta">
           <strong>${esc(displayName)}</strong>
           <span>${esc(subLabel)}</span>
@@ -1380,30 +1416,34 @@ function renderChrome() {
 
   const mobNav = $("mobileBottomNav");
   if (mobNav) {
-    const isScaleActive = state.page === 3 || state.page === 15;
-    const isMoreActive = state.page === 11 || state.page === 12 || state.page === 13 || state.page === 10 || state.page === 6 || state.page === 9 || state.page === 1 || state.page === 2;
-    mobNav.innerHTML = `
-      <button type="button" class="${state.page === 14 ? "on" : ""}" onclick="__AF.go(14)">
-        <span class="mbn-ico" aria-hidden="true">🏛️</span>
-        <span>Dashboard</span>
-      </button>
-      <button type="button" class="${state.page === 0 ? "on" : ""}" onclick="__AF.go(0)">
-        <span class="mbn-ico" aria-hidden="true">✦</span>
-        <span>AskJACS</span>
-      </button>
-      <button type="button" class="scale-cta ${isScaleActive ? "on" : ""}" onclick="__AF.openScalePos()">
-        <span class="mbn-ico" aria-hidden="true">⚖️</span>
-        <span>Farm/Scale</span>
-      </button>
-      <button type="button" class="${state.page === 1 ? "on" : ""}" onclick="__AF.go(1)">
-        <span class="mbn-ico" aria-hidden="true">📖</span>
-        <span>${esc(tr("mbn_pests", "Pests"))}</span>
-      </button>
-      <button type="button" class="${isMoreActive ? "on" : ""}" onclick="__AF.toggleSidebar(true)">
-        <span class="mbn-ico" aria-hidden="true">☰</span>
-        <span>Modules</span>
-      </button>
-    `;
+    if (state.uiMode === "user") {
+      mobNav.innerHTML = renderRoleMobileBottomNav(state.experienceRole, state.page);
+    } else {
+      const isScaleActive = state.page === 3 || state.page === 15;
+      const isMoreActive = state.page === 11 || state.page === 12 || state.page === 13 || state.page === 10 || state.page === 6 || state.page === 9 || state.page === 1 || state.page === 2;
+      mobNav.innerHTML = `
+        <button type="button" class="${state.page === 14 ? "on" : ""}" onclick="__AF.go(14)">
+          <span class="mbn-ico" aria-hidden="true">🏛️</span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="${state.page === 0 ? "on" : ""}" onclick="__AF.go(0)">
+          <span class="mbn-ico" aria-hidden="true">✦</span>
+          <span>AskJACS</span>
+        </button>
+        <button type="button" class="scale-cta ${isScaleActive ? "on" : ""}" onclick="__AF.openScalePos()">
+          <span class="mbn-ico" aria-hidden="true">⚖️</span>
+          <span>Farm/Scale</span>
+        </button>
+        <button type="button" class="${state.page === 1 ? "on" : ""}" onclick="__AF.go(1)">
+          <span class="mbn-ico" aria-hidden="true">📖</span>
+          <span>${esc(tr("mbn_pests", "Pests"))}</span>
+        </button>
+        <button type="button" class="${isMoreActive ? "on" : ""}" onclick="__AF.toggleSidebar(true)">
+          <span class="mbn-ico" aria-hidden="true">☰</span>
+          <span>Modules</span>
+        </button>
+      `;
+    }
   }
 
   renderVoiceCaptionBar();
@@ -8736,6 +8776,35 @@ function renderDashboard() {
   const inv = computeThreeYearInvestmentModel(demo.investmentAssumptions);
   const po = (state.afErp?.procurementOrders || [])[0] || {};
 
+  const statementsSummary = {
+    revenueXcd: Math.round((stmts.incomeStatement?.revenueMinor ?? 12000000) / 100),
+    netIncomeXcd: Math.round((stmts.incomeStatement?.netIncomeMinor ?? 3500000) / 100),
+    cashXcd: Math.round((stmts.balanceSheet?.cashMinor ?? 6000000) / 100),
+  };
+
+  if (state.uiMode !== "executive") {
+    const activeExpRole = state.user && !state._manualRoleOverride
+      ? mapUserProfileToExperienceRole(getActiveRole())
+      : state.experienceRole || "farmer";
+    return renderRegularUserWorkspace({
+      activeExperienceRole: activeExpRole,
+      isAuthenticated: Boolean(state.user),
+      userName: state.profile?.name || state.user?.displayName || "",
+      territoryName: country.name,
+      countryFlag: country.flag,
+      statements: statementsSummary,
+      readiness: cri,
+      portfolio: {
+        ...portfolio,
+        totalOutstandingXcd: Math.round((portfolio.totalOutstandingMinor ?? 140330000) / 100),
+      },
+      fieldVisitsCount: (state.afFieldVisits || []).length,
+      marketplaceCount: (state.marketplaceListings || []).length,
+      encyclopediaCount: (state.speciesProfiles || []).length,
+      completedTasks: state.completedRoleTasks,
+    });
+  }
+
   return renderAgriForteLandingAndDashboard({
     isAuthenticated: Boolean(state.user),
     isDemoMode: Boolean(state.afDemoMode || !state.user),
@@ -8743,11 +8812,7 @@ function renderDashboard() {
     serverRoleLabel: state.user ? getRoleLabel(getActiveRole()) : "Guest / Demo Preview",
     territoryName: country.name,
     countryFlag: country.flag,
-    statements: {
-      revenueXcd: Math.round((stmts.incomeStatement?.revenueMinor ?? 12000000) / 100),
-      netIncomeXcd: Math.round((stmts.incomeStatement?.netIncomeMinor ?? 3500000) / 100),
-      cashXcd: Math.round((stmts.balanceSheet?.cashMinor ?? 6000000) / 100),
-    },
+    statements: statementsSummary,
     passportSummary: {
       verifiedCount,
       totalChecks,
@@ -8974,8 +9039,58 @@ actions.setDashboardRole = (roleId) => {
   announceScreenReader(`Switched dashboard workspace to ${roleId}`, "polite");
 };
 
+actions.setExperienceRole = (roleId) => {
+  const cfg = getRoleExperienceConfig(roleId);
+  state.experienceRole = cfg.id;
+  state._manualRoleOverride = true;
+  state.uiMode = "user";
+  state.page = 14;
+  // Also align AskJACS AI persona role for guest preview
+  const roleToGuestMap = {
+    farmer: "smallholder_farmer",
+    scientist: "scientist",
+    extension: "extension_officer",
+    fisher: "smallholder_farmer",
+    lender: "ministry_admin",
+    buyer: "commercial_farmer",
+    student: "student",
+  };
+  if (!state.user && roleToGuestMap[cfg.id]) {
+    state.guestRole = roleToGuestMap[cfg.id];
+  }
+  if (ROLE_DASHBOARD_PROFILES.some((p) => p.id === cfg.id)) {
+    state.afDashboardRole = cfg.id;
+  }
+  render();
+  announceScreenReader(`Switched to ${cfg.label} mobile and laptop workspace`, "polite");
+};
+
+actions.setUiMode = (mode) => {
+  state.uiMode = mode === "executive" ? "executive" : "user";
+  state.page = 14;
+  state.sidebarOpen = false;
+  render();
+  announceScreenReader(
+    state.uiMode === "executive"
+      ? "Switched to Executive Overview with all 12 modules"
+      : "Switched to Regular User Role App View",
+    "polite"
+  );
+};
+
+actions.toggleRoleTask = (taskId) => {
+  if (!taskId) return;
+  if (state.completedRoleTasks.has(taskId)) {
+    state.completedRoleTasks.delete(taskId);
+  } else {
+    state.completedRoleTasks.add(taskId);
+  }
+  render();
+};
+
 actions.launchIsolatedDemo = () => {
   state.afDemoMode = true;
+  state.uiMode = "executive";
   state.page = 14;
   state.toolsPopoverOpen = false;
   render();
@@ -15496,7 +15611,16 @@ async function boot() {
     showToast("Payment submitted! Your Pro tier activates once confirmed by webhook.");
   }
   const viewParam = params.get("view");
+  const modeParam = (params.get("mode") || "").trim().toLowerCase();
+  if (modeParam === "executive" || modeParam === "user") {
+    state.uiMode = modeParam;
+  }
   const roleParam = (params.get("role") || "").trim().toLowerCase();
+  if (USER_EXPERIENCE_ROLES.some((r) => r.id === roleParam)) {
+    state.experienceRole = roleParam;
+    state._manualRoleOverride = true;
+    if (!modeParam) state.uiMode = "user";
+  }
   if (ROLE_DASHBOARD_PROFILES.some((p) => p.id === roleParam)) {
     state.afDashboardRole = roleParam;
   }
