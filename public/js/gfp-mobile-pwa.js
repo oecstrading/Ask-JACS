@@ -538,17 +538,18 @@ export function renderMobilePwaApp(mState, ctx = {}) {
       ["es", "🇪🇸 ES"],
     ];
     const apps = [
-      { ico: "🛒", title: "Marketplace", sub: "Live harvest & orders", act: "__AF.exitMobileToPage(2)" },
-      { ico: "🪪", title: "Farm Passport", sub: "QR & consent sharing", act: "__AF.exitMobileToPage(11)" },
-      { ico: "🏦", title: "Laborie CU Pilot", sub: "EC$1.25M Credit Union", act: "__AF.exitMobileToPage(16)" },
-      { ico: "📖", title: "36-Species Hub", sub: "Diseases & calculators", act: "__AF.exitMobileToPage(1)" },
-      { ico: "🎓", title: "Academy", sub: "14+ Modules & Sea Moss", act: "__AF.exitMobileToPage(9)" },
-      { ico: "🏢", title: "Commercial V4", sub: "AI Onboard, OCR & IoT", act: "__AF.exitMobileToPage(18)" },
-      { ico: "🛡️", title: "OECS Standards", sub: "Biosecurity & SLBS", act: "__AF.exitMobileToPage(8)" },
-      { ico: "🗣️", title: "Easy Voice Mode", sub: "Zero-typing blind/water", act: "__AF.zeOpen()" },
-      { ico: "🚀", title: "Update / Publish", sub: "Check latest version", act: "__AF.openPublishCenter()" },
-      { ico: "♿", title: "Voice & Vision", sub: "WCAG AAA themes", act: "__AF.openA11y()" },
+      { ico: "🛒", title: "Marketplace", sub: "Live harvest & orders", page: 2, act: "__AF.exitMobileToPage(2)" },
+      { ico: "🪪", title: "Farm Passport", sub: "QR & consent sharing", page: 11, act: "__AF.exitMobileToPage(11)" },
+      { ico: "🏦", title: "Laborie CU Pilot", sub: "EC$1.25M Credit Union", page: 16, act: "__AF.exitMobileToPage(16)" },
+      { ico: "📖", title: "36-Species Hub", sub: "Diseases & calculators", page: 1, act: "__AF.exitMobileToPage(1)" },
+      { ico: "🎓", title: "Academy", sub: "14+ Modules & Sea Moss", page: 9, act: "__AF.exitMobileToPage(9)" },
+      { ico: "🏢", title: "Commercial V4", sub: "AI Onboard, OCR & IoT", page: 18, act: "__AF.exitMobileToPage(18)" },
+      { ico: "🛡️", title: "OECS Standards", sub: "Biosecurity & SLBS", page: 8, act: "__AF.exitMobileToPage(8)" },
+      { ico: "👥", title: "User Mgmt & RBAC", sub: "Roles & permissions", page: 13, act: "__AF.openUserManagement()" },
+      { ico: "🗣️", title: "Easy Voice Mode", sub: "Zero-typing blind/water", page: 19, act: "__AF.zeOpen()" },
+      { ico: "🚀", title: "Update / Publish", sub: "Check latest version", page: 14, act: "__AF.openPublishCenter()" },
     ];
+    const checkAccess = typeof ctx.canAccessPage === "function" ? ctx.canAccessPage : () => true;
 
     screenHtml = `
       <section class="mpwa-section" style="padding-top:12px;">
@@ -564,18 +565,19 @@ export function renderMobilePwaApp(mState, ctx = {}) {
         </div>
 
         <div class="mpwa-sec-head" style="margin-top:14px;">
-          <h2>All GFP Platform Modules</h2>
-          <small>1-tap launch</small>
+          <h2>All GFP Modules (Role: ${esc(cfg.label)})</h2>
+          <small>🔒 = role-restricted</small>
         </div>
         <div class="mpwa-menu-grid">
           ${apps
-            .map(
-              (a) => `<button type="button" class="mpwa-menu-tile" onclick="${a.act}">
-                <span>${a.ico}</span>
+            .map((a) => {
+              const allowed = checkAccess(a.page);
+              return `<button type="button" class="mpwa-menu-tile" style="${allowed ? "" : "opacity:0.68;border-style:dashed;"}" onclick="${a.act}">
+                <span>${allowed ? a.ico : "🔒"}</span>
                 <strong>${esc(a.title)}</strong>
-                <small>${esc(a.sub)}</small>
-              </button>`
-            )
+                <small>${allowed ? esc(a.sub) : "Role access required"}</small>
+              </button>`;
+            })
             .join("")}
         </div>
 

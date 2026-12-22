@@ -1851,5 +1851,32 @@ const { pathToFileURL } = require("node:url");
   const stylesCss = fs.readFileSync(path.join(__dirname, "public", "styles.css"), "utf8");
   assert.ok(stylesCss.includes('html[data-mobile-pwa="on"]') && stylesCss.includes("100vw") && stylesCss.includes("100dvh"), "styles.css must enforce edge-to-edge 100vw x 100dvh mobile device layout");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + Full-Screen Mobile PWA + Update/Publish Center + AskJACS Parity smoke tests passed!");
+  // 14t. Role-Based Access Control (RBAC) & User Management Module
+  const umMod = await import("./public/js/gfp-user-management.js");
+  assert.strictEqual(umMod.GFP_RBAC_ROLES.length, 9, "User Management must define all 9 authoritative roles");
+  assert.strictEqual(umMod.GFP_RBAC_MODULE_COLUMNS.length, 12, "RBAC matrix must cover all 12 module scopes");
+  const umState = umMod.createUserManagementState();
+  // Role-based access enforcement checks
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "farmer", 3).allowed, true, "Farmer must have access to Farm Management");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "farmer", 13).allowed, false, "Farmer must be blocked from User Management / Admin");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "farmer", 16).allowed, false, "Farmer must be blocked from Laborie Credit Union Underwriting");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "lender", 16).allowed, true, "Loan Officer must have access to Laborie Credit Union Pilot");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "lender", 3).allowed, false, "Loan Officer must be blocked from Private Farm Operations");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "buyer", 2).allowed, true, "Buyer must have access to Caribbean Marketplace");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "buyer", 4).allowed, false, "Buyer must be blocked from Farm Accounting Ledger");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "student", 9).allowed, true, "Student must have access to Academy & Sea Moss Repo");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "student", 13).allowed, false, "Student must be blocked from User Management / Admin");
+  assert.strictEqual(umMod.evaluateRolePageAccess(umState, "ministry_admin", 13).allowed, true, "Ministry Admin must have full access to User Management");
+  // User provisioning + last-admin protection + policy escalation block
+  const prov = umMod.provisionManagedUser(umState, { name: "Carla Jn-Pierre", email: "c.jnpierre@ministry.lc", role: "extension" });
+  assert.strictEqual(prov.ok, true, "Admin must be able to provision new user with granted role");
+  const lastAdminBlock = umMod.applyUserRoleUpdate(umState, { targetUid: "USR-SLU-001", newRole: "farmer" });
+  assert.strictEqual(lastAdminBlock.ok, false, "Must block demoting the last active System Admin");
+  assert.strictEqual(lastAdminBlock.code, "LAST_ADMIN_PROTECTED");
+  const polEsc = umMod.cycleRoleModulePermission(umState, "farmer", "admin_users");
+  assert.strictEqual(polEsc.ok, false, "Must block granting User Management access to non-admin roles");
+  const umHtml = umMod.renderUserManagementStudio(umState, { activeRole: "ministry_admin" });
+  assert.ok(umHtml.includes("User Management &amp; Role-Based Access Control") && umHtml.includes("Role-to-Module Access Permissions"), "User Management Studio must render directory, role matrix, and audit log");
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + Full-Screen Mobile PWA + RBAC User Management + Update/Publish Center + AskJACS Parity smoke tests passed!");
 })();

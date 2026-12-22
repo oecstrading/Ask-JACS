@@ -202,3 +202,204 @@ export const verifyWorkspaceAccess = onRequest({ cors: true }, async (req, res) 
     mfaVerifiedFromToken: Boolean(membership?.mfaVerified),
   });
 });
+
+const LENDER_MANAGEABLE_ROLES = new Set<AgriForteRole>([
+  "loan_officer",
+  "committee",
+  "verifier",
+  "accountant",
+]);
+
+const GLOBAL_ADMIN_ROLES = new Set<AgriForteRole>(["platform_admin", "country_admin"]);
+
+export interface RoleAssignmentRequest {
+  actor: TenantMembership | null;
+  targetUid: string;
+  targetOrgId: string;
+  newRole: AgriForteRole;
+  newStatus?: "active" | "suspended" | "revoked";
+  activeAdminCountInOrg?: number;
+  targetIsCurrentlyAdmin?: boolean;
+}
+
+export interface RoleAssignmentDecision {
+  allowed: boolean;
+  statusCode: number;
+  code: string;
+  reason?: string;
+}
+
+/**
+ * Authoritative Server-Side User Management & Role Assignment Validator (RBAC + AF-SEC-001).
+ * Access is strictly granted based on verified server role + cryptographic token MFA.
+ */
+export function evaluateUserRoleAssignment(req: RoleAssignmentRequest): RoleAssignmentDecision {
+  const { actor, targetUid, targetOrgId, newRole, newStatus = "active", activeAdminCountInOrg = 2, targetIsCurrentlyAdmin = false } = req;
+
+  if (!actor || actor.status !== "active") {
+    return { allowed: false, statusCode: 401, code: "UNAUTHENTICATED_OR_INACTIVE", reason: "Active authenticated administrator session required." };
+  }
+
+  if (!actor.mfaVerified) {
+    return { allowed: false, statusCode: 403, code: "MFA_REQUIRED", reason: "Cryptographic multi-factor authentication (MFA) is required to grant or revoke roles." };
+  }
+
+  const isGlobalAdmin = GLOBAL_ADMIN_ROLES.has(actor.role);
+  const isLenderAdmin = actor.role === "lender_admin";
+  if (!isGlobalAdmin && !isLenderAdmin) {
+    return { allowed: false, statusCode: 403, code: "FORBIDDEN_ROLE_MANAGEMENT", reason: `Role '${actor.role}' is not permitted to manage user roles or access.` };
+  }
+
+  if (!targetUid || !targetOrgId) {
+    return { allowed: false, statusCode: 400, code: "INVALID_TARGET", reason: "targetUid and targetOrgId are required." };
+  }
+
+  // Tenant boundary & least-privilege enforcement for organization-scoped lender admins
+  if (isLenderAdmin) {
+    if (actor.organizationId !== targetOrgId) {
+      return { allowed: false, statusCode: 403, code: "CROSS_TENANT_DENIED", reason: "Tenant administrators cannot grant or revoke roles in another organization." };
+    }
+    if (!LENDER_MANAGEABLE_ROLES.has(newRole)) {
+      return { allowed: false, statusCode: 403, code: "PRIVILEGE_ESCALATION_BLOCKED", reason: `Lender administrators cannot assign role '${newRole}'.` };
+    }
+  }
+
+  // Protect against locking out the last active administrator
+  const removingAdmin =
+    targetIsCurrentlyAdmin &&
+    (newStatus !== "active" || (!GLOBAL_ADMIN_ROLES.has(newRole) && newRole !== "lender_admin"));
+  if (removingAdmin && activeAdminCountInOrg <= 1) {
+    return { allowed: false, statusCode: 409, code: "LAST_ADMIN_PROTECTED", reason: "Cannot demote or suspend the last active administrator in this organization." };
+  }
+
+  return { allowed: true, statusCode: 200, code: "ROLE_ASSIGNMENT_AUTHORIZED" };
+}
+
+/**
+ * Authoritative HTTPS Cloud Function for Admin User Management & Role Grants.
+ * Writes immutable server-write-only membership records + Firebase Auth custom claims + RBAC audit log.
+ */
+export const manageUserRoleAccess = onRequest({ cors: true }, async (req, res) => {
+  if (!enforceBackendEnvironmentIsolation(req, res)) {
+    return;
+  }
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Method not allowed" });
+    return;
+  }
+
+  const authHeader = String(req.headers.authorization || "");
+  if (!authHeader.startsWith("Bearer ")) {
+    res.status(401).json({ allowed: false, code: "UNAUTHENTICATED" });
+    return;
+  }
+
+  const body = (req.body || {}) as {
+    targetUid?: string;
+    targetOrgId?: string;
+    newRole?: AgriForteRole;
+    newStatus?: "active" | "suspended" | "revoked";
+    reason?: string;
+  };
+
+  try {
+    const decoded = (await admin.auth().verifyIdToken(authHeader.slice(7).trim(), true)) as unknown as VerifiedIdTokenClaims;
+    const lookupOrgId = String(body.targetOrgId || decoded.organizationId || decoded.tenantId || "").trim();
+    let orgMembership: ServerOrgMembershipRecord | null = null;
+    if (lookupOrgId) {
+      const memSnap = await admin.firestore().doc(`organizations/${lookupOrgId}/memberships/${decoded.uid}`).get();
+      if (memSnap.exists) {
+        const d = memSnap.data() || {};
+        orgMembership = {
+          organizationId: lookupOrgId,
+          role: typeof d.role === "string" ? d.role : undefined,
+          status: typeof d.status === "string" ? d.status : undefined,
+        };
+      }
+    }
+
+    const actor = resolveAuthoritativeMembership({ decoded, orgMembership, requestedOrgId: lookupOrgId || null });
+    const targetUid = String(body.targetUid || "").trim();
+    const targetOrgId = lookupOrgId;
+    const newRole = (body.newRole || "farmer") as AgriForteRole;
+    const newStatus = body.newStatus === "suspended" || body.newStatus === "revoked" ? body.newStatus : "active";
+
+    // Count active admins in org to enforce last-admin protection
+    const orgMembersSnap = targetOrgId
+      ? await admin.firestore().collection(`organizations/${targetOrgId}/memberships`).get()
+      : null;
+    let activeAdminCountInOrg = 2;
+    let targetIsCurrentlyAdmin = false;
+    if (orgMembersSnap) {
+      const docs = orgMembersSnap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      activeAdminCountInOrg = docs.filter(
+        (m: Record<string, unknown>) =>
+          m.status === "active" &&
+          (GLOBAL_ADMIN_ROLES.has(String(m.role) as AgriForteRole) || m.role === "lender_admin")
+      ).length;
+      const existingTarget = docs.find((m) => m.id === targetUid) as Record<string, unknown> | undefined;
+      targetIsCurrentlyAdmin = Boolean(
+        existingTarget &&
+          existingTarget.status === "active" &&
+          (GLOBAL_ADMIN_ROLES.has(String(existingTarget.role) as AgriForteRole) || existingTarget.role === "lender_admin")
+      );
+    }
+
+    const decision = evaluateUserRoleAssignment({
+      actor,
+      targetUid,
+      targetOrgId,
+      newRole,
+      newStatus,
+      activeAdminCountInOrg,
+      targetIsCurrentlyAdmin,
+    });
+
+    if (!decision.allowed) {
+      res.status(decision.statusCode).json(decision);
+      return;
+    }
+
+    const nowIso = new Date().toISOString();
+    await admin.firestore().doc(`organizations/${targetOrgId}/memberships/${targetUid}`).set(
+      {
+        uid: targetUid,
+        organizationId: targetOrgId,
+        role: newRole,
+        status: newStatus,
+        updatedBy: actor.uid,
+        updatedAt: nowIso,
+      },
+      { merge: true }
+    );
+
+    await admin.auth().setCustomUserClaims(targetUid, {
+      role: newRole,
+      organizationId: targetOrgId,
+      status: newStatus,
+    });
+
+    await admin.firestore().collection("rbacAuditLogs").add({
+      actorUid: actor.uid,
+      actorRole: actor.role,
+      targetUid,
+      targetOrgId,
+      newRole,
+      newStatus,
+      reason: String(body.reason || "Administrative role update").slice(0, 240),
+      createdAt: nowIso,
+    });
+
+    res.status(200).json({
+      allowed: true,
+      code: "ROLE_UPDATED",
+      targetUid,
+      targetOrgId,
+      newRole,
+      newStatus,
+      updatedAt: nowIso,
+    });
+  } catch {
+    res.status(401).json({ allowed: false, code: "INVALID_AUTH_TOKEN" });
+  }
+});

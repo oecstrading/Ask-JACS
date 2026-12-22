@@ -1,10 +1,10 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.3.0",
-  "buildId": "20261222-gfp430",
-  "cacheName": "gfp-shell-v47",
-  "releasedAt": "2026-12-22T22:08:00Z",
+  "version": "4.3.1",
+  "buildId": "20261222-gfp431",
+  "cacheName": "gfp-shell-v48",
+  "releasedAt": "2026-12-22T22:26:00Z",
   "branch": "agriforte-dev",
   "channels": {
     "staging": "https://askfordy--agriforte-staging-lxnac1a5.web.app/",
@@ -13,7 +13,7 @@
     "publishWorkflow": "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml"
   },
   "highlights": [
-    "📱 Full-Length, Full-Width End-User Mobile Phone PWA (v4.3.0) — Edge-to-edge 100vw × 100dvh standalone mobile interface with 5 functional tabs (Home, AskJACS AI Chat/Voice, Weigh & Sell Cash POS, Blue & Green / Sea Moss QR & Recall, and All Apps launcher), auto-activating on smartphones and installed PWAs.",
+    "👥 Role-Based Access Control (RBAC) & User Management Module (v4.3.1) — Strict role-based workspace gating across Desktop & Mobile PWA, 9-role × 12-module interactive policy matrix, live user provisioning, last-admin protection, immutable RBAC audit log & server-side manageUserRoleAccess Cloud Function.",
     "🔄 Live Update & Publish Center — One-tap PWA update checker, automatic background update detection, safe cache refresh preserving offline data, and GitHub Actions CI/CD publish workflow.",
     "🪸 Sea Moss Academy & 15-Org Credible Global Repository — 6 training modules plus FAO, CRFM, CANARI, UWI CERMES, IICA, Safe Seaweed Coalition, Codex, SLBS, World Bank & Export Saint Lucia.",
     "🪸 Saint Lucia Sea Moss Traceability System (BE-CLME+ Activity 1.1.2.3) — 10 CTE stages, zero-fee internal ISO QR labels, multi-plot lineage, and sub-second mock recall.",

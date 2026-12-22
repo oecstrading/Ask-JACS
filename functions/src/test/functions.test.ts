@@ -1247,6 +1247,72 @@ test("AF-SEC-002 Server Environment Isolation Guard blocks staging preview origi
   );
 });
 
+import { evaluateUserRoleAssignment } from "../workspaceAuth";
+
+test("Server User Management RBAC (manageUserRoleAccess) enforces MFA admin authority, tenant boundaries, privilege hierarchy, and last-admin protection", () => {
+  // 1. Verified MFA country_admin can grant extension_officer role
+  const okGrant = evaluateUserRoleAssignment({
+    actor: { uid: "admin-1", organizationId: "slu-national", role: "country_admin", status: "active", mfaVerified: true },
+    targetUid: "user-2",
+    targetOrgId: "slu-national",
+    newRole: "extension_officer",
+  });
+  assert.equal(okGrant.allowed, true);
+
+  // 2. Admin without cryptographic token MFA is blocked
+  const noMfa = evaluateUserRoleAssignment({
+    actor: { uid: "admin-1", organizationId: "slu-national", role: "country_admin", status: "active", mfaVerified: false },
+    targetUid: "user-2",
+    targetOrgId: "slu-national",
+    newRole: "extension_officer",
+  });
+  assert.equal(noMfa.allowed, false);
+  assert.equal(noMfa.code, "MFA_REQUIRED");
+
+  // 3. Ordinary farmer or loan_officer cannot grant roles
+  const farmerDenied = evaluateUserRoleAssignment({
+    actor: { uid: "farmer-1", organizationId: "farm-1", role: "farmer", status: "active", mfaVerified: true },
+    targetUid: "farmer-2",
+    targetOrgId: "farm-1",
+    newRole: "country_admin",
+  });
+  assert.equal(farmerDenied.allowed, false);
+  assert.equal(farmerDenied.code, "FORBIDDEN_ROLE_MANAGEMENT");
+
+  // 4. lender_admin cannot manage users in another organization (cross-tenant denial)
+  const crossTenant = evaluateUserRoleAssignment({
+    actor: { uid: "cu-admin", organizationId: "laborie-cu", role: "lender_admin", status: "active", mfaVerified: true },
+    targetUid: "other-u",
+    targetOrgId: "castries-cu",
+    newRole: "loan_officer",
+  });
+  assert.equal(crossTenant.allowed, false);
+  assert.equal(crossTenant.code, "CROSS_TENANT_DENIED");
+
+  // 5. lender_admin cannot escalate any user to platform_admin / country_admin
+  const escalation = evaluateUserRoleAssignment({
+    actor: { uid: "cu-admin", organizationId: "laborie-cu", role: "lender_admin", status: "active", mfaVerified: true },
+    targetUid: "officer-1",
+    targetOrgId: "laborie-cu",
+    newRole: "platform_admin",
+  });
+  assert.equal(escalation.allowed, false);
+  assert.equal(escalation.code, "PRIVILEGE_ESCALATION_BLOCKED");
+
+  // 6. Last active admin cannot be demoted or suspended
+  const lastAdmin = evaluateUserRoleAssignment({
+    actor: { uid: "admin-1", organizationId: "slu-national", role: "platform_admin", status: "active", mfaVerified: true },
+    targetUid: "admin-1",
+    targetOrgId: "slu-national",
+    newRole: "farmer",
+    activeAdminCountInOrg: 1,
+    targetIsCurrentlyAdmin: true,
+  });
+  assert.equal(lastAdmin.allowed, false);
+  assert.equal(lastAdmin.code, "LAST_ADMIN_PROTECTED");
+});
+
+
 
 
 

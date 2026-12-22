@@ -119,6 +119,18 @@ import {
   renderMobilePwaApp,
 } from "./gfp-mobile-pwa.js";
 import {
+  applyUserRoleUpdate,
+  createUserManagementState,
+  cycleRoleModulePermission,
+  evaluateRolePageAccess,
+  getRbacRoleConfig,
+  GFP_RBAC_ROLES,
+  normalizeRbacRoleId,
+  provisionManagedUser,
+  renderRoleAccessDeniedScreen,
+  renderUserManagementStudio,
+} from "./gfp-user-management.js";
+import {
   BUYER_CHANNELS,
   computeNutritionAndImportImpact,
   computeScaleSale,
@@ -650,6 +662,7 @@ const state = {
   seaMossRepoFilter: "all",
   directoryCategory: "all",
   mobilePwa: createMobilePwaState(),
+  userMgmt: createUserManagementState(),
   releaseUpdate: createReleaseUpdateState(),
   swRegistration: null,
   activeModuleId: null,
@@ -714,7 +727,7 @@ const state = {
   afLoadFarmers: 1000,
   afInteropState: { processedEventIds: [], importedEvents: [], quarantined: [] },
   afAdapterRegistry: SPECIALIST_ADAPTER_REGISTRY.map((r) => ({ ...r })),
-  afPilotSubTab: "pilot", // pilot | interop | onboarding_fx | governance
+  afPilotSubTab: "users", // users | pilot | interop | onboarding_fx | governance
   afLaborie: createLaborieDemoTenant({ targetPortfolioXcd: 1250000 }),
   afLaborieRole: "farmer", // farmer | credit_officer | approver | admin | auditor
   afGbSubTab: "blue_erp", // blue_erp | coop_market | finance_advisor | gov_grants | mrv_portal
@@ -1348,6 +1361,7 @@ function renderChrome() {
 
   const navEl = $("tabsNav");
   if (navEl) {
+    const effectiveRole = getEffectiveRbacRole();
     const activeMod = getActiveSidebarModule(state.page);
     const allowedIds = getVisibleSidebarModuleIds(state.experienceRole, state.uiMode);
     const visibleMods = allowedIds
@@ -1356,7 +1370,12 @@ function renderChrome() {
     const moreCoreMods = allowedIds
       ? AGRIFORTE_SIDEBAR_MODULES.filter((m) => !allowedIds.includes(m.id))
       : [];
-    const dedicatedPages = new Set([1, 5, 7, 8, 16, 17, 18, 19, 20]);
+    const dedicatedPages = new Set([1, 5, 7, 8, 16, 17, 18, 19, 20, 21]);
+    const lockTag = (pageIdx) =>
+      evaluateRolePageAccess(state.userMgmt, effectiveRole, pageIdx).allowed
+        ? ""
+        : ` <span aria-label="Role restricted" title="Restricted for current role" style="margin-left:auto;font-size:11px;opacity:0.75;">🔒</span>`;
+
     let lastGroup = "";
     const parts = [];
     for (const mod of visibleMods) {
@@ -1368,7 +1387,7 @@ function renderChrome() {
       parts.push(
         `<button type="button" class="${isOn ? "on" : ""}" data-module="${esc(mod.id)}" title="${esc(mod.label)}" aria-current="${isOn ? "page" : "false"}" onclick="__AF.go(${mod.page})">
           <span class="nav-ic" aria-hidden="true">${mod.icon}</span>
-          <span class="af-nav-label">${esc(mod.label)}</span>
+          <span class="af-nav-label">${esc(mod.label)}</span>${lockTag(mod.page)}
         </button>`
       );
     }
@@ -1379,7 +1398,7 @@ function renderChrome() {
         parts.push(
           `<button type="button" class="${isOn ? "on" : ""}" data-module="${esc(mod.id)}" title="${esc(mod.label)}" aria-current="${isOn ? "page" : "false"}" onclick="__AF.go(${mod.page})">
             <span class="nav-ic" aria-hidden="true">${mod.icon}</span>
-            <span class="af-nav-label">${esc(mod.label)}</span>
+            <span class="af-nav-label">${esc(mod.label)}</span>${lockTag(mod.page)}
           </button>`
         );
       }
@@ -1390,26 +1409,27 @@ function renderChrome() {
     parts.push(
       `<button type="button" class="${bgTabActive ? "on" : ""}" data-module="blue-green-economy" title="Blue & Green Economy Tab (Sea Moss, Fisheries, Aquaculture, Green Crops, Climate & MRV)" aria-current="${bgTabActive ? "page" : "false"}" onclick="__AF.go(17)">
         <span class="nav-ic" aria-hidden="true">🌊</span>
-        <span class="af-nav-label">Blue &amp; Green Economy</span>
+        <span class="af-nav-label">Blue &amp; Green Economy</span>${lockTag(17)}
       </button>`
     );
 
     const specializedItems = [
-      { id: "mobile-pwa", icon: "📱", label: "Mobile Phone App", title: "Full-Length, Full-Width Smartphone PWA Interface", active: state.page === 21, action: "__AF.openMobilePwa()" },
-      { id: "commercial-v4", icon: "🏢", label: "Commercial V4 Hub", title: "Commercial V4 · 8 Workspaces (Prompts 56–65)", active: state.page === 18, action: "__AF.go(18)" },
-      { id: "laborie-cu", icon: "🏦", label: "Laborie CU Pilot", title: "Credit Union Edition · Laborie Pilot Demo", active: state.page === 16, action: "__AF.go(16)" },
-      { id: "encyclopedia", icon: "📖", label: "36-Species Encyclopedia", title: "Crop & Livestock Encyclopedia + Calculators", active: state.page === 1, action: "__AF.go(1)" },
-      { id: "field-tasks", icon: "✅", label: "Field Tasks & Crew", title: "Daily Field Tasks & Crew Checklist", active: state.page === 5, action: "__AF.go(5)" },
-      { id: "oecs-standards", icon: "🛡️", label: "OECS Standards", title: "OECS Standards, Biosecurity & Food Safety", active: state.page === 8, action: "__AF.go(8)" },
-      { id: "oecs-hub", icon: "🌐", label: "OECS Ag Hub", title: "OECS & CARICOM Agricultural Institutions Hub", active: state.page === 7, action: "__AF.go(7)" },
-      { id: "easy-field", icon: "🗣️", label: "Easy Field & Water", title: "Zero-Effort Voice & Giant-Tap Field/Water Mode", active: state.page === 19, action: "__AF.zeOpen()" },
+      { id: "mobile-pwa", icon: "📱", label: "Mobile Phone App", title: "Full-Length, Full-Width Smartphone PWA Interface", page: 21, active: state.page === 21, action: "__AF.openMobilePwa()" },
+      { id: "user-mgmt", icon: "👥", label: "User Management", title: "Role-Based Access Control (RBAC) & User Provisioning", page: 13, active: state.page === 13 && state.afPilotSubTab === "users", action: "__AF.openUserManagement()" },
+      { id: "commercial-v4", icon: "🏢", label: "Commercial V4 Hub", title: "Commercial V4 · 8 Workspaces (Prompts 56–65)", page: 18, active: state.page === 18, action: "__AF.go(18)" },
+      { id: "laborie-cu", icon: "🏦", label: "Laborie CU Pilot", title: "Credit Union Edition · Laborie Pilot Demo", page: 16, active: state.page === 16, action: "__AF.go(16)" },
+      { id: "encyclopedia", icon: "📖", label: "36-Species Encyclopedia", title: "Crop & Livestock Encyclopedia + Calculators", page: 1, active: state.page === 1, action: "__AF.go(1)" },
+      { id: "field-tasks", icon: "✅", label: "Field Tasks & Crew", title: "Daily Field Tasks & Crew Checklist", page: 5, active: state.page === 5, action: "__AF.go(5)" },
+      { id: "oecs-standards", icon: "🛡️", label: "OECS Standards", title: "OECS Standards, Biosecurity & Food Safety", page: 8, active: state.page === 8, action: "__AF.go(8)" },
+      { id: "oecs-hub", icon: "🌐", label: "OECS Ag Hub", title: "OECS & CARICOM Agricultural Institutions Hub", page: 7, active: state.page === 7, action: "__AF.go(7)" },
+      { id: "easy-field", icon: "🗣️", label: "Easy Field & Water", title: "Zero-Effort Voice & Giant-Tap Field/Water Mode", page: 19, active: state.page === 19, action: "__AF.zeOpen()" },
     ];
     parts.push(`<div class="af-nav-group-label" aria-hidden="true">Specialized Workspaces</div>`);
     for (const sp of specializedItems) {
       parts.push(
         `<button type="button" class="${sp.active ? "on" : ""}" data-module="${esc(sp.id)}" title="${esc(sp.title)}" aria-current="${sp.active ? "page" : "false"}" onclick="${sp.action}">
           <span class="nav-ic" aria-hidden="true">${sp.icon}</span>
-          <span class="af-nav-label">${esc(sp.label)}</span>
+          <span class="af-nav-label">${esc(sp.label)}</span>${lockTag(sp.page)}
         </button>`
       );
     }
@@ -5996,7 +6016,7 @@ function renderCapital() {
 }
 
 function renderPilotGovernance() {
-  const sub = state.afPilotSubTab || "pilot";
+  const sub = state.afPilotSubTab || "users";
   const pilot = SAINT_LUCIA_PILOT_CONFIG;
   const kpis = computePilotImpactKpis();
   const fxResult = convertCurrencyAmount(state.afFxAmount, state.afFxFrom, state.afFxTo);
@@ -6004,7 +6024,12 @@ function renderPilotGovernance() {
   const interop = state.afInteropState;
 
   let bodyHtml = "";
-  if (sub === "pilot") {
+  if (sub === "users") {
+    bodyHtml = renderUserManagementStudio(state.userMgmt, {
+      activeRole: getEffectiveRbacRole(),
+      isAuthenticated: Boolean(state.user),
+    });
+  } else if (sub === "pilot") {
     bodyHtml = `
       <div class="split">
         <section>
@@ -6219,10 +6244,11 @@ function renderPilotGovernance() {
   }
 
   return `<section class="af-capital-hero">
-    <b class="tag">GFP-Grow, Finance Prosper Operations, Interoperability, Pilot &amp; Governance (Prompts 20–34)</b>
-    <h2 style="margin:6px 0 4px">🇱🇨 Saint Lucia Pilot, AgriConnect Sandbox, Localization &amp; Release Gates</h2>
-    <p style="margin:0 0 12px;font-size:13.5px;opacity:0.92">Vendor-neutral interoperability, multi-role onboarding with rollback, true CARICOM FX conversion, 12-agent guardrails, reproducible KPIs, and owner-gated production cutover.</p>
+    <b class="tag">GFP-Grow, Finance Prosper Administration, User Management (RBAC) &amp; Governance</b>
+    <h2 style="margin:6px 0 4px">🏛️ User Management, Role-Based Access, Saint Lucia Pilot &amp; Release Gates</h2>
+    <p style="margin:0 0 12px;font-size:13.5px;opacity:0.92">Strict role-based workspace access across Desktop &amp; Mobile PWA, server-enforced MFA role grants, multi-role onboarding, AgriConnect interoperability, and owner-gated production cutover.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap">
+      <button type="button" class="${sub === "users" ? "go" : "af-role-pill"}" onclick="__AF.setAfPilotSubTab('users')">👥 User Management &amp; Role Access</button>
       <button type="button" class="${sub === "pilot" ? "go" : "af-role-pill"}" onclick="__AF.setAfPilotSubTab('pilot')">🇱🇨 Saint Lucia Pilot &amp; KPIs</button>
       <button type="button" class="${sub === "interop" ? "go" : "af-role-pill"}" onclick="__AF.setAfPilotSubTab('interop')">🔌 AgriConnect &amp; Adapters</button>
       <button type="button" class="${sub === "onboarding_fx" ? "go" : "af-role-pill"}" onclick="__AF.setAfPilotSubTab('onboarding_fx')">🚀 Onboarding, FX &amp; AI Guardrails</button>
@@ -9192,9 +9218,24 @@ function renderSeaMossTraceabilityModule() {
   });
 }
 
+function getEffectiveRbacRole() {
+  if (state.user) {
+    return normalizeRbacRoleId(getActiveRole());
+  }
+  if (state.userMgmt?.activeTestUserId) {
+    const tu = state.userMgmt.users.find((u) => u.uid === state.userMgmt.activeTestUserId);
+    if (tu) return normalizeRbacRoleId(tu.role);
+  }
+  if (state.afDemoRbacRole) {
+    return normalizeRbacRoleId(state.afDemoRbacRole);
+  }
+  return normalizeRbacRoleId(state.experienceRole || "farmer");
+}
+
 function renderMobilePwaPage() {
   const country = getSelectedCountry();
   const stmts = computeFinancialStatements(state.afDemo.book, { basis: state.afFinanceBasis });
+  const effectiveRole = getEffectiveRbacRole();
   return renderMobilePwaApp(state.mobilePwa, {
     experienceRole: state.experienceRole || "farmer",
     userName: state.profile?.name || state.user?.displayName || "",
@@ -9216,6 +9257,7 @@ function renderMobilePwaPage() {
     seaMossTrace: state.seaMossTrace,
     seaMossRepos: SEAMOSS_GLOBAL_REPOSITORIES,
     fisheries: state.afGbFisheries,
+    canAccessPage: (pg) => evaluateRolePageAccess(state.userMgmt, effectiveRole, pg).allowed,
   });
 }
 
@@ -9249,6 +9291,19 @@ function render() {
     renderMobilePwaPage,
   ];
 
+  const effectiveRole = getEffectiveRbacRole();
+  const accessCheck = evaluateRolePageAccess(state.userMgmt, effectiveRole, state.page);
+  if (!accessCheck.allowed) {
+    mainEl.innerHTML =
+      renderLiveUpdateBanner(state.releaseUpdate) +
+      renderRoleAccessDeniedScreen(accessCheck, {
+        isAuthenticated: Boolean(state.user),
+        requestedPage: state.page,
+      });
+    renderModal();
+    return;
+  }
+
   const viewFn = views[state.page] || renderDashboard;
   mainEl.innerHTML =
     state.page === 21
@@ -9257,6 +9312,110 @@ function render() {
   if (state.page === 10) actions.forecast();
   renderModal();
 }
+
+// Role-Based Access Control (RBAC) & User Management Actions
+actions.openUserManagement = () => {
+  state.afPilotSubTab = "users";
+  actions.go(13);
+};
+
+actions.umToggleEnforcement = () => {
+  state.userMgmt.enforceRoleAccess = !state.userMgmt.enforceRoleAccess;
+  state.userMgmt.errorBanner = "";
+  state.userMgmt.statusBanner = state.userMgmt.enforceRoleAccess
+    ? "Role-Based Access Enforcement is ON — access is granted strictly by assigned role."
+    : "Role-Based Access Enforcement paused for unrestricted sandbox preview.";
+  render();
+};
+
+actions.umSetSearch = (val) => {
+  state.userMgmt.searchQuery = String(val || "");
+  render();
+};
+
+actions.umSetRoleFilter = (roleId) => {
+  state.userMgmt.roleFilter = roleId || "all";
+  render();
+};
+
+actions.umChangeUserRole = (uid, newRole) => {
+  const res = applyUserRoleUpdate(state.userMgmt, { targetUid: uid, newRole });
+  state.userMgmt.statusBanner = res.ok ? res.message : "";
+  state.userMgmt.errorBanner = res.ok ? "" : res.message;
+  showToast(res.ok ? `✅ ${res.message}` : `🛡️ ${res.message}`);
+  render();
+};
+
+actions.umChangeUserStatus = (uid, newStatus) => {
+  const res = applyUserRoleUpdate(state.userMgmt, { targetUid: uid, newStatus });
+  state.userMgmt.statusBanner = res.ok ? res.message : "";
+  state.userMgmt.errorBanner = res.ok ? "" : res.message;
+  showToast(res.ok ? `✅ ${res.message}` : `🛡️ ${res.message}`);
+  render();
+};
+
+actions.umProvisionUser = () => {
+  const name = $("umNewName")?.value || "";
+  const email = $("umNewEmail")?.value || "";
+  const role = $("umNewRole")?.value || "farmer";
+  const tenantId = $("umNewTenant")?.value || "slu-national-oecs";
+  const territory = $("umNewTerritory")?.value || "Saint Lucia";
+  const mfaVerified = Boolean($("umNewMfa")?.checked);
+  const res = provisionManagedUser(state.userMgmt, { name, email, role, tenantId, territory, mfaVerified });
+  state.userMgmt.statusBanner = res.ok ? res.message : "";
+  state.userMgmt.errorBanner = res.ok ? "" : res.message;
+  showToast(res.ok ? `✅ ${res.message}` : `⚠️ ${res.message}`);
+  render();
+};
+
+actions.umCyclePermission = (roleId, moduleKey) => {
+  const res = cycleRoleModulePermission(state.userMgmt, roleId, moduleKey);
+  state.userMgmt.statusBanner = res.ok ? res.message : "";
+  state.userMgmt.errorBanner = res.ok ? "" : res.message;
+  showToast(res.ok ? `🔐 ${res.message}` : `🛡️ ${res.message}`);
+  render();
+};
+
+actions.umTestAsUser = (uid) => {
+  const u = state.userMgmt.users.find((x) => x.uid === uid);
+  if (!u) return;
+  state.userMgmt.activeTestUserId = u.uid;
+  state.afDemoRbacRole = u.role;
+  const rCfg = getRbacRoleConfig(u.role);
+  if (["farmer", "scientist", "extension", "fisher", "lender", "buyer", "student"].includes(u.role)) {
+    state.experienceRole = u.role;
+    state._manualRoleOverride = true;
+  }
+  state.userMgmt.statusBanner = `Testing platform access as ${u.name} (${rCfg.icon} ${rCfg.label}). Try clicking restricted modules in the sidebar!`;
+  state.userMgmt.errorBanner = "";
+  showToast(`👁️ Now testing access as ${u.name} (${rCfg.shortLabel})`);
+  render();
+};
+
+actions.umSetActiveRole = (roleId) => {
+  state.userMgmt.activeTestUserId = null;
+  state.afDemoRbacRole = normalizeRbacRoleId(roleId);
+  const rCfg = getRbacRoleConfig(state.afDemoRbacRole);
+  showToast(`${rCfg.icon} Active sandbox role set to ${rCfg.label}`);
+  render();
+};
+
+actions.umDemoSwitchRole = (roleId, targetPage = 13) => {
+  if (state.user) {
+    showToast("In signed-in mode, roles are granted strictly by your Administrator.");
+    return;
+  }
+  state.userMgmt.activeTestUserId = null;
+  state.afDemoRbacRole = normalizeRbacRoleId(roleId);
+  if (["farmer", "scientist", "extension", "fisher", "lender", "buyer", "student"].includes(state.afDemoRbacRole)) {
+    state.experienceRole = state.afDemoRbacRole;
+    state._manualRoleOverride = true;
+  }
+  if (targetPage === 13) state.afPilotSubTab = "users";
+  actions.go(targetPage);
+  const rCfg = getRbacRoleConfig(state.afDemoRbacRole);
+  showToast(`🧪 Sandbox preview switched to ${rCfg.icon} ${rCfg.label}`);
+};
 
 // Full-Screen End-User Mobile PWA Actions
 actions.openMobilePwa = (tabId = "") => {
@@ -10113,9 +10272,13 @@ actions.setDashboardRole = (roleId) => {
 actions.setExperienceRole = (roleId) => {
   const cfg = getRoleExperienceConfig(roleId);
   state.experienceRole = cfg.id;
+  state.afDemoRbacRole = null;
+  state.userMgmt.activeTestUserId = null;
   state._manualRoleOverride = true;
-  state.uiMode = "user";
-  state.page = 14;
+  if (state.page !== 21) {
+    state.uiMode = "user";
+    state.page = 14;
+  }
   // Also align AskJACS AI persona role for guest preview
   const roleToGuestMap = {
     farmer: "smallholder_farmer",
@@ -16890,10 +17053,22 @@ async function boot() {
     if (mFrame === "phone" || mFrame === "full") {
       state.mobilePwa.desktopFrame = mFrame;
     }
-  } else if (viewParam === "pilot" || viewParam === "governance" || viewParam === "interop" || viewParam === "admin") {
+  } else if (
+    viewParam === "users" ||
+    viewParam === "rbac" ||
+    viewParam === "pilot" ||
+    viewParam === "governance" ||
+    viewParam === "interop" ||
+    viewParam === "admin"
+  ) {
     state.page = 13;
     if (viewParam === "interop") state.afPilotSubTab = "interop";
-    if (viewParam === "governance") state.afPilotSubTab = "governance";
+    else if (viewParam === "governance") state.afPilotSubTab = "governance";
+    else if (viewParam === "pilot") state.afPilotSubTab = "pilot";
+    else state.afPilotSubTab = "users";
+    if (!state.user && (viewParam === "users" || viewParam === "rbac" || viewParam === "admin")) {
+      state.afDemoRbacRole = "ministry_admin";
+    }
   } else if (
     !viewParam &&
     !workspaceParam &&
