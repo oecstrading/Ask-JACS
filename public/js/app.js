@@ -368,6 +368,16 @@ import {
   renderZeroEffortFieldUi,
 } from "./gfp-zero-effort-field.js";
 import {
+  SEAMOSS_SPECIES,
+  SEAMOSS_VALUE_ADDED_PRODUCTS,
+  SEAMOSS_CTE_STAGES,
+  createSeaMossTraceabilityState,
+  generateSeaMossBatchId,
+  executeMockRecallExercise,
+  exportSeaMossTraceabilityCsv,
+  renderSeaMossTraceabilityPage,
+} from "./gfp-seamoss-traceability.js";
+import {
   CORE_BANKING_ADAPTERS,
   appraiseCuLoanApplication,
   createLaborieDemoTenant,
@@ -599,6 +609,7 @@ const state = {
   experienceRole: "farmer", // farmer | scientist | extension | fisher | lender | buyer | student
   completedRoleTasks: new Set(),
   zeroEffort: createZeroEffortState("farmer"),
+  seaMossTrace: createSeaMossTraceabilityState(),
   afDashboardRole: "farmer",
   afDemoMode: true,
   // Geospatial / Map state
@@ -8924,6 +8935,12 @@ function renderZeroEffortFieldMode() {
   });
 }
 
+function renderSeaMossTraceabilityModule() {
+  return renderSeaMossTraceabilityPage(state.seaMossTrace, {
+    online: state.online,
+  });
+}
+
 function render() {
   renderChrome();
   const mainEl = $("appMain");
@@ -8950,6 +8967,7 @@ function render() {
     renderGreenBlueHub,
     renderCommercialV4Hub,
     renderZeroEffortFieldMode,
+    renderSeaMossTraceabilityModule,
   ];
 
   const viewFn = views[state.page] || renderDashboard;
@@ -8957,6 +8975,160 @@ function render() {
   if (state.page === 10) actions.forecast();
   renderModal();
 }
+
+// Saint Lucia Sea Moss Traceability Demonstration Actions (BE-CLME+ Activity 1.1.2.3)
+actions.smSetTab = (tabId) => {
+  state.seaMossTrace.activeTab = tabId || "overview";
+  state.seaMossTrace.statusBanner = "";
+  render();
+};
+
+actions.smSelectBatch = (batchId) => {
+  if (!batchId) return;
+  state.seaMossTrace.selectedBatchId = batchId;
+  state.seaMossTrace.lastMockRecall = null;
+  render();
+};
+
+actions.smRegisterOperator = () => {
+  const name = ($("smOpName")?.value || "").trim();
+  const role = $("smOpRole")?.value || "Producer / Harvester";
+  const bay = $("smOpBay")?.value || "Praslin Bay";
+  const genderYouth = $("smOpGender")?.value || "Women-Led Enterprise";
+  if (!name) {
+    showToast("Enter an operator or cooperative name first.", true);
+    return;
+  }
+  const seq = state.seaMossTrace.operators.length + 1;
+  const code = bay.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase() + String(seq).padStart(2, "0");
+  const newOp = {
+    id: `SLU-OP-${code}`,
+    name,
+    role,
+    bay,
+    siteCode: code,
+    mpaZone: bay.includes("PSEPA") ? "Pointe Sable Environmental Protected Area (PSEPA)" : "Saint Lucia Coastal Seamoss Zone",
+    gpsMasked: "13.80°N, 60.91°W (Masked Grid)",
+    genderYouth,
+    dofRegStatus: "Pilot Registered (Offline Synced)",
+    active: true,
+  };
+  state.seaMossTrace.operators.unshift(newOp);
+  state.seaMossTrace.statusBanner = `Registered ${newOp.name} with Unique Operator ID ${newOp.id}.`;
+  render();
+  showToast(`✓ Operator ${newOp.id} registered.`);
+};
+
+actions.smCreateBatch = () => {
+  const batchType = $("smBatchType")?.value || "raw_harvest";
+  const parentId = ($("smParentBatch")?.value || "").trim();
+  const speciesId = $("smSpecies")?.value || "eucheuma_cottonii";
+  const productId = $("smProduct")?.value || "dried";
+  const qty = Math.max(1, Number($("smQty")?.value || 50));
+  const paperRef = ($("smPaperRef")?.value || "PAD-SLU-NEW").trim();
+  const operatorId = $("smOperatorId")?.value || state.seaMossTrace.operators[0]?.id || "SLU-OP-PR01";
+
+  const op = state.seaMossTrace.operators.find((o) => o.id === operatorId) || state.seaMossTrace.operators[0];
+  const sp = SEAMOSS_SPECIES.find((s) => s.id === speciesId) || SEAMOSS_SPECIES[0];
+  const prod = SEAMOSS_VALUE_ADDED_PRODUCTS.find((p) => p.id === productId) || SEAMOSS_VALUE_ADDED_PRODUCTS[0];
+  const prefix = batchType === "value_added" ? "VA" : "RAW";
+  const batchId = generateSeaMossBatchId(prefix, op?.siteCode || "SLU", prod.code || sp.code, state.seaMossTrace.batches.length + 1);
+  const today = new Date().toISOString().slice(0, 10);
+  const exp = new Date(Date.now() + (prod.shelfDays || 365) * 86400000).toISOString().slice(0, 10);
+
+  const newBatch = {
+    id: batchId,
+    batchType,
+    productType: prod.id,
+    productLabel: prod.label,
+    species: sp.id,
+    speciesLabel: sp.label,
+    operatorId: op?.id || operatorId,
+    siteLabel: op?.bay || "Praslin Bay",
+    parentBatchIds: parentId ? [parentId] : [],
+    qtyValue: qty,
+    qtyUnit: prod.unit,
+    moisturePct: prod.id === "dried" ? 28.0 : null,
+    createdAt: today,
+    expiryDate: exp,
+    marketPathway: batchType === "value_added" ? "Tourism / Retail / Export" : "Aggregation Hub",
+    status: batchType === "value_added" ? "packaged" : "harvested",
+    gmpVerified: true,
+    paperBackupRef: paperRef,
+  };
+  state.seaMossTrace.batches.unshift(newBatch);
+  state.seaMossTrace.events.push({
+    id: `CTE-${String(state.seaMossTrace.events.length + 1).padStart(3, "0")}`,
+    batchId,
+    stageId: batchType === "value_added" ? "packaging" : "harvest",
+    timestamp: new Date().toISOString(),
+    operatorId: newBatch.operatorId,
+    location: newBatch.siteLabel,
+    qtyText: `${qty} ${prod.unit} ${prod.label}`,
+    custodyFrom: parentId || newBatch.operatorId,
+    custodyTo: newBatch.operatorId,
+    gmpOk: true,
+    paperRef,
+    notes: parentId ? `Transformed from parent lot ${parentId} with internal QR linked.` : "New harvest batch recorded with paper backup cross-ref.",
+  });
+  state.seaMossTrace.selectedBatchId = batchId;
+  state.seaMossTrace.activeTab = "qr";
+  state.seaMossTrace.statusBanner = `Created Batch ${batchId} and generated zero-subscription internal QR code.`;
+  render();
+  showToast(`✓ Batch ${batchId} created with internal QR code.`);
+};
+
+actions.smLogCteEvent = () => {
+  const batchId = $("smCteBatch")?.value || state.seaMossTrace.selectedBatchId;
+  const stageId = $("smCteStage")?.value || "drying";
+  const qtyText = ($("smCteQty")?.value || "Moisture 28.0% · GMP Verified").trim();
+  const notes = ($("smCteNotes")?.value || "Logged via GFP Saint Lucia Sea Moss Traceability Demo.").trim();
+  const stageObj = SEAMOSS_CTE_STAGES.find((s) => s.id === stageId) || SEAMOSS_CTE_STAGES[0];
+  const ev = {
+    id: `CTE-${String(state.seaMossTrace.events.length + 1).padStart(3, "0")}`,
+    batchId,
+    stageId,
+    timestamp: new Date().toISOString(),
+    operatorId: "SLU-FAC-VF01",
+    location: "Vieux Fort Hub / Saint Lucia",
+    qtyText,
+    custodyFrom: "SLU-FAC-VF01",
+    custodyTo: "SLU-FAC-VF01",
+    gmpOk: true,
+    paperRef: `LOG-${String(state.seaMossTrace.events.length + 1).padStart(3, "0")}`,
+    notes,
+  };
+  state.seaMossTrace.events.push(ev);
+  state.seaMossTrace.selectedBatchId = batchId;
+  state.seaMossTrace.activeTab = "overview";
+  state.seaMossTrace.statusBanner = `Logged CTE ${ev.id} (${stageObj.label}) for batch ${batchId}.`;
+  render();
+  showToast(`✓ Logged ${stageObj.label} event.`);
+};
+
+actions.smRunMockRecall = () => {
+  const batchId = state.seaMossTrace.selectedBatchId || state.seaMossTrace.batches[0]?.id;
+  state.seaMossTrace.lastMockRecall = executeMockRecallExercise(state.seaMossTrace, batchId);
+  state.seaMossTrace.activeTab = "recall";
+  state.seaMossTrace.statusBanner = `Mock Recall ${state.seaMossTrace.lastMockRecall.exerciseId} completed in ${state.seaMossTrace.lastMockRecall.totalTraceTimeMs} ms (${state.seaMossTrace.lastMockRecall.kdeCompletenessPct}% KDE completeness).`;
+  render();
+  showToast(`🚨 Mock Recall complete in ${state.seaMossTrace.lastMockRecall.totalTraceTimeMs} ms!`);
+};
+
+actions.smExportCsv = () => {
+  const csv = exportSeaMossTraceabilityCsv(state.seaMossTrace);
+  downloadFile("Saint-Lucia-SeaMoss-Traceability-CTE-Log.csv", csv);
+  showToast("⬇ Exported open-format CSV dataset for CRFM / Department of Fisheries.");
+};
+
+actions.smPrintPaperBackup = () => {
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Saint Lucia Sea Moss Hybrid Paper CTE Backup Sheet</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #333;padding:8px;font-size:12px;height:28px}</style></head><body><h2>Saint Lucia Sea Moss Traceability — Waterproof Paper Backup CTE Form (BE-CLME+ Activity 1.1.2.3)</h2><p><strong>Instructions:</strong> Record offline field events when phone battery or connectivity is unavailable. Enter into GFP Sea Moss Traceability when back at landing/hub using the Paper Ref #.</p><table><thead><tr><th>Paper Ref #</th><th>Date/Time</th><th>Operator / Site ID</th><th>CTE Stage (1–10)</th><th>Species (EC / GR)</th><th>Batch / Parent ID</th><th>Weight (kg) / Moisture %</th><th>GMP OK (Y/N)</th><th>Signature</th></tr></thead><tbody>${"<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>".repeat(12)}</tbody></table><script>window.print();</script></body></html>`;
+  const w = typeof window !== "undefined" ? window.open("", "_blank") : null;
+  if (w) {
+    w.document.write(html);
+    w.document.close();
+  }
+};
 
 function zeVibrate(pattern = [40]) {
   try {
@@ -16037,6 +16209,13 @@ async function boot() {
     else if (["support", "crm", "saas"].includes(viewParam)) state.afV4.activeSubTab = "growth";
     else if (viewParam === "benchmarks" || viewParam === "claims") state.afV4.activeSubTab = "benchmarks";
     else state.afV4.activeSubTab = "workspaces";
+  } else if (viewParam === "seamoss" || viewParam === "traceability") {
+    state.page = 20;
+    const batchParam = (params.get("batch") || "").trim();
+    if (batchParam && state.seaMossTrace.batches.some((b) => b.id === batchParam)) {
+      state.seaMossTrace.selectedBatchId = batchParam;
+      state.seaMossTrace.activeTab = "qr";
+    }
   } else if (viewParam === "field" || viewParam === "easy" || viewParam === "water") {
     state.page = 19;
     const fieldMode = (params.get("mode") || (viewParam === "water" ? "fisher" : "farmer")).trim().toLowerCase();

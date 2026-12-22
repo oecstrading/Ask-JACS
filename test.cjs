@@ -1772,5 +1772,25 @@ const { pathToFileURL } = require("node:url");
     assert.ok(htmlWater.includes("LOG CATCH &amp; SPLIT") && htmlWater.includes("SEA SAFETY &amp; CHECK-IN"), `Water Easy Mode (${theme}) must render catch split and sea safety tiles`);
   }
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Accessible Field/Water Mode + AskJACS Parity smoke tests passed!");
+  // 14o. BE-CLME+ Activity 1.1.2.3 — Saint Lucia Sea Moss Traceability Demonstration Module
+  const smMod = await import("./public/js/gfp-seamoss-traceability.js");
+  assert.strictEqual(smMod.SEAMOSS_CTE_STAGES.length, 10, "Must implement all 10 TOR 3.2(b) Sea Moss value-chain CTE stages");
+  assert.strictEqual(smMod.SEAMOSS_SPECIES.length, 2, "Must cover Eucheuma cottonii and Native Gracilaria spp.");
+  assert.ok(smMod.SEAMOSS_DEMO_EQUIPMENT.every((e) => e.suppliers.includes("1.") && e.suppliers.includes("2.") && e.suppliers.includes("3.")), "Every equipment item must list at least 3 suppliers per TOR 3.5");
+  const smState = smMod.createSeaMossTraceabilityState();
+  const smBack = smMod.traceBatchBack(smState, "SLU-VA-VF01-20261218-GEL-01");
+  assert.strictEqual(smBack.originBatches.length, 2, "Finished Sea Moss Gel must trace back through aggregation to both Praslin & Savannes Bay source plots");
+  const smFwd = smMod.traceBatchForward(smState, "SLU-RAW-PR01-20261210-EC-01");
+  assert.strictEqual(smFwd.marketEndpoints.length, 2, "Praslin source harvest must trace forward to both Gel (Tourism) and Powder (Export) downstream batches");
+  const smRecall = smMod.executeMockRecallExercise(smState, "SLU-VA-VF01-20261218-GEL-01");
+  assert.strictEqual(smRecall.kdeCompletenessPct, 100, "Mock recall KDE completeness must be 100% on pilot dataset");
+  assert.ok(smRecall.passStatus.startsWith("PASS"), "Mock recall must pass end-to-end verification");
+  const smPubQr = smMod.buildPublicSeaMossQrRecord(smState, "SLU-VA-VF01-20261218-GEL-01");
+  assert.strictEqual(smPubQr.piiExposed, false, "Public Sea Moss QR record must expose zero personal producer PII");
+  const smCsv = smMod.exportSeaMossTraceabilityCsv(smState);
+  assert.ok(smCsv.startsWith("event_id,batch_id,cte_stage,") && smCsv.includes("SLU-RAW-PR01-20261210-EC-01"), "Open CSV export must be valid for CRFM & DoF handover");
+  const smHtml = smMod.renderSeaMossTraceabilityPage(smState);
+  assert.ok(smHtml.includes("Saint Lucia Sea Moss Traceability System") && smHtml.includes("Praslin") && smHtml.includes("US$0 / yr"), "Rendered Sea Moss page must show Saint Lucia bays & zero-subscription internal QR");
+
+  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss Traceability + AskJACS Parity smoke tests passed!");
 })();

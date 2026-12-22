@@ -568,6 +568,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
           <button type="button" class="af-btn-gold" onclick="__AF.setUiMode('user')">📱 Regular User App View (By Role)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.launchIsolatedDemo()">🏛️ Explore Isolated Demo (50 Farms)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(17)">🌊 GFP Blue &amp; Green Hub</button>
+          <button type="button" class="af-btn-outline-light" onclick="__AF.go(20)">🪸 Sea Moss Traceability (SLU)</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(18)">🏢 Commercial V4 · 8 Workspaces</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(16)">🏦 Laborie Credit Union Pilot Demo</button>
           <button type="button" class="af-btn-outline-light" onclick="__AF.go(0)">✦ AskJACS AI (Public Q&amp;A)</button>

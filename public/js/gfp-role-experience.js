@@ -159,7 +159,7 @@ export const USER_EXPERIENCE_ROLES = [
     ],
     quickActions: [
       { icon: "⛵", title: "Log Fishing Trip", sub: "Fuel, ice, catch & crew shares", action: "__AF.go(17)", tone: "blue" },
-      { icon: "🪸", title: "Seamoss & Aqua", sub: "Lines, drying yield & cost/kg", action: "__AF.go(17)", tone: "teal" },
+      { icon: "🪸", title: "Sea Moss Traceability", sub: "10-stage CTE, QR & Mock Recall", action: "__AF.go(20)", tone: "teal" },
       { icon: "🛒", title: "Boat-to-Hotel Sale", sub: "Cold-chain QR & hotel POs", action: "__AF.go(2)", tone: "gold" },
       { icon: "🪪", title: "Blue Passport", sub: "Vessel licence & safety checks", action: "__AF.go(11)", tone: "forest" },
     ],

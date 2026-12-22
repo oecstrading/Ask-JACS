@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Technical & Financial Proposal — BE-CLME+ Activity 1.1.2.3 Saint Lucia Sea Moss Traceability Demonstration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; background: #F4F5EF; color: #14221B; }
+    .font-editorial { font-family: "Fraunces", Georgia, serif !important; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .page-break { page-break-before: always; break-before: page; }
+      .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <!-- Sticky Action Bar -->
+  <div class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#D5E2DA] px-4 py-2.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg font-extrabold text-xs text-[#0D3429]" style="background:linear-gradient(145deg,#E1C77D,#B8933F)">GFP</span>
+        <div class="text-xs leading-tight">
+          <div class="font-bold text-[#103D30]">BE-CLME+ Activity 1.1.2.3 · Technical &amp; Financial Proposal (Saint Lucia)</div>
+          <div class="text-[#4C5F55]">OECS Trading &amp; Investment Company LLC · The OECS AI Institute</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="/?view=seamoss" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0E4D64] text-white hover:opacity-90">🪸 Launch Live Traceability Demo ↗</a>
+        <a href="/" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#D5E2DA] bg-[#F7FAF8] text-[#103D30]">← Platform</a>
+        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#103D30] text-white cursor-pointer">🖨️ Print / Save Submission PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-7">
+    <!-- COVER PAGE -->
+    <section class="rounded-3xl overflow-hidden text-white shadow-xl avoid-break" style="background:linear-gradient(135deg,#0B2E3C 0%,#0E4D64 48%,#103D30 100%)">
+      <div class="p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+            <span class="px-3 py-1 rounded-full bg-[#E1C77D]/20 border border-[#E1C77D]/50 text-[#F4DFA2]">BE-CLME+ Project · GEF Project ID 10211</span>
+            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white">Activity 1.1.2.3 · QCBS (70% Tech / 30% Price)</span>
+          </div>
+          <h1 class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">
+            Technical &amp; Financial Proposal:<br />
+            <span class="italic text-[#E1C77D]">Consultancy to Design, Pilot and Evaluate a Sea Moss Traceability Demonstration System in Saint Lucia</span>
+          </h1>
+          <p class="text-sm text-emerald-100/95 leading-relaxed">
+            Submitted to: <strong>Caribbean Regional Fisheries Mechanism (CRFM) Secretariat / BE-CLME+ PMU</strong> (Executing Agency), in partnership with <strong>CAF</strong>, <strong>FAO</strong>, and the <strong>Department of Fisheries of Saint Lucia</strong>.
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-xs">
+            <div class="rounded-xl bg-white/10 border border-white/15 p-3"><div class="text-lg font-extrabold text-[#E1C77D]">8 Mos</div><div>Delivery Window</div></div>
+            <div class="rounded-xl bg-white/10 border border-white/15 p-3"><div class="text-lg font-extrabold text-[#E1C77D]">US$113k</div><div>All-Inclusive Bid</div></div>
+            <div class="rounded-xl bg-white/10 border border-white/15 p-3"><div class="text-lg font-extrabold text-[#E1C77D]">US$0/yr</div><div>Internal QR Cost</div></div>
+            <div class="rounded-xl bg-white/10 border border-white/15 p-3"><div class="text-lg font-extrabold text-[#E1C77D]">Live PoC</div><div>Working Demo Ready</div></div>
+          </div>
+        </div>
+        <div class="lg:col-span-4 rounded-2xl bg-white text-[#103D30] p-4 text-center space-y-2 shadow-lg">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-[#0E4D64]">Scan Live Sea Moss PoC</div>
+          <div id="rfpDemoQr" class="mx-auto inline-block p-2 border border-[#D5E4EC] rounded-xl bg-white"></div>
+          <div id="rfpDemoUrl" class="font-mono text-[10.5px] font-bold break-all text-[#0E4D64]"></div>
+          <div class="text-[11px] text-[#4C5F55]">Submitted by:<br/><strong>OECS Trading &amp; Investment Company LLC</strong><br/>&amp; <strong>The OECS AI Institute</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. EXECUTIVE SUMMARY & OBSERVATIONS ON THE TOR -->
+    <section class="rounded-2xl bg-white border border-[#D5E2DA] p-6 sm:p-8 space-y-4 avoid-break">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#0E4D64]">Section 1 · Observations on the TOR &amp; Strategic Advantage</span>
+      <h2 class="font-editorial text-2xl font-semibold text-[#103D30]">Why Our Consortium De-Risks Activity 1.1.2.3 from Day One</h2>
+      <p class="text-sm leading-relaxed text-[#243B32]">
+        We have carefully reviewed the BE-CLME+ Terms of Reference for <strong>Activity 1.1.2.3</strong> and strongly endorse its proportionate, smallholder-centered architecture grounded in <strong>Critical Tracking Events (CTEs)</strong>, <strong>Key Data Elements (KDEs)</strong>, offline/paper hybrid resilience, internal zero-subscription QR code generation, and full handover to CRFM and the Saint Lucia Department of Fisheries.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl border border-[#D5E2DA] bg-[#F7FAF8] p-4 space-y-1">
+          <strong class="text-[#103D30] text-sm">1. Working Prototype Already Live</strong>
+          <p class="text-[#4C5F55]">Rather than promising a conceptual wireframe, our team has already built and deployed a live Saint Lucia Sea Moss Traceability Proof-of-Concept on <strong>GFP-Grow, Finance Prosper</strong> covering Praslin, Savannes Bay (PSEPA), Eau Piquant, and Vieux Fort across all 10 CTE stages.</p>
+        </div>
+        <div class="rounded-xl border border-[#D5E2DA] bg-[#F7FAF8] p-4 space-y-1">
+          <strong class="text-[#0E4D64] text-sm">2. Zero Vendor Lock-In &amp; US$0 QR Cost</strong>
+          <p class="text-[#4C5F55]">Our pure-JavaScript ISO/IEC 18004 QR generator runs natively inside the database (directly satisfying TOR 3.4 &amp; Footnote 2). Operators print waterproof batch labels without recurring third-party QR fees, and CRFM/DoF receive 100% editable source code and open CSV/JSON datasets.</p>
+        </div>
+        <div class="rounded-xl border border-[#D5E2DA] bg-[#F7FAF8] p-4 space-y-1">
+          <strong class="text-[#7C5808] text-sm">3. Inclusive Smallholder &amp; Kwéyòl UX</strong>
+          <p class="text-[#4C5F55]">Built specifically for women-led collectives, youth, and older/low-vision coastal growers: includes Saint Lucian Kwéyòl support, zero-typing giant-tap Water Mode for wet hands, and waterproof paper CTE pads for zero-signal coastal operations.</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-[#EEF7FB] border border-[#C3DFEC] p-4 text-xs text-[#173B56]">
+        <strong>Alignment &amp; Anti-Duplication Commitment (TOR 3.1 &amp; 6.2):</strong> During Inception (Month 0.5), we will coordinate directly with the <strong>Department of Fisheries</strong>, <strong>FISHAdapt</strong>, <strong>GCAF Project</strong>, <strong>Export Saint Lucia</strong>, <strong>Saint Lucia Bureau of Standards (SLBS)</strong>, and <strong>PSEPA</strong> management authorities to harmonize operator registration IDs, GMP/HACCP checklists, and stakeholder consultations so zero consultation fatigue occurs.
+      </div>
+    </section>
+
+    <!-- 2. TECHNICAL METHODOLOGY MAPPED 1-TO-1 TO PRODUCTS 1-8 -->
+    <section class="rounded-2xl bg-white border border-[#D5E2DA] p-6 sm:p-8 space-y-4 page-break">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#0E4D64]">Section 2 · Technical Methodology &amp; TOR Compliance Matrix</span>
+      <h2 class="font-editorial text-2xl font-semibold text-[#103D30]">End-to-End Delivery Plan Mapped to Products 1–8</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#103D30] text-white text-left">
+              <th class="p-3">TOR Product</th>
+              <th class="p-3">Technical Approach &amp; Live Platform Evidence</th>
+              <th class="p-3">Due</th>
+              <th class="p-3">Payment</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#DCE5DF]">
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 1<br/><span class="font-normal text-[#4C5F55]">Inception Report, Work Plan &amp; Schedule</span></td>
+              <td class="p-3">Convene joint inception meeting with CRFM/PMU &amp; Saint Lucia Department of Fisheries; align scope with NOP-IPFA (2025), 2026 Value Chain Roadmap, FISHAdapt &amp; GCAF; confirm Southeast Coast pilot sites (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort) and contingency risk plan.</td>
+              <td class="p-3 font-bold whitespace-nowrap">Month 0.5</td>
+              <td class="p-3 font-bold">15%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 2<br/><span class="font-normal text-[#4C5F55]">Baseline / Gap Assessment &amp; Value Chain Map</span></td>
+              <td class="p-3">Field Mission #1 along Saint Lucia’s Southeast Coast: map all 10 stages (site → cultivation → harvest → aggregation → washing → drying → storage → processing → packaging → market) for <em>Eucheuma cottonii</em> &amp; native <em>Gracilaria</em> across dried moss, gel, powder, drinks, capsules &amp; cosmetics; identify traceability breaks, GMP/HACCP gaps, connectivity barriers, and gender/youth baseline indicators.</td>
+              <td class="p-3 font-bold whitespace-nowrap" rowspan="2">Month 2.5</td>
+              <td class="p-3 font-bold" rowspan="2">20%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 3<br/><span class="font-normal text-[#4C5F55]">Saint Lucia Sea Moss Traceability Protocol &amp; SOPs</span></td>
+              <td class="p-3">Deliver standardized CTE/KDE Matrix, Data Dictionary, deterministic coding rules (<code>SLU-OP-*</code>, <code>SLU-RAW-*</code>, <code>SLU-AGG-*</code>, <code>SLU-VA-*</code>), custody handoff SOPs, error-correction/audit rules, confidentiality &amp; Zero-PII public QR policy, and matched waterproof paper backup forms.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 4<br/><span class="font-normal text-[#4C5F55]">Low-Cost Digital/Hybrid Traceability Prototype</span></td>
+              <td class="p-3">Configure and tailor our live offline-first PWA prototype (<code>/?view=seamoss</code>) on readily available Android phones/tablets: operator/site registry, 10-stage CTE capture, many-to-one aggregation &amp; one-to-many transformation DAG, internal zero-subscription QR generator, instant trace-back/trace-forward, open CSV/JSON exports, and full technical architecture/handover documentation for CRFM &amp; DoF.</td>
+              <td class="p-3 font-bold whitespace-nowrap">Month 3.5</td>
+              <td class="p-3 font-bold">15%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 5<br/><span class="font-normal text-[#4C5F55]">Equipment Specs (3+ Suppliers) &amp; Field Demonstration</span></td>
+              <td class="p-3">Submit finalized specs + 3-supplier quotes (thermal QR printers, waterproof synthetic labels, IP65 scales, rugged tablets, moisture/pH kits, waterproof CTE pads) for CRFM/PMU procurement. Deploy with selected Praslin/Savannes Bay/Eau Piquant/Vieux Fort operators across real cultivation, drying, value-added processing, hospitality &amp; export cycles; hand over inventoried equipment to Department of Fisheries.</td>
+              <td class="p-3 font-bold whitespace-nowrap" rowspan="2">Month 6.5</td>
+              <td class="p-3 font-bold" rowspan="2">15%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 7<br/><span class="font-normal text-[#4C5F55]">Capacity Building &amp; Training-of-Trainers (ToT)</span></td>
+              <td class="p-3">Deliver hands-on ToT workshops for DoF officers, SLBS/Export SLU staff, cooperative leads, women &amp; youth producers using actual pilot tablets, scales, QR printers, and Kwéyòl/visual training guides. Deliver gender-disaggregated attendance logs, learning assessments, and refresher SOPs.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 6<br/><span class="font-normal text-[#4C5F55]">Final Evaluation, Mock Recall Annex &amp; Costed National Scale-Up Roadmap</span></td>
+              <td class="p-3">Coordinate documented Mock Recall Drill (TOR 3.6) with DoF &amp; producers measuring trace-back/trace-forward speed, KDE completeness, aggregation integrity, and corrective actions. Convene participatory stakeholder evaluation (Field Mission #2) and deliver Costed National Scale-Up Roadmap linking producer registration, SLBS national sea moss standard, GMP/HACCP certification, and sustainable financing.</td>
+              <td class="p-3 font-bold whitespace-nowrap">Month 7.5</td>
+              <td class="p-3 font-bold">25%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-[#103D30]">Product 8<br/><span class="font-normal text-[#4C5F55]">Communication / Knowledge Products &amp; Final Technical Report</span></td>
+              <td class="p-3">Deliver CRFM-formatted Final Technical Report, policy brief, producer quick-reference infographics, and complete open-format technical handover package (editable Word/PPT/CSV/JSON, source/configuration files, QR coding structures &amp; user guides) transferred to CRFM &amp; Department of Fisheries.</td>
+              <td class="p-3 font-bold whitespace-nowrap">Month 8.0</td>
+              <td class="p-3 font-bold">10%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 8-MONTH GANTT WORK PLAN & TEAM STRUCTURE -->
+    <section class="rounded-2xl bg-white border border-[#D5E2DA] p-6 sm:p-8 space-y-5 avoid-break">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0E4D64]">Section 3 · 8-Month Indicative Schedule</span>
+          <h3 class="font-editorial text-xl font-semibold text-[#103D30]">Phased Implementation Timeline (M1–M8)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] border-collapse text-center">
+              <thead>
+                <tr class="bg-[#0E4D64] text-white">
+                  <th class="p-2 text-left">Workstream</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th><th>M7</th><th>M8</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#DCE5DF]">
+                <tr><td class="p-2 text-left font-bold">P1: Inception &amp; Agency Alignment</td><td class="bg-[#103D30] text-white font-bold">●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td class="p-2 text-left font-bold">P2: Baseline, Field Mission #1 &amp; Map</td><td class="bg-[#5A8D4E] text-white">●</td><td class="bg-[#5A8D4E] text-white">●</td><td class="bg-[#5A8D4E] text-white">◐</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td class="p-2 text-left font-bold">P3: Traceability Protocol &amp; SOPs</td><td></td><td class="bg-[#0E4D64] text-white">●</td><td class="bg-[#0E4D64] text-white">◐</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td class="p-2 text-left font-bold">P4: Digital/Hybrid Prototype &amp; QR</td><td></td><td></td><td class="bg-[#173B56] text-white">●</td><td class="bg-[#173B56] text-white">◐</td><td></td><td></td><td></td><td></td></tr>
+                <tr><td class="p-2 text-left font-bold">P5: Equip Specs &amp; Live Field Pilot</td><td></td><td></td><td class="bg-[#C89F3D] text-white">◐</td><td class="bg-[#C89F3D] text-white">●</td><td class="bg-[#C89F3D] text-white">●</td><td class="bg-[#C89F3D] text-white">●</td><td class="bg-[#C89F3D] text-white">◐</td><td></td></tr>
+                <tr><td class="p-2 text-left font-bold">P7: Practical ToT Capacity Building</td><td></td><td></td><td></td><td class="bg-[#2D6A4F] text-white">●</td><td class="bg-[#2D6A4F] text-white">●</td><td class="bg-[#2D6A4F] text-white">●</td><td></td><td></td></tr>
+                <tr><td class="p-2 text-left font-bold">P6: Mock Recall, Mission #2 &amp; Roadmap</td><td></td><td></td><td></td><td></td><td></td><td class="bg-[#9B1C1C] text-white">◐</td><td class="bg-[#9B1C1C] text-white">●</td><td class="bg-[#9B1C1C] text-white">◐</td></tr>
+                <tr><td class="p-2 text-left font-bold">P8: Final Report, Comms &amp; Handover</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="bg-[#103D30] text-white">◐</td><td class="bg-[#103D30] text-white">●</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0E4D64]">Section 4 · Key Personnel (TOR 9.2–9.4)</span>
+          <h3 class="font-editorial text-xl font-semibold text-[#103D30]">Multidisciplinary Consulting Team</h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl border border-[#DCE5DF] bg-[#F8FBF9]">
+              <strong class="text-[#103D30]">1. Team Leader / Traceability &amp; Value Chain Specialist</strong>
+              <div class="text-[#4C5F55]">MSc+ · 7+ yrs Caribbean fisheries/mariculture value chains, CTE/KDE protocols, SOPs &amp; institutional policy. <em>[Attach Signed CV]</em></div>
+            </div>
+            <div class="p-3 rounded-xl border border-[#DCE5DF] bg-[#F8FBF9]">
+              <strong class="text-[#0E4D64]">2. Information Systems / Digital Traceability Specialist</strong>
+              <div class="text-[#4C5F55]">BSc/MSc CS/IS · 5+ yrs offline mobile PWAs, internal QR/batch architecture, database design &amp; open handover. <em>[Attach Signed CV]</em></div>
+            </div>
+            <div class="p-3 rounded-xl border border-[#DCE5DF] bg-[#F8FBF9]">
+              <strong class="text-[#173B56]">3. Food Safety &amp; Quality Assurance Specialist (GMP/HACCP)</strong>
+              <div class="text-[#4C5F55]">GMP/HACCP, SLBS product standards, drying moisture &amp; lab verification alignment (TOR 9.3). <em>[Attach Signed CV]</em></div>
+            </div>
+            <div class="p-3 rounded-xl border border-[#DCE5DF] bg-[#F8FBF9]">
+              <strong class="text-[#7C5808]">4. Participatory Training &amp; Gender/Youth Inclusion Lead</strong>
+              <div class="text-[#4C5F55]">ToT facilitation, Kwéyòl/visual training materials &amp; women/youth cooperative engagement (TOR 9.4). <em>[Attach Signed CV]</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FINANCIAL PROPOSAL (TAX-INCLUSIVE — EXACT US$113,000 CEILING) -->
+    <section class="rounded-2xl bg-white border border-[#D5E2DA] p-6 sm:p-8 space-y-4 page-break avoid-break">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#0E4D64]">Section 5 · Tax-Inclusive Financial Proposal (TOR Section 10.1 &amp; Budget Breakdown)</span>
+      <h2 class="font-editorial text-2xl font-semibold text-[#103D30]">Detailed Budget Aligned with BE-CLME+ Ceiling (US$113,000)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#103D30] text-white text-left">
+              <th class="p-3">Cost Category &amp; Line Item</th>
+              <th class="p-3">Basis / Allocation</th>
+              <th class="p-3 text-right">Amount (USD)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#DCE5DF]">
+            <tr class="bg-[#F4F8F5] font-bold text-[#103D30]"><td class="p-2.5" colspan="2">A. Professional Fees (Tax-Inclusive)</td><td class="p-2.5 text-right">US$90,400</td></tr>
+            <tr><td class="p-2.5 pl-6">Team Leader / Traceability &amp; Value Chain Specialist</td><td class="p-2.5">56 person-days @ US$625/day</td><td class="p-2.5 text-right">35,000</td></tr>
+            <tr><td class="p-2.5 pl-6">Information Systems / Digital Traceability Specialist</td><td class="p-2.5">48 person-days @ US$550/day</td><td class="p-2.5 text-right">26,400</td></tr>
+            <tr><td class="p-2.5 pl-6">Food Safety / GMP-HACCP &amp; Standards Advisor</td><td class="p-2.5">30 person-days @ US$500/day</td><td class="p-2.5 text-right">15,000</td></tr>
+            <tr><td class="p-2.5 pl-6">Training-of-Trainers, Gender/Youth &amp; Field Coordinator (Saint Lucia)</td><td class="p-2.5">35 person-days @ US$400/day</td><td class="p-2.5 text-right">14,000</td></tr>
+            <tr class="bg-[#EEF7FB] font-bold text-[#0E4D64]"><td class="p-2.5" colspan="2">B. Travel, 2+ Saint Lucia Field Missions, Workshops &amp; Traceability Equipment</td><td class="p-2.5 text-right">US$22,600</td></tr>
+            <tr><td class="p-2.5 pl-6">Field Mission #1 (Baseline Consultations) &amp; Field Mission #2 (Validation, ToT &amp; Mock Recall)</td><td class="p-2.5">Airfare, accommodation, local coastal transport &amp; meals</td><td class="p-2.5 text-right">7,800</td></tr>
+            <tr><td class="p-2.5 pl-6">Stakeholder Validation Workshops, ToT Venues, Printing &amp; Kwéyòl Guides</td><td class="p-2.5">Southeast Coast (Vieux Fort/Praslin) &amp; National Validation</td><td class="p-2.5 text-right">6,360</td></tr>
+            <tr><td class="p-2.5 pl-6">Traceability Demonstration Equipment &amp; Waterproof Consumables (TOR 3.5)</td><td class="p-2.5">6 thermal QR printers, 30k waterproof labels, 8 IP65 scales, 10 rugged tablets, 6 moisture/pH kits, 40 waterproof paper CTE binders (handed over to DoF)</td><td class="p-2.5 text-right">8,440</td></tr>
+            <tr class="bg-[#103D30] text-white font-extrabold text-sm">
+              <td class="p-3" colspan="2">TOTAL TAX-INCLUSIVE PROPOSAL BUDGET (100% WITHIN TOR CEILING)</td>
+              <td class="p-3 text-right">US$113,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-[#4C5F55]">
+        <em>Note per TOR Section 3.5:</em> Where CRFM/PMU directly executes RFQ procurement for minor field equipment using the consultant’s 3-supplier specifications, the corresponding equipment allocation (US$8,440) will be coordinated cleanly under CRFM procurement rules with zero markup.
+      </p>
+    </section>
+
+    <!-- 6. MANDATORY DECLARATIONS & IP HANDOVER -->
+    <section class="rounded-2xl bg-white border border-[#D5E2DA] p-6 sm:p-8 space-y-3 text-xs avoid-break">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-[#103D30]">Section 6 · Mandatory Declarations (TOR Section 7.0 &amp; 10.1)</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-[#DCE5DF] bg-[#F8FBF9] p-4 space-y-1.5">
+          <strong class="text-[#103D30] text-sm">Declaration of Availability &amp; No Conflict of Interest</strong>
+          <p class="text-[#355260] leading-relaxed">
+            OECS Trading &amp; Investment Company LLC and The OECS AI Institute hereby declare that all proposed key experts are fully available for the 8-month consultancy window, hold no conflict of interest with CRFM, CAF, FAO, GEF, or Saint Lucia sea moss commercial buyers/equipment suppliers, and accept CRFM’s 3-week review and 2-week revision acceptance terms (TOR 8.1).
+          </p>
+        </div>
+        <div class="rounded-xl border border-[#DCE5DF] bg-[#F8FBF9] p-4 space-y-1.5">
+          <strong class="text-[#0E4D64] text-sm">Open Handover &amp; CRFM Ownership Commitment (TOR 3.4 &amp; 7.0)</strong>
+          <p class="text-[#355260] leading-relaxed">
+            All reports (editable Microsoft Word), presentations (PowerPoint), tabular datasets (Excel/CSV), QR/batch coding structures, source/configuration files developed exclusively under the assignment, training manuals, and inventoried field equipment will be handed over in full to CRFM and the Saint Lucia Department of Fisheries.
+          </p>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-[#DCE5DF] flex flex-wrap justify-between items-center gap-3 text-[#4C5F55]">
+        <div><strong>Authorized Signatory:</strong> ____________________________ &nbsp; <strong>Title:</strong> Managing Director / Project Lead</div>
+        <div><strong>Organization:</strong> OECS Trading &amp; Investment Company LLC · The OECS AI Institute</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { renderQrSvg } from "/js/qr-share.js";
+    const origin = window.location.origin.startsWith("http") ? window.location.origin : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+    const demoUrl = `${origin}/?view=seamoss`;
+    document.getElementById("rfpDemoQr").innerHTML = renderQrSvg(demoUrl, 134, "#0E4D64");
+    document.getElementById("rfpDemoUrl").textContent = demoUrl;
+  </script>
+</body>
+</html>
