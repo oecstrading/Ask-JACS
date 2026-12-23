@@ -948,9 +948,11 @@ export function renderSeaMossTraceabilityPage(smState, ctx = {}) {
             </p>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <a href="/docs/seamoss-rfp-proposal.html" target="_blank" rel="noopener" style="text-decoration:none;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#E1C77D,#C8A248);color:#0D3429;text-align:center;">📄 Open Full RFP Technical &amp; Financial Proposal ↗</a>
-            <button type="button" class="ghost" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(225,199,125,0.55);font-weight:700;" onclick="__AF.openSeaMossAcademy(true)">🎓 Sea Moss Training &amp; Global Repo (FAO · CRFM · CANARI) →</button>
-            <button type="button" class="ghost" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="__AF.zeOpen('fisher')">🗣️ Try Zero-Effort Water Mode (No Typing)</button>
+            <a href="/docs/seamoss-manual.html" target="_blank" rel="noopener" style="text-decoration:none;padding:10px 15px;border-radius:12px;font-size:12.5px;font-weight:800;background:linear-gradient(135deg,#E1C77D,#C8A248);color:#0D3429;text-align:center;">📘 Illustrated Sea Moss Manual (PDF) ↗</a>
+            <a href="/docs/seamoss-presentation.html" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 15px;border-radius:12px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,0.18);border:1px solid rgba(225,199,125,0.55);color:#fff;text-align:center;">📽️ 12-Slide Sea Moss Evaluation Deck ↗</a>
+            <a href="/docs/seamoss-rfp-proposal.html" target="_blank" rel="noopener" style="text-decoration:none;padding:8px 14px;border-radius:11px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);color:#fff;text-align:center;">📄 BE-CLME+ RFP Technical &amp; Financial Proposal ↗</a>
+            <button type="button" class="ghost" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3);font-weight:700;" onclick="__AF.openSeaMossAcademy(true)">🎓 Sea Moss Training &amp; Global Repo (15 Orgs) →</button>
+            <button type="button" class="ghost" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);" onclick="__AF.zeOpen('fisher')">🗣️ Try Zero-Effort Water Mode (No Typing)</button>
           </div>
         </div>
       </section>

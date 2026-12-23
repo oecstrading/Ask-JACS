@@ -1,11 +1,14 @@
-const CACHE_NAME = "gfp-shell-v48";
+const CACHE_NAME = "gfp-shell-v49";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/docs/manual.html",
   "/docs/deck.html",
+  "/docs/seamoss-manual.html",
+  "/docs/seamoss-presentation.html",
   "/docs/seamoss-rfp-proposal.html",
   "/launch/index.html",
+  "/launch/user-manual.html",
   "/launch/brochure.html",
   "/launch/launch-letters.html",
   "/styles.css",

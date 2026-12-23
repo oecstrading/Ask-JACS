@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Saint Lucia Sea Moss Traceability System — Illustrated User &amp; Operations Manual | GFP-Grow, Finance Prosper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #103D30;
+      --forest-mid: #1A5C48;
+      --ocean: #0E4D64;
+      --ocean-deep: #092B3A;
+      --teal: #0F766E;
+      --gold: #E1C77D;
+      --gold-ink: #705109;
+      --cream: #F5F6F1;
+      --surface: #FFFFFF;
+      --ink: #14231D;
+      --muted: #4A5E56;
+      --border: #D4E1DA;
+      --danger: #9B1C1C;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+    h1, h2, h3, .serif { font-family: "Fraunces", Georgia, serif; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 43, 58, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(225, 199, 125, 0.28);
+      padding: 11px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .emblem {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #C29C44);
+      color: var(--forest); font-weight: 800; display: grid; place-items: center; font-size: 13px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 9px; font-weight: 700; font-size: 12.5px;
+      text-decoration: none; cursor: pointer; border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.1); color: #fff; font-family: inherit;
+    }
+    .btn:hover { background: rgba(255,255,255,0.18); }
+    .btn-gold { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+    .btn-gold:hover { opacity: 0.94; background: var(--gold); }
+    .btn-teal { background: #14748E; color: #fff; border-color: #2C92AD; }
+
+    .layout {
+      max-width: 1260px; margin: 0 auto; padding: 22px 18px 64px;
+      display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 24px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 76px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; max-height: calc(100vh - 96px); overflow-y: auto;
+      box-shadow: 0 4px 18px rgba(14, 77, 100, 0.06);
+    }
+    .toc h2 { margin: 0 0 8px; font-size: 16px; color: var(--ocean); }
+    .toc input {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 12.5px; margin-bottom: 10px; font-family: inherit;
+    }
+    .toc a {
+      display: block; padding: 6px 8px; border-radius: 7px; text-decoration: none;
+      color: var(--ink); font-size: 12.5px; font-weight: 600; margin-bottom: 2px;
+    }
+    .toc a:hover { background: #EBF6F9; color: var(--ocean); }
+    .toc .toc-badge {
+      margin-top: 12px; padding: 10px; border-radius: 10px;
+      background: #F0F8FA; border: 1px solid #C5DFE8; font-size: 11.5px; color: #164457;
+    }
+
+    .cover {
+      background: linear-gradient(132deg, var(--ocean-deep) 0%, var(--ocean) 48%, var(--forest) 100%);
+      color: #fff; border-radius: 22px; padding: 30px 32px; margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(9, 43, 58, 0.22);
+    }
+    .cover-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(220px, 0.9fr); gap: 22px; align-items: center; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+      background: rgba(225, 199, 125, 0.2); border: 1px solid rgba(225, 199, 125, 0.5); color: #F7E4AC;
+    }
+    .pill.soft { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); color: #fff; }
+    .cover h1 { margin: 6px 0 10px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.12; }
+    .cover p { margin: 0 0 14px; color: rgba(255,255,255,0.92); font-size: 14.5px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 9px; }
+    .kpi-box {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 11px; padding: 10px; text-align: left;
+    }
+    .kpi-box strong { display: block; font-family: "Fraunces", serif; font-size: 19px; color: var(--gold); }
+    .kpi-box span { font-size: 11px; color: rgba(255,255,255,0.86); }
+    .qr-card {
+      background: #fff; color: var(--forest); border-radius: 16px; padding: 14px;
+      text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    }
+    .qr-card .qr-box {
+      display: inline-flex; padding: 8px; border: 1px solid #CFE0E7; border-radius: 12px;
+      background: #fff; margin: 6px 0;
+    }
+    .qr-card .qr-url { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700; color: var(--ocean); word-break: break-all; }
+
+    .chapter {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 26px; margin-bottom: 20px; scroll-margin-top: 84px;
+      box-shadow: 0 2px 12px rgba(16, 61, 48, 0.04);
+    }
+    .chapter-tag {
+      font-size: 11px; font-weight: 800; color: var(--ocean); text-transform: uppercase; letter-spacing: .07em;
+    }
+    .chapter h2 { margin: 4px 0 10px; font-size: 23px; color: var(--forest); }
+    .chapter h3 { margin: 16px 0 6px; font-size: 16px; color: var(--ocean); }
+    .figure-frame {
+      margin: 16px 0; border: 1px solid #C8DDE4; border-radius: 14px;
+      background: linear-gradient(180deg, #FBFCFD 0%, #F3F8FA 100%);
+      padding: 14px; overflow-x: auto;
+    }
+    .figure-frame svg { width: 100%; height: auto; display: block; }
+    .figure-caption {
+      margin-top: 9px; font-size: 12px; color: var(--muted);
+      border-top: 1px dashed #CBDCE2; padding-top: 8px;
+    }
+    .figure-caption strong { color: var(--ocean); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin: 12px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin: 12px 0; }
+    .card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px;
+      background: #F9FBFA; font-size: 13px;
+    }
+    .card strong.title { display: block; color: var(--forest); font-size: 14px; margin-bottom: 4px; }
+    .card.ocean { background: #F1F8FB; border-color: #C5DFEA; }
+    .card.ocean strong.title { color: var(--ocean); }
+    .card.gold { background: #FEFBF1; border-color: #E7D59C; }
+    .card.gold strong.title { color: var(--gold-ink); }
+
+    .callout {
+      border-left: 4px solid var(--ocean); background: #EEF7FA; border-radius: 0 11px 11px 0;
+      padding: 12px 14px; margin: 12px 0; font-size: 13px; color: #0F394A;
+    }
+    .callout.gold { border-left-color: #C79B2E; background: #FFFBF0; color: #4E3905; }
+    .callout.danger { border-left-color: var(--danger); background: #FEF2F2; color: #7F1D1D; }
+
+    .steps { counter-reset: stp; list-style: none; padding: 0; margin: 10px 0; }
+    .steps li {
+      counter-increment: stp; position: relative; padding: 9px 12px 9px 42px;
+      background: #F8FBFA; border: 1px solid #DFEAE4; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px;
+    }
+    .steps li::before {
+      content: counter(stp); position: absolute; left: 10px; top: 9px;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--ocean); color: #fff;
+      font-weight: 800; font-size: 12px; display: grid; place-items: center;
+    }
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.2px; min-width: 600px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E3ECE7; vertical-align: top; }
+    th { background: #0E4D64; color: #fff; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #F9FBFA; }
+    code { background: #E9F3F6; color: #0B3E52; padding: 2px 6px; border-radius: 5px; font-size: 11.8px; font-weight: 700; }
+    .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 10px; margin-top: 10px; }
+    .repo-item {
+      display: block; text-decoration: none; color: inherit;
+      border: 1px solid #CFE1E8; border-radius: 11px; padding: 11px 12px; background: #F8FCFD;
+      font-size: 12.2px;
+    }
+    .repo-item:hover { border-color: var(--ocean); background: #EDF7FA; }
+    .repo-item strong { display: block; color: var(--ocean); font-size: 13px; margin-bottom: 2px; }
+    .footer {
+      text-align: center; font-size: 12.5px; color: var(--muted); padding: 20px 12px;
+      border-top: 1px solid var(--border); margin-top: 20px;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+      .cover-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .toc { display: none !important; }
+      .layout { display: block; padding: 0; max-width: none; }
+      body { background: #fff !important; color: #111 !important; font-size: 11px; }
+      .cover, .figure-frame, .card, .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .chapter { break-inside: avoid-page; page-break-inside: avoid; box-shadow: none; border: 1px solid #ccc; padding: 16px; }
+      .page-break { page-break-before: always; break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="emblem">GFP</span>
+      <div>
+        <strong style="display:block;font-size:14px;">Saint Lucia Sea Moss Traceability · Illustrated User &amp; Operations Manual</strong>
+        <span style="font-size:11px;color:var(--gold);">BE-CLME+ Activity 1.1.2.3 · GFP-Grow, Finance Prosper · Powered by The OECS AI Institute</span>
+      </div>
+    </a>
+    <div class="actions">
+      <a class="btn btn-teal" href="/?view=seamoss">🪸 Live Traceability Demo</a>
+      <a class="btn" href="./seamoss-presentation.html">📽️ 12-Slide Evaluation Deck</a>
+      <a class="btn" href="./seamoss-rfp-proposal.html">📋 RFP Proposal</a>
+      <a class="btn" href="/?view=academy&tab=seamoss">🎓 Sea Moss Academy</a>
+      <button type="button" class="btn" onclick="downloadManual()">⬇ Download (.html)</button>
+      <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Sea Moss Manual Navigation">
+      <h2>Manual Contents</h2>
+      <input type="search" placeholder="Search SOPs, CTE, QR, recall..." oninput="filterManual(this.value)" />
+      <nav>
+        <a href="#sm-ch1">1. Scope, Pilot Sites &amp; Map (Fig 1)</a>
+        <a href="#sm-ch2">2. Standardized Batch ID Grammar</a>
+        <a href="#sm-ch3">3. 10-Stage CTE/KDE Workflow (Fig 2)</a>
+        <a href="#sm-ch4">4. Aggregation &amp; Lineage DAG (Fig 3)</a>
+        <a href="#sm-ch5">5. Zero-Fee QR &amp; Zero-PII (Fig 4)</a>
+        <a href="#sm-ch6">6. Offline PWA &amp; Paper Backup (Fig 5)</a>
+        <a href="#sm-ch7">7. Role-by-Role Field Guides</a>
+        <a href="#sm-ch8">8. Sub-Second Mock Recall SOP</a>
+        <a href="#sm-ch9">9. Field Equipment Kit &amp; Handover</a>
+        <a href="#sm-ch10">10. Academy &amp; 15-Org Repository</a>
+      </nav>
+      <div class="toc-badge">
+        <strong>Prepared For Evaluation:</strong><br />
+        CRFM Secretariat · BE-CLME+ PMU · CAF · FAO · Department of Fisheries (Saint Lucia) · SLBS · Export Saint Lucia
+      </div>
+    </aside>
+
+    <main>
+      <!-- COVER -->
+      <section class="cover">
+        <div class="cover-grid">
+          <div>
+            <div class="pill-row">
+              <span class="pill">BE-CLME+ Activity 1.1.2.3 · GEF ID 10211</span>
+              <span class="pill soft">Illustrated Operations Manual · v4.3.2</span>
+            </div>
+            <h1>Saint Lucia Sea Moss Traceability System<br /><span style="color:var(--gold);font-style:italic;">User &amp; Field Operations Manual</span></h1>
+            <p>
+              Complete visual field guide, Critical Tracking Event (CTE) / Key Data Element (KDE) data dictionary, zero-subscription ISO QR specification, waterproof paper backup SOP, and sub-second mock recall protocol for Saint Lucia’s Southeast Coast sea moss value chain (<em>Eucheuma cottonii</em> &amp; native <em>Gracilaria</em>).
+            </p>
+            <div class="kpi-strip">
+              <div class="kpi-box"><strong>10 CTEs</strong><span>Plot to Export</span></div>
+              <div class="kpi-box"><strong>US$0/yr</strong><span>Internal ISO QR</span></div>
+              <div class="kpi-box"><strong>0.2 ms</strong><span>Mock Recall</span></div>
+              <div class="kpi-box"><strong>Zero PII</strong><span>Buyer QR Scan</span></div>
+              <div class="kpi-box"><strong>Offline</strong><span>PWA + Paper</span></div>
+            </div>
+          </div>
+          <div class="qr-card">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#0E4D64;">Scan to Launch Live Pilot PoC</div>
+            <div id="manualHeroQr" class="qr-box"></div>
+            <div id="manualHeroUrl" class="qr-url"></div>
+            <div style="font-size:11px;color:#4A5E56;margin-top:6px;">
+              <strong>OECS Trading &amp; Investment Company LLC</strong><br />
+              Powered by <strong>The OECS AI Institute</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="callout gold">
+        <strong>Evaluation &amp; Demonstration Governance Notice:</strong> All pre-seeded farms, bays, drying logs, and buyer shipments inside the staging prototype are <strong>fictional demonstration records</strong> modeled on Saint Lucia’s Southeast Coast value chain for technical evaluation only. They do not represent live personal farmer data or imply prior endorsement by CRFM, CAF, FAO, or the Government of Saint Lucia.
+      </div>
+
+      <!-- CHAPTER 1 -->
+      <article class="chapter" id="sm-ch1">
+        <div class="chapter-tag">Chapter 1 · Strategic Context &amp; Pilot Geography</div>
+        <h2>1. Scope, Target Value Chain &amp; Saint Lucia Pilot Cluster Map</h2>
+        <p>
+          Saint Lucia’s sea moss sub-sector is a premier Blue Economy livelihood pillar for coastal women, youth, and smallholder families along the Southeast Coast. To unlock premium CARICOM hospitality, diaspora retail, nutraceutical, and international export markets under <strong>BE-CLME+ Activity 1.1.2.3</strong>, buyers and regulators require verifiable proof of <strong>where</strong> sea moss was grown, <strong>how</strong> it was washed and solar-dried (<code>≤ 15–18%</code> moisture content), <strong>which</strong> grower plots were combined into an aggregated lot, and <strong>how fast</strong> an affected lot can be traced in a food-safety event.
+        </p>
+
+        <!-- FIGURE 1: SAINT LUCIA COASTAL CLUSTER MAP (INLINE SVG) -->
+        <figure class="figure-frame">
+          <svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1: Saint Lucia Southeast Coast Sea Moss Pilot Cluster Map">
+            <defs>
+              <linearGradient id="seaBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DDF2F8" />
+                <stop offset="100%" stop-color="#B9E1EE" />
+              </linearGradient>
+              <linearGradient id="islandFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E6B52" />
+                <stop offset="60%" stop-color="#14533F" />
+                <stop offset="100%" stop-color="#0F3E2F" />
+              </linearGradient>
+              <filter id="drop" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#092B3A" flood-opacity="0.18" />
+              </filter>
+            </defs>
+            <rect x="0" y="0" width="920" height="430" rx="12" fill="url(#seaBg)" />
+            <!-- Subtle ocean bathymetry arcs -->
+            <path d="M0,360 Q220,310 460,360 T920,340" fill="none" stroke="#9ACCE0" stroke-width="1.5" stroke-dasharray="6,6" />
+            <path d="M0,120 Q240,80 510,130 T920,100" fill="none" stroke="#9ACCE0" stroke-width="1.5" stroke-dasharray="6,6" />
+
+            <!-- Header banner inside map -->
+            <rect x="18" y="16" width="440" height="46" rx="10" fill="#092B3A" opacity="0.93" />
+            <text x="32" y="36" fill="#E1C77D" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">FIGURE 1 · SAINT LUCIA SOUTHEAST COAST PILOT CORRIDOR</text>
+            <text x="32" y="52" fill="#FFFFFF" font-size="11.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Cultivation Bays → Solar Drying &amp; Aggregation → Export &amp; Hospitality</text>
+
+            <!-- Stylized Saint Lucia Island Silhouette (centered-left) -->
+            <path d="M265,68 C286,62 308,82 318,112 C330,148 345,190 342,238 C338,284 328,322 308,356 C294,378 274,394 252,390 C226,385 204,352 192,315 C180,278 184,232 198,188 C210,148 228,108 246,82 C252,74 258,70 265,68 Z"
+                  fill="url(#islandFill)" stroke="#E1C77D" stroke-width="2.5" filter="url(#drop)" />
+            <!-- Mountain ridge accent -->
+            <path d="M268,125 L254,195 L268,265 L256,335" fill="none" stroke="#3E8F72" stroke-width="2" stroke-dasharray="4,4" opacity="0.7" />
+            <text x="232" y="230" fill="#D5EFE4" font-size="12" font-weight="800" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">SAINT LUCIA</text>
+            <text x="72" y="210" fill="#0E4D64" font-size="11" font-weight="700" opacity="0.7">CARIBBEAN SEA</text>
+            <text x="372" y="132" fill="#0E4D64" font-size="11" font-weight="700" opacity="0.7">ATLANTIC OCEAN</text>
+
+            <!-- Route Flow Lines -->
+            <path d="M338,242 C390,242 415,248 475,248" fill="none" stroke="#0E4D64" stroke-width="2.5" stroke-dasharray="5,4" />
+            <path d="M324,316 C390,316 415,314 475,314" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="5,4" />
+            <path d="M294,368 C365,376 415,376 475,376" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="5,4" />
+            <path d="M276,84 C345,84 415,92 475,92" fill="none" stroke="#103D30" stroke-width="2.2" stroke-dasharray="4,4" />
+            <path d="M236,138 C340,148 415,168 475,168" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="4,4" />
+
+            <!-- Map Pins -->
+            <!-- Rodney Bay -->
+            <circle cx="276" cy="84" r="8" fill="#E1C77D" stroke="#092B3A" stroke-width="2.2" />
+            <!-- Castries / DoF -->
+            <circle cx="236" cy="138" r="8" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.2" />
+            <!-- Praslin Bay -->
+            <circle cx="338" cy="242" r="10" fill="#14B8A6" stroke="#FFFFFF" stroke-width="2.5" />
+            <!-- Savannes Bay / PSEPA -->
+            <circle cx="324" cy="316" r="10" fill="#0D9488" stroke="#FFFFFF" stroke-width="2.5" />
+            <!-- Eau Piquant & Vieux Fort -->
+            <circle cx="294" cy="368" r="10" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5" />
+
+            <!-- Callout Cards (Right Column) -->
+            <!-- 1. Rodney Bay Buyers -->
+            <rect x="475" y="64" width="422" height="54" rx="10" fill="#FFFFFF" stroke="#C7D9D0" filter="url(#drop)" />
+            <rect x="475" y="64" width="8" height="54" rx="4" fill="#C79B2E" />
+            <text x="494" y="84" fill="#103D30" font-size="12" font-weight="800">1. Rodney Bay &amp; North Hospitality / Retail Buyers</text>
+            <text x="494" y="102" fill="#4A5E56" font-size="10.8">Scan Zero-PII QR labels at receiving docks · Verify Praslin/Savannes origin &amp; GMP.</text>
+
+            <!-- 2. Castries DoF / SLBS / Export SLU -->
+            <rect x="475" y="136" width="422" height="60" rx="10" fill="#FFFFFF" stroke="#C5DCF2" filter="url(#drop)" />
+            <rect x="475" y="136" width="8" height="60" rx="4" fill="#2563EB" />
+            <text x="494" y="156" fill="#1E3A8A" font-size="12" font-weight="800">2. Castries — Dept. of Fisheries (DoF), SLBS &amp; Export Saint Lucia</text>
+            <text x="494" y="173" fill="#4A5E56" font-size="10.8">National Operator Registry · Mock Recall Audit Oversight · Open CSV/JSON Handover.</text>
+            <text x="494" y="188" fill="#2563EB" font-size="10" font-weight="700">Role Access: DoF Inspector &amp; Ministry Admin (Full Audit Scope)</text>
+
+            <!-- 3. Praslin Bay -->
+            <rect x="475" y="212" width="422" height="60" rx="10" fill="#FFFFFF" stroke="#B7E4DF" filter="url(#drop)" />
+            <rect x="475" y="212" width="8" height="60" rx="4" fill="#0F766E" />
+            <text x="494" y="232" fill="#0F766E" font-size="12" font-weight="800">3. Praslin Bay Cluster (SLU-SITE-PR01) — Primary Cultivation</text>
+            <text x="494" y="249" fill="#4A5E56" font-size="10.8">Eucheuma cottonii floating longlines · 45–60 day cycles · Women &amp; youth farmers.</text>
+            <text x="494" y="264" fill="#0F766E" font-size="10" font-weight="700">Offline PWA + Waterproof Paper CTE Pad · Raw Harvest Lot SLU-RAW-PR01-*</text>
+
+            <!-- 4. Savannes Bay / PSEPA -->
+            <rect x="475" y="284" width="422" height="60" rx="10" fill="#FFFFFF" stroke="#B7E4DF" filter="url(#drop)" />
+            <rect x="475" y="284" width="8" height="60" rx="4" fill="#0E4D64" />
+            <text x="494" y="304" fill="#0E4D64" font-size="12" font-weight="800">4. Savannes Bay / PSEPA (SLU-SITE-SB01) — Protected Marine Area</text>
+            <text x="494" y="321" fill="#4A5E56" font-size="10.8">Pointe Sable Environmental Protection Area · Native Gracilaria &amp; Eucheuma plots.</text>
+            <text x="494" y="336" fill="#0E4D64" font-size="10" font-weight="700">PSEPA Permit Tracking · Salinity &amp; Water-Clarity KDE Checks</text>
+
+            <!-- 5. Eau Piquant & Vieux Fort Hub -->
+            <rect x="475" y="354" width="422" height="62" rx="10" fill="#FFFFFF" stroke="#F4D7A1" filter="url(#drop)" />
+            <rect x="475" y="354" width="8" height="62" rx="4" fill="#D97706" />
+            <text x="494" y="374" fill="#92400E" font-size="12" font-weight="800">5. Eau Piquant &amp; Vieux Fort Hub (SLU-SITE-VF01) — Drying &amp; Value-Add</text>
+            <text x="494" y="391" fill="#4A5E56" font-size="10.8">Solar racks (≤15–18% MC) · Multi-plot Aggregation · Gel, Powder &amp; Thermal QR Labels.</text>
+            <text x="494" y="406" fill="#B45309" font-size="10" font-weight="700">Aggregated Lots SLU-AGG-VF01-* → Finished Goods SLU-VA-VF01-*</text>
+
+            <!-- Legend box bottom-left -->
+            <rect x="18" y="336" width="166" height="78" rx="9" fill="#FFFFFF" opacity="0.93" stroke="#BFD8E2" />
+            <text x="28" y="354" fill="#092B3A" font-size="10.5" font-weight="800">MAP LEGEND</text>
+            <circle cx="34" cy="369" r="5" fill="#14B8A6" /><text x="46" y="373" fill="#14231D" font-size="10">Marine Cultivation Bay</text>
+            <circle cx="34" cy="386" r="5" fill="#F59E0B" /><text x="46" y="390" fill="#14231D" font-size="10">Drying &amp; Processing Hub</text>
+            <circle cx="34" cy="403" r="5" fill="#3B82F6" /><text x="46" y="407" fill="#14231D" font-size="10">Regulatory / Buyer Node</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 1 — Saint Lucia Southeast Coast Sea Moss Pilot Corridor:</strong> Connects marine cultivation clusters (Praslin Bay, Savannes Bay / PSEPA, Eau Piquant) to solar drying and aggregation in Vieux Fort, regulatory oversight in Castries (Department of Fisheries &amp; SLBS), and domestic hospitality/export buyers.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 2 -->
+      <article class="chapter" id="sm-ch2">
+        <div class="chapter-tag">Chapter 2 · Deterministic Identification Standard (TOR 3.3)</div>
+        <h2>2. Standardized Operator, Site &amp; Batch Coding Grammar</h2>
+        <p>
+          Every sea moss lot carries a human-readable, deterministic code that remains legible on waterproof paper even if a QR label is scratched or phone batteries are flat. Codes follow a strict 5-entity taxonomy agreed with the Department of Fisheries:
+        </p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Entity Level</th><th>Code Pattern</th><th>Live Pilot Example</th><th>Rule &amp; Custody Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Registered Operator</strong></td><td><code>SLU-OP-###</code></td><td><code>SLU-OP-001</code></td><td>Unique ID for farmer, co-op, drier, or processor (mapped privately to DoF registry; never printed as PII on buyer QR).</td></tr>
+              <tr><td><strong>Cultivation / Hub Site</strong></td><td><code>SLU-SITE-[BAY]##</code></td><td><code>SLU-SITE-PR01</code></td><td>Bay code (<code>PR</code> Praslin, <code>SB</code> Savannes/PSEPA, <code>EP</code> Eau Piquant, <code>VF</code> Vieux Fort Hub) + plot/facility sequence.</td></tr>
+              <tr><td><strong>Raw Harvest Batch</strong></td><td><code>SLU-RAW-[SITE]-[YYYYMMDD]-##</code></td><td><code>SLU-RAW-PR01-20261204-01</code></td><td>Single-day harvest from one marine plot/line; tracks wet weight (kg), species, harvest crew, and solar dry yield.</td></tr>
+              <tr><td><strong>Aggregated Dried Lot</strong></td><td><code>SLU-AGG-[HUB]-[YYYYMMDD]-##</code></td><td><code>SLU-AGG-VF01-20261209-01</code></td><td>Many-to-one combined lot storing explicit array <code>parentBatchIds[]</code> + moisture % + GMP wash/drying sign-off.</td></tr>
+              <tr><td><strong>Value-Added Product</strong></td><td><code>SLU-VA-[HUB]-[YYYYMMDD]-[SKU]</code></td><td><code>SLU-VA-VF01-20261212-GEL</code></td><td>One-to-many processed SKU (<code>GEL</code>, <code>PWD</code>, <code>DRK</code>, <code>CAP</code>, <code>COS</code>) linking directly back to its parent aggregated lot.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- CHAPTER 3 -->
+      <article class="chapter page-break" id="sm-ch3">
+        <div class="chapter-tag">Chapter 3 · Core Traceability Workflow (TOR 3.2 &amp; 3.3)</div>
+        <h2>3. End-to-End 10-Stage CTE / KDE Operational Flowchart</h2>
+        <p>
+          Rather than burdening smallholders with complex industrial ERP forms, the protocol captures only the <strong>minimum proportionate Key Data Elements (KDEs)</strong> at each of the <strong>10 Critical Tracking Events (CTEs)</strong>—with mandatory food-safety checkpoints at freshwater washing, solar drying moisture testing (<code>≤ 15–18% MC</code>), and pre-dispatch verification.
+        </p>
+
+        <!-- FIGURE 2: 10-STAGE CTE/KDE FLOWCHART (INLINE SVG) -->
+        <figure class="figure-frame">
+          <svg viewBox="0 0 920 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 2: 10-Stage Sea Moss CTE and KDE Value-Chain Flowchart">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="#0E4D64" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="920" height="350" rx="12" fill="#F8FCFD" />
+            <text x="20" y="28" fill="#0E4D64" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">FIGURE 2 · PROPORTIONATE 10-STAGE CRITICAL TRACKING EVENT (CTE) &amp; KEY DATA ELEMENT (KDE) PIPELINE</text>
+
+            <!-- ROW 1: CTE 01 to CTE 05 (Marine & Harvest) -->
+            <rect x="18" y="42" width="884" height="128" rx="12" fill="#EBF7F9" stroke="#C0DEE8" />
+            <text x="30" y="60" fill="#0E4D64" font-size="10.5" font-weight="800">PHASE A · MARINE CULTIVATION, HARVEST &amp; PRIMARY WASH (OFFLINE MOBILE / WATERPROOF PAPER)</text>
+
+            <!-- Step 1 -->
+            <rect x="30" y="70" width="156" height="86" rx="9" fill="#FFFFFF" stroke="#0E4D64" stroke-width="1.6" />
+            <rect x="30" y="70" width="156" height="22" rx="8" fill="#0E4D64" />
+            <text x="40" y="85" fill="#E1C77D" font-size="10" font-weight="800">CTE-01 · SITE &amp; OP</text>
+            <text x="40" y="106" fill="#14231D" font-size="10.5" font-weight="700">Operator &amp; Bay Reg</text>
+            <text x="40" y="121" fill="#4A5E56" font-size="9.5">• Operator ID &amp; Parish</text>
+            <text x="40" y="134" fill="#4A5E56" font-size="9.5">• Plot Zone / PSEPA</text>
+            <text x="40" y="147" fill="#4A5E56" font-size="9.5">• DoF License Status</text>
+
+            <line x1="186" y1="113" x2="204" y2="113" stroke="#0E4D64" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 2 -->
+            <rect x="206" y="70" width="156" height="86" rx="9" fill="#FFFFFF" stroke="#0E4D64" stroke-width="1.6" />
+            <rect x="206" y="70" width="156" height="22" rx="8" fill="#0E4D64" />
+            <text x="216" y="85" fill="#E1C77D" font-size="10" font-weight="800">CTE-02 · PLANTING</text>
+            <text x="216" y="106" fill="#14231D" font-size="10.5" font-weight="700">Seedstock &amp; Lines</text>
+            <text x="216" y="121" fill="#4A5E56" font-size="9.5">• Species (Eucheuma)</text>
+            <text x="216" y="134" fill="#4A5E56" font-size="9.5">• Line / Raft Count</text>
+            <text x="216" y="147" fill="#4A5E56" font-size="9.5">• Seed Origin Date</text>
+
+            <line x1="362" y1="113" x2="380" y2="113" stroke="#0E4D64" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 3 -->
+            <rect x="382" y="70" width="156" height="86" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" />
+            <rect x="382" y="70" width="156" height="22" rx="8" fill="#0F766E" />
+            <text x="392" y="85" fill="#E1C77D" font-size="10" font-weight="800">CTE-03 · HARVEST</text>
+            <text x="392" y="106" fill="#14231D" font-size="10.5" font-weight="700">Marine Harvest</text>
+            <text x="392" y="121" fill="#4A5E56" font-size="9.5">• Harvest Date &amp; Time</text>
+            <text x="392" y="134" fill="#4A5E56" font-size="9.5">• Cycle Days (45–60d)</text>
+            <text x="392" y="147" fill="#4A5E56" font-size="9.5">• Epiphyte / Ice-Ice OK</text>
+
+            <line x1="538" y1="113" x2="556" y2="113" stroke="#0E4D64" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 4 -->
+            <rect x="558" y="70" width="156" height="86" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" />
+            <rect x="558" y="70" width="156" height="22" rx="8" fill="#0F766E" />
+            <text x="568" y="85" fill="#E1C77D" font-size="10" font-weight="800">CTE-04 · LANDING</text>
+            <text x="568" y="106" fill="#14231D" font-size="10.5" font-weight="700">Weigh-In &amp; Raw ID</text>
+            <text x="568" y="121" fill="#4A5E56" font-size="9.5">• IP65 Scale Wet kg</text>
+            <text x="568" y="134" fill="#4A5E56" font-size="9.5">• Issue SLU-RAW ID</text>
+            <text x="568" y="147" fill="#4A5E56" font-size="9.5">• Waterproof Tag #</text>
+
+            <line x1="714" y1="113" x2="732" y2="113" stroke="#0E4D64" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 5 -->
+            <rect x="734" y="70" width="156" height="86" rx="9" fill="#FFFFFF" stroke="#103D30" stroke-width="1.6" />
+            <rect x="734" y="70" width="156" height="22" rx="8" fill="#103D30" />
+            <text x="744" y="85" fill="#E1C77D" font-size="10" font-weight="800">CTE-05 · WASHING</text>
+            <text x="744" y="106" fill="#14231D" font-size="10.5" font-weight="700">Clean Water Rinse</text>
+            <text x="744" y="121" fill="#4A5E56" font-size="9.5">• Potable Source Log</text>
+            <text x="744" y="134" fill="#4A5E56" font-size="9.5">• Sand / Debris Removal</text>
+            <text x="744" y="147" fill="#4A5E56" font-size="9.5">• Hygiene Check ✓</text>
+
+            <!-- Connector Down -->
+            <path d="M812,156 L812,184 L108,184 L108,214" fill="none" stroke="#0E4D64" stroke-width="2.2" marker-end="url(#arr)" />
+
+            <!-- ROW 2: CTE 06 to CTE 10 (Drying, Aggregation, Value-Add & Market) -->
+            <rect x="18" y="192" width="884" height="142" rx="12" fill="#F2F8F3" stroke="#C2DDD0" />
+            <text x="30" y="210" fill="#103D30" font-size="10.5" font-weight="800">PHASE B · SOLAR DRYING GATE, AGGREGATION, VALUE-ADDITION, INTERNAL QR &amp; EXPORT VERIFICATION</text>
+
+            <!-- Step 6 (GMP GATE) -->
+            <rect x="30" y="220" width="156" height="98" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+            <rect x="30" y="220" width="156" height="22" rx="8" fill="#D97706" />
+            <text x="39" y="235" fill="#FFFFFF" font-size="9.8" font-weight="800">CTE-06 · DRYING GATE</text>
+            <text x="40" y="256" fill="#92400E" font-size="10.5" font-weight="800">Solar Dry &amp; Moisture</text>
+            <text x="40" y="271" fill="#4A5E56" font-size="9.5">• Target ≤ 15–18% MC</text>
+            <text x="40" y="284" fill="#4A5E56" font-size="9.5">• Dry Weight &amp; Ratio</text>
+            <text x="40" y="297" fill="#92400E" font-size="9.5" font-weight="700">★ Mandatory GMP Gate</text>
+            <text x="40" y="310" fill="#4A5E56" font-size="9">Elevated Rack / Mesh</text>
+
+            <line x1="186" y1="269" x2="204" y2="269" stroke="#103D30" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 7 -->
+            <rect x="206" y="220" width="156" height="98" rx="9" fill="#FFFFFF" stroke="#103D30" stroke-width="1.6" />
+            <rect x="206" y="220" width="156" height="22" rx="8" fill="#103D30" />
+            <text x="216" y="235" fill="#E1C77D" font-size="10" font-weight="800">CTE-07 · AGGREGATE</text>
+            <text x="216" y="256" fill="#14231D" font-size="10.5" font-weight="700">Bulk Lot &amp; Storage</text>
+            <text x="216" y="271" fill="#4A5E56" font-size="9.5">• Parent Raw IDs []</text>
+            <text x="216" y="284" fill="#4A5E56" font-size="9.5">• Issue SLU-AGG ID</text>
+            <text x="216" y="297" fill="#4A5E56" font-size="9.5">• Dry Room Temp/RH</text>
+            <text x="216" y="310" fill="#103D30" font-size="9" font-weight="700">Mass Balance Checked</text>
+
+            <line x1="362" y1="269" x2="380" y2="269" stroke="#103D30" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 8 -->
+            <rect x="382" y="220" width="156" height="98" rx="9" fill="#FFFFFF" stroke="#103D30" stroke-width="1.6" />
+            <rect x="382" y="220" width="156" height="22" rx="8" fill="#103D30" />
+            <text x="392" y="235" fill="#E1C77D" font-size="10" font-weight="800">CTE-08 · PROCESS</text>
+            <text x="392" y="256" fill="#14231D" font-size="10.5" font-weight="700">Value-Add Transform</text>
+            <text x="392" y="271" fill="#4A5E56" font-size="9.5">• Gel / Powder / Drink</text>
+            <text x="392" y="284" fill="#4A5E56" font-size="9.5">• Water pH &amp; Sanitation</text>
+            <text x="392" y="297" fill="#4A5E56" font-size="9.5">• Issue SLU-VA ID</text>
+            <text x="392" y="310" fill="#4A5E56" font-size="9">SLBS Standard Ready</text>
+
+            <line x1="538" y1="269" x2="556" y2="269" stroke="#103D30" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 9 -->
+            <rect x="558" y="220" width="156" height="98" rx="9" fill="#FFFFFF" stroke="#0E4D64" stroke-width="1.8" />
+            <rect x="558" y="220" width="156" height="22" rx="8" fill="#0E4D64" />
+            <text x="568" y="235" fill="#E1C77D" font-size="10" font-weight="800">CTE-09 · QR LABEL</text>
+            <text x="568" y="256" fill="#14231D" font-size="10.5" font-weight="700">Pack &amp; Thermal QR</text>
+            <text x="568" y="271" fill="#4A5E56" font-size="9.5">• ISO/IEC 18004 QR</text>
+            <text x="568" y="284" fill="#4A5E56" font-size="9.5">• US$0/yr Internal Gen</text>
+            <text x="568" y="297" fill="#4A5E56" font-size="9.5">• Best-Before &amp; Net Wt</text>
+            <text x="568" y="310" fill="#0E4D64" font-size="9" font-weight="700">Zero-PII Public Payload</text>
+
+            <line x1="714" y1="269" x2="732" y2="269" stroke="#103D30" stroke-width="2" marker-end="url(#arr)" />
+
+            <!-- Step 10 -->
+            <rect x="734" y="220" width="156" height="98" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+            <rect x="734" y="220" width="156" height="22" rx="8" fill="#059669" />
+            <text x="744" y="235" fill="#FFFFFF" font-size="10" font-weight="800">CTE-10 · MARKET</text>
+            <text x="744" y="256" fill="#065F46" font-size="10.5" font-weight="800">Dispatch &amp; Scan</text>
+            <text x="744" y="271" fill="#4A5E56" font-size="9.5">• Buyer / Export Lot</text>
+            <text x="744" y="284" fill="#4A5E56" font-size="9.5">• Cold-Chain Check</text>
+            <text x="744" y="297" fill="#4A5E56" font-size="9.5">• GL Invoice Posted</text>
+            <text x="744" y="310" fill="#059669" font-size="9" font-weight="700">✓ Instant Recall Ready</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 2 — 10-Stage Sea Moss CTE/KDE Pipeline:</strong> Every handoff from marine line planting to retail shelf or export container is captured with minimal effort on mobile PWA or waterproof paper, anchored by the <code>CTE-06 ≤ 15–18%</code> moisture gate and <code>CTE-09</code> internal zero-fee QR labeling.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 4 -->
+      <article class="chapter" id="sm-ch4">
+        <div class="chapter-tag">Chapter 4 · Many-to-One Aggregation &amp; One-to-Many Transformation</div>
+        <h2>4. Preserving Batch Lineage Across Co-op Aggregation &amp; Processing</h2>
+        <p>
+          In real Caribbean sea moss cooperatives, <strong>traceability usually breaks at aggregation</strong>—when dried moss from three smallholders in Praslin and Savannes Bay is combined into one bulk sack and later split into jars of gel and pouches of powder. GFP solves this using a <strong>Directed Acyclic Graph (DAG)</strong> where every aggregated and value-added record stores immutable <code>parentBatchIds[]</code> and mass-balance yields, enabling instant <strong>Trace-Back</strong> (finished jar → exact bays &amp; harvest dates) and <strong>Trace-Forward</strong> (compromised harvest → every affected buyer shipment).
+        </p>
+
+        <!-- FIGURE 3: LINEAGE DAG (INLINE SVG) -->
+        <figure class="figure-frame">
+          <svg viewBox="0 0 920 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3: Multi-Plot Aggregation and Value-Addition Lineage DAG">
+            <defs>
+              <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,1 L9,5 L0,9 z" fill="#059669" />
+              </marker>
+              <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,1 L9,5 L0,9 z" fill="#B91C1C" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="920" height="305" rx="12" fill="#FFFFFF" />
+            <text x="20" y="26" fill="#0E4D64" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">FIGURE 3 · BIDIRECTIONAL LINEAGE GRAPH — MANY-TO-ONE AGGREGATION &amp; ONE-TO-MANY TRANSFORMATION</text>
+
+            <!-- Direction Legends -->
+            <rect x="20" y="36" width="275" height="22" rx="6" fill="#ECFDF5" stroke="#A7F3D0" />
+            <text x="30" y="51" fill="#065F46" font-size="10.2" font-weight="700">━━▶ TRACE-FORWARD (Harvest → Affected Buyers)</text>
+            <rect x="308" y="36" width="295" height="22" rx="6" fill="#FEF2F2" stroke="#FECACA" />
+            <text x="318" y="51" fill="#991B1B" font-size="10.2" font-weight="700">◀━ ━ TRACE-BACK (Retail QR Scan → Source Bays)</text>
+
+            <!-- Column Headers -->
+            <text x="22" y="80" fill="#0F766E" font-size="10.5" font-weight="800">1. RAW HARVEST LOTS</text>
+            <text x="268" y="80" fill="#B45309" font-size="10.5" font-weight="800">2. AGGREGATED LOT (M→1)</text>
+            <text x="514" y="80" fill="#103D30" font-size="10.5" font-weight="800">3. VALUE-ADDED SKUs (1→M)</text>
+            <text x="742" y="80" fill="#1E3A8A" font-size="10.5" font-weight="800">4. MARKET DISPATCH</text>
+
+            <!-- Node 1A: Praslin -->
+            <rect x="20" y="92" width="196" height="78" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8" />
+            <text x="30" y="110" fill="#0F766E" font-size="10" font-weight="800">SLU-RAW-PR01-20261204-01</text>
+            <text x="30" y="126" fill="#14231D" font-size="10.5" font-weight="700">Praslin Bay · Eucheuma</text>
+            <text x="30" y="141" fill="#4A5E56" font-size="9.5">185 kg wet → 27.8 kg dry (15.0%)</text>
+            <text x="30" y="156" fill="#059669" font-size="9.5" font-weight="700">Moisture: 14.8% MC ✓ PASS</text>
+
+            <!-- Node 1B: Savannes -->
+            <rect x="20" y="194" width="196" height="78" rx="10" fill="#F0F9FF" stroke="#0E4D64" stroke-width="1.8" />
+            <text x="30" y="212" fill="#0E4D64" font-size="10" font-weight="800">SLU-RAW-SB01-20261205-02</text>
+            <text x="30" y="228" fill="#14231D" font-size="10.5" font-weight="700">Savannes PSEPA · Gracilaria</text>
+            <text x="30" y="243" fill="#4A5E56" font-size="9.5">140 kg wet → 21.0 kg dry (15.0%)</text>
+            <text x="30" y="258" fill="#059669" font-size="9.5" font-weight="700">Moisture: 15.2% MC ✓ PASS</text>
+
+            <!-- Forward arrows 1 -> 2 -->
+            <path d="M216,131 C242,131 242,168 264,168" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrG)" />
+            <path d="M216,233 C242,233 242,196 264,196" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrG)" />
+            <!-- Trace-back dashed red arrow 2 -> 1A -->
+            <path d="M266,158 C242,158 242,118 220,118" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrR)" />
+
+            <!-- Node 2: Aggregated Hub -->
+            <rect x="268" y="128" width="196" height="106" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" />
+            <text x="278" y="147" fill="#92400E" font-size="10" font-weight="800">SLU-AGG-VF01-20261209-01</text>
+            <text x="278" y="164" fill="#14231D" font-size="11" font-weight="800">Vieux Fort Co-op Bulk Lot</text>
+            <text x="278" y="180" fill="#4A5E56" font-size="9.6">Combined: 48.8 kg Grade A Dry</text>
+            <text x="278" y="195" fill="#4A5E56" font-size="9.6">Parents: [PR01-01, SB01-02]</text>
+            <text x="278" y="210" fill="#92400E" font-size="9.4" font-weight="700">Mass Balance: 27.8 + 21.0 = 48.8 ✓</text>
+            <text x="278" y="224" fill="#059669" font-size="9.4" font-weight="700">GMP Clean-Room Seal Verified</text>
+
+            <!-- Forward arrows 2 -> 3 -->
+            <path d="M464,168 C488,168 488,131 510,131" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrG)" />
+            <path d="M464,196 C488,196 488,233 510,233" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrG)" />
+            <!-- Trace-back dashed red arrow 3A -> 2 -->
+            <path d="M512,118 C488,118 488,154 468,154" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrR)" />
+
+            <!-- Node 3A: Gel -->
+            <rect x="514" y="92" width="188" height="78" rx="10" fill="#ECFDF5" stroke="#103D30" stroke-width="1.8" />
+            <text x="524" y="110" fill="#103D30" font-size="9.8" font-weight="800">SLU-VA-VF01-20261212-GEL</text>
+            <text x="524" y="126" fill="#14231D" font-size="10.5" font-weight="700">Gold Sea Moss Gel (16 oz)</text>
+            <text x="524" y="141" fill="#4A5E56" font-size="9.5">26.0 kg dry → 96 sealed jars</text>
+            <text x="524" y="156" fill="#0E4D64" font-size="9.5" font-weight="700">Thermal QR Label · Chilled ≤4°C</text>
+
+            <!-- Node 3B: Powder -->
+            <rect x="514" y="194" width="188" height="78" rx="10" fill="#ECFDF5" stroke="#103D30" stroke-width="1.8" />
+            <text x="524" y="212" fill="#103D30" font-size="9.8" font-weight="800">SLU-VA-VF01-20261212-PWD</text>
+            <text x="524" y="228" fill="#14231D" font-size="10.5" font-weight="700">Micronized Powder (1 kg)</text>
+            <text x="524" y="243" fill="#4A5E56" font-size="9.5">22.8 kg dry → 22 export pouches</text>
+            <text x="524" y="258" fill="#0E4D64" font-size="9.5" font-weight="700">Thermal QR Label · Moisture 11%</text>
+
+            <!-- Forward arrows 3 -> 4 -->
+            <line x1="702" y1="131" x2="738" y2="131" stroke="#059669" stroke-width="2.2" marker-end="url(#arrG)" />
+            <line x1="702" y1="233" x2="738" y2="233" stroke="#059669" stroke-width="2.2" marker-end="url(#arrG)" />
+
+            <!-- Node 4A: Hotel -->
+            <rect x="742" y="96" width="160" height="70" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />
+            <text x="752" y="114" fill="#1E3A8A" font-size="10" font-weight="800">RODNEY BAY RESORT</text>
+            <text x="752" y="130" fill="#4A5E56" font-size="9.5">60 Jars · Dock QR Verified</text>
+            <text x="752" y="145" fill="#4A5E56" font-size="9.5">Massy Stores · 36 Jars</text>
+            <text x="752" y="159" fill="#059669" font-size="9" font-weight="700">Zero-PII Public Certificate</text>
+
+            <!-- Node 4B: Export -->
+            <rect x="742" y="198" width="160" height="70" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8" />
+            <text x="752" y="216" fill="#1E3A8A" font-size="10" font-weight="800">EXPORT SAINT LUCIA</text>
+            <text x="752" y="232" fill="#4A5E56" font-size="9.5">22 Pouches · UK / CARICOM</text>
+            <text x="752" y="247" fill="#4A5E56" font-size="9.5">SLBS / Phyto Dossier Ready</text>
+            <text x="752" y="261" fill="#059669" font-size="9" font-weight="700">Mock Recall &lt; 1 Second</text>
+
+            <!-- Bottom footer strip -->
+            <rect x="20" y="280" width="882" height="20" rx="5" fill="#F1F5F9" />
+            <text x="32" y="294" fill="#334155" font-size="9.8" font-weight="600">Audit Rule: No lot can be deleted once referenced by a child lot. Corrections append non-destructive adjustment records linked to the operator ID.</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 3 — Multi-Plot Aggregation &amp; Value-Addition DAG:</strong> Demonstrates how GFP preserves exact parent-child lineage and mass-balance verification when multiple coastal farmers combine dried moss and split it into retail and export SKUs.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 5 -->
+      <article class="chapter page-break" id="sm-ch5">
+        <div class="chapter-tag">Chapter 5 · Zero-Subscription Internal QR &amp; Data Protection (TOR 3.4 &amp; Footnote 2)</div>
+        <h2>5. Internal ISO/IEC 18004 QR Labels, Zero-PII Firewall &amp; 5-Year Savings</h2>
+        <p>
+          Per <strong>TOR Section 3.4 &amp; Footnote 2</strong>, relying on commercial QR subscription platforms creates an unsustainable financial burden for small cooperatives once donor funding ends. GFP generates crisp ISO/IEC 18004 vector SVG QR codes <strong>natively inside the application database at US$0/year forever</strong>—and routes every public buyer scan through a strict <strong>Zero-PII Privacy Firewall</strong>.
+        </p>
+
+        <!-- FIGURE 4: QR ANATOMY, ZERO-PII FIREWALL & 5-YEAR COST CHART (INLINE SVG) -->
+        <figure class="figure-frame">
+          <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4: Zero-Fee Internal QR Label, Zero-PII Privacy Firewall, and 5-Year Cost Comparison Chart">
+            <rect x="0" y="0" width="920" height="330" rx="12" fill="#FFFFFF" />
+            <text x="20" y="26" fill="#0E4D64" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">FIGURE 4 · ZERO-PII PRIVACY FIREWALL &amp; 5-YEAR QR SUBSCRIPTION COST AVOIDANCE (10 COOPERATIVES)</text>
+
+            <!-- LEFT PANEL: ZERO-PII FIREWALL -->
+            <rect x="20" y="42" width="446" height="272" rx="12" fill="#F8FCFD" stroke="#BFD9E3" />
+            <text x="34" y="62" fill="#0E4D64" font-size="11" font-weight="800">A. THERMAL WATERPROOF LABEL &amp; ZERO-PII FIREWALL</text>
+
+            <!-- Public Buyer Box -->
+            <rect x="34" y="74" width="202" height="224" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" />
+            <rect x="34" y="74" width="202" height="26" rx="9" fill="#059669" />
+            <text x="44" y="91" fill="#FFFFFF" font-size="10.2" font-weight="800">✓ PUBLIC BUYER QR SCAN</text>
+            <text x="44" y="116" fill="#065F46" font-size="10" font-weight="800">Batch: SLU-VA-VF01-20261212</text>
+            <text x="44" y="134" fill="#14231D" font-size="9.8">• Origin: Praslin &amp; Savannes Bay</text>
+            <text x="44" y="150" fill="#14231D" font-size="9.8">• Species: Eucheuma cottonii</text>
+            <text x="44" y="166" fill="#14231D" font-size="9.8">• Harvest Window: Dec 4–5, 2026</text>
+            <text x="44" y="182" fill="#14231D" font-size="9.8">• Drying Moisture: 14.8% (PASS)</text>
+            <text x="44" y="198" fill="#14231D" font-size="9.8">• Custody Chain: 10/10 CTEs ✓</text>
+            <text x="44" y="214" fill="#14231D" font-size="9.8">• Recall Status: CLEAR / SAFE</text>
+            <rect x="44" y="232" width="182" height="52" rx="7" fill="#FFFFFF" stroke="#A7F3D0" />
+            <text x="53" y="250" fill="#065F46" font-size="9.6" font-weight="800">containsPersonalPii: false</text>
+            <text x="53" y="266" fill="#4A5E56" font-size="9">Any supermarket, hotel, or</text>
+            <text x="53" y="278" fill="#4A5E56" font-size="9">consumer phone can verify.</text>
+
+            <!-- Private Vault Box -->
+            <rect x="252" y="74" width="200" height="224" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" />
+            <rect x="252" y="74" width="200" height="26" rx="9" fill="#991B1B" />
+            <text x="262" y="91" fill="#FFFFFF" font-size="10.2" font-weight="800">🔒 REDACTED PRIVATE VAULT</text>
+            <text x="262" y="116" fill="#991B1B" font-size="10" font-weight="800">Never Exposed in Public QR:</text>
+            <text x="262" y="135" fill="#14231D" font-size="9.8">✗ Farmer Full Name &amp; Phone</text>
+            <text x="262" y="152" fill="#14231D" font-size="9.8">✗ National ID / NIC Number</text>
+            <text x="262" y="169" fill="#14231D" font-size="9.8">✗ Exact Raft GPS Coordinates</text>
+            <text x="262" y="186" fill="#14231D" font-size="9.8">✗ Farm-Gate Price / Margin</text>
+            <text x="262" y="203" fill="#14231D" font-size="9.8">✗ Credit Union / Bank Account</text>
+            <rect x="262" y="232" width="180" height="52" rx="7" fill="#FFFFFF" stroke="#FECACA" />
+            <text x="271" y="250" fill="#991B1B" font-size="9.5" font-weight="800">Role-Gated RBAC Access Only</text>
+            <text x="271" y="266" fill="#4A5E56" font-size="9">Owner, Authorized Co-op, or</text>
+            <text x="271" y="278" fill="#4A5E56" font-size="9">DoF Inspector during Recall.</text>
+
+            <!-- RIGHT PANEL: 5-YEAR COST SAVINGS CHART -->
+            <rect x="482" y="42" width="418" height="272" rx="12" fill="#FAFBFA" stroke="#D4E1DA" />
+            <text x="496" y="62" fill="#103D30" font-size="11" font-weight="800">B. 5-YEAR QR LICENSING COST (10 CO-OPS, USD)</text>
+
+            <!-- Chart axes -->
+            <line x1="534" y1="246" x2="876" y2="246" stroke="#64748B" stroke-width="1.5" />
+            <line x1="534" y1="88" x2="534" y2="246" stroke="#64748B" stroke-width="1.5" />
+            <!-- Horizontal gridlines -->
+            <line x1="534" y1="196" x2="876" y2="196" stroke="#E2E8F0" stroke-dasharray="3,3" />
+            <line x1="534" y1="146" x2="876" y2="146" stroke="#E2E8F0" stroke-dasharray="3,3" />
+            <line x1="534" y1="96" x2="876" y2="96" stroke="#E2E8F0" stroke-dasharray="3,3" />
+
+            <!-- Y labels -->
+            <text x="492" y="249" fill="#4A5E56" font-size="9.5">$0</text>
+            <text x="492" y="199" fill="#4A5E56" font-size="9.5">$3k</text>
+            <text x="492" y="149" fill="#4A5E56" font-size="9.5">$6k</text>
+            <text x="492" y="99" fill="#4A5E56" font-size="9.5">$9k</text>
+
+            <!-- Bar 1: Enterprise Traceability SaaS ($9,000) -->
+            <rect x="562" y="96" width="76" height="150" rx="6" fill="#DC2626" opacity="0.88" />
+            <text x="577" y="90" fill="#991B1B" font-size="11" font-weight="800">$9,000</text>
+            <text x="564" y="262" fill="#14231D" font-size="9.5" font-weight="700">Enterprise QR</text>
+            <text x="568" y="274" fill="#4A5E56" font-size="9">($150/mo SaaS)</text>
+
+            <!-- Bar 2: Mid-Tier Dynamic QR SaaS ($3,600) -->
+            <rect x="668" y="186" width="76" height="60" rx="6" fill="#D97706" opacity="0.9" />
+            <text x="683" y="180" fill="#92400E" font-size="11" font-weight="800">$3,600</text>
+            <text x="670" y="262" fill="#14231D" font-size="9.5" font-weight="700">Dynamic QR</text>
+            <text x="676" y="274" fill="#4A5E56" font-size="9">($60/mo Plan)</text>
+
+            <!-- Bar 3: GFP Native ISO QR ($0) -->
+            <rect x="774" y="239" width="76" height="7" rx="3" fill="#059669" />
+            <rect x="765" y="196" width="94" height="36" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
+            <text x="784" y="212" fill="#065F46" font-size="12" font-weight="800">US$0/yr</text>
+            <text x="778" y="226" fill="#059669" font-size="9" font-weight="700">100% Owned</text>
+            <text x="776" y="262" fill="#065F46" font-size="9.5" font-weight="800">GFP Internal</text>
+            <text x="778" y="274" fill="#059669" font-size="9" font-weight="700">ISO/IEC 18004</text>
+
+            <text x="496" y="300" fill="#4A5E56" font-size="9.6">Only recurring consumable: waterproof synthetic thermal labels (~EC$0.04/label).</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 4 — Zero-PII Privacy Architecture &amp; Zero-Fee QR Economics:</strong> Eliminates vendor lock-in after project closure while protecting smallholder privacy on public retail and hospitality QR scans.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 6 -->
+      <article class="chapter" id="sm-ch6">
+        <div class="chapter-tag">Chapter 6 · Coastal Resilience &amp; Inclusive Accessibility (TOR 3.4 &amp; 1.6)</div>
+        <h2>6. Hybrid Offline PWA, Zero-Effort Water Mode &amp; Paper Backup</h2>
+        <p>
+          Coastal sea moss plots in Praslin and Savannes Bay experience salt spray, bright midday glare, wet hands, and intermittent mobile data. GFP operates on a <strong>dual-track hybrid resilience model</strong> so not a single harvest record is ever lost:
+        </p>
+
+        <!-- FIGURE 5: HYBRID OFFLINE + PAPER + MOCK RECALL WORKFLOW (INLINE SVG) -->
+        <figure class="figure-frame">
+          <svg viewBox="0 0 920 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 5: Hybrid Offline PWA, Waterproof Paper Backup, and Sub-Second Mock Recall Architecture">
+            <defs>
+              <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,1 L9,5 L0,9 z" fill="#0E4D64" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="920" height="280" rx="12" fill="#F8FCFD" />
+            <text x="20" y="26" fill="#0E4D64" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">FIGURE 5 · DUAL-TRACK COASTAL RESILIENCE (OFFLINE MOBILE + WATERPROOF PAPER) → MOCK RECALL ENGINE</text>
+
+            <!-- Track A: Digital Offline -->
+            <rect x="20" y="44" width="270" height="98" rx="11" fill="#FFFFFF" stroke="#0E4D64" stroke-width="1.8" />
+            <rect x="20" y="44" width="270" height="24" rx="10" fill="#0E4D64" />
+            <text x="32" y="60" fill="#E1C77D" font-size="10.2" font-weight="800">TRACK A · OFFLINE MOBILE PWA &amp; WATER MODE</text>
+            <text x="32" y="82" fill="#14231D" font-size="10.2" font-weight="700">Android Smartphone / Rugged Tablet</text>
+            <text x="32" y="98" fill="#4A5E56" font-size="9.6">• Giant 64px tap buttons + EN / Kwéyòl Voice</text>
+            <text x="32" y="113" fill="#4A5E56" font-size="9.6">• Works at 0 bars signal (IndexedDB queue)</text>
+            <text x="32" y="128" fill="#0E4D64" font-size="9.6" font-weight="700">• Idempotent sync prevents duplicate logs</text>
+
+            <!-- Track B: Waterproof Paper -->
+            <rect x="20" y="158" width="270" height="98" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" />
+            <rect x="20" y="158" width="270" height="24" rx="10" fill="#D97706" />
+            <text x="32" y="174" fill="#FFFFFF" font-size="10.2" font-weight="800">TRACK B · WATERPROOF PAPER CTE BACKUP</text>
+            <text x="32" y="196" fill="#92400E" font-size="10.2" font-weight="700">Pre-Numbered Synthetic Coastal Log Pads</text>
+            <text x="32" y="212" fill="#4A5E56" font-size="9.6">• Identical 10-field CTE/KDE checkboxes</text>
+            <text x="32" y="227" fill="#4A5E56" font-size="9.6">• Used if phone battery dies or salt splash</text>
+            <text x="32" y="242" fill="#92400E" font-size="9.6" font-weight="700">• Hub clerk transcribes within 24h (Tag #)</text>
+
+            <!-- Arrows into Sync Hub -->
+            <path d="M290,93 C328,93 328,136 356,136" fill="none" stroke="#0E4D64" stroke-width="2.2" marker-end="url(#arrB)" />
+            <path d="M290,207 C328,207 328,166 356,166" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrB)" />
+
+            <!-- Center Sync & Ledger Engine -->
+            <rect x="360" y="76" width="244" height="148" rx="12" fill="#103D30" stroke="#E1C77D" stroke-width="2" />
+            <text x="374" y="100" fill="#E1C77D" font-size="10.5" font-weight="800">GFP UNIFIED SYNC &amp; DAG ENGINE</text>
+            <text x="374" y="122" fill="#FFFFFF" font-size="10.2">1. Validates KDE completeness</text>
+            <text x="374" y="140" fill="#FFFFFF" font-size="10.2">2. Enforces moisture ≤15–18% MC</text>
+            <text x="374" y="158" fill="#FFFFFF" font-size="10.2">3. Links Parent ↔ Child Batch DAG</text>
+            <text x="374" y="176" fill="#FFFFFF" font-size="10.2">4. Posts Double-Entry GL Sales</text>
+            <text x="374" y="194" fill="#FFFFFF" font-size="10.2">5. Generates ISO QR + Open CSV</text>
+            <text x="374" y="212" fill="#A7F3D0" font-size="9.5" font-weight="700">Zero Vendor Lock-In · CRFM Owned</text>
+
+            <!-- Arrow into Mock Recall -->
+            <line x1="604" y1="150" x2="640" y2="150" stroke="#0E4D64" stroke-width="2.4" marker-end="url(#arrB)" />
+
+            <!-- Right: Mock Recall & Handover -->
+            <rect x="644" y="54" width="256" height="192" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+            <rect x="644" y="54" width="256" height="28" rx="11" fill="#059669" />
+            <text x="656" y="72" fill="#FFFFFF" font-size="10.5" font-weight="800">🚨 SUB-SECOND MOCK RECALL &amp; AUDIT</text>
+            <text x="656" y="100" fill="#065F46" font-size="18" font-weight="800" font-family="Fraunces, serif">0.2 ms · 100% KDE</text>
+            <text x="656" y="120" fill="#4A5E56" font-size="9.8">• Instant Upstream Bay &amp; Farmer ID</text>
+            <text x="656" y="136" fill="#4A5E56" font-size="9.8">• Instant Downstream Buyer List</text>
+            <text x="656" y="152" fill="#4A5E56" font-size="9.8">• 1-Click Quarantine Flag on Public QR</text>
+            <text x="656" y="168" fill="#4A5E56" font-size="9.8">• Downloadable DoF Recall Audit CSV</text>
+            <rect x="656" y="182" width="232" height="50" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+            <text x="666" y="200" fill="#065F46" font-size="9.8" font-weight="800">TOR Section 3.6 Target: &lt; 2 Hours</text>
+            <text x="666" y="216" fill="#059669" font-size="9.8" font-weight="700">GFP Live Demo Benchmark: 0.2 ms ✓</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 5 — Dual-Track Offline + Paper Resilience &amp; Mock Recall Architecture:</strong> Guarantees uninterrupted coastal operations across wet/offline environments while achieving sub-second regulatory trace-back and trace-forward.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 7 -->
+      <article class="chapter page-break" id="sm-ch7">
+        <div class="chapter-tag">Chapter 7 · Practical Field SOPs by Role</div>
+        <h2>7. Role-by-Role Quick Operating Guides</h2>
+        <p>Access to Sea Moss Traceability functions is strictly governed by the platform’s <strong>9-Role RBAC User Management Module</strong> so every participant sees only their authorized actions:</p>
+        <div class="grid-2">
+          <div class="card ocean">
+            <strong class="title">1. Coastal Sea Moss Farmer / Grower</strong>
+            <ol class="steps">
+              <li>Open <strong>GFP Mobile PWA</strong> (<code>/?view=mobile</code>) or tap <strong>🎙️ Water Mode</strong> for wet-hand voice logging in English or Saint Lucian Kwéyòl.</li>
+              <li>Log <strong>CTE-02 Planting</strong> (species, raft/line count) and <strong>CTE-03/04 Harvest &amp; Weigh-In</strong> on the IP65 scale.</li>
+              <li>Attach the waterproof pre-numbered tag matching <code>SLU-RAW-*</code> (or write on the waterproof CTE paper pad if offline).</li>
+            </ol>
+          </div>
+          <div class="card gold">
+            <strong class="title">2. Solar Drying Hub &amp; Quality Operator</strong>
+            <ol class="steps">
+              <li>Scan incoming <code>SLU-RAW-*</code> tag; confirm potable freshwater wash (<strong>CTE-05</strong>) and elevated solar-rack drying.</li>
+              <li>Measure moisture content with calibrated meter (target <code>≤ 15–18% MC</code>) and record final dry weight &amp; dry-to-wet ratio (typically <code>12–16%</code>).</li>
+              <li>Sign off <strong>GMP Drying Gate Pass</strong>; lots exceeding 18% MC are automatically flagged for re-drying before aggregation.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <strong class="title">3. Cooperative Aggregator &amp; Value-Add Processor</strong>
+            <ol class="steps">
+              <li>Select approved <code>SLU-RAW-*</code> lots in the <strong>Aggregation &amp; Lineage</strong> tab to mint <code>SLU-AGG-*</code> (mass balance auto-verified).</li>
+              <li>Log <strong>CTE-08 Transformation</strong> (Gel, Powder, Drink, Capsules) with sanitation &amp; water pH checks to mint <code>SLU-VA-*</code>.</li>
+              <li>Print waterproof thermal <strong>ISO QR Labels</strong> directly from GFP at <code>US$0/yr</code> and attach to retail jars or export cartons.</li>
+            </ol>
+          </div>
+          <div class="card ocean">
+            <strong class="title">4. Dept. of Fisheries (DoF) / SLBS Inspector &amp; Buyer</strong>
+            <ol class="steps">
+              <li><strong>Commercial Buyer:</strong> Point any phone camera at the carton/jar QR label → view instant <strong>Zero-PII Verification Certificate</strong> (origin bays, harvest window, moisture pass, safe recall status).</li>
+              <li><strong>DoF / SLBS Auditor:</strong> Run <strong>Mock Recall Drill</strong>, inspect complete parent-child lineage, verify operator registrations, and click <strong>Export Open CSV / JSON Handover</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 8 -->
+      <article class="chapter" id="sm-ch8">
+        <div class="chapter-tag">Chapter 8 · Regulatory Verification (TOR Section 3.6)</div>
+        <h2>8. Executing &amp; Documenting a Mock Recall Drill</h2>
+        <p>Under <strong>Product 6 (Month 7.5)</strong>, the consultant and Department of Fisheries conduct a live documented Mock Recall Drill across pilot lots. Follow this 5-step SOP inside <code>/?view=seamoss → 🚨 Mock Recall Drill</code>:</p>
+        <ol class="steps">
+          <li><strong>Select Target Lot &amp; Scenario:</strong> Pick any Retail Jar (<code>SLU-VA-*</code>), Aggregated Lot (<code>SLU-AGG-*</code>), or Raw Harvest (<code>SLU-RAW-*</code>) and enter the simulated trigger (e.g., <em>elevated moisture detected in export carton</em> or <em>post-storm coastal turbidity advisory</em>).</li>
+          <li><strong>Execute Bidirectional Trace:</strong> Click <strong>Run Instant Mock Recall Drill</strong>. The engine traverses the DAG upstream to identify every contributing marine plot/bay and downstream to list every affected hospitality, retail, and export consignee.</li>
+          <li><strong>Record Mandatory KPIs:</strong> Verify execution time (<code>0.2 ms</code> digital benchmark vs. <code>&lt; 2 hour</code> international target), KDE completeness (<code>100%</code> across 10 CTEs), and mass-balance accuracy.</li>
+          <li><strong>Activate Buyer Quarantine Notice:</strong> Toggle the lot’s recall status so any subsequent public QR scan immediately displays a red <strong>HOLD / QUARANTINE</strong> advisory instead of green Safe status.</li>
+          <li><strong>Export Evidence Annex:</strong> Click <strong>Export Open CSV / JSON Handover</strong> to attach the timestamped drill transcript directly to the Product 6 Final Evaluation Report.</li>
+        </ol>
+      </article>
+
+      <!-- CHAPTER 9 -->
+      <article class="chapter" id="sm-ch9">
+        <div class="chapter-tag">Chapter 9 · Field Pilot Hardware &amp; Open Ownership (TOR 3.5 &amp; 7.0)</div>
+        <h2>9. Field Equipment Kit (RFQ Specs) &amp; CRFM / DoF Handover</h2>
+        <p>All field equipment procured under Activity 1.1.2.3 (<strong>US$8,440</strong> budget line, 3+ competitive supplier quotes per item) is inventoried and handed over to the <strong>Saint Lucia Department of Fisheries</strong> alongside 100% open-format software, QR coding rules, and editable training manuals:</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Equipment Item</th><th>Qty</th><th>Marine / Coastal Field Specification</th><th>Est. USD</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Portable Thermal QR Label Printers</strong></td><td>6</td><td>Bluetooth/USB direct thermal (no ink cartridges), 203 dpi, 50×30mm &amp; 100×50mm rolls</td><td>$1,260</td></tr>
+              <tr><td>2</td><td><strong>Waterproof Synthetic Thermal Labels</strong></td><td>30,000</td><td>Polypropylene / BOPP salt-water &amp; UV resistant adhesive labels (~EC$0.04/label)</td><td>$900</td></tr>
+              <tr><td>3</td><td><strong>IP65 Waterproof Digital Scales</strong></td><td>8</td><td>Stainless-steel washdown platform (30–60 kg capacity, 5g accuracy, rechargeable)</td><td>$1,680</td></tr>
+              <tr><td>4</td><td><strong>Rugged Android Field Tablets (IP68)</strong></td><td>10</td><td>8-inch sunlight-readable display, waterproof case, 4G/Wi-Fi, pre-loaded GFP PWA</td><td>$2,800</td></tr>
+              <tr><td>5</td><td><strong>Moisture &amp; pH / Salinity Test Kits</strong></td><td>6</td><td>Calibrated digital grain/biomass moisture meter (8–40% MC) + waterproof pH/salinity pen</td><td>$1,140</td></tr>
+              <tr><td>6</td><td><strong>Waterproof Paper CTE Backup Kits</strong></td><td>40</td><td>Rite-in-the-Rain synthetic pre-numbered CTE binders + indelible marine markers</td><td>$660</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>100% Open Handover Guarantee (TOR 3.4 &amp; 7.0):</strong> At project completion (Month 8.0), CRFM and the Department of Fisheries receive editable Microsoft Word reports, PowerPoint decks, CSV/JSON datasets, complete source/configuration files for the Sea Moss Traceability module, and operator training guides with zero recurring SaaS fees.
+        </div>
+      </article>
+
+      <!-- CHAPTER 10 -->
+      <article class="chapter" id="sm-ch10">
+        <div class="chapter-tag">Chapter 10 · Capacity Building &amp; Verified Global Science</div>
+        <h2>10. Sea Moss Academy (6 Modules) &amp; 15-Org Global Knowledge Repository</h2>
+        <p>
+          Inside the platform’s <strong>🎓 Sea Moss Academy</strong> (<code>/?view=academy&amp;tab=seamoss</code>), farmers, youth, women’s collectives, and DoF extension officers can study <strong>6 interactive training modules</strong> (Cultivation &amp; Biosecurity, Ice-Ice &amp; Epiphyte Prevention, Solar Drying &amp; GMP Moisture Control, 10-Stage Traceability &amp; QR, Value-Added Processing &amp; SLBS Standards, and Co-op Finance &amp; Export Readiness) and click straight through to <strong>15 verified international &amp; Caribbean authorities</strong>:
+        </p>
+        <div class="repo-grid">
+          <a class="repo-item" href="https://www.fao.org/fishery/en" target="_blank" rel="noopener"><strong>1. FAO Fisheries &amp; Aquaculture</strong>Global seaweed farming, biosecurity &amp; GlobalSeaweedSTAR manuals.</a>
+          <a class="repo-item" href="https://www.crfm.int/" target="_blank" rel="noopener"><strong>2. CRFM Secretariat</strong>BE-CLME+ executing agency &amp; CARICOM fisheries policy hub.</a>
+          <a class="repo-item" href="https://canari.org/" target="_blank" rel="noopener"><strong>3. CANARI</strong>Caribbean community-based sea moss livelihoods &amp; PSEPA co-management.</a>
+          <a class="repo-item" href="https://www.cavehill.uwi.edu/cermes/home.aspx" target="_blank" rel="noopener"><strong>4. UWI CERMES</strong>Eastern Caribbean mariculture research, Sargassum &amp; coastal resilience.</a>
+          <a class="repo-item" href="https://www.iica.int/en" target="_blank" rel="noopener"><strong>5. IICA Caribbean</strong>Value-chain agribusiness training &amp; cooperative strengthening.</a>
+          <a class="repo-item" href="https://www.safeseaweedcoalition.org/" target="_blank" rel="noopener"><strong>6. Global Seaweed Coalition</strong>International seaweed food-safety, heavy-metal &amp; traceability standards.</a>
+          <a class="repo-item" href="https://www.fao.org/fao-who-codexalimentarius/en/" target="_blank" rel="noopener"><strong>7. Codex Alimentarius (FAO/WHO)</strong>International food hygiene, GMP/HACCP &amp; contaminant benchmarks.</a>
+          <a class="repo-item" href="https://www.slbs.org/" target="_blank" rel="noopener"><strong>8. Saint Lucia Bureau of Standards</strong>National sea moss product standards, labeling &amp; moisture testing.</a>
+          <a class="repo-item" href="https://www.exportsaintlucia.org/" target="_blank" rel="noopener"><strong>9. Export Saint Lucia</strong>Market access, packaging &amp; international buyer linkages.</a>
+          <a class="repo-item" href="https://www.worldbank.org/en/topic/oceans-fisheries-and-coastal-economies" target="_blank" rel="noopener"><strong>10. World Bank Blue Economy</strong>Global Seaweed New &amp; Emerging Markets report &amp; SIDS finance.</a>
+          <a class="repo-item" href="https://www.cardi.org/" target="_blank" rel="noopener"><strong>11. CARDI</strong>Caribbean agricultural &amp; value-added enterprise research.</a>
+          <a class="repo-item" href="https://www.caf.com/en/" target="_blank" rel="noopener"><strong>12. CAF — Dev. Bank of Latin America</strong>BE-CLME+ partner supporting Caribbean Blue Economy resilience.</a>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">
+          <em>Plus 3 additional regional institutions inside the live Academy tab: Saint Lucia Department of Fisheries (<code>govt.lc</code>), OECS Commission Ocean Governance Unit (<code>oecs.int</code>), and GlobalSeaweedSTAR (<code>globalseaweed.org</code>).</em>
+        </p>
+      </article>
+
+      <footer class="footer">
+        <strong>Saint Lucia Sea Moss Traceability System · Illustrated User &amp; Operations Manual (v4.3.2)</strong><br />
+        GFP-Grow, Finance Prosper · Powered by <strong>The OECS AI Institute</strong> · OECS Trading &amp; Investment Company LLC · Staging Preview (Fictional Pilot Data Only).
+      </footer>
+    </main>
+  </div>
+
+  <script type="module">
+    import { renderQrSvg } from "/js/qr-share.js";
+    const origin = window.location.origin.startsWith("http") ? window.location.origin : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+    const demoUrl = `${origin}/?view=seamoss`;
+    const qrHost = document.getElementById("manualHeroQr");
+    const urlEl = document.getElementById("manualHeroUrl");
+    if (qrHost) qrHost.innerHTML = renderQrSvg(demoUrl, 134, "#0E4D64");
+    if (urlEl) urlEl.textContent = demoUrl;
+  </script>
+  <script>
+    function filterManual(q) {
+      const term = String(q || "").trim().toLowerCase();
+      document.querySelectorAll(".chapter").forEach((el) => {
+        el.style.display = !term || el.textContent.toLowerCase().includes(term) ? "" : "none";
+      });
+    }
+    function downloadManual() {
+      const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Saint-Lucia-Sea-Moss-Traceability-Manual-GFP.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+  </script>
+</body>
+</html>

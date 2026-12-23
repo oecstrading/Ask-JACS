@@ -585,7 +585,9 @@ export function renderMobilePwaApp(mState, ctx = {}) {
           <h2>Brochures, Manuals &amp; RFP</h2>
         </div>
         <div class="mpwa-card-list">
-          <a class="mpwa-repo-card" href="/docs/manual.html" target="_blank" rel="noopener"><strong>📘 Platform User Manual</strong><span>Open Printable Guide ↗</span></a>
+          <a class="mpwa-repo-card" href="/docs/seamoss-manual.html" target="_blank" rel="noopener"><strong>🪸 Illustrated Sea Moss Manual</strong><span>5 SVG Figures &amp; PDF ↗</span></a>
+          <a class="mpwa-repo-card" href="/docs/seamoss-presentation.html" target="_blank" rel="noopener"><strong>📽️ 12-Slide Sea Moss Evaluation Deck</strong><span>Charts, Gantt &amp; Live QR ↗</span></a>
+          <a class="mpwa-repo-card" href="/docs/manual.html" target="_blank" rel="noopener"><strong>📘 Platform User Manual (v4.3.2)</strong><span>Open Printable Guide ↗</span></a>
           <a class="mpwa-repo-card" href="/launch/index.html" target="_blank" rel="noopener"><strong>📣 Launch Kit &amp; Marketing Brochure</strong><span>Open Brochure &amp; QR ↗</span></a>
           <a class="mpwa-repo-card" href="/docs/seamoss-rfp-proposal.html" target="_blank" rel="noopener"><strong>📄 Saint Lucia Sea Moss RFP Proposal</strong><span>Open BE-CLME+ Bid ↗</span></a>
         </div>

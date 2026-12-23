@@ -1878,5 +1878,34 @@ const { pathToFileURL } = require("node:url");
   const umHtml = umMod.renderUserManagementStudio(umState, { activeRole: "ministry_admin" });
   assert.ok(umHtml.includes("User Management &amp; Role-Based Access Control") && umHtml.includes("Role-to-Module Access Permissions"), "User Management Studio must render directory, role matrix, and audit log");
 
-  console.log("ALL GFP-Grow, Finance Prosper Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + Full-Screen Mobile PWA + RBAC User Management + Update/Publish Center + AskJACS Parity smoke tests passed!");
+  // 14u. Illustrated Sea Moss Traceability Manual, 12-Slide Evaluation Presentation & Updated v4.3.2 Launch Kit
+  const legacyBrandRe = /\b(AskFordy|AgriFort[eé]|Leandre|Rufus)\b/i;
+  const smManual = fs.readFileSync(path.join(__dirname, "public", "docs", "seamoss-manual.html"), "utf8");
+  const smManualSvgs = (smManual.match(/<svg\b/g) || []).length;
+  assert.ok(smManualSvgs >= 5, `Sea Moss Manual must include at least 5 inline SVG figures (found ${smManualSvgs})`);
+  assert.ok(smManual.includes("BE-CLME+ Activity 1.1.2.3") && smManual.includes("renderQrSvg") && smManual.includes("Praslin") && smManual.includes("Savannes") && smManual.includes("US$0/yr") && smManual.includes("containsPersonalPii: false") && smManual.includes("window.print()"), "Sea Moss Manual must contain all TOR figures, QR generator, Zero-PII spec, and PDF export");
+  assert.ok(!legacyBrandRe.test(smManual.replace(/askfordy--agriforte-staging/gi, "")), "Sea Moss Manual must contain zero legacy brand strings");
+
+  const smDeck = fs.readFileSync(path.join(__dirname, "public", "docs", "seamoss-presentation.html"), "utf8");
+  const smSlides = (smDeck.match(/<section class="slide\b/g) || []).length;
+  const smDeckSvgs = (smDeck.match(/<svg\b/g) || []).length;
+  assert.strictEqual(smSlides, 12, `Sea Moss Evaluation Presentation must have exactly 12 slides (found ${smSlides})`);
+  assert.ok(smDeckSvgs >= 8, `Sea Moss Evaluation Presentation must include at least 8 custom inline SVG figures/charts (found ${smDeckSvgs})`);
+  assert.ok(smDeck.includes("renderQrSvg") && smDeck.includes("qrEnd4") && smDeck.includes("US$113,000") && smDeck.includes("size: landscape"), "Sea Moss Evaluation Presentation must render live QR codes, US$113k budget, and landscape PDF export");
+  assert.ok(!legacyBrandRe.test(smDeck.replace(/askfordy--agriforte-staging/gi, "")), "Sea Moss Evaluation Presentation must contain zero legacy brand strings");
+
+  for (const relDoc of [
+    "public/docs/manual.html",
+    "public/launch/user-manual.html",
+    "public/docs/deck.html",
+    "public/launch/index.html",
+    "public/launch/brochure.html",
+    "public/launch/launch-letters.html",
+  ]) {
+    const txt = fs.readFileSync(path.join(__dirname, relDoc), "utf8");
+    assert.ok(txt.includes("Sea Moss") && txt.includes("seamoss-manual.html") && txt.includes("seamoss-presentation.html"), `${relDoc} must highlight Sea Moss Traceability and link both Illustrated Manual & 12-Slide Deck`);
+    assert.ok(!legacyBrandRe.test(txt.replace(/askfordy--agriforte-staging/gi, "")), `${relDoc} must contain zero legacy brand strings`);
+  }
+
+  console.log("ALL GFP-Grow, Finance Prosper v4.3.2 Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Illustrated Sea Moss Manual & 12-Slide Deck + Unified Blue & Green Tab + Full-Screen Mobile PWA + RBAC User Management + Update/Publish Center + AskJACS Parity smoke tests passed!");
 })();
