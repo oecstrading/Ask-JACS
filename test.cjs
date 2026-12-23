@@ -1822,7 +1822,7 @@ const { pathToFileURL } = require("node:url");
   const releaseIdxHtml = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
   assert.ok(releaseIdxHtml.includes('id="updateTopBtn"') && releaseIdxHtml.includes("__AF.openPublishCenter()"), "index.html must expose visible Update / Publish button");
   const wfYml = fs.readFileSync(path.join(__dirname, ".github", "workflows", "publish-platform.yml"), "utf8");
-  assert.ok(wfYml.includes("PUBLISH-PRODUCTION") && wfYml.includes("agriforte-staging") && wfYml.includes("public/version.json"), "GitHub Actions workflow must guard production, stamp version.json, and support staging");
+  assert.ok(wfYml.includes("PUBLISH-PRODUCTION") && wfYml.includes("gfp-oecs.web.app") && wfYml.includes("target: gfp") && wfYml.includes("public/version.json"), "GitHub Actions workflow must guard production, stamp version.json, and publish to GFP target gfp-oecs.web.app");
 
   // 14r. Complete All-Modules & Cards Accessibility Directory (All 21 Pages + Tools + Launch Docs)
   const dirMod = await import("./public/js/gfp-all-modules-hub.js");

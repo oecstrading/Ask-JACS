@@ -99,7 +99,7 @@ export function renderMobilePwaApp(mState, ctx = {}) {
   const origin =
     typeof window !== "undefined" && window.location?.origin?.startsWith("http")
       ? window.location.origin
-      : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+      : "https://gfp-oecs.web.app";
 
   const activeItem = MOBILE_POS_ITEMS.find((i) => i.id === ms.selectedItemId) || MOBILE_POS_ITEMS[0];
   const calcTotalXcd = Number((Number(ms.qty || 0) * Number(ms.unitPriceXcd || activeItem.priceXcd)).toFixed(2));

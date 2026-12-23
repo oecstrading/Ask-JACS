@@ -264,7 +264,7 @@ function scoreMask(grid) {
  * Generates an ISO/IEC 18004 QR code boolean matrix (size x size) for any URL up to 105 UTF-8 bytes.
  */
 export function generateQrMatrix(text) {
-  const encoded = new TextEncoder().encode(String(text || "https://askfordy.web.app"));
+  const encoded = new TextEncoder().encode(String(text || "https://gfp-oecs.web.app"));
   const spec =
     QR_VERSIONS_M.find((s) => encoded.length <= s.dataBytes - 2) ||
     QR_VERSIONS_M[QR_VERSIONS_M.length - 1];
@@ -344,7 +344,7 @@ export function sanitizePhoneDigits(phone = "") {
 }
 
 export function buildShareLinks({
-  url = "https://askfordy.web.app",
+  url = "https://gfp-oecs.web.app",
   subject = "AskJACS · Caribbean AI Farm Companion",
   text = "",
   phone = "",

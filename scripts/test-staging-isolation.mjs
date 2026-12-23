@@ -25,7 +25,15 @@ assert.equal(stagingRuntime.isolatedFromProduction, true);
 assert.equal(stagingRuntime.allowCloudFunctions, false);
 assert.equal(stagingRuntime.firebaseConfig, null);
 
-// 2. Any other Firebase preview channel or QA hostname is also strictly isolated
+// 2. New GFP Hosting site (gfp-oecs.web.app) & any preview channel are strictly isolated from legacy prod askfordy
+const gfpSiteRuntime = resolveFirebaseRuntimeConfig({
+  hostname: "gfp-oecs.web.app",
+  search: "?view=mobile",
+});
+assert.equal(gfpSiteRuntime.environment, "staging_sandbox_isolated");
+assert.equal(gfpSiteRuntime.isolatedFromProduction, true);
+assert.equal(gfpSiteRuntime.firebaseConfig, null);
+
 const otherPreview = resolveFirebaseRuntimeConfig({
   hostname: "askfordy--pr-42-abc123.web.app",
   search: "",

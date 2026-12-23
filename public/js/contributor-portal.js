@@ -318,7 +318,7 @@ export const STARTER_PENDING_SUBMISSIONS = [
  * Generate publication-ready APA (7th ed.), Harvard, and BibTeX citations for ANY
  * Encyclopedia Species Profile, Disease/Pest Diagnostic Profile, or Verified Extension Contribution.
  */
-export function buildEntryCitations(entry, canonicalUrl = "https://askfordy.web.app/?view=encyclopedia") {
+export function buildEntryCitations(entry, canonicalUrl = "https://gfp-oecs.web.app/?view=encyclopedia") {
   const now = new Date();
   const year = entry?.publishedDate
     ? String(entry.publishedDate).slice(0, 4)
@@ -403,7 +403,7 @@ function escHtml(s) {
 export function buildExtensionFactSheetHtml(entry, country, extra = {}) {
   const canonicalUrl =
     extra.canonicalUrl ||
-    `https://askfordy.web.app/?view=encyclopedia&entry=${encodeURIComponent(entry?.id || "")}`;
+    `https://gfp-oecs.web.app/?view=encyclopedia&entry=${encodeURIComponent(entry?.id || "")}`;
   const citations = buildEntryCitations(entry, canonicalUrl);
   const territory = entry?.territory || country?.name || "Saint Lucia";
   const parish = entry?.parish ? ` · ${entry.parish}` : "";
@@ -565,7 +565,7 @@ export function buildExtensionFactSheetHtml(entry, country, extra = {}) {
       </div>
     </div>
     <footer class="footer">
-      <span><strong>AskJACS · Caribbean &amp; Global Agricultural Encyclopedia</strong> · https://askfordy.web.app</span>
+      <span><strong>AskJACS · Caribbean &amp; Global Agricultural Encyclopedia</strong> · https://gfp-oecs.web.app</span>
       <span>Advancing Caribbean Food Security, Nutrition &amp; CARICOM 25-by-25</span>
     </footer>
   </article>

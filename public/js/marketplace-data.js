@@ -2105,7 +2105,7 @@ export function buildSupplyReservationDraft(listing, buyerForm = {}) {
     `• Fulfillment: ${deliveryPref} · Address/Parish: ${deliveryAddress} · Preferred Date: ${targetDate}`,
     buyerForm.recurringWeekly ? `• Schedule: 🔄 Recurring Weekly Standing Order` : "",
     buyerForm.buyerNotes ? `• Message: ${String(buyerForm.buyerNotes).trim()}` : "",
-    `Supporting local Caribbean nutrition & reducing the ${norm.territory} food import bill via https://askfordy.web.app/?view=marketplace`,
+    `Supporting local Caribbean nutrition & reducing the ${norm.territory} food import bill via https://gfp-oecs.web.app/?view=marketplace`,
   ]
     .filter(Boolean)
     .join("\n");

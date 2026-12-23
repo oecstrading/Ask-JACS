@@ -1,22 +1,23 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.3.2",
-  "buildId": "20261222-gfp432",
-  "cacheName": "gfp-shell-v49",
-  "releasedAt": "2026-12-23T00:15:00Z",
+  "version": "4.3.3",
+  "buildId": "20261223-gfp433",
+  "cacheName": "gfp-shell-v50",
+  "releasedAt": "2026-12-23T19:30:00Z",
   "branch": "agriforte-dev",
   "channels": {
-    "staging": "https://askfordy--agriforte-staging-lxnac1a5.web.app/",
+    "staging": "https://gfp-oecs.web.app/",
+    "gfp": "https://gfp-oecs.web.app/",
     "production": "https://askfordy.web.app/",
     "repository": "https://github.com/oecstrading/Ask-JACS",
     "publishWorkflow": "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml"
   },
   "highlights": [
-    "📘 Illustrated Sea Moss Traceability Manual & 12-Slide Evaluation Presentation (v4.3.2) — Downloadable/printable evaluation kit with 5 custom SVG architecture & workflow figures, Saint Lucia coastal cluster map, 5-year US$0/yr QR savings chart, 8-month Gantt, US$113k budget & 4 live QR codes, plus fully updated Platform User Manual, 19-Slide Deck, Brochure & Launch Letters.",
+    "🌐 Dedicated GFP Platform URL (https://gfp-oecs.web.app/) — Replaced legacy askfordy staging URLs across the entire app, Mobile PWA, QR codes, share links, launch brochure, and Sea Moss evaluation kit while keeping legacy production strictly isolated.",
+    "📘 Illustrated Sea Moss Traceability Manual & 12-Slide Evaluation Presentation — Downloadable/printable evaluation kit with 5 custom SVG architecture & workflow figures, Saint Lucia coastal cluster map, 5-year US$0/yr QR savings chart, 8-month Gantt, US$113k budget & 4 live QR codes.",
     "👥 Role-Based Access Control (RBAC) & User Management Module — Strict role-based workspace gating across Desktop & Mobile PWA, 9-role × 12-module policy matrix, last-admin protection & server-side manageUserRoleAccess Cloud Function.",
     "📱 Full-Length, Full-Width End-User Mobile Phone PWA — Edge-to-edge smartphone interface (100vw × 100dvh, 5 live tabs) + Zero-Effort Water Mode.",
-    "🌊 Unified Blue & Green Economy Tab — Saint Lucia Sea Moss Traceability (BE-CLME+ 1.1.2.3), 15-Org Sea Moss Academy, Fisheries ERP & Green Economy consolidated cleanly.",
-    "🔄 Live Update & Publish Center — Safe 1-tap PWA update refresh preserving offline records plus GitHub Actions CI/CD."
+    "🌊 Unified Blue & Green Economy Tab — Saint Lucia Sea Moss Traceability (BE-CLME+ 1.1.2.3), 15-Org Sea Moss Academy, Fisheries ERP & Green Economy consolidated cleanly."
   ]
 }

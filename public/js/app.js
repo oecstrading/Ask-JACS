@@ -11692,7 +11692,7 @@ actions.openOrderWhatsApp = (orderId) => {
   const firstItem = ord.items?.[0] || {};
   const msg = `AskJACS Agri-Marketplace Order ${ord.id} (${String(ord.status).toUpperCase()}):\n• ${firstItem.qty} ${firstItem.unit} ${firstItem.title} (SKU ${firstItem.sku || ""})\n• Est. Total: EC$${Number(ord.totalXCD || 0).toFixed(2)}\n• ${ord.fulfillmentType === "pickup" ? "Farm Gate Pickup" : `Delivery: ${ord.deliveryAddress}`} · Target: ${ord.preferredDate}${ord.recurringWeekly ? "\n• 🔄 Recurring Weekly Order" : ""}`;
   const links = buildShareLinks({
-    url: `https://askfordy.web.app/?view=marketplace&listing=${encodeURIComponent(ord.listingId)}`,
+    url: `https://gfp-oecs.web.app/?view=marketplace&listing=${encodeURIComponent(ord.listingId)}`,
     subject: `AskJACS Order ${ord.id}`,
     text: msg,
     phone: ord.sellerPhone || "",
@@ -11705,7 +11705,7 @@ actions.reserveViaWhatsApp = (listingId) => {
   if (!item) return;
   const draft = buildSupplyReservationDraft(item, state.mktReserveDraft);
   const links = buildShareLinks({
-    url: `https://askfordy.web.app/?view=marketplace&listing=${encodeURIComponent(item.id)}`,
+    url: `https://gfp-oecs.web.app/?view=marketplace&listing=${encodeURIComponent(item.id)}`,
     subject: draft.subject,
     text: draft.text,
     phone: item.contactPhone || "",
@@ -11718,7 +11718,7 @@ actions.reserveViaGmail = (listingId) => {
   if (!item) return;
   const draft = buildSupplyReservationDraft(item, state.mktReserveDraft);
   const links = buildShareLinks({
-    url: `https://askfordy.web.app/?view=marketplace&listing=${encodeURIComponent(item.id)}`,
+    url: `https://gfp-oecs.web.app/?view=marketplace&listing=${encodeURIComponent(item.id)}`,
     subject: draft.subject,
     text: draft.text,
     email: item.contactEmail || "",
@@ -11776,7 +11776,7 @@ function resolvePortalEntry(kind, id) {
       ? {
           kind,
           entry,
-          canonicalUrl: `https://askfordy.web.app/?view=encyclopedia&species=${encodeURIComponent(entry.id)}`,
+          canonicalUrl: `https://gfp-oecs.web.app/?view=encyclopedia&species=${encodeURIComponent(entry.id)}`,
         }
       : null;
   }
@@ -11786,7 +11786,7 @@ function resolvePortalEntry(kind, id) {
       ? {
           kind,
           entry,
-          canonicalUrl: `https://askfordy.web.app/?view=encyclopedia&disease=${encodeURIComponent(entry.id)}`,
+          canonicalUrl: `https://gfp-oecs.web.app/?view=encyclopedia&disease=${encodeURIComponent(entry.id)}`,
         }
       : null;
   }
@@ -11796,7 +11796,7 @@ function resolvePortalEntry(kind, id) {
       ? {
           kind,
           entry,
-          canonicalUrl: `https://askfordy.web.app/?view=encyclopedia&contrib=${encodeURIComponent(entry.id)}`,
+          canonicalUrl: `https://gfp-oecs.web.app/?view=encyclopedia&contrib=${encodeURIComponent(entry.id)}`,
         }
       : null;
   }
@@ -11805,7 +11805,7 @@ function resolvePortalEntry(kind, id) {
     ? {
         kind: "contribution",
         entry,
-        canonicalUrl: `https://askfordy.web.app/?view=encyclopedia&contrib=${encodeURIComponent(entry.id)}`,
+        canonicalUrl: `https://gfp-oecs.web.app/?view=encyclopedia&contrib=${encodeURIComponent(entry.id)}`,
       }
     : null;
 }
@@ -13279,7 +13279,7 @@ actions.escalateTeleConsultCase = async (caseId) => {
     country: getSelectedCountry(),
     roleLabel: getRoleLabel(getActiveRole()),
     farmName: getActiveFarm()?.name || "Caribbean Farm",
-    baseUrl: typeof window !== "undefined" ? window.location.origin : "https://askfordy.web.app",
+    baseUrl: typeof window !== "undefined" ? window.location.origin : "https://gfp-oecs.web.app",
   });
 
   state.teleConsult.escalationPacket = packet;
@@ -13579,7 +13579,7 @@ actions.shareEncWhatsApp = (entryId) => {
   if (!entry) return;
   const c = getSelectedCountry();
   const links = buildShareLinks({
-    url: "https://askfordy.web.app/?view=encyclopedia",
+    url: "https://gfp-oecs.web.app/?view=encyclopedia",
     text: `AskJACS Disease & Pest Guide (${c.name})\n${entry.commonName} (${entry.scientificName})\nAffected: ${(entry.affectedSpecies || []).join(", ")}\n\nField Check: ${entry.fieldDiagnosis}\n\nTop Prevention: ${(entry.prevention || [])[0] || ""}`,
     phone: state.a11y.extensionWhatsApp || "",
   });
@@ -13850,7 +13850,7 @@ actions.recordWeighedSale = async () => {
 actions.shareReceiptWhatsApp = () => {
   if (!state.lastReceiptText) return;
   const links = buildShareLinks({
-    url: "https://askfordy.web.app",
+    url: "https://gfp-oecs.web.app",
     text: state.lastReceiptText,
     phone: state.a11y.extensionWhatsApp || "",
   });
@@ -13860,7 +13860,7 @@ actions.shareReceiptWhatsApp = () => {
 actions.shareReceiptGmail = () => {
   if (!state.lastReceiptText) return;
   const links = buildShareLinks({
-    url: "https://askfordy.web.app",
+    url: "https://gfp-oecs.web.app",
     subject: `AskJACS Farm-Gate Sales Receipt (${todayStr()})`,
     text: state.lastReceiptText,
     email: state.a11y.extensionEmail || "",
@@ -14035,8 +14035,8 @@ function getShareTargetUrl(route = "home") {
     window.location?.origin &&
     !window.location.origin.startsWith("file:")
       ? window.location.origin
-      : "https://askfordy.web.app";
-  const base = origin.includes("localhost") ? "https://askfordy.web.app" : origin;
+      : "https://gfp-oecs.web.app";
+  const base = origin.includes("localhost") ? "https://gfp-oecs.web.app" : origin;
   if (route === "scale") return `${base}/?view=workflow&step=sales`;
   if (route === "ledger") return `${base}/?view=ledger`;
   if (route === "academy") return `${base}/?view=academy`;
@@ -14324,7 +14324,7 @@ actions.shareTurnWhatsApp = (turnIdx) => {
   const t = turns[turnIdx];
   if (!t) return;
   const links = buildShareLinks({
-    url: "https://askfordy.web.app",
+    url: "https://gfp-oecs.web.app",
     text: `AskJACS Advice (${getSelectedCountry().name})\nQ: ${t.q}\n\nFordy: ${t.r}`,
     phone: state.a11y.extensionWhatsApp || "",
   });
@@ -14336,7 +14336,7 @@ actions.shareTurnGmail = (turnIdx) => {
   const t = turns[turnIdx];
   if (!t) return;
   const links = buildShareLinks({
-    url: "https://askfordy.web.app",
+    url: "https://gfp-oecs.web.app",
     subject: `AskJACS Advice: ${t.q.slice(0, 70)}`,
     text: `Question: ${t.q}\n\nAskJACS Guidance:\n${t.r}`,
     email: state.a11y.extensionEmail || "",

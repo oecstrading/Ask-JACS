@@ -1199,13 +1199,20 @@ test("AF-SEC-001 Server MFA & Role Resolution rejects client-editable users/{uid
 });
 
 test("AF-SEC-002 Server Environment Isolation Guard blocks staging preview origins & staging headers on production project askfordy", () => {
-  // Staging preview origin hitting production project -> BLOCKED
+  // Staging preview & GFP isolated site origins hitting production project -> BLOCKED
   const blockedOrigin = evaluateBackendEnvironmentIsolation({
     runtimeProjectId: "askfordy",
     origin: "https://askfordy--agriforte-staging-lxnac1a5.web.app",
   });
   assert.equal(blockedOrigin.allowed, false);
   assert.equal(blockedOrigin.code, "STAGING_ORIGIN_BLOCKED_ON_PRODUCTION_BACKEND");
+
+  const blockedGfpOrigin = evaluateBackendEnvironmentIsolation({
+    runtimeProjectId: "askfordy",
+    origin: "https://gfp-oecs.web.app",
+  });
+  assert.equal(blockedGfpOrigin.allowed, false);
+  assert.equal(blockedGfpOrigin.code, "STAGING_ORIGIN_BLOCKED_ON_PRODUCTION_BACKEND");
 
   // Staging env header hitting production project -> BLOCKED
   const blockedHeader = evaluateBackendEnvironmentIsolation({

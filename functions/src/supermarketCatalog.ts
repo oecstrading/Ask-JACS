@@ -173,7 +173,7 @@ async function fetchSupermarketSnippet(url: string): Promise<string> {
       method: "GET",
       signal: controller.signal,
       headers: {
-        "User-Agent": "AskFordyCaribbeanFarmOS/1.0 (+https://askfordy.web.app)",
+        "User-Agent": "GFPCaribbeanFarmOS/1.0 (+https://gfp-oecs.web.app)",
         Accept: "text/html,application/xhtml+xml,text/plain",
       },
     });

@@ -32,12 +32,12 @@ function isStagingPreviewUrl(rawUrl: string): boolean {
     if (host.includes("--") && (host.endsWith(".web.app") || host.endsWith(".firebaseapp.com"))) {
       return true;
     }
-    if (host.includes("staging") || host.includes("qa")) {
+    if (host.includes("staging") || host.includes("qa") || host === "gfp-oecs.web.app" || host === "gfp-oecs.firebaseapp.com") {
       return true;
     }
     return false;
   } catch {
-    return value.includes("--agriforte-staging") || value.includes("--staging");
+    return value.includes("--agriforte-staging") || value.includes("--staging") || value.includes("gfp-oecs.web.app");
   }
 }
 

@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// GFP-Grow, Finance Prosper — Static Internal Link & Live Endpoint Integrity Verifier
+// Checks every href/src inside public/**/*.html resolves to a real file, and optionally tests live HTTPS endpoints.
+
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+
+const PUBLIC_DIR = path.resolve("public");
+
+function walkHtml(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkHtml(full));
+    else if (entry.name.endsWith(".html")) out.push(full);
+  }
+  return out;
+}
+
+const htmlFiles = walkHtml(PUBLIC_DIR);
+let checkedLinks = 0;
+const broken = [];
+
+for (const filePath of htmlFiles) {
+  const relFile = path.relative(PUBLIC_DIR, filePath);
+  const content = fs.readFileSync(filePath, "utf8");
+  const attrRe = /\b(?:href|src)=["']([^"'#]+)["']/gi;
+  let m;
+  while ((m = attrRe.exec(content))) {
+    const raw = m[1].trim();
+    if (
+      !raw ||
+      raw.startsWith("http://") ||
+      raw.startsWith("https://") ||
+      raw.startsWith("mailto:") ||
+      raw.startsWith("tel:") ||
+      raw.startsWith("data:") ||
+      raw.startsWith("javascript:") ||
+      raw.includes("${")
+    ) {
+      continue;
+    }
+    const cleanPath = raw.split("?")[0].split("#")[0];
+    if (!cleanPath || cleanPath === "/" || cleanPath === "../" || cleanPath === "./") {
+      checkedLinks++;
+      continue;
+    }
+    const resolved = cleanPath.startsWith("/")
+      ? path.join(PUBLIC_DIR, cleanPath.slice(1))
+      : path.resolve(path.dirname(filePath), cleanPath);
+
+    const exists = fs.existsSync(resolved) || fs.existsSync(path.join(resolved, "index.html"));
+    checkedLinks++;
+    if (!exists) {
+      broken.push({ file: relFile, link: raw, resolved: path.relative(PUBLIC_DIR, resolved) });
+    }
+  }
+}
+
+assert.equal(broken.length, 0, `Broken internal links found:\n${JSON.stringify(broken, null, 2)}`);
+console.log(`STATIC LINK CHECK PASSED: ${checkedLinks} internal href/src references across ${htmlFiles.length} HTML files verified (0 broken).`);
+
+// Also assert zero stale askfordy--agriforte-staging URLs remain in public/
+function walkAll(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkAll(full));
+    else if (/\.(html|js|json|css|webmanifest)$/i.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+const staleHits = [];
+for (const fp of walkAll(PUBLIC_DIR)) {
+  const txt = fs.readFileSync(fp, "utf8");
+  if (txt.includes("askfordy--agriforte-staging")) {
+    staleHits.push(path.relative(PUBLIC_DIR, fp));
+  }
+}
+assert.equal(staleHits.length, 0, `Stale askfordy--agriforte-staging URLs remain in: ${staleHits.join(", ")}`);
+console.log("GFP URL MIGRATION CHECK PASSED: 0 stale askfordy--agriforte-staging URLs remain in public/.");
+
+// Optional live HTTP verification when passed --live=https://gfp-oecs.web.app
+const liveArg = process.argv.find((a) => a.startsWith("--live="));
+if (liveArg) {
+  const base = liveArg.slice("--live=".length).replace(/\/$/, "");
+  const endpoints = [
+    ["/", "GFP-Grow, Finance Prosper"],
+    ["/?view=mobile", "GFP-Grow, Finance Prosper"],
+    ["/?view=seamoss", "GFP-Grow, Finance Prosper"],
+    ["/?view=blue", "GFP-Grow, Finance Prosper"],
+    ["/?view=users", "GFP-Grow, Finance Prosper"],
+    ["/?view=academy&tab=seamoss", "GFP-Grow, Finance Prosper"],
+    ["/version.json", "gfp-oecs.web.app"],
+    ["/manifest.webmanifest", "standalone"],
+    ["/sw.js", "gfp-shell-v50"],
+    ["/styles.css", "data-mobile-pwa"],
+    ["/js/app.js", "renderSeaMossTraceabilityPage"],
+    ["/docs/manual.html", "v4.3.2"],
+    ["/docs/deck.html", "19 Slides"],
+    ["/docs/seamoss-manual.html", "BE-CLME+ Activity 1.1.2.3"],
+    ["/docs/seamoss-presentation.html", "Slide 12 of 12"],
+    ["/docs/seamoss-rfp-proposal.html", "US$113,000"],
+    ["/launch/index.html", "gfp-oecs.web.app"],
+    ["/launch/brochure.html", "gfp-oecs.web.app"],
+    ["/launch/user-manual.html", "Chapter 12"],
+    ["/launch/launch-letters.html", "gfp-oecs.web.app"],
+  ];
+
+  for (const [route, expected] of endpoints) {
+    const url = `${base}${route}`;
+    const res = await fetch(url);
+    assert.equal(res.status, 200, `Live URL failed (${res.status}): ${url}`);
+    const body = await res.text();
+    assert.ok(body.includes(expected), `Live URL ${url} missing expected marker: ${expected}`);
+  }
+  console.log(`LIVE ENDPOINT VERIFICATION PASSED: ${endpoints.length}/${endpoints.length} URLs on ${base} returned HTTP 200 with verified content!`);
+}

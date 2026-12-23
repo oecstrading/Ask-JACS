@@ -275,7 +275,7 @@
 
   <script type="module">
     import { renderQrSvg } from "/js/qr-share.js";
-    const origin = window.location.origin.startsWith("http") ? window.location.origin : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+    const origin = window.location.origin.startsWith("http") ? window.location.origin : "https://gfp-oecs.web.app";
     const demoUrl = `${origin}/?view=seamoss`;
     document.getElementById("rfpDemoQr").innerHTML = renderQrSvg(demoUrl, 134, "#0E4D64");
     document.getElementById("rfpDemoUrl").textContent = demoUrl;

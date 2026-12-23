@@ -587,7 +587,7 @@ export function renderAgriForteLandingAndDashboard(ctx) {
   const docOrigin =
     typeof window !== "undefined" && window.location && window.location.origin && window.location.origin.startsWith("http")
       ? window.location.origin
-      : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+      : "https://gfp-oecs.web.app";
   const manualFullUrl = `${docOrigin}/docs/manual.html`;
   const deckFullUrl = `${docOrigin}/docs/deck.html`;
   const launchFullUrl = `${docOrigin}/launch/index.html`;

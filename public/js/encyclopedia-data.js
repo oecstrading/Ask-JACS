@@ -1442,7 +1442,7 @@ export function formatDiagnosticTextSheet(turn, diagnostic, territoryName = "Sai
     "",
     "SAFETY & VERIFICATION NOTICE:",
     "Always verify approved agro-chemicals, veterinary drugs, withdrawal periods (PHI/meat/milk/egg), and active subsidy programmes with your local Ministry of Agriculture or a licensed veterinarian.",
-    "Platform: https://askfordy.web.app",
+    "Platform: https://gfp-oecs.web.app",
   ].join("\n");
 }
 

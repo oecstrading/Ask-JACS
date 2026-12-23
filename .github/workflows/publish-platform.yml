@@ -71,21 +71,22 @@ jobs:
         env:
           REL_VER: ${{ inputs.release_version }}
 
-      - name: Publish to Isolated Staging Preview (agriforte-staging)
+      - name: Publish to GFP Platform Hosting (https://gfp-oecs.web.app)
         if: ${{ inputs.target == 'staging' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
           firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_ASKFORDY }}"
           projectId: askfordy
-          channelId: agriforte-staging
-          expires: 30d
+          target: gfp
+          channelId: live
 
-      - name: Publish to Live Production Hosting (Authorized Only)
+      - name: Publish to Legacy Production Hosting (Authorized Only)
         if: ${{ inputs.target == 'production' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
           firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_ASKFORDY }}"
           projectId: askfordy
+          target: legacy-prod
           channelId: live

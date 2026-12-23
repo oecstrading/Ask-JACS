@@ -331,7 +331,7 @@ export function createInitialCommercialCrmState() {
         outreachSentThisWeek: 0,
         sourceReference: "Public Saint Lucia Co-operative Credit Union League Directory (Demo)",
         verifiedDate: "2026-12-21",
-        demoUrl: "https://askfordy--agriforte-staging-lxnac1a5.web.app/?view=credit-union&tenant=laborie-demo",
+        demoUrl: "https://gfp-oecs.web.app/?view=credit-union&tenant=laborie-demo",
       },
       {
         leadId: "CRM-LC-02",
@@ -346,7 +346,7 @@ export function createInitialCommercialCrmState() {
         outreachSentThisWeek: 0,
         sourceReference: "Saint Lucia Public Cooperatives Registry (Fictional Demo Record)",
         verifiedDate: "2026-12-21",
-        demoUrl: "https://askfordy--agriforte-staging-lxnac1a5.web.app/?workspace=cooperative",
+        demoUrl: "https://gfp-oecs.web.app/?workspace=cooperative",
       },
       {
         leadId: "CRM-LC-03",
@@ -361,7 +361,7 @@ export function createInitialCommercialCrmState() {
         outreachSentThisWeek: 0,
         sourceReference: "SLHTA Public Hospitality Directory (Fictional Demo Record)",
         verifiedDate: "2026-12-21",
-        demoUrl: "https://askfordy--agriforte-staging-lxnac1a5.web.app/?workspace=market",
+        demoUrl: "https://gfp-oecs.web.app/?workspace=market",
       },
       {
         leadId: "CRM-LC-04",
@@ -376,7 +376,7 @@ export function createInitialCommercialCrmState() {
         outreachSentThisWeek: 0,
         sourceReference: "govt.lc Public Ministry Directory (Fictional Demo Record)",
         verifiedDate: "2026-12-21",
-        demoUrl: "https://askfordy--agriforte-staging-lxnac1a5.web.app/?workspace=government",
+        demoUrl: "https://gfp-oecs.web.app/?workspace=government",
       },
     ],
     proposals: [],

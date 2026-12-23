@@ -4,21 +4,21 @@
 export const CLIENT_RELEASE = {
   app: "GFP-Grow, Finance Prosper",
   poweredBy: "The OECS AI Institute",
-  version: "4.3.2",
-  buildId: "20261222-gfp432",
-  cacheName: "gfp-shell-v49",
-  releasedAt: "2026-12-23T00:15:00Z",
+  version: "4.3.3",
+  buildId: "20261223-gfp433",
+  cacheName: "gfp-shell-v50",
+  releasedAt: "2026-12-23T19:30:00Z",
   branch: "agriforte-dev",
-  stagingUrl: "https://askfordy--agriforte-staging-lxnac1a5.web.app/",
+  stagingUrl: "https://gfp-oecs.web.app/",
   productionUrl: "https://askfordy.web.app/",
   repoUrl: "https://github.com/oecstrading/Ask-JACS",
   publishWorkflowUrl: "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml",
   highlights: [
-    "📘 Illustrated Sea Moss Traceability Manual & 12-Slide Evaluation Presentation (v4.3.2) — Downloadable/printable evaluation kit with 5 custom SVG architecture & workflow figures, Saint Lucia coastal cluster map, 5-year US$0/yr QR savings chart, 8-month Gantt, US$113k budget & 4 live QR codes, plus fully updated Platform User Manual, 19-Slide Deck, Brochure & Launch Letters.",
+    "🌐 Dedicated GFP Platform URL (https://gfp-oecs.web.app/) — Replaced legacy askfordy staging URLs across the entire app, Mobile PWA, QR codes, share links, launch brochure, and Sea Moss evaluation kit while keeping legacy production strictly isolated.",
+    "📘 Illustrated Sea Moss Traceability Manual & 12-Slide Evaluation Presentation — Downloadable/printable evaluation kit with 5 custom SVG architecture & workflow figures, Saint Lucia coastal cluster map, 5-year US$0/yr QR savings chart, 8-month Gantt, US$113k budget & 4 live QR codes.",
     "👥 Role-Based Access Control (RBAC) & User Management Module — Strict role-based workspace gating across Desktop & Mobile PWA, 9-role × 12-module policy matrix, last-admin protection & server-side manageUserRoleAccess Cloud Function.",
     "📱 Full-Length, Full-Width End-User Mobile Phone PWA — Edge-to-edge smartphone interface (100vw × 100dvh, 5 live tabs) + Zero-Effort Water Mode.",
     "🌊 Unified Blue & Green Economy Tab — Saint Lucia Sea Moss Traceability (BE-CLME+ 1.1.2.3), 15-Org Sea Moss Academy, Fisheries ERP & Green Economy consolidated cleanly.",
-    "🔄 Live Update & Publish Center — Safe 1-tap PWA update refresh preserving offline records plus GitHub Actions CI/CD.",
   ],
 };
 
@@ -170,9 +170,9 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
   const isStaging = /staging/i.test(st.environment || "");
   const checkedLabel = st.checkedAt ? new Date(st.checkedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "Not checked yet";
 
-  const stagingCmd = `npx firebase-tools hosting:channel:deploy agriforte-staging --project askfordy --expires 30d`;
-  const prodCmd = `git checkout main && git merge --no-ff agriforte-dev && npx firebase-tools deploy --only hosting,firestore:rules,functions --project askfordy`;
-  const rollbackCmd = `git checkout pre-agriforte-cutover && npx firebase-tools deploy --only hosting --project askfordy`;
+  const stagingCmd = `npx firebase-tools deploy --only hosting:gfp --project askfordy`;
+  const prodCmd = `git checkout main && git merge --no-ff agriforte-dev && npx firebase-tools deploy --only hosting:legacy-prod,firestore:rules,functions --project askfordy`;
+  const rollbackCmd = `git checkout pre-agriforte-cutover && npx firebase-tools deploy --only hosting:legacy-prod --project askfordy`;
 
   return `
     <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gfpPublishTitle" onclick="if(event.target===this)__AF.closeModal()">
@@ -252,7 +252,7 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
             : `
           <div class="banner info" style="margin-bottom:14px;">
             <div>
-              <strong>Zero-Secret Browser Security:</strong> Deployment credentials never live in the browser. Use our verified <strong>GitHub Actions Publish Pipeline</strong> (or authorized Firebase CLI) to run automated tests, stamp <code>/version.json</code>, and publish to Staging or Production. Every connected smartphone &amp; desktop automatically sees the new build via the <strong>🔄 Update</strong> button.
+              <strong>Zero-Secret Browser Security:</strong> Deployment credentials never live in the browser. Use our verified <strong>GitHub Actions Publish Pipeline</strong> (or authorized Firebase CLI) to run automated tests, stamp <code>/version.json</code>, and publish to GFP Staging or Legacy Production. Every connected smartphone &amp; desktop automatically sees the new build via the <strong>🔄 Update</strong> button.
             </div>
           </div>
 
@@ -261,7 +261,7 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
               <b class="tag">1. One-Click Cloud Publish (Recommended)</b>
               <h3 style="margin:6px 0 6px;color:#0E4D64;">GitHub Actions Automated Release</h3>
               <p style="margin:0 0 10px;font-size:12.5px;color:#355260;">
-                Runs all automated smoke, isolation &amp; Cloud Functions tests, updates <code>public/version.json</code>, and deploys cleanly to <strong>Staging</strong> or (with owner confirmation) <strong>Production</strong>.
+                Runs all automated smoke, isolation &amp; Cloud Functions tests, updates <code>public/version.json</code>, and deploys cleanly to <strong>GFP Hosting (gfp-oecs.web.app)</strong> or (with owner confirmation) legacy production.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <a class="go" style="text-decoration:none;display:inline-block;" href="${esc(CLIENT_RELEASE.publishWorkflowUrl)}" target="_blank" rel="noopener">🚀 Open Publish Workflow ↗</a>
@@ -271,10 +271,10 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
 
             <article style="margin:0;padding:14px;border:1px solid #C5DFDA;border-radius:14px;background:#F2FAF8;">
               <b class="tag">2. Live Channels &amp; Rollback Safety</b>
-              <h3 style="margin:6px 0 6px;color:#103D30;">Staging vs. Production Channels</h3>
+              <h3 style="margin:6px 0 6px;color:#103D30;">GFP Platform vs. Legacy Production</h3>
               <ul style="margin:0 0 10px;padding-left:18px;font-size:12.5px;color:#355260;">
-                <li><strong>Staging Preview:</strong> <a href="${esc(CLIENT_RELEASE.stagingUrl)}" target="_blank" rel="noopener">agriforte-staging ↗</a></li>
-                <li><strong>Live Production:</strong> <a href="${esc(CLIENT_RELEASE.productionUrl)}" target="_blank" rel="noopener">askfordy.web.app ↗</a></li>
+                <li><strong>GFP Platform URL:</strong> <a href="${esc(CLIENT_RELEASE.stagingUrl)}" target="_blank" rel="noopener">gfp-oecs.web.app ↗</a></li>
+                <li><strong>Legacy Production (Protected):</strong> <a href="${esc(CLIENT_RELEASE.productionUrl)}" target="_blank" rel="noopener">askfordy.web.app ↗</a></li>
                 <li><strong>Rollback Tag:</strong> <code>pre-agriforte-cutover</code> preserved</li>
                 <li><strong>Release Branch:</strong> <code>${esc(CLIENT_RELEASE.branch)}</code></li>
               </ul>
@@ -286,7 +286,7 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
             <div style="display:grid;gap:10px;margin-top:8px;">
               <div>
                 <div class="row between" style="margin-bottom:4px;">
-                  <strong style="font-size:12.5px;color:#0E4D64;">Publish to Isolated Staging Preview (30-Day URL)</strong>
+                  <strong style="font-size:12.5px;color:#0E4D64;">Publish to GFP Platform Site (https://gfp-oecs.web.app)</strong>
                   <button type="button" class="ghost" style="padding:4px 9px;font-size:11.5px;" onclick="__AF.copyPublishCmd('staging')">📋 Copy</button>
                 </div>
                 <pre style="margin:0;padding:9px 11px;border-radius:9px;background:#0F241D;color:#E7F5EE;font-size:11.5px;overflow-x:auto;">${esc(stagingCmd)}</pre>

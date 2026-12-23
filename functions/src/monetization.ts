@@ -112,7 +112,7 @@ export const createCheckoutSession = onRequest(
       const baseUrl =
         process.env.APP_BASE_URL ||
         (req.headers.origin as string) ||
-        "https://askfordy.web.app";
+        "https://gfp-oecs.web.app";
       const successUrl =
         body.successUrl || `${baseUrl}/?checkout=success&provider=${provider}`;
       const cancelUrl =

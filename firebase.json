@@ -19,108 +19,214 @@
       ]
     }
   ],
-  "hosting": {
-    "public": "public",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "headers": [
-      {
-        "source": "/sw.js",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
+  "hosting": [
+    {
+      "target": "gfp",
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "/sw.js",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/version.json",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-store, no-cache, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            }
+          ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/askJacs",
+          "function": {
+            "functionId": "askJacs",
+            "region": "us-central1"
           }
-        ]
-      },
-      {
-        "source": "/version.json",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-store, no-cache, must-revalidate"
+        },
+        {
+          "source": "/askFordy",
+          "function": {
+            "functionId": "askFordy",
+            "region": "us-central1"
           }
-        ]
-      },
-      {
-        "source": "**/*.@(js|css)",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
+        },
+        {
+          "source": "/createCheckoutSession",
+          "function": {
+            "functionId": "createCheckoutSession",
+            "region": "us-central1"
           }
-        ]
-      },
-      {
-        "source": "**",
-        "headers": [
-          {
-            "key": "X-Content-Type-Options",
-            "value": "nosniff"
-          },
-          {
-            "key": "X-Frame-Options",
-            "value": "SAMEORIGIN"
-          },
-          {
-            "key": "Referrer-Policy",
-            "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "source": "/paymentWebhook",
+          "function": {
+            "functionId": "paymentWebhook",
+            "region": "us-central1"
           }
-        ]
-      }
-    ],
-    "rewrites": [
-      {
-        "source": "/askJacs",
-        "function": {
-          "functionId": "askJacs",
-          "region": "us-central1"
+        },
+        {
+          "source": "/redeemVoucher",
+          "function": {
+            "functionId": "redeemVoucher",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/discoverSupermarketProducts",
+          "function": {
+            "functionId": "discoverSupermarketProducts",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
         }
-      },
-      {
-        "source": "/askFordy",
-        "function": {
-          "functionId": "askFordy",
-          "region": "us-central1"
+      ]
+    },
+    {
+      "target": "legacy-prod",
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "/sw.js",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/version.json",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-store, no-cache, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            }
+          ]
         }
-      },
-      {
-        "source": "/createCheckoutSession",
-        "function": {
-          "functionId": "createCheckoutSession",
-          "region": "us-central1"
+      ],
+      "rewrites": [
+        {
+          "source": "/askJacs",
+          "function": {
+            "functionId": "askJacs",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/askFordy",
+          "function": {
+            "functionId": "askFordy",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/createCheckoutSession",
+          "function": {
+            "functionId": "createCheckoutSession",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/paymentWebhook",
+          "function": {
+            "functionId": "paymentWebhook",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/redeemVoucher",
+          "function": {
+            "functionId": "redeemVoucher",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/discoverSupermarketProducts",
+          "function": {
+            "functionId": "discoverSupermarketProducts",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
         }
-      },
-      {
-        "source": "/paymentWebhook",
-        "function": {
-          "functionId": "paymentWebhook",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/redeemVoucher",
-        "function": {
-          "functionId": "redeemVoucher",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/discoverSupermarketProducts",
-        "function": {
-          "functionId": "discoverSupermarketProducts",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ]
-  },
+      ]
+    }
+  ],
   "emulators": {
     "auth": {
       "port": 9099

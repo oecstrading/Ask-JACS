@@ -25,7 +25,7 @@ import {
   runSaasProfitabilitySimulation,
 } from "./agriforte-v4-commercial-saas.js";
 
-const STAGING_BASE = "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+const STAGING_BASE = "https://gfp-oecs.web.app";
 
 // ── PART A: COMPETITIVE BENCHMARKING MATRIX (RESEARCHED 2026-12-21) ──────────
 export const COMPETITIVE_BENCHMARK_DATE = "2026-12-21";

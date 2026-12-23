@@ -574,7 +574,7 @@ export function renderSeaMossTraceabilityPage(smState, ctx = {}) {
   const origin =
     typeof window !== "undefined" && window.location?.origin?.startsWith("http")
       ? window.location.origin
-      : "https://askfordy--agriforte-staging-lxnac1a5.web.app";
+      : "https://gfp-oecs.web.app";
 
   const selectedBatch = (st.batches || []).find((b) => b.id === st.selectedBatchId) || st.batches[0];
   const backTrace = traceBatchBack(st, selectedBatch.id);

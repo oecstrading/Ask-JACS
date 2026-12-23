@@ -896,7 +896,7 @@ export function buildSpecialistEscalationReport({
   country = { name: "Saint Lucia", ministry: "Ministry of Agriculture" },
   roleLabel = "Farmer",
   farmName = "Caribbean Farm",
-  baseUrl = "https://askfordy.web.app/",
+  baseUrl = "https://gfp-oecs.web.app/",
 } = {}) {
   const fp = caseRecord?.fieldPrescription || {};
   const sevMeta = SEVERITY_TRIAGE_META[fp.severityLevel || "routine"] || SEVERITY_TRIAGE_META.routine;
