@@ -1433,6 +1433,53 @@ test("v4.4.0 SIDS Farm Automation Fail-Safe Evaluator enforces token auth, E-STO
   assert.equal(clamped.clampedDurationMinutes, 25);
 });
 
+import { normalizeMarketPriceRows } from "../marketPriceFeed";
+
+test("v4.5.0 Market Price Feed Normalizer (OG4) validates SLUMPA/NAMIS/JAMIS rows, computes direct margin uplift, and rejects invalid/duplicate entries", () => {
+  const res = normalizeMarketPriceRows([
+    {
+      commodity: "Roma Tomatoes",
+      territory: "Saint Lucia",
+      marketName: "Castries Central (SLUMPA)",
+      sourceFeed: "SLUMPA Official CSV",
+      unit: "lb",
+      farmgateXcd: 4.0,
+      wholesaleXcd: 5.2,
+      retailXcd: 7.2,
+      date: "2026-12-28",
+    },
+    // Duplicate commodity + territory + date must be rejected
+    {
+      commodity: "Roma Tomatoes",
+      territory: "Saint Lucia",
+      wholesaleXcd: 5.5,
+      date: "2026-12-28",
+    },
+    // Invalid negative wholesale price must be rejected
+    {
+      commodity: "Dasheen",
+      territory: "Dominica",
+      wholesaleXcd: -2,
+      date: "2026-12-28",
+    },
+    // Valid NAMIS row with auto-derived farmgate & retail
+    {
+      commodity: "Sweet Potato",
+      territory: "Trinidad & Tobago",
+      sourceFeed: "NAMDEVCO NAMIS",
+      wholesaleXcd: 3.5,
+      date: "2026-12-28",
+    },
+  ]);
+
+  assert.equal(res.accepted.length, 2);
+  assert.equal(res.rejected.length, 2);
+  assert.equal(res.accepted[0].directMarginUpliftPct, 80);
+  assert.equal(res.accepted[1].farmgateXcd, 2.73);
+  assert.equal(res.accepted[1].retailXcd, 4.73);
+});
+
+
 
 
 

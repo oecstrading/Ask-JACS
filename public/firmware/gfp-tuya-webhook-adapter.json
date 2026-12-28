@@ -1,0 +1,17 @@
+{
+  "schema": "gfp-tuya-webhook-adapter/v1",
+  "webhookUrl": "https://gfp-oecs.web.app/iotIngestTelemetry",
+  "requiredHeader": "x-gfp-device-token",
+  "devId": "tuya-valve-slu-01",
+  "tenantId": "slu-dennery-farm",
+  "enterpriseId": "SLU-GRN-09",
+  "requestedAction": "open_drip_valve_zone_a",
+  "requestedDurationMinutes": 20,
+  "status": [
+    { "code": "soilMoisturePct", "value": 24 },
+    { "code": "tankLevelPct", "value": 65 },
+    { "code": "rainForecastMm", "value": 1.0 },
+    { "code": "switch_1", "value": true }
+  ],
+  "notes": "GFP server-side safety guard enforces 25-min hard max-run cap, <15% rainwater tank dry-run cutoff, Rain-Skip >= 4mm, and strips private GPS fields automatically."
+}

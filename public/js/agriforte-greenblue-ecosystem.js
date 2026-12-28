@@ -322,6 +322,10 @@ export function renderGreenBlueWorkspacePage(ctx) {
     lastGrantConcept,
     seaMossHtml = "",
     automationHtml = "",
+    offlineVisionHtml = "",
+    marketPricesHtml = "",
+    verifierHtml = "",
+    regionalPartners = [],
     seaMossTraining = [],
     seaMossRepos = [],
     seaMossParams = [],
@@ -413,6 +417,9 @@ export function renderGreenBlueWorkspacePage(ctx) {
 
     <nav class="af-submod-bar" aria-label="Blue and Green Economy tabs">
       <button type="button" class="${subTab === "automation" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('automation')">🤖 Farm &amp; Livestock Automation</button>
+      <button type="button" class="${subTab === "offline_triage" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('offline_triage')">⚡ Offline Vision Triage (15 OECS)</button>
+      <button type="button" class="${subTab === "market_prices" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('market_prices')">📊 Market Prices (SLUMPA · NAMIS · JAMIS)</button>
+      <button type="button" class="${subTab === "verifier_hub" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('verifier_hub')">🛡️ Verifier Sign-Off &amp; Registry</button>
       <button type="button" class="${subTab === "seamoss_trace" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('seamoss_trace')">🪸 Sea Moss Traceability (SLU)</button>
       <button type="button" class="${subTab === "seamoss_academy" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('seamoss_academy')">🌊 Sea Moss Academy &amp; Global Repo</button>
       <button type="button" class="${subTab === "green_economy" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('green_economy')">🌿 Green Economy Hub</button>
@@ -426,6 +433,12 @@ export function renderGreenBlueWorkspacePage(ctx) {
   let body = "";
   if (subTab === "automation") {
     body = automationHtml || `<section class="surface-card"><p>Loading Farm &amp; Livestock Automation Hub…</p></section>`;
+  } else if (subTab === "offline_triage") {
+    body = offlineVisionHtml || `<section class="surface-card"><p>Loading Offline On-Device Vision Triage…</p></section>`;
+  } else if (subTab === "market_prices") {
+    body = marketPricesHtml || `<section class="surface-card"><p>Loading Caribbean Market Price Intelligence Hub…</p></section>`;
+  } else if (subTab === "verifier_hub") {
+    body = verifierHtml || `<section class="surface-card"><p>Loading Accredited Verifier Workbench…</p></section>`;
   } else if (subTab === "seamoss_trace") {
     body = seaMossHtml || `<section class="surface-card"><p>Loading Saint Lucia Sea Moss Traceability System…</p></section>`;
   } else if (subTab === "seamoss_academy") {
@@ -518,6 +531,28 @@ export function renderGreenBlueWorkspacePage(ctx) {
           </div>
         </article>
       </div>
+      ${
+        regionalPartners.length
+          ? `<section class="surface-card" style="padding:16px;margin-top:12px;border:1px solid #C5DFDA;">
+               <b class="tag">Gap OG7 Closed · 20-Source Regional Interoperability (+6 Caribbean Partner Platforms)</b>
+               <h3 style="margin:6px 0 8px;color:#0E4D64;">🤝 Direct Partner Links: CARDI · FAO · CDB · CRFM · IICA</h3>
+               <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+                 ${regionalPartners
+                   .map(
+                     (p) => `<article class="portal-card" style="margin:0;">
+                       <div>
+                         <b class="tag">${esc(p.badge)}</b>
+                         <h4 style="margin:5px 0 4px;color:#103D30;font-size:14px;">${p.icon} ${esc(p.name)}</h4>
+                         <p style="margin:0 0 8px;font-size:12px;">${esc(p.description)}</p>
+                       </div>
+                       <a class="btn-link" href="${esc(p.homeUrl)}" target="_blank" rel="noopener">Open Partner Portal ↗</a>
+                     </article>`
+                   )
+                   .join("")}
+               </div>
+             </section>`
+          : ""
+      }
     `;
   } else if (subTab === "blue_erp") {
     body = `

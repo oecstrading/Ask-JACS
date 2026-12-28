@@ -849,6 +849,14 @@ export function renderFarmAutomationHub(autoState, ctx = {}) {
           </div>
         </div>
 
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #C5DFDA;">
+          <a class="ghost" style="text-decoration:none;font-size:12px;padding:7px 11px;" href="/firmware/gfp-esp32-solar-controller.ino" download>⬇️ Download ESP32 Sketch (.ino)</a>
+          <a class="ghost" style="text-decoration:none;font-size:12px;padding:7px 11px;" href="/firmware/gfp-lorawan-ttn-decoder.js" download>⬇️ Download LoRaWAN Decoder (.js)</a>
+          <a class="ghost" style="text-decoration:none;font-size:12px;padding:7px 11px;" href="/firmware/gfp-shelly-gen2-script.js" download>⬇️ Download Shelly Gen2/3 Script (.js)</a>
+          <a class="ghost" style="text-decoration:none;font-size:12px;padding:7px 11px;" href="/firmware/gfp-tuya-webhook-adapter.json" download>⬇️ Download Tuya Adapter (.json)</a>
+          <a class="go" style="text-decoration:none;font-size:12px;padding:7px 11px;" href="/docs/saint-lucia-pilot-kit.html" target="_blank" rel="noopener">📋 90-Day Saint Lucia IoT Trial &amp; Pilot MOU Kit ↗</a>
+        </div>
+
         ${
           st.lastWebhookResult
             ? `<div class="banner ${st.lastWebhookResult.ok ? "info" : "warn"}" style="margin-top:12px;">

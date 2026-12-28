@@ -113,6 +113,26 @@ import {
   stageAutoMarketListing,
 } from "./gfp-farm-automation.js";
 import {
+  analyzeImageDataUrlOffline,
+  createOfflineVisionState,
+  enqueueOfflineVisionCase,
+  renderOfflineVisionTriagePanel,
+  runOfflineFieldTriage,
+} from "./gfp-offline-vision-triage.js";
+import {
+  createMarketPriceState,
+  importMarketPriceCsvIntoState,
+  renderMarketPriceIntelligenceHub,
+  submitEnumeratorPriceObservation,
+} from "./gfp-market-prices.js";
+import {
+  createVerifierWorkbenchState,
+  parseOfficialRegistryCsv,
+  renderVerifierWorkbench,
+  signVerifierAttestation,
+} from "./gfp-verifier-workbench.js";
+import { REGIONAL_PARTNER_PLATFORMS } from "./knowledgeRepositories.js";
+import {
   applyPlatformUpdateNow,
   checkForPlatformUpdates,
   CLIENT_RELEASE,
@@ -654,6 +674,9 @@ const state = {
   zeroEffort: createZeroEffortState("farmer"),
   seaMossTrace: createSeaMossTraceabilityState(),
   farmAutomation: createFarmAutomationState(),
+  offlineVision: createOfflineVisionState(),
+  marketPrices: createMarketPriceState(),
+  verifierWorkbench: createVerifierWorkbenchState(),
   afDashboardRole: "farmer",
   afDemoMode: true,
   // Geospatial / Map state
@@ -9195,6 +9218,10 @@ function renderGreenBlueHub() {
     lastGrantConcept: state.afGbLastGrant,
     seaMossHtml: renderSeaMossTraceabilityPage(state.seaMossTrace, { online: state.online }),
     automationHtml: renderFarmAutomationHub(state.farmAutomation, { online: state.online }),
+    offlineVisionHtml: renderOfflineVisionTriagePanel(state.offlineVision, { territoryName: territory().name }),
+    marketPricesHtml: renderMarketPriceIntelligenceHub(state.marketPrices),
+    verifierHtml: renderVerifierWorkbench(state.verifierWorkbench),
+    regionalPartners: REGIONAL_PARTNER_PLATFORMS,
     seaMossTraining: SEAMOSS_TRAINING_MODULES,
     seaMossRepos: SEAMOSS_GLOBAL_REPOSITORIES,
     seaMossParams: SEAMOSS_KEY_PARAMETERS,
@@ -9934,6 +9961,188 @@ actions.autoStageMarket = (proposalId) => {
   }
   render();
   showToast(`📣 Harvest listing staged & WhatsApp alert copied!`);
+};
+
+// ===== v4.5.0 OFFLINE VISION TRIAGE (OG8) ACTIONS =====
+actions.ovSetSubject = (subject) => {
+  state.offlineVision.subject = subject;
+  state.offlineVision.statusNote = "";
+  render();
+};
+
+actions.ovSetSpecies = (val) => {
+  state.offlineVision.speciesQuery = val;
+};
+
+actions.ovToggleChip = (chipId) => {
+  const arr = state.offlineVision.selectedChips || [];
+  state.offlineVision.selectedChips = arr.includes(chipId) ? arr.filter((c) => c !== chipId) : [...arr, chipId];
+  render();
+};
+
+actions.ovAnalyzePhotoFile = (inputEl) => {
+  const file = inputEl?.files?.[0];
+  if (!file || typeof FileReader === "undefined") return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const metrics = await analyzeImageDataUrlOffline(reader.result);
+    state.offlineVision.photoLabel = file.name;
+    state.offlineVision.lastResult = runOfflineFieldTriage({
+      subject: state.offlineVision.subject,
+      speciesQuery: state.offlineVision.speciesQuery,
+      symptomChips: state.offlineVision.selectedChips,
+      visualMetrics: metrics,
+      territory: territory().name,
+    });
+    state.offlineVision.statusNote = `Analyzed "${file.name}" on-device (${metrics.sampledPixels} px · Dominant: ${metrics.dominantVisualSignal}). Zero internet required.`;
+    render();
+    showToast("⚡ Photo analyzed 100% on-device!");
+  };
+  reader.readAsDataURL(file);
+};
+
+actions.ovRunTriage = () => {
+  state.offlineVision.lastResult = runOfflineFieldTriage({
+    subject: state.offlineVision.subject,
+    speciesQuery: state.offlineVision.speciesQuery,
+    symptomChips: state.offlineVision.selectedChips,
+    visualMetrics: state.offlineVision.lastResult?.visualMetrics || null,
+    territory: territory().name,
+  });
+  state.offlineVision.statusNote = `On-device triage completed (${state.offlineVision.lastResult.primary.name}).`;
+  render();
+  showToast("⚡ On-Device Offline Triage Updated");
+};
+
+actions.ovQueueForCloud = () => {
+  if (!state.offlineVision.lastResult) actions.ovRunTriage();
+  const entry = enqueueOfflineVisionCase(state.offlineVision, state.offlineVision.lastResult);
+  state.offlineVision.statusNote = `Case ${entry.triageId} saved to offline queue — ready for AskJACS Gemini Vision confirmation on reconnect.`;
+  render();
+  showToast(`☁️ Queued ${entry.triageId} for cloud confirmation`);
+};
+
+actions.ovSpeak = (lang) => {
+  const res =
+    state.offlineVision.lastResult ||
+    runOfflineFieldTriage({
+      subject: state.offlineVision.subject,
+      speciesQuery: state.offlineVision.speciesQuery,
+      symptomChips: state.offlineVision.selectedChips,
+      territory: territory().name,
+    });
+  zeSpeak(lang === "kw" ? res.kweyolSpeech : res.enSpeech);
+  showToast(lang === "kw" ? "🗣️ Kwéyòl triage alert spoken" : "🔊 English triage alert spoken");
+};
+
+// ===== v4.5.0 CARIBBEAN MARKET PRICE FEED (OG4) ACTIONS =====
+actions.mpSetTab = (tab) => {
+  state.marketPrices.activeTab = tab || "benchmarks";
+  state.marketPrices.statusBanner = "";
+  render();
+};
+
+actions.mpSetTerritory = (t) => {
+  state.marketPrices.territoryFilter = t || "all";
+  render();
+};
+
+actions.mpSetSearch = (q) => {
+  state.marketPrices.searchQuery = q || "";
+  render();
+};
+
+actions.mpSubmitEnumerator = () => {
+  const commodity = document.getElementById("mpEnumCommodity")?.value || "";
+  const territoryVal = document.getElementById("mpEnumTerritory")?.value || "Saint Lucia";
+  const marketName = document.getElementById("mpEnumMarket")?.value || "Castries Market";
+  const unit = document.getElementById("mpEnumUnit")?.value || "lb";
+  const farmgateXcd = Number(document.getElementById("mpEnumFarmgate")?.value || 0);
+  const wholesaleXcd = Number(document.getElementById("mpEnumWholesale")?.value || 0);
+  const retailXcd = Number(document.getElementById("mpEnumRetail")?.value || 0);
+  const res = submitEnumeratorPriceObservation(state.marketPrices, {
+    commodity,
+    territory: territoryVal,
+    marketName,
+    unit,
+    farmgateXcd,
+    wholesaleXcd,
+    retailXcd,
+    enumeratorName: state.profile?.name || "Extension Officer",
+  });
+  if (!res.ok) {
+    showToast(`⚠️ ${res.error}`);
+    return;
+  }
+  state.marketPrices.activeTab = "benchmarks";
+  state.marketPrices.statusBanner = `Logged verified enumerator quote: ${res.record.commodity} (${res.record.territory}) @ EC$${res.record.wholesaleXcd.toFixed(2)}/${res.record.unit} wholesale.`;
+  render();
+  showToast("📊 Verified market price observation logged!");
+};
+
+actions.mpImportCsv = () => {
+  const csvText = document.getElementById("mpCsvInput")?.value || state.marketPrices.csvDraft;
+  state.marketPrices.csvDraft = csvText;
+  const res = importMarketPriceCsvIntoState(state.marketPrices, csvText);
+  if (!res.ok) {
+    showToast(`⚠️ ${res.errors?.[0] || "Invalid CSV"}`);
+    return;
+  }
+  state.marketPrices.activeTab = "benchmarks";
+  state.marketPrices.statusBanner = `Imported Caribbean price feed: ${res.addedCount} added, ${res.updatedCount} updated (${res.errors.length} skipped).`;
+  render();
+  showToast(`📥 Imported ${res.addedCount + res.updatedCount} market price benchmarks!`);
+};
+
+actions.mpExportCsv = () => {
+  const header = "commodity,territory,market_name,source_feed,unit,farmgate_xcd,wholesale_xcd,retail_xcd,date";
+  const lines = state.marketPrices.records.map((r) =>
+    [r.commodity, r.territory, r.marketName, r.sourceFeed, r.unit, r.farmgateXcd, r.wholesaleXcd, r.retailXcd, r.updatedAt].join(",")
+  );
+  const blob = new Blob([[header, ...lines].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gfp-caribbean-market-prices.csv";
+  a.click();
+  showToast("⬇️ Exported Caribbean market price benchmarks (.csv)");
+};
+
+// ===== v4.5.0 ACCREDITED VERIFIER WORKBENCH (OG6) ACTIONS =====
+actions.vwSetTab = (tab) => {
+  state.verifierWorkbench.activeTab = tab || "queue";
+  state.verifierWorkbench.statusBanner = "";
+  render();
+};
+
+actions.vwSign = (requestId, decision) => {
+  const res = signVerifierAttestation(state.verifierWorkbench, {
+    requestId,
+    decision,
+    verifierUid: state.verifierWorkbench.activeVerifierUid,
+    verifierRole: state.verifierWorkbench.activeVerifierRole,
+    verifierBadge: state.verifierWorkbench.activeVerifierBadge,
+  });
+  if (!res.ok) {
+    showToast(`🛡️ Blocked: ${res.reason}`);
+    return;
+  }
+  state.verifierWorkbench.statusBanner = `Signed ${decision} for ${res.request.enterpriseName} — SHA-256 Fingerprint: ${res.attestationHash.slice(0, 26)}…`;
+  render();
+  showToast(`🔐 Cryptographic attestation signed (${res.request.officialId})`);
+};
+
+actions.vwImportRegistry = () => {
+  const csvText = document.getElementById("vwRegistryCsv")?.value || state.verifierWorkbench.csvDraft;
+  state.verifierWorkbench.csvDraft = csvText;
+  const res = parseOfficialRegistryCsv(csvText, state.verifierWorkbench.officialRegistry);
+  if (!res.ok) {
+    showToast(`⚠️ ${res.errors?.[0] || "Invalid registry CSV"}`);
+    return;
+  }
+  state.verifierWorkbench.officialRegistry = [...res.imported, ...state.verifierWorkbench.officialRegistry];
+  state.verifierWorkbench.statusBanner = `Synced Official Registry CSV: ${res.imported.length} new IDs added (${res.expiredCount} expired flagged, ${res.duplicates.length} duplicates skipped).`;
+  render();
+  showToast(`🏛️ Synced ${res.imported.length} official Farmer/Vessel IDs!`);
 };
 
 function zeVibrate(pattern = [40]) {
@@ -17089,6 +17298,15 @@ async function boot() {
   } else if (viewParam === "automation" || viewParam === "smart-farm") {
     state.page = 17;
     state.afGbSubTab = "automation";
+  } else if (viewParam === "offline-triage" || viewParam === "offline-vision") {
+    state.page = 17;
+    state.afGbSubTab = "offline_triage";
+  } else if (viewParam === "prices" || viewParam === "market-prices") {
+    state.page = 17;
+    state.afGbSubTab = "market_prices";
+  } else if (viewParam === "verifier" || viewParam === "registry") {
+    state.page = 17;
+    state.afGbSubTab = "verifier_hub";
   } else if (viewParam === "seamoss" || viewParam === "traceability") {
     state.page = 20;
     const batchParam = (params.get("batch") || "").trim();

@@ -1721,6 +1721,9 @@ const { pathToFileURL } = require("node:url");
     "public/js/qr-share.js",
     "public/js/gfp-role-experience.js",
     "public/js/gfp-farm-automation.js",
+    "public/js/gfp-offline-vision-triage.js",
+    "public/js/gfp-market-prices.js",
+    "public/js/gfp-verifier-workbench.js",
   ];
   for (const file of publicFiles) {
     const content = fs.readFileSync(file, "utf8");
@@ -1991,5 +1994,130 @@ const { pathToFileURL } = require("node:url");
   const mpwaAutoHtml = mpwaMod.renderMobilePwaApp({ ...mpwaState, tab: "bluegreen", blueGreenSub: "automation" }, { farmAutomation: autoState, seaMossTrace: smState, seaMossRepos: smAcad.SEAMOSS_GLOBAL_REPOSITORIES });
   assert.ok(mpwaAutoHtml.includes("Farm &amp; Livestock Automation") && mpwaAutoHtml.includes("Open Full Automation Hub"), "Mobile PWA Blue/Green Auto sub-tab must render live Automation controls");
 
-  console.log("ALL GFP-Grow, Finance Prosper v4.4.0 Prompts 01–34 + Farm & Livestock Automation Hub (6 SIDS Presets + Dual LoRaWAN/ESP32 & Shelly/Tuya Bridge + Credit Union ROI Loan) + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + Full-Screen Mobile PWA + RBAC User Management + Update/Publish Center + AskJACS Parity smoke tests passed!");
+  // 14w. v4.5.0 Regional Gap-Closure Release (OG8 Offline Vision, OG4 Market Price Feeds, OG6 Verifier Workbench, OG7 20-Source Repos, OG5 Firmware Bundle, OG1/OG3 Blaze Provisioning & Pilot MOU Kit)
+  // OG8: On-Device Offline Field Vision & 15-Condition OECS Triage
+  const ovMod = await import("./public/js/gfp-offline-vision-triage.js");
+  assert.strictEqual(ovMod.OFFLINE_OECS_CONDITIONS.length, 15, "Offline Vision Triage must cover Top 15 OECS crop, livestock & sea moss conditions");
+  const pxRes = ovMod.analyzeImagePixelsOffline(
+    new Uint8ClampedArray([
+      220, 220, 215, 255, // powdery white
+      175, 160, 45, 255,  // chlorosis yellow
+      40, 30, 25, 255,    // necrosis dark
+      50, 145, 55, 255,   // healthy green
+    ]),
+    2,
+    2
+  );
+  assert.strictEqual(pxRes.sampledPixels, 4);
+  assert.strictEqual(pxRes.powderyWhitePct, 25);
+  assert.strictEqual(pxRes.chlorosisPct, 25);
+  assert.strictEqual(pxRes.necrosisPct, 25);
+  assert.strictEqual(pxRes.healthyGreenPct, 25);
+
+  const newcastleTriage = ovMod.runOfflineFieldTriage({
+    subject: "livestock",
+    speciesQuery: "Broiler",
+    symptomChips: ["sudden_mortality", "respiratory_gasping", "twisted_neck_neuro"],
+    territory: "Saint Lucia",
+  });
+  assert.strictEqual(newcastleTriage.primary.id, "newcastle_alert");
+  assert.strictEqual(newcastleTriage.severity, "critical");
+
+  const iceIceTriage = ovMod.runOfflineFieldTriage({
+    subject: "blue",
+    speciesQuery: "Sea Moss",
+    symptomChips: ["white_powdery_coat", "water_temp_salinity_stress"],
+    visualMetrics: { ...pxRes, dominantVisualSignal: "powdery_white" },
+  });
+  assert.strictEqual(iceIceTriage.primary.id, "seamoss_ice_ice");
+
+  const ovState = ovMod.createOfflineVisionState();
+  const queuedCase = ovMod.enqueueOfflineVisionCase(ovState, newcastleTriage);
+  assert.strictEqual(queuedCase.syncStatus, "queued_for_cloud_gemini");
+  const ovHtml = ovMod.renderOfflineVisionTriagePanel(ovState, { territoryName: "Saint Lucia" });
+  assert.ok(ovHtml.includes("Offline On-Device Vision") && ovHtml.includes("Top 15 OECS Conditions"), "Offline Vision Triage panel must render cleanly");
+  assert.ok(!legacyBrandRe.test(ovHtml), "Offline Vision Triage panel must contain zero legacy brand strings");
+
+  // OG4: Caribbean Market Price Feed & Enumerator Hub
+  const mpMod = await import("./public/js/gfp-market-prices.js");
+  assert.ok(mpMod.SEED_CARIBBEAN_MARKET_PRICES.length >= 14, "Must seed at least 14 Caribbean market price quotes");
+  const mpState = mpMod.createMarketPriceState();
+  const csvImp = mpMod.importMarketPriceCsvIntoState(mpState, mpMod.SAMPLE_MARKET_CSV);
+  assert.strictEqual(csvImp.ok, true);
+  assert.ok(csvImp.addedCount + csvImp.updatedCount === 4, "Must import all 4 sample SLUMPA/DEXIA/NAMIS/JAMIS rows");
+  const enumRes = mpMod.submitEnumeratorPriceObservation(mpState, {
+    commodity: "Breadfruit",
+    territory: "Saint Lucia",
+    marketName: "Soufrière Market",
+    farmgateXcd: 2.5,
+    wholesaleXcd: 3.5,
+    retailXcd: 5.0,
+  });
+  assert.strictEqual(enumRes.ok, true);
+  const fair = mpMod.evaluateListingPriceFairness(mpState.records, "Dasheen", 3.6, "Saint Lucia");
+  assert.ok(fair && fair.rating === "At Market", "Fair price check must evaluate asking price against Saint Lucia benchmark");
+  const mpHtml = mpMod.renderMarketPriceIntelligenceHub(mpState);
+  assert.ok(mpHtml.includes("Caribbean Wholesale, Retail &amp; Farmgate Price Feed Hub") && mpHtml.includes("SLUMPA"), "Market Price Hub must render benchmarks");
+  assert.ok(!legacyBrandRe.test(mpHtml), "Market Price Hub must contain zero legacy brand strings");
+
+  // OG6: Accredited Verifier Sign-Off Workbench & Official Registry Importer
+  const vwMod = await import("./public/js/gfp-verifier-workbench.js");
+  const vwState = vwMod.createVerifierWorkbenchState();
+  const regImp = vwMod.parseOfficialRegistryCsv(vwMod.SAMPLE_OFFICIAL_REGISTRY_CSV, vwState.officialRegistry);
+  assert.strictEqual(regImp.ok, true);
+  assert.strictEqual(regImp.imported.length, 4, "Must parse all 4 official Farmer/Vessel/Sea Moss registry rows");
+  assert.strictEqual(regImp.expiredCount, 1, "Must detect 1 expired registry ID automatically");
+  // Negative test: block self-verification
+  assert.strictEqual(
+    vwMod.signVerifierAttestation(vwState, {
+      requestId: "VER-REQ-001",
+      verifierUid: "FARMER-SLU-001",
+      verifierRole: "extension_officer",
+    }).code,
+    "SELF_VERIFICATION_FORBIDDEN"
+  );
+  // Negative test: block unauthorized farmer role
+  assert.strictEqual(
+    vwMod.signVerifierAttestation(vwState, {
+      requestId: "VER-REQ-001",
+      verifierUid: "OTHER-FARMER",
+      verifierRole: "farmer",
+    }).code,
+    "UNAUTHORIZED_VERIFIER_ROLE"
+  );
+  // Positive test: accredited extension officer signs SHA-256 attestation
+  const signedAtt = vwMod.signVerifierAttestation(vwState, {
+    requestId: "VER-REQ-001",
+    verifierUid: "EXT-SLU-004",
+    verifierRole: "extension_officer",
+  });
+  assert.strictEqual(signedAtt.ok, true);
+  assert.ok(signedAtt.attestationHash.startsWith("sha256-gfp-"), "Signed attestation must produce deterministic SHA-256 fingerprint");
+  const vwHtml = vwMod.renderVerifierWorkbench(vwState);
+  assert.ok(vwHtml.includes("Accredited Extension &amp; Fisheries Verifier Workbench"), "Verifier Workbench must render cleanly");
+  assert.ok(!legacyBrandRe.test(vwHtml), "Verifier Workbench must contain zero legacy brand strings");
+
+  // OG7: 20-Source Regional Partner Interoperability Upgrade
+  assert.strictEqual(repoMod.REGIONAL_PARTNER_PLATFORMS.length, 6, "Must configure 6 verified Caribbean partner platforms");
+  assert.strictEqual(repoMod.ALL_KNOWLEDGE_SOURCES.length, 20, "Total authoritative knowledge sources must equal 20 (14 core + 6 regional partners)");
+  assert.ok(repoMod.REGIONAL_PARTNER_PLATFORMS.every((p) => /^https:\/\//.test(p.homeUrl)), "All 6 regional partner links must use HTTPS");
+
+  // OG5 & OG1/OG3: Flash-Ready Firmware Bundle, Provisioning Scripts & Saint Lucia Pilot MOU Kit
+  for (const fwFile of [
+    "public/firmware/gfp-esp32-solar-controller.ino",
+    "public/firmware/gfp-lorawan-ttn-decoder.js",
+    "public/firmware/gfp-shelly-gen2-script.js",
+    "public/firmware/gfp-tuya-webhook-adapter.json",
+  ]) {
+    assert.ok(fs.existsSync(path.join(__dirname, fwFile)), `Downloadable firmware file must exist: ${fwFile}`);
+  }
+  const provSh = fs.readFileSync(path.join(__dirname, "scripts", "provision-gfp-backend.sh"), "utf8");
+  assert.ok(provSh.includes("AF-SEC-002") && provSh.includes("--allow-production-cutover"), "Blaze provisioning script must enforce AF-SEC-002 legacy production guard");
+  assert.ok(fs.existsSync(path.join(__dirname, "scripts", "set-admin-claims.mjs")), "Admin Custom-Claims bootstrap script must exist");
+  const pilotKitHtml = fs.readFileSync(path.join(__dirname, "public", "docs", "saint-lucia-pilot-kit.html"), "utf8");
+  assert.ok(pilotKitHtml.includes("90-Day Saint Lucia Field IoT") && pilotKitHtml.includes("Laborie Co-operative Credit Union"), "Saint Lucia Pilot MOU & IoT Kit must exist");
+  assert.ok(!legacyBrandRe.test(pilotKitHtml), "Saint Lucia Pilot Kit must contain zero legacy brand strings");
+  assert.ok(fs.existsSync(path.join(__dirname, "public", "docs", "GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf")), "Comparative Analysis PDF must exist in public/docs/");
+
+  console.log("ALL GFP-Grow, Finance Prosper v4.5.0 Regional Gap-Closure (OG1/OG3/OG4/OG5/OG6/OG7/OG8) + Farm Automation Hub (v4.4.0) + Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Full-Screen Mobile PWA + RBAC User Management + AskJACS Parity smoke tests passed!");
 })();

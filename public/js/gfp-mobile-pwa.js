@@ -543,6 +543,9 @@ export function renderMobilePwaApp(mState, ctx = {}) {
     ];
     const apps = [
       { ico: "🤖", title: "Farm Automation", sub: "Solar drip, poultry & LoRa", page: 17, act: "__AF.openBlueGreenTab('automation');__AF.exitMobileToPage(17)" },
+      { ico: "⚡", title: "Offline Vision Triage", sub: "Zero-signal 15 OECS pests", page: 17, act: "__AF.openBlueGreenTab('offline_triage');__AF.exitMobileToPage(17)" },
+      { ico: "📊", title: "Market Price Feeds", sub: "SLUMPA, NAMIS & JAMIS", page: 17, act: "__AF.openBlueGreenTab('market_prices');__AF.exitMobileToPage(17)" },
+      { ico: "🛡️", title: "Verifier Sign-Off", sub: "SHA-256 ID & Passport", page: 17, act: "__AF.openBlueGreenTab('verifier_hub');__AF.exitMobileToPage(17)" },
       { ico: "🛒", title: "Marketplace", sub: "Live harvest & orders", page: 2, act: "__AF.exitMobileToPage(2)" },
       { ico: "🪪", title: "Farm Passport", sub: "QR & consent sharing", page: 11, act: "__AF.exitMobileToPage(11)" },
       { ico: "🏦", title: "Laborie CU Pilot", sub: "EC$1.25M Credit Union", page: 16, act: "__AF.exitMobileToPage(16)" },

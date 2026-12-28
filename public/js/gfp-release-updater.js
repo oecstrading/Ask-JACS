@@ -4,20 +4,20 @@
 export const CLIENT_RELEASE = {
   app: "GFP-Grow, Finance Prosper",
   poweredBy: "The OECS AI Institute",
-  version: "4.4.0",
-  buildId: "20261228-gfp440",
-  cacheName: "gfp-shell-v51",
-  releasedAt: "2026-12-28T15:30:00Z",
+  version: "4.5.0",
+  buildId: "20261228-gfp450",
+  cacheName: "gfp-shell-v52",
+  releasedAt: "2026-12-28T17:55:00Z",
   branch: "agriforte-dev",
   stagingUrl: "https://gfp-oecs.web.app/",
   productionUrl: "https://askfordy.web.app/",
   repoUrl: "https://github.com/oecstrading/Ask-JACS",
   publishWorkflowUrl: "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml",
   highlights: [
-    "🤖 Smallholder Farm & Livestock Automation Hub (v4.4.0) — 6 closed-loop SIDS presets (Solar Drip, Mauritius LoRaWAN Greenhouse, Poultry THI/NH₃, Pasture Fence/Trough Security, Tilapia Aerator, Sea Moss GMP Drying Gate), fail-safe E-STOP/Rain-Skip/Max-Run interlocks, LoRaWAN + ESP32 + Shelly + Tuya Cloud Function webhooks, Hardware ROI Calculator with 1-tap Credit Union Climate-Smart Loan prefill & Stage-5 Auto-Marketing.",
-    "🌐 Dedicated GFP Platform URL (https://gfp-oecs.web.app/) — Permanent GFP Hosting site isolated from legacy production askfordy.web.app.",
-    "📘 Illustrated Sea Moss Traceability Manual & 12-Slide Evaluation Presentation — 5 custom SVG architecture & workflow figures, 8-month Gantt, US$113k budget & 4 live QR codes.",
-    "👥 9-Role RBAC User Management & Full-Screen Mobile Phone PWA — Edge-to-edge 100vw × 100dvh smartphone app with Zero-Effort Water Mode.",
+    "⚡ Regional Gap-Closure Release (v4.5.0) — 100% On-Device Offline Field Vision Triage (Top 15 OECS pests/diseases), Caribbean Market Price Feed & Enumerator Hub (SLUMPA/NAMIS/JAMIS + CSV importer + /ingestMarketPriceFeed), Accredited Verifier SHA-256 Sign-Off Workbench, 20-Source Regional Partner Integrations (CARDI Dr. Agro & AlimenTro, FAO Hand-in-Hand, CDB CSAKIP, CRFM FEWER, IICA Fab Lab), downloadable ESP32/LoRaWAN/Shelly/Tuya firmware bundle, one-command Blaze provisioning scripts & Saint Lucia Pilot MOU Kit.",
+    "🤖 Smallholder Farm & Livestock Automation Hub (v4.4.0) — 6 SIDS presets, fail-safe E-STOP/Rain-Skip/Max-Run interlocks, LoRaWAN + ESP32 + Shelly + Tuya webhooks & Credit Union Climate Loan ROI.",
+    "📊 Caribbean Comparative Benchmark & Gap Report PDF — 8-page executive analysis comparing GFP against CDB, FAO, CARDI, IICA, CRFM & National MIS.",
+    "🪸 BE-CLME+ Saint Lucia Sea Moss Traceability & Full-Screen Mobile Phone PWA — 10-CTE lineage, US$0/yr ISO QR & Zero-Effort Kwéyòl Water Mode.",
   ],
 };
 

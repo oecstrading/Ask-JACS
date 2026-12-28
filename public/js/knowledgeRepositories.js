@@ -405,3 +405,104 @@ export function buildRecommendedLinksForQuestion(
     recommendedLinks: [...orderedRepos, built.youtubeLink],
   };
 }
+
+// ============================================================
+// D. VERIFIED REGIONAL CARIBBEAN PARTNER PLATFORMS (+6 -> 20 TOTAL SOURCES · OG7)
+// ============================================================
+export const REGIONAL_PARTNER_PLATFORMS = [
+  {
+    id: "cardi_dr_agro",
+    name: "CARDI Dr. Agro®",
+    fullName: "CARDI + AGROSAVIA Dr. Agro® Caribbean Pest & Disease Tool (2026)",
+    domainHost: "cardi.org",
+    group: "caribbean_partner",
+    scopes: ["crops", "root_crops"],
+    icon: "🩺",
+    badge: "CARDI Digital (2026)",
+    description: "Photo diagnostic tool launched June 2026 covering 7 priority Caribbean crops (cassava, sweet potato, dasheen, hot pepper, watermelon, tomato, cabbage).",
+    buildUrl: (query) => `https://www.cardi.org/?s=${encodeURIComponent(`Dr. Agro ${query}`)}`,
+    homeUrl: "https://www.cardi.org/digital-innovation-launched-for-caribbean-agriculture/",
+  },
+  {
+    id: "cardi_alimentro",
+    name: "CARDI AlimenTro®",
+    fullName: "CARDI + AGROSAVIA AlimenTro® Caribbean Livestock Feed & Forage Platform (2026)",
+    domainHost: "cardi.org",
+    group: "caribbean_partner",
+    scopes: ["livestock"],
+    icon: "🌾",
+    badge: "Caribbean Forage (2026)",
+    description: "Free-access tropical grasses, legumes, and local livestock feed nutrition database to reduce imported feed bills.",
+    buildUrl: (query) => `https://www.cardi.org/?s=${encodeURIComponent(`AlimenTro ${query}`)}`,
+    homeUrl: "https://www.cardi.org/projects/current-projects/digital-tools-for-the-agricultural-sector/",
+  },
+  {
+    id: "fao_hih",
+    name: "FAO Hand-in-Hand GIS",
+    fullName: "FAO Hand-in-Hand Geospatial & Agroinformatics Platform",
+    domainHost: "fao.org",
+    group: "caribbean_partner",
+    scopes: ["crops", "livestock", "root_crops", "blue"],
+    icon: "🛰️",
+    badge: "FAO Geospatial",
+    description: "Open agroinformatics maps covering Caribbean soil fertility, climate risk, water productivity, and territorial value chains.",
+    buildUrl: () => "https://www.fao.org/hih-geospatial-platform/en",
+    homeUrl: "https://www.fao.org/hih-geospatial-platform/en",
+  },
+  {
+    id: "cdb_csakip",
+    name: "CDB CSAKIP",
+    fullName: "Caribbean Development Bank Climate-Smart Agriculture Platform & Food Security",
+    domainHost: "caribank.org",
+    group: "caribbean_partner",
+    scopes: ["crops", "livestock", "root_crops", "blue"],
+    icon: "🏦",
+    badge: "CDB Finance & CSA",
+    description: "CDB Climate-Smart Agriculture Knowledge & Information Platform (CSAKIP) and concessional regional food-security facilities.",
+    buildUrl: () => "https://www.caribank.org/our-work/sectors/food-security",
+    homeUrl: "https://www.caribank.org/our-work/sectors/food-security",
+  },
+  {
+    id: "crfm_fewer",
+    name: "CRFM FEWER / BE-CLME+",
+    fullName: "Caribbean Regional Fisheries Mechanism — FEWER Early Warning & BE-CLME+ Platform",
+    domainHost: "crfm.int",
+    group: "caribbean_partner",
+    scopes: ["blue"],
+    icon: "🌊",
+    badge: "CRFM Blue Economy",
+    description: "Regional marine early warning (FEWER-CDEMA), fisheries statistics, and BE-CLME+ Sea Moss traceability knowledge hub.",
+    buildUrl: () => "https://www.crfm.int/",
+    homeUrl: "https://www.crfm.int/",
+  },
+  {
+    id: "iica_fablab",
+    name: "IICA Caribbean Fab Lab",
+    fullName: "IICA Digital Agriculture, AgTech Radar & Caribbean IoT Fab Lab",
+    domainHost: "iica.int",
+    group: "caribbean_partner",
+    scopes: ["crops", "livestock", "root_crops"],
+    icon: "🔧",
+    badge: "IICA IoT & Market",
+    description: "Caribbean AgTech innovation labs, Vision 25×2025+5 IoT prototyping, and IICA–CDB Agri-MSME retail market linkages.",
+    buildUrl: () => "https://iica.int/en/",
+    homeUrl: "https://iica.int/en/",
+  },
+];
+
+export const ALL_KNOWLEDGE_SOURCES = [...KNOWLEDGE_REPOSITORIES, ...REGIONAL_PARTNER_PLATFORMS];
+
+export function buildRegionalPartnerLinks(topic = "caribbean agriculture", domain = "all") {
+  const q = buildCleanSearchTerm(topic, 4);
+  return REGIONAL_PARTNER_PLATFORMS.filter((p) => domain === "all" || p.scopes.includes(domain)).map((p) => ({
+    id: p.id,
+    name: p.name,
+    fullName: p.fullName,
+    icon: p.icon,
+    badge: p.badge,
+    description: p.description,
+    url: p.buildUrl(q),
+    homeUrl: p.homeUrl,
+  }));
+}
+
