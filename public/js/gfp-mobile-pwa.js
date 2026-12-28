@@ -3,6 +3,7 @@
 
 import { renderQrSvg } from "./qr-share.js";
 import { USER_EXPERIENCE_ROLES, getRoleExperienceConfig } from "./gfp-role-experience.js";
+import { renderMobileAutomationCard } from "./gfp-farm-automation.js";
 
 function esc(val) {
   return String(val ?? "")
@@ -433,13 +434,16 @@ export function renderMobilePwaApp(mState, ctx = {}) {
 
         <div class="mpwa-seg-bar" style="margin-top:10px;">
           <button type="button" class="${ms.blueGreenSub === "seamoss" ? "on" : ""}" onclick="__AF.mpwaSetBgSub('seamoss')">🪸 Sea Moss</button>
+          <button type="button" class="${ms.blueGreenSub === "automation" ? "on" : ""}" onclick="__AF.mpwaSetBgSub('automation')">🤖 Auto</button>
           <button type="button" class="${ms.blueGreenSub === "repo" ? "on" : ""}" onclick="__AF.mpwaSetBgSub('repo')">📚 15 Orgs</button>
-          <button type="button" class="${ms.blueGreenSub === "fisheries" ? "on" : ""}" onclick="__AF.mpwaSetBgSub('fisheries')">⚓ Fisheries</button>
+          <button type="button" class="${ms.blueGreenSub === "fisheries" ? "on" : ""}" onclick="__AF.mpwaSetBgSub('fisheries')">⚓ Fish</button>
           <button type="button" class="${ms.blueGreenSub === "green" ? "on" : ""}" onclick="__AF.mpwaSetBgSub('green')">🌿 Green</button>
         </div>
 
         ${
-          ms.blueGreenSub === "seamoss" && selBatch
+          ms.blueGreenSub === "automation"
+            ? renderMobileAutomationCard(ctx.farmAutomation)
+            : ms.blueGreenSub === "seamoss" && selBatch
             ? `
           <div class="mpwa-pos-card">
             <div class="mpwa-sec-head" style="margin-bottom:8px;">
@@ -504,15 +508,15 @@ export function renderMobilePwaApp(mState, ctx = {}) {
         `
                 : `
           <div class="mpwa-action-grid">
-            <button type="button" class="mpwa-action-tile tone-forest" onclick="__AF.exitMobileToPage(15)">
+            <button type="button" class="mpwa-action-tile tone-forest" onclick="__AF.mpwaSetBgSub('automation')">
+              <span class="mpwa-tile-ico">🤖</span>
+              <strong>Farm Automation</strong>
+              <small>Solar drip &amp; poultry</small>
+            </button>
+            <button type="button" class="mpwa-action-tile tone-sage" onclick="__AF.exitMobileToPage(15)">
               <span class="mpwa-tile-ico">🌱</span>
               <strong>Crop Budgets</strong>
               <small>Yields &amp; seasonal cash</small>
-            </button>
-            <button type="button" class="mpwa-action-tile tone-sage" onclick="__AF.setAcademyTab('national');__AF.exitMobileToPage(9)">
-              <span class="mpwa-tile-ico">🏡</span>
-              <strong>National Gardens</strong>
-              <small>Backyard &amp; greenhouses</small>
             </button>
             <button type="button" class="mpwa-action-tile tone-teal" onclick="__AF.exitMobileToPage(6)">
               <span class="mpwa-tile-ico">🌦️</span>
@@ -538,6 +542,7 @@ export function renderMobilePwaApp(mState, ctx = {}) {
       ["es", "🇪🇸 ES"],
     ];
     const apps = [
+      { ico: "🤖", title: "Farm Automation", sub: "Solar drip, poultry & LoRa", page: 17, act: "__AF.openBlueGreenTab('automation');__AF.exitMobileToPage(17)" },
       { ico: "🛒", title: "Marketplace", sub: "Live harvest & orders", page: 2, act: "__AF.exitMobileToPage(2)" },
       { ico: "🪪", title: "Farm Passport", sub: "QR & consent sharing", page: 11, act: "__AF.exitMobileToPage(11)" },
       { ico: "🏦", title: "Laborie CU Pilot", sub: "EC$1.25M Credit Union", page: 16, act: "__AF.exitMobileToPage(16)" },

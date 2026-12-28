@@ -58,6 +58,15 @@ export const ALL_PLATFORM_DIRECTORY_ITEMS = [
     action: "__AF.go(2)",
   },
   {
+    id: "farm-automation",
+    category: "core",
+    icon: "🤖",
+    badge: "Solar IoT",
+    title: "Farm & Livestock Automation Hub",
+    desc: "Solar drip irrigation, greenhouse shading, poultry THI/NH₃ cooling, pasture fence/trough guard, LoRaWAN/ESP32/Shelly/Tuya webhooks & Credit Union ROI.",
+    action: "__AF.openBlueGreenTab('automation')",
+  },
+  {
     id: "easy-field-mode",
     category: "core",
     icon: "🗣️",

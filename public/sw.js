@@ -1,4 +1,4 @@
-const CACHE_NAME = "gfp-shell-v50";
+const CACHE_NAME = "gfp-shell-v51";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -20,6 +20,7 @@ const APP_SHELL = [
   "/js/gfp-role-experience.js",
   "/js/gfp-zero-effort-field.js",
   "/js/gfp-seamoss-traceability.js",
+  "/js/gfp-farm-automation.js",
   "/js/gfp-release-updater.js",
   "/js/gfp-all-modules-hub.js",
   "/js/gfp-mobile-pwa.js",

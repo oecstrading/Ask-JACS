@@ -1720,6 +1720,7 @@ const { pathToFileURL } = require("node:url");
     "public/js/voiceCommandRouter.js",
     "public/js/qr-share.js",
     "public/js/gfp-role-experience.js",
+    "public/js/gfp-farm-automation.js",
   ];
   for (const file of publicFiles) {
     const content = fs.readFileSync(file, "utf8");
@@ -1817,7 +1818,7 @@ const { pathToFileURL } = require("node:url");
   assert.ok(relModalHtml.includes("Platform Update &amp; Publish Center") && relModalHtml.includes("Apply Latest Update & Reload App"), "Update modal must render live updater controls");
   const pubTabHtml = relMod.renderPublishUpdateModal({ ...relState, tab: "publish" });
   assert.ok(pubTabHtml.includes("GitHub Actions Automated Release") && pubTabHtml.includes("pre-agriforte-cutover"), "Publish tab must link GitHub Actions CI/CD and rollback tag");
-  const updBannerHtml = relMod.renderLiveUpdateBanner({ ...relState, updateAvailable: true, serverManifest: { version: "4.3.0", buildId: "next" } });
+  const updBannerHtml = relMod.renderLiveUpdateBanner({ ...relState, updateAvailable: true, serverManifest: { version: "4.4.0", buildId: "next" } });
   assert.ok(updBannerHtml.includes("New Platform Update Available") && updBannerHtml.includes("Update Now"), "Live update banner must render when newer build is available");
   const releaseIdxHtml = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
   assert.ok(releaseIdxHtml.includes('id="updateTopBtn"') && releaseIdxHtml.includes("__AF.openPublishCenter()"), "index.html must expose visible Update / Publish button");
@@ -1826,13 +1827,13 @@ const { pathToFileURL } = require("node:url");
 
   // 14r. Complete All-Modules & Cards Accessibility Directory (All 21 Pages + Tools + Launch Docs)
   const dirMod = await import("./public/js/gfp-all-modules-hub.js");
-  assert.ok(dirMod.ALL_PLATFORM_DIRECTORY_ITEMS.length >= 28, "Platform directory must expose all 28 modules, hubs, tools, and launch docs");
+  assert.ok(dirMod.ALL_PLATFORM_DIRECTORY_ITEMS.length >= 28, "Platform directory must expose all 28+ modules, hubs, tools, and launch docs");
   const dirActions = dirMod.ALL_PLATFORM_DIRECTORY_ITEMS.map((i) => i.action || i.href || "").join(" | ");
-  for (const requiredRef of ["__AF.go(0)", "__AF.go(1)", "__AF.go(2)", "__AF.go(3)", "__AF.go(4)", "__AF.go(5)", "__AF.go(6)", "__AF.go(7)", "__AF.go(8)", "__AF.go(9)", "__AF.go(10)", "__AF.go(11)", "__AF.go(12)", "__AF.go(13)", "__AF.go(15)", "__AF.go(16)", "__AF.go(17)", "__AF.go(18)", "__AF.go(20)", "__AF.zeOpen()", "__AF.openSeaMossAcademy(false)", "__AF.openTeleConsult()", "__AF.openContributorStudio()", "__AF.openPublishCenter()", "/docs/manual.html", "/docs/deck.html", "/launch/index.html", "/docs/seamoss-rfp-proposal.html"]) {
+  for (const requiredRef of ["__AF.go(0)", "__AF.go(1)", "__AF.go(2)", "__AF.go(3)", "__AF.go(4)", "__AF.go(5)", "__AF.go(6)", "__AF.go(7)", "__AF.go(8)", "__AF.go(9)", "__AF.go(10)", "__AF.go(11)", "__AF.go(12)", "__AF.go(13)", "__AF.go(15)", "__AF.go(16)", "__AF.go(17)", "__AF.go(18)", "__AF.go(20)", "__AF.zeOpen()", "__AF.openSeaMossAcademy(false)", "__AF.openTeleConsult()", "__AF.openContributorStudio()", "__AF.openPublishCenter()", "__AF.openBlueGreenTab('automation')", "/docs/manual.html", "/docs/deck.html", "/launch/index.html", "/docs/seamoss-rfp-proposal.html"]) {
     assert.ok(dirActions.includes(requiredRef), `All-Modules Directory must expose 1-tap access to ${requiredRef}`);
   }
   const dirHtml = dirMod.renderAllModulesDirectory("all");
-  assert.ok(dirHtml.includes("gfpAllModulesHub") && dirHtml.includes("Saint Lucia Sea Moss Traceability") && dirHtml.includes("Blue &amp; Green Economy Hub") && dirHtml.includes("Credit Union Edition"), "Rendered All-Modules Directory must display all major hubs");
+  assert.ok(dirHtml.includes("gfpAllModulesHub") && dirHtml.includes("Saint Lucia Sea Moss Traceability") && dirHtml.includes("Blue &amp; Green Economy Hub") && dirHtml.includes("Credit Union Edition") && dirHtml.includes("Farm &amp; Livestock Automation Hub"), "Rendered All-Modules Directory must display all major hubs including Farm Automation");
   const bgDirItems = dirMod.ALL_PLATFORM_DIRECTORY_ITEMS.filter((i) => i.category === "blue");
   assert.strictEqual(bgDirItems.length, 6, "Blue & Green Economy category must group all 6 Blue & Green cards cleanly");
   assert.ok(fs.readFileSync(path.join(__dirname, "public", "js", "agriforte-greenblue-ecosystem.js"), "utf8").includes("BLUE ECONOMY CARDS") && fs.readFileSync(path.join(__dirname, "public", "js", "agriforte-greenblue-ecosystem.js"), "utf8").includes("GREEN ECONOMY CARDS"), "Blue & Green Economy tab must render both Blue Economy and Green Economy card groups");
@@ -1878,7 +1879,7 @@ const { pathToFileURL } = require("node:url");
   const umHtml = umMod.renderUserManagementStudio(umState, { activeRole: "ministry_admin" });
   assert.ok(umHtml.includes("User Management &amp; Role-Based Access Control") && umHtml.includes("Role-to-Module Access Permissions"), "User Management Studio must render directory, role matrix, and audit log");
 
-  // 14u. Illustrated Sea Moss Traceability Manual, 12-Slide Evaluation Presentation & Updated v4.3.2 Launch Kit
+  // 14u. Illustrated Sea Moss Traceability Manual, 12-Slide Evaluation Presentation & Updated Launch Kit
   const legacyBrandRe = /\b(AskFordy|AgriFort[eé]|Leandre|Rufus)\b/i;
   const smManual = fs.readFileSync(path.join(__dirname, "public", "docs", "seamoss-manual.html"), "utf8");
   const smManualSvgs = (smManual.match(/<svg\b/g) || []).length;
@@ -1907,5 +1908,88 @@ const { pathToFileURL } = require("node:url");
     assert.ok(!legacyBrandRe.test(txt.replace(/askfordy--agriforte-staging/gi, "")), `${relDoc} must contain zero legacy brand strings`);
   }
 
-  console.log("ALL GFP-Grow, Finance Prosper v4.3.2 Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Illustrated Sea Moss Manual & 12-Slide Deck + Unified Blue & Green Tab + Full-Screen Mobile PWA + RBAC User Management + Update/Publish Center + AskJACS Parity smoke tests passed!");
+  // 14v. v4.4.0 Smallholder Farm & Livestock Automation Hub (6 SIDS Presets, Fail-Safe Interlocks, Dual LoRaWAN+ESP32 & Shelly/Tuya Bridge, ROI + Credit Union Climate Loan & Stage-5 Auto-Marketing)
+  const autoMod = await import("./public/js/gfp-farm-automation.js");
+  assert.strictEqual(autoMod.AUTOMATION_PRESETS.length, 6, "Automation Hub must provide all 6 SIDS farm, livestock, tilapia & sea moss presets");
+  assert.strictEqual(autoMod.HARDWARE_KIT_TIERS.length, 4, "Hardware Kit ROI calculator must include all 4 SIDS hardware tiers");
+  assert.deepStrictEqual(
+    Object.keys(autoMod.HARDWARE_PROTOCOL_TEMPLATES).sort(),
+    ["esp32_http", "lorawan_ttn", "shelly_wifi", "tuya_wifi"],
+    "Open Hardware Bridge must include both LoRaWAN+ESP32 and Shelly/Tuya Wi-Fi protocol templates"
+  );
+
+  const autoState = autoMod.createFarmAutomationState();
+  // Normal evaluation activates dry soil, hot greenhouse, hot poultry, low DO tilapia & dry sea moss
+  const evalNormal = autoMod.evaluateAllAutomationZones(autoState);
+  assert.strictEqual(evalNormal.veg_drip.code, "APPROVED_SAFE_ACTUATION");
+  assert.strictEqual(evalNormal.greenhouse_climate.code, "APPROVED_SAFE_ACTUATION");
+  assert.strictEqual(evalNormal.poultry_thi.code, "APPROVED_SAFE_ACTUATION");
+  assert.strictEqual(evalNormal.tilapia_aerator.code, "APPROVED_SAFE_ACTUATION");
+  assert.strictEqual(evalNormal.seamoss_drying.code, "SEAMOSS_GMP_DRY_READY");
+
+  // Fail-Safe #1: Rain-Skip defers drip watering when forecast >= 4 mm
+  autoState.rainForecastMm = 6.0;
+  assert.strictEqual(autoMod.evaluateAllAutomationZones(autoState).veg_drip.code, "RAIN_SKIP_DEFERRED");
+  autoState.rainForecastMm = 1.5;
+
+  // Fail-Safe #2: Dry-run rainwater tank floor (< 15%) blocks BOTH auto AND manual_on drip actuation
+  autoState.tankLevelPct = 10;
+  assert.strictEqual(autoMod.evaluateAllAutomationZones(autoState).veg_drip.code, "LOW_TANK_DRY_RUN_BLOCKED");
+  autoState.zones.veg_drip.mode = "manual_on";
+  assert.strictEqual(autoMod.evaluateAllAutomationZones(autoState).veg_drip.code, "LOW_TANK_DRY_RUN_BLOCKED");
+  autoState.tankLevelPct = 72;
+  assert.strictEqual(autoMod.evaluateAllAutomationZones(autoState).veg_drip.code, "MANUAL_ON_CLAMPED");
+  autoState.zones.veg_drip.mode = "auto";
+
+  // Fail-Safe #3: Master E-STOP locks ALL 6 zones OFF immediately
+  autoState.eStopActive = true;
+  const evalStop = autoMod.evaluateAllAutomationZones(autoState);
+  assert.ok(Object.values(evalStop).every((r) => r.active === false && r.code === "EMERGENCY_STOP_ENGAGED"), "Master E-STOP must lock all 6 zones OFF");
+  autoState.eStopActive = false;
+
+  // Phase 2 Open Hardware Webhook Simulations (All 4 protocols + GPS masking + max-run clamping)
+  for (const proto of ["lorawan_ttn", "esp32_http", "shelly_wifi", "tuya_wifi"]) {
+    const wh = autoMod.simulateHardwareWebhook(autoState, proto);
+    assert.strictEqual(wh.ok, true, `Simulated ${proto} webhook must succeed safely`);
+    assert.ok(wh.clampedDurationMinutes <= autoState.maxRunMinutesCap, `${proto} duration must clamp to maxRunMinutesCap (${autoState.maxRunMinutesCap} min)`);
+    assert.ok(!("lat" in wh.sanitizedMetrics) && !("lng" in wh.sanitizedMetrics), `${proto} telemetry must strip raw GPS coordinates`);
+  }
+  assert.strictEqual(autoMod.simulateHardwareWebhook(autoState, "lorawan_ttn").gpsPrivacyMasked, true, "LoRaWAN TTN payload with GPS must flag gpsPrivacyMasked=true");
+  assert.strictEqual(autoMod.simulateHardwareWebhook(autoState, "tuya_wifi").code, "APPROVED_CLAMPED_MAX_RUN", "Tuya 40-min request must clamp to 25-min safety cap");
+
+  // ROI Calculator + 1-Tap Credit Union Climate-Smart Equipment Loan Package
+  for (const tier of autoMod.HARDWARE_KIT_TIERS) {
+    const roi = autoMod.computeAutomationKitRoi(tier.id, 1);
+    assert.strictEqual(roi.totalCostUsd, tier.unitCostUsd);
+    assert.strictEqual(roi.totalCostXcd, Math.round(tier.unitCostUsd * 2.7));
+    assert.ok(roi.paybackMonths > 0 && roi.paybackMonths < 12, `${tier.id} must show strong <12 month SIDS payback`);
+  }
+  const loanPkg = autoMod.buildClimateLoanApplicationPackage(autoState, { farmerName: "Green Valley Demo Farm", passportId: "GFP-PASS-SLU-001", criScore: 78 });
+  assert.strictEqual(loanPkg.productCode, "CU-CLIMATE-AUTO-12M");
+  assert.strictEqual(loanPkg.autonomousApprovalAllowed, false, "Climate Equipment Loan must enforce human Maker-Checker approval");
+  assert.strictEqual(loanPkg.makerCheckerStatus, "draft_pending_credit_committee");
+
+  // Stage-5 Auto-Marketing Trigger (human confirmation + EN/Kwéyòl WhatsApp alerts)
+  const mktRes = autoMod.stageAutoMarketListing(autoState, "AUTO-MKT-01");
+  assert.strictEqual(mktRes.ok, true);
+  assert.strictEqual(mktRes.proposal.status, "staged_marketplace");
+  assert.ok(mktRes.waTextEn.includes("https://gfp-oecs.web.app/?view=marketplace") && mktRes.waTextKw.includes("Alèt Rékolt GFP"), "Auto-Marketing alert must generate EN & Kwéyòl WhatsApp messages with GFP URL");
+
+  // Rendered Desktop Hub (all 4 tabs) & Mobile PWA Automation Card + zero legacy branding
+  for (const tab of ["control", "hardware", "roi", "marketing"]) {
+    const hubHtml = autoMod.renderFarmAutomationHub({ ...autoState, activeTab: tab });
+    assert.ok(hubHtml.includes("Farm, Greenhouse &amp; Livestock Automation Hub"), `Automation Hub tab '${tab}' must render header`);
+    assert.ok(!legacyBrandRe.test(hubHtml), `Automation Hub tab '${tab}' must have zero legacy brand strings`);
+  }
+  const mobAutoHtml = autoMod.renderMobileAutomationCard(autoState);
+  assert.ok(mobAutoHtml.includes("Farm &amp; Livestock Automation") && mobAutoHtml.includes("__AF.autoToggleEStop()") && mobAutoHtml.includes("Sea Moss Solar Drying"), "Mobile PWA Automation card must expose E-STOP and all 6 presets");
+  assert.ok(!legacyBrandRe.test(mobAutoHtml), "Mobile PWA Automation card must have zero legacy brand strings");
+
+  // Verify ?view=automation route in app.js & mobile Blue/Green Automation sub-tab
+  const appJsSrc = fs.readFileSync(path.join(__dirname, "public", "js", "app.js"), "utf8");
+  assert.ok(appJsSrc.includes('viewParam === "automation"') && appJsSrc.includes("openBlueGreenTab"), "app.js must wire ?view=automation deep link and openBlueGreenTab action");
+  const mpwaAutoHtml = mpwaMod.renderMobilePwaApp({ ...mpwaState, tab: "bluegreen", blueGreenSub: "automation" }, { farmAutomation: autoState, seaMossTrace: smState, seaMossRepos: smAcad.SEAMOSS_GLOBAL_REPOSITORIES });
+  assert.ok(mpwaAutoHtml.includes("Farm &amp; Livestock Automation") && mpwaAutoHtml.includes("Open Full Automation Hub"), "Mobile PWA Blue/Green Auto sub-tab must render live Automation controls");
+
+  console.log("ALL GFP-Grow, Finance Prosper v4.4.0 Prompts 01–34 + Farm & Livestock Automation Hub (6 SIDS Presets + Dual LoRaWAN/ESP32 & Shelly/Tuya Bridge + Credit Union ROI Loan) + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Unified Blue & Green Tab + Full-Screen Mobile PWA + RBAC User Management + Update/Publish Center + AskJACS Parity smoke tests passed!");
 })();

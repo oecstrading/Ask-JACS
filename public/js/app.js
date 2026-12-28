@@ -104,6 +104,15 @@ import {
   SEAMOSS_TRAINING_MODULES,
 } from "./seamoss-academy-data.js";
 import {
+  AUTOMATION_PRESETS,
+  buildClimateLoanApplicationPackage,
+  createFarmAutomationState,
+  evaluateAllAutomationZones,
+  renderFarmAutomationHub,
+  simulateHardwareWebhook,
+  stageAutoMarketListing,
+} from "./gfp-farm-automation.js";
+import {
   applyPlatformUpdateNow,
   checkForPlatformUpdates,
   CLIENT_RELEASE,
@@ -644,6 +653,7 @@ const state = {
   completedRoleTasks: new Set(),
   zeroEffort: createZeroEffortState("farmer"),
   seaMossTrace: createSeaMossTraceabilityState(),
+  farmAutomation: createFarmAutomationState(),
   afDashboardRole: "farmer",
   afDemoMode: true,
   // Geospatial / Map state
@@ -9184,6 +9194,7 @@ function renderGreenBlueHub() {
     lastInsuranceReferral: state.afGbLastInsurance,
     lastGrantConcept: state.afGbLastGrant,
     seaMossHtml: renderSeaMossTraceabilityPage(state.seaMossTrace, { online: state.online }),
+    automationHtml: renderFarmAutomationHub(state.farmAutomation, { online: state.online }),
     seaMossTraining: SEAMOSS_TRAINING_MODULES,
     seaMossRepos: SEAMOSS_GLOBAL_REPOSITORIES,
     seaMossParams: SEAMOSS_KEY_PARAMETERS,
@@ -9255,6 +9266,7 @@ function renderMobilePwaPage() {
     },
     criScore: 78,
     seaMossTrace: state.seaMossTrace,
+    farmAutomation: state.farmAutomation,
     seaMossRepos: SEAMOSS_GLOBAL_REPOSITORIES,
     fisheries: state.afGbFisheries,
     canAccessPage: (pg) => evaluateRolePageAccess(state.userMgmt, effectiveRole, pg).allowed,
@@ -9806,6 +9818,122 @@ actions.smPrintPaperBackup = () => {
     w.document.write(html);
     w.document.close();
   }
+};
+
+// ── FARM & LIVESTOCK AUTOMATION HUB ACTIONS (v4.4.0) ────────────────────────
+actions.autoSetTab = (tabId) => {
+  state.farmAutomation.activeTab = tabId || "control";
+  state.farmAutomation.statusBanner = "";
+  render();
+};
+
+actions.autoToggleEStop = () => {
+  state.farmAutomation.eStopActive = !state.farmAutomation.eStopActive;
+  evaluateAllAutomationZones(state.farmAutomation);
+  const on = state.farmAutomation.eStopActive;
+  state.farmAutomation.auditLog.unshift({
+    id: `AUTO-LOG-${String(state.farmAutomation.auditLog.length + 1).padStart(3, "0")}`,
+    at: new Date().toISOString(),
+    zoneId: "master_safety",
+    decision: on ? "EMERGENCY_STOP_ENGAGED" : "EMERGENCY_STOP_RESET",
+    summary: on ? "Master Emergency STOP engaged: all valves, fans, pumps & relays locked OFF." : "Emergency STOP reset: fail-safe AUTO monitoring resumed.",
+  });
+  state.farmAutomation.statusBanner = on
+    ? "🚨 Master Emergency STOP engaged — all valves, fans, and relays locked OFF."
+    : "🔓 Emergency STOP reset — closed-loop fail-safe monitoring resumed.";
+  zeVibrate(on ? [80, 40, 80] : [40]);
+  render();
+  showToast(on ? "🚨 E-STOP Active: All automation locked OFF" : "🔓 E-STOP Reset");
+};
+
+actions.autoToggleRainSkip = () => {
+  state.farmAutomation.rainSkipEnabled = !state.farmAutomation.rainSkipEnabled;
+  evaluateAllAutomationZones(state.farmAutomation);
+  render();
+  showToast(state.farmAutomation.rainSkipEnabled ? "🌧️ Rain-Skip Enabled (≥4 mm)" : "☀️ Rain-Skip Disabled");
+};
+
+actions.autoSetGlobal = (field, value) => {
+  if (field === "tankLevelPct" || field === "rainForecastMm") {
+    state.farmAutomation[field] = Number(value);
+    evaluateAllAutomationZones(state.farmAutomation);
+    render();
+  }
+};
+
+actions.autoSetZoneMode = (zoneId, mode) => {
+  const z = state.farmAutomation.zones[zoneId];
+  if (!z) return;
+  z.mode = mode;
+  evaluateAllAutomationZones(state.farmAutomation);
+  state.farmAutomation.auditLog.unshift({
+    id: `AUTO-LOG-${String(state.farmAutomation.auditLog.length + 1).padStart(3, "0")}`,
+    at: new Date().toISOString(),
+    zoneId,
+    decision: `MODE_${String(mode).toUpperCase()}`,
+    summary: `Zone ${zoneId} switched to ${mode.toUpperCase()} — ${z.lastReason}`,
+  });
+  render();
+};
+
+actions.autoSetZoneMetric = (zoneId, metricKey, value) => {
+  const z = state.farmAutomation.zones[zoneId];
+  if (!z) return;
+  z[metricKey] = Number(value);
+  evaluateAllAutomationZones(state.farmAutomation);
+  render();
+};
+
+actions.autoSpeakAlert = (zoneId) => {
+  const preset = AUTOMATION_PRESETS.find((p) => p.id === zoneId);
+  if (!preset) return;
+  const msg = state.language === "kw" ? preset.kweyolAlert : `${preset.enAlert} — Kwéyòl: ${preset.kweyolAlert}`;
+  zeSpeak(msg);
+  showToast(`🔊 ${preset.name} alert spoken`);
+};
+
+actions.autoSetProtocol = (protocolId) => {
+  state.farmAutomation.selectedProtocol = protocolId;
+  render();
+};
+
+actions.autoTestWebhook = (protocolId) => {
+  const res = simulateHardwareWebhook(state.farmAutomation, protocolId);
+  state.farmAutomation.statusBanner = `Live Webhook (${res.protocol}): ${res.code} · Max-Run ${res.clampedDurationMinutes}m · Raw GPS Redacted: ${res.gpsPrivacyMasked ? "YES" : "N/A"}.`;
+  render();
+  showToast(`⚡ Tested ${res.protocol.toUpperCase()} webhook: ${res.code}`);
+};
+
+actions.autoSetTier = (tierId) => {
+  state.farmAutomation.selectedTierId = tierId;
+  render();
+};
+
+actions.autoSetRoiScale = (scale) => {
+  state.farmAutomation.roiScaleFactor = Number(scale) || 1;
+  render();
+};
+
+actions.autoApplyClimateLoan = () => {
+  const pkg = buildClimateLoanApplicationPackage(state.farmAutomation, {
+    farmerName: state.profile?.name || state.user?.displayName || "Green Valley Demo Farm (Saint Lucia)",
+    passportId: state.afGbBluePassport?.passportId || "GFP-PASS-SLU-001",
+    criScore: 78,
+  });
+  state.farmAutomation.statusBanner = `Pre-filled Climate-Smart Equipment Loan ${pkg.applicationId} (EC$${pkg.requestedAmountXcd.toLocaleString()}) linked to Digital Enterprise Passport ${pkg.passportId}. Ready for human Credit Union review.`;
+  render();
+  showToast(`🏦 Loan Package ${pkg.applicationId} staged for Credit Union review!`);
+};
+
+actions.autoStageMarket = (proposalId) => {
+  const res = stageAutoMarketListing(state.farmAutomation, proposalId);
+  if (!res.ok) return;
+  state.farmAutomation.statusBanner = `Staged "${res.proposal.crop}" (${res.proposal.qty} ${res.proposal.unit} · Est. EC$${res.totalEstXcd.toLocaleString()}) for Caribbean Marketplace & drafted EN/Kwéyòl WhatsApp buyer alerts.`;
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(`${res.waTextEn}\n\n${res.waTextKw}`).catch(() => {});
+  }
+  render();
+  showToast(`📣 Harvest listing staged & WhatsApp alert copied!`);
 };
 
 function zeVibrate(pattern = [40]) {
@@ -16958,6 +17086,9 @@ async function boot() {
     else if (["support", "crm", "saas"].includes(viewParam)) state.afV4.activeSubTab = "growth";
     else if (viewParam === "benchmarks" || viewParam === "claims") state.afV4.activeSubTab = "benchmarks";
     else state.afV4.activeSubTab = "workspaces";
+  } else if (viewParam === "automation" || viewParam === "smart-farm") {
+    state.page = 17;
+    state.afGbSubTab = "automation";
   } else if (viewParam === "seamoss" || viewParam === "traceability") {
     state.page = 20;
     const batchParam = (params.get("batch") || "").trim();

@@ -1319,6 +1319,121 @@ test("Server User Management RBAC (manageUserRoleAccess) enforces MFA admin auth
   assert.equal(lastAdmin.code, "LAST_ADMIN_PROTECTED");
 });
 
+import {
+  normalizeHardwareTelemetryPayload,
+  evaluateAutomationRuleSafety,
+} from "../iotAutomation";
+
+test("v4.4.0 Open Hardware Telemetry Normalizer handles LoRaWAN (TTN & ChirpStack), ESP32, Shelly Wi-Fi, and Tuya Wi-Fi while stripping private GPS", () => {
+  // 1. LoRaWAN TTN v3 + GPS stripping
+  const ttn = normalizeHardwareTelemetryPayload({
+    end_device_ids: { device_id: "slu-lora-drip-01" },
+    tenantId: "slu-blackbay",
+    uplink_message: {
+      received_at: "2026-12-28T15:10:00Z",
+      decoded_payload: { soilMoisturePct: 24, tankLevelPct: 68, lat: 13.741, lng: -60.961 },
+    },
+  });
+  assert.equal(ttn.protocol, "lorawan_ttn");
+  assert.equal(ttn.deviceId, "slu-lora-drip-01");
+  assert.equal(ttn.metrics.soilMoisturePct, 24);
+  assert.equal(ttn.locationPrivacyMasked, true);
+  assert.equal("lat" in ttn.metrics, false);
+  assert.equal("lng" in ttn.metrics, false);
+
+  // 2. ChirpStack LoRaWAN + GPS stripping
+  const cs = normalizeHardwareTelemetryPayload({
+    deviceInfo: { devEui: "70b3d57ed005a1b2", tenantId: "slu-coop" },
+    object: { doMgL: 4.1, latitude: 13.75, longitude: -60.95 },
+  });
+  assert.equal(cs.protocol, "lorawan_chirpstack");
+  assert.equal(cs.deviceId, "70b3d57ed005a1b2");
+  assert.equal(cs.metrics.doMgL, 4.1);
+  assert.equal(cs.locationPrivacyMasked, true);
+
+  // 3. Shelly Wi-Fi Gen2/Gen3
+  const shelly = normalizeHardwareTelemetryPayload({
+    shellyDeviceId: "shellypro4pm-gh01",
+    params: { "switch:0": { output: true }, canopyTempC: 33.1, gps: "13.75,-60.95" },
+  });
+  assert.equal(shelly.protocol, "shelly_wifi");
+  assert.equal(shelly.metrics.relayOn, true);
+  assert.equal(shelly.metrics.canopyTempC, 33.1);
+  assert.equal(shelly.locationPrivacyMasked, true);
+
+  // 4. Tuya Wi-Fi Smart Valve
+  const tuya = normalizeHardwareTelemetryPayload({
+    devId: "tuya-valve-09",
+    status: [
+      { code: "soilMoisturePct", value: 22 },
+      { code: "tankLevelPct", value: 55 },
+      { code: "coordinates", value: "13.75,-60.95" },
+    ],
+  });
+  assert.equal(tuya.protocol, "tuya_wifi");
+  assert.equal(tuya.metrics.soilMoisturePct, 22);
+  assert.equal(tuya.metrics.tankLevelPct, 55);
+  assert.equal(tuya.locationPrivacyMasked, true);
+
+  // 5. ESP32 direct HTTP JSON
+  const esp = normalizeHardwareTelemetryPayload({
+    deviceId: "slu-esp32-poultry-02",
+    metrics: { coopTempC: 32.4, ammoniaPpm: 23 },
+  });
+  assert.equal(esp.protocol, "esp32_http");
+  assert.equal(esp.metrics.coopTempC, 32.4);
+  assert.equal(esp.locationPrivacyMasked, false);
+});
+
+test("v4.4.0 SIDS Farm Automation Fail-Safe Evaluator enforces token auth, E-STOP, dry-run tank cutoff, Rain-Skip, max-run clamping, human-in-the-loop gate, and marine helm prohibition", () => {
+  assert.equal(
+    evaluateAutomationRuleSafety({ deviceTokenValid: false, requestedAction: "open_drip_valve" }).code,
+    "UNAUTHORIZED_IOT_DEVICE"
+  );
+  assert.equal(
+    evaluateAutomationRuleSafety({ deviceTokenValid: true, requestedAction: "vessel_autopilot_steer" }).code,
+    "AUTONOMOUS_MARINE_CONTROL_PROHIBITED"
+  );
+  assert.equal(
+    evaluateAutomationRuleSafety({ deviceTokenValid: true, eStopActive: true, requestedAction: "open_drip_valve" }).code,
+    "EMERGENCY_STOP_ENGAGED"
+  );
+  assert.equal(
+    evaluateAutomationRuleSafety({ deviceTokenValid: true, mode: "manual_off", requestedAction: "open_drip_valve" }).code,
+    "MANUAL_OFF_OVERRIDE"
+  );
+  assert.equal(
+    evaluateAutomationRuleSafety({ deviceTokenValid: true, requestedAction: "fertigation_dose_npk", humanConfirmed: false }).code,
+    "HUMAN_CONFIRMATION_REQUIRED"
+  );
+  assert.equal(
+    evaluateAutomationRuleSafety({ deviceTokenValid: true, requestedAction: "open_drip_valve", tankLevelPct: 12, minTankPct: 15 }).code,
+    "LOW_TANK_DRY_RUN_BLOCKED"
+  );
+  assert.equal(
+    evaluateAutomationRuleSafety({
+      deviceTokenValid: true,
+      requestedAction: "open_drip_valve",
+      tankLevelPct: 70,
+      rainForecastMm: 6.5,
+      rainSkipEnabled: true,
+    }).code,
+    "RAIN_SKIP_DEFERRED"
+  );
+  const clamped = evaluateAutomationRuleSafety({
+    deviceTokenValid: true,
+    requestedAction: "open_drip_valve",
+    tankLevelPct: 70,
+    rainForecastMm: 0.5,
+    requestedDurationMinutes: 60,
+    maxRunMinutesCap: 25,
+  });
+  assert.equal(clamped.allowed, true);
+  assert.equal(clamped.code, "APPROVED_CLAMPED_MAX_RUN");
+  assert.equal(clamped.clampedDurationMinutes, 25);
+});
+
+
 
 
 

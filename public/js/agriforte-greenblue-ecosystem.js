@@ -321,6 +321,7 @@ export function renderGreenBlueWorkspacePage(ctx) {
     lastInsuranceReferral,
     lastGrantConcept,
     seaMossHtml = "",
+    automationHtml = "",
     seaMossTraining = [],
     seaMossRepos = [],
     seaMossParams = [],
@@ -387,16 +388,16 @@ export function renderGreenBlueWorkspacePage(ctx) {
       <section class="surface-card" style="padding:14px;border:1px solid #C5DFDA;background:linear-gradient(135deg,#F1FAF5 0%,#F8FCF9 100%);">
         <div class="row between" style="margin-bottom:10px;">
           <b class="tag" style="margin:0;background:#103D30;color:#fff;">🌿 GREEN ECONOMY CARDS</b>
-          <small style="color:#265442;font-weight:700;">Crops · Greenhouse · Climate MRV</small>
+          <small style="color:#265442;font-weight:700;">Automation · Crops · Climate MRV</small>
         </div>
         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <button type="button" class="${subTab === "automation" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('automation')">
+            <strong>🤖 Farm &amp; Livestock Auto</strong>
+            <small style="opacity:0.85;font-weight:500;">Solar Drip · Poultry · LoRa</small>
+          </button>
           <button type="button" class="${subTab === "green_economy" ? "go" : "ghost"}" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.setGbSubTab('green_economy')">
             <strong>🌿 Green Economy Hub</strong>
             <small style="opacity:0.85;font-weight:500;">Budgets · Greenhouse</small>
-          </button>
-          <button type="button" class="ghost" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.go(15)">
-            <strong>🌱 Crop Budgets</strong>
-            <small style="opacity:0.85;font-weight:500;">Yields &amp; Costings</small>
           </button>
           <button type="button" class="ghost" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:10px 12px;font-size:12.5px;border:1px solid #C3DAD0;border-radius:11px;width:100%;" onclick="__AF.go(6)">
             <strong>🌦️ Climate &amp; Plot GIS</strong>
@@ -411,6 +412,7 @@ export function renderGreenBlueWorkspacePage(ctx) {
     </div>
 
     <nav class="af-submod-bar" aria-label="Blue and Green Economy tabs">
+      <button type="button" class="${subTab === "automation" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('automation')">🤖 Farm &amp; Livestock Automation</button>
       <button type="button" class="${subTab === "seamoss_trace" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('seamoss_trace')">🪸 Sea Moss Traceability (SLU)</button>
       <button type="button" class="${subTab === "seamoss_academy" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('seamoss_academy')">🌊 Sea Moss Academy &amp; Global Repo</button>
       <button type="button" class="${subTab === "green_economy" ? "go" : "ghost"}" onclick="__AF.setGbSubTab('green_economy')">🌿 Green Economy Hub</button>
@@ -422,7 +424,9 @@ export function renderGreenBlueWorkspacePage(ctx) {
     </nav>`;
 
   let body = "";
-  if (subTab === "seamoss_trace") {
+  if (subTab === "automation") {
+    body = automationHtml || `<section class="surface-card"><p>Loading Farm &amp; Livestock Automation Hub…</p></section>`;
+  } else if (subTab === "seamoss_trace") {
     body = seaMossHtml || `<section class="surface-card"><p>Loading Saint Lucia Sea Moss Traceability System…</p></section>`;
   } else if (subTab === "seamoss_academy") {
     body = `

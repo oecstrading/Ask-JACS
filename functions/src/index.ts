@@ -12,4 +12,5 @@ export {
 } from "./monetization";
 export { discoverSupermarketProducts } from "./supermarketCatalog";
 export { verifyWorkspaceAccess, manageUserRoleAccess } from "./workspaceAuth";
+export { iotIngestTelemetry, iotPollCommands } from "./iotAutomation";
 

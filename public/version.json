@@ -1,10 +1,10 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.3.3",
-  "buildId": "20261223-gfp433",
-  "cacheName": "gfp-shell-v50",
-  "releasedAt": "2026-12-23T19:30:00Z",
+  "version": "4.4.0",
+  "buildId": "20261228-gfp440",
+  "cacheName": "gfp-shell-v51",
+  "releasedAt": "2026-12-28T15:30:00Z",
   "branch": "agriforte-dev",
   "channels": {
     "staging": "https://gfp-oecs.web.app/",
@@ -14,10 +14,9 @@
     "publishWorkflow": "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml"
   },
   "highlights": [
-    "🌐 Dedicated GFP Platform URL (https://gfp-oecs.web.app/) — Replaced legacy askfordy staging URLs across the entire app, Mobile PWA, QR codes, share links, launch brochure, and Sea Moss evaluation kit while keeping legacy production strictly isolated.",
-    "📘 Illustrated Sea Moss Traceability Manual & 12-Slide Evaluation Presentation — Downloadable/printable evaluation kit with 5 custom SVG architecture & workflow figures, Saint Lucia coastal cluster map, 5-year US$0/yr QR savings chart, 8-month Gantt, US$113k budget & 4 live QR codes.",
-    "👥 Role-Based Access Control (RBAC) & User Management Module — Strict role-based workspace gating across Desktop & Mobile PWA, 9-role × 12-module policy matrix, last-admin protection & server-side manageUserRoleAccess Cloud Function.",
-    "📱 Full-Length, Full-Width End-User Mobile Phone PWA — Edge-to-edge smartphone interface (100vw × 100dvh, 5 live tabs) + Zero-Effort Water Mode.",
-    "🌊 Unified Blue & Green Economy Tab — Saint Lucia Sea Moss Traceability (BE-CLME+ 1.1.2.3), 15-Org Sea Moss Academy, Fisheries ERP & Green Economy consolidated cleanly."
+    "🤖 Smallholder Farm & Livestock Automation Hub (v4.4.0) — 6 closed-loop SIDS presets (Solar Drip, Mauritius LoRaWAN Greenhouse, Poultry THI/NH₃, Pasture Fence/Trough Security, Tilapia Aerator, Sea Moss GMP Drying Gate), fail-safe E-STOP/Rain-Skip/Max-Run interlocks, LoRaWAN + ESP32 + Shelly + Tuya Cloud Function webhooks, Hardware ROI Calculator with 1-tap Credit Union Climate-Smart Loan prefill & Stage-5 Auto-Marketing.",
+    "🌐 Dedicated GFP Platform URL (https://gfp-oecs.web.app/) — Permanent GFP Hosting site isolated from legacy production askfordy.web.app.",
+    "📘 Illustrated Sea Moss Traceability Manual & 12-Slide Evaluation Presentation — 5 custom SVG architecture & workflow figures, 8-month Gantt, US$113k budget & 4 live QR codes.",
+    "👥 9-Role RBAC User Management & Full-Screen Mobile Phone PWA — Edge-to-edge 100vw × 100dvh smartphone app with Zero-Effort Water Mode."
   ]
 }
