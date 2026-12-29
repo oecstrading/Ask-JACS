@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Direct Commercial Sales Emails &amp; One-Page Rate Cards | GFP-Grow, Finance Prosper</title>
+  <style>
+    :root {
+      --forest:#072019;
+      --emerald:#103D30;
+      --teal:#0E4D64;
+      --gold:#C9A23F;
+      --gold-soft:#F4DFA2;
+      --ink:#14221B;
+      --muted:#4C5F55;
+      --border:#CFE0D7;
+      --bg:#F3F7F5;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.52; }
+    .topbar { position:sticky; top:0; z-index:40; background:var(--forest); color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:2px solid var(--gold); }
+    .topbar a, .topbar button { text-decoration:none; padding:6px 11px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.1); color:#fff; }
+    .topbar .btn-gold { background:var(--gold); color:var(--forest); border-color:var(--gold); }
+    main { max-width:1060px; margin:20px auto; padding:0 16px 56px; display:grid; gap:20px; }
+    .hero { background:linear-gradient(132deg,#072019 0%,#103D30 50%,#0E4D64 100%); color:#fff; border-radius:18px; padding:26px 28px; display:grid; grid-template-columns:1fr 205px; gap:20px; align-items:center; box-shadow:0 12px 28px rgba(7,32,25,0.16); }
+    @media (max-width:780px){ .hero { grid-template-columns:1fr; } }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; background:rgba(225,199,125,0.2); border:1px solid rgba(225,199,125,0.55); color:var(--gold-soft); }
+    .hero h1 { font-family:Georgia,serif; margin:10px 0 8px; font-size:clamp(22px,3vw,30px); line-height:1.18; }
+    .qr-box { background:#fff; color:var(--emerald); border-radius:14px; padding:10px; text-align:center; }
+    .qr-box small { display:block; font-size:10px; color:var(--muted); margin-top:4px; font-family:monospace; }
+    .customizer-bar { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+    .customizer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-top:8px; }
+    .field label { display:block; font-size:10.5px; font-weight:800; color:var(--emerald); text-transform:uppercase; margin-bottom:3px; }
+    .field input { width:100%; padding:8px 10px; border:1px solid #BFD3C8; border-radius:8px; font-size:13px; font-family:inherit; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab-btn { padding:9px 14px; border-radius:10px; border:1px solid #C6D8CE; background:#fff; color:var(--emerald); font-weight:800; font-size:12.5px; cursor:pointer; }
+    .tab-btn.active { background:var(--emerald); color:#fff; border-color:var(--emerald); }
+    .track-wrap { display:grid; gap:16px; }
+    .rate-card { background:#fff; border:1.5px solid var(--emerald); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(11,45,35,0.08); }
+    .rc-header { padding:18px 22px; color:#fff; display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+    .rc-header.cu { background:linear-gradient(132deg,#0A2920,#103D30,#1D5C48); }
+    .rc-header.ubec { background:linear-gradient(132deg,#082838,#0E4D64,#156985); }
+    .rc-header.horeca { background:linear-gradient(132deg,#1F3A1D,#2E5A27,#4C7A34); }
+    .rc-header.b2g { background:linear-gradient(132deg,#152740,#1E3A5F,#0E4D64); }
+    .rc-header h2 { font-family:Georgia,serif; margin:5px 0 3px; font-size:22px; }
+    .rc-body { padding:20px 22px; display:grid; gap:16px; }
+    .tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .tier { border:1px solid #D5E4DC; border-radius:12px; padding:15px; background:#FAFDFB; display:flex; flex-direction:column; justify-content:space-between; }
+    .tier.featured { border:2px solid var(--gold); background:#FFFDF6; }
+    .tier-name { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--teal); }
+    .tier-price { font-family:Georgia,serif; font-size:24px; font-weight:700; color:var(--emerald); margin:4px 0 2px; }
+    .tier-sub { font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+    .tier ul { margin:0; padding-left:17px; font-size:12.5px; color:#22382F; }
+    .tier li { margin-bottom:5px; }
+    .roi-strip { background:#F2F8F5; border:1px solid #CBE0D4; border-radius:11px; padding:12px 15px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; font-size:12px; }
+    .roi-strip strong { display:block; color:var(--emerald); font-size:14px; }
+    .email-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(11,45,35,0.05); }
+    .email-head { background:#F5FAF7; border-bottom:1px solid #D5E4DC; padding:13px 18px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .email-meta { font-size:12.5px; color:#2C4339; display:grid; gap:3px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { padding:8px 13px; border-radius:9px; font-weight:800; font-size:12px; cursor:pointer; border:none; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+    .btn-primary { background:var(--emerald); color:#fff; }
+    .btn-mail { background:#EFF7FA; color:var(--teal); border:1px solid var(--teal); }
+    .email-pre { margin:0; padding:20px 22px; white-space:pre-wrap; font-family:inherit; font-size:13px; line-height:1.58; color:#182A23; background:#fff; }
+    .toast { position:fixed; bottom:18px; right:18px; background:var(--forest); color:var(--gold-soft); padding:10px 16px; border-radius:10px; font-weight:800; font-size:12.5px; display:none; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:60; }
+    .page-break { page-break-before:always; break-before:page; }
+    @page { size: letter; margin: 0.4in 0.45in; }
+    @media print {
+      .no-print, .topbar, .tabs, .customizer-bar { display:none !important; }
+      body { background:#fff; }
+      main { max-width:none; margin:0; padding:0; gap:10px; }
+      .hero { break-after:page; page-break-after:always; }
+      .track-wrap { display:block !important; }
+      .rate-card { box-shadow:none; border-width:1px; break-inside:avoid; page-break-after:always; break-after:page; margin:0; }
+      .rc-header { padding:14px 18px; }
+      .rc-header h2 { font-size:19px; }
+      .rc-body { padding:14px 16px; gap:12px; }
+      .tier-grid { grid-template-columns:repeat(3, 1fr) !important; gap:10px; }
+      .tier { padding:11px; }
+      .tier-price { font-size:20px; }
+      .tier ul { font-size:11px; padding-left:14px; }
+      .tier li { margin-bottom:4px; }
+      .roi-strip { padding:10px 12px; font-size:11px; grid-template-columns:repeat(3, 1fr) !important; }
+      .email-card { box-shadow:none; break-inside:avoid; page-break-after:always; break-after:page; margin:0; }
+      .email-head { padding:10px 14px; }
+      .email-meta { font-size:11.5px; }
+      .email-pre { padding:12px 16px; font-size:11.3px; line-height:1.4; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div><strong>💼 GFP-Grow, Finance Prosper (v4.5.0)</strong> · 2027 Direct B2B &amp; B2G Commercial Sales Kit &amp; Rate Cards</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <a href="/launch/index.html">← Launch Center</a>
+      <a href="/docs/crfm-rfp-submission-kit.html">🪸 CRFM Jan 8 RFP Kit</a>
+      <a href="/launch/multilateral-outreach-emails.html">🏛️ Multilateral Emails</a>
+      <a href="/docs/GFP_2027_Commercial_Rate_Cards_and_Outreach_Kit.pdf" class="btn-gold">⬇️ Download Sales Kit PDF</a>
+      <button type="button" onclick="window.print()">🖨️ Print Rate Cards</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="pill">Immediate Q1 2027 Revenue Playbook · Zero Grant Wait</span>
+        <h1>Direct B2B &amp; B2G Sales Outreach Emails + One-Page Commercial Rate Cards</h1>
+        <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.92);">
+          Four ready-to-close Caribbean revenue tracks built for <strong>The OECS Trading &amp; Investment Company LLC</strong> &amp; <strong>The OECS AI Institute</strong>: <strong>(1) Laborie &amp; OECS Credit Unions</strong>, <strong>(2) OECS UBEC Blue Economy Grantees (<code>mgp.unit@oecs.int</code>)</strong>, <strong>(3) Massy / RAMS / Sandals HoReCa Procurement</strong>, and <strong>(4) Saint Lucia Ministry of Agriculture &amp; Fisheries</strong>.
+        </p>
+      </div>
+      <div class="qr-box">
+        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:#103D30;">Scan Live GFP Platform</div>
+        <div id="salesHeroQr" style="margin:5px auto;display:inline-block;"></div>
+        <small>https://gfp-oecs.web.app/</small>
+      </div>
+    </section>
+
+    <!-- SENDER CUSTOMIZER -->
+    <section class="customizer-bar no-print">
+      <div style="font-size:12px;font-weight:800;color:var(--emerald);text-transform:uppercase;letter-spacing:0.05em;">Personalize All 4 Outreach Emails Before Copying</div>
+      <div class="customizer-grid">
+        <div class="field"><label for="sName">Your Name</label><input id="sName" value="[Your Full Name]" oninput="syncSender()" /></div>
+        <div class="field"><label for="sTitle">Your Title</label><input id="sTitle" value="Managing Director" oninput="syncSender()" /></div>
+        <div class="field"><label for="sPhone">Direct Phone / WhatsApp</label><input id="sPhone" value="+1 (758) [XXX-XXXX]" oninput="syncSender()" /></div>
+        <div class="field"><label for="sEmail">Your Email</label><input id="sEmail" value="[director@oecstrading.com]" oninput="syncSender()" /></div>
+      </div>
+    </section>
+
+    <!-- FILTER TABS -->
+    <div class="tabs no-print" role="tablist" aria-label="Select Commercial Buyer Track">
+      <button type="button" class="tab-btn active" onclick="filterTrack('all', this)">💼 Show All 4 Tracks</button>
+      <button type="button" class="tab-btn" onclick="filterTrack('cu', this)">🏦 1. Laborie Credit Union</button>
+      <button type="button" class="tab-btn" onclick="filterTrack('ubec', this)">🌊 2. OECS UBEC Grantees</button>
+      <button type="button" class="tab-btn" onclick="filterTrack('horeca', this)">🛒 3. Massy / RAMS / Sandals</button>
+      <button type="button" class="tab-btn" onclick="filterTrack('b2g', this)">🏛️ 4. Ministry of Agriculture</button>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- TRACK 1: LABORIE CO-OPERATIVE CREDIT UNION & OECS CREDIT UNIONS -->
+    <!-- ====================================================================== -->
+    <section class="track-wrap" data-track="cu">
+      <div class="rate-card">
+        <div class="rc-header cu">
+          <div>
+            <span class="pill">Commercial Rate Card #1 · Financial Institutions &amp; Credit Unions</span>
+            <h2>GFP Credit Union Edition — Agricultural &amp; Blue Economy Lending OS</h2>
+            <div style="font-size:12.5px;opacity:0.9;">Tailored for Laborie Co-operative Credit Union &amp; ECCU/OECS Cooperative Financial Institutions</div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <div><strong>FX Reference:</strong> 1 US$ = EC$2.70</div>
+            <div><strong>Core Banking Ready:</strong> OpenAPI 3.1 Emortelle Adapter</div>
+          </div>
+        </div>
+        <div class="rc-body">
+          <div class="tier-grid">
+            <div class="tier">
+              <div>
+                <div class="tier-name">Option A · 90-Day Pilot Sandbox</div>
+                <div class="tier-price">EC$28,000</div>
+                <div class="tier-sub">US$10,370 one-time · Up to 50 agricultural/fisheries borrowers</div>
+                <ul>
+                  <li>Dedicated tenant branded for your Credit Union (pre-modeled on 50-farm EC$1.25M book)</li>
+                  <li>50 Digital Farm &amp; Fisheries Passports + Double-Entry GL onboarding</li>
+                  <li>Credit Readiness Index (CRI), climate-stressed DSCR &amp; Maker-Checker committee workflow</li>
+                  <li>Emortelle OpenAPI 3.1 sandbox mapping + 2 Credit Officer training workshops</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-top:10px;">Credit 50% toward Annual License upon conversion</div>
+            </div>
+            <div class="tier featured">
+              <div>
+                <div class="tier-name">Option B · Institutional SaaS (Most Popular)</div>
+                <div class="tier-price">EC$4,200 / mo</div>
+                <div class="tier-sub">US$1,555 / mo · Up to 250 active agricultural/blue borrowers (EC$6,500/mo unlimited)</div>
+                <ul>
+                  <li>Full Chartered Double-Entry Ledger &amp; PAR 30/60/90 portfolio analytics</li>
+                  <li>Accredited Extension Officer SHA-256 verification before disbursement</li>
+                  <li><strong>1-Tap Climate-Smart IoT Equipment Loan</strong> pipeline (US$165–US$1,950 kits)</li>
+                  <li>Member revocation-safe consent vault &amp; immutable regulator audit logs</li>
+                  <li>Monthly OECS AI Institute borrower financial literacy clinics</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#8A6209;margin-top:10px;">Recommended for full ag-portfolio de-risking</div>
+            </div>
+            <div class="tier">
+              <div>
+                <div class="tier-name">Option C · Pay-Per-Underwritten Loan</div>
+                <div class="tier-price">EC$150 / loan</div>
+                <div class="tier-sub">US$55 per verified Digital Enterprise Passport &amp; Credit Pack</div>
+                <ul>
+                  <li>Zero monthly platform minimum during seasonal ramp-up</li>
+                  <li>Includes verified P&amp;L, Balance Sheet, 12-month Cash Flow &amp; stressed DSCR pack</li>
+                  <li>Optional <strong>1.0% origination referral fee</strong> on pre-qualified Solar IoT Equipment Loans</li>
+                  <li>Ideal for smaller rural credit unions testing agricultural lending</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--teal);margin-top:10px;">Zero fixed overhead · Pure success alignment</div>
+            </div>
+          </div>
+          <div class="roi-strip">
+            <div><strong>&lt; 2% Default Reduction Pays Back 100%</strong>Saving just 2 defaults on a EC$1.25M farm portfolio saves EC$50,000+ per year.</div>
+            <div><strong>70% Faster Loan Appraisal</strong>Verified farmer GL + stressed DSCR arrives ready for Credit Committee review.</div>
+            <div><strong>New Green/Blue Loan Volume</strong>Farmers tap 1 button inside GFP Automation Hub to finance solar drip &amp; poultry sensors.</div>
+          </div>
+        </div>
+      </div>
+
+      <article class="email-card">
+        <div class="email-head">
+          <div class="email-meta">
+            <div><strong>Target Recipient:</strong> General Manager &amp; Credit Committee Chair — Laborie Co-operative Credit Union (and OECS Credit Unions)</div>
+            <div><strong>Subject:</strong> <span id="subj-cu">De-Risking Agricultural &amp; Fisheries Lending in Saint Lucia — Live Laborie Pilot Demo &amp; 90-Day Credit Union Offer (GFP)</span></div>
+            <div><strong>Attach:</strong> <code>GFP_2027_Commercial_Rate_Cards_and_Outreach_Kit.pdf</code> · Link: <code>https://gfp-oecs.web.app/</code></div>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" onclick="copySalesEmail('cu')">📋 Copy Email</button>
+            <a class="btn btn-mail" href="#" onclick="openSalesMail('cu', '');return false;">✉️ Open in Mail App</a>
+          </div>
+        </div>
+        <pre class="email-pre" id="body-cu">Dear General Manager and Credit Committee Leadership,
+
+Greetings from Castries, Saint Lucia.
+
+Agricultural, livestock, and fisheries lending remains one of the highest-potential yet hardest-to-underwrite segments for Saint Lucia’s credit unions — not because our farmers and fishers lack work ethic, but because they rarely arrive with reconciled financial statements, seasonal cash-flow forecasts, or verified crop/catch records.
+
+To solve this exact bottleneck, The OECS Trading &amp; Investment Company LLC — supported by The OECS AI Institute — built GFP-Grow, Finance Prosper (v4.5.0), including a dedicated Credit Union Edition featuring an illustrative 50-member, EC$1.25 million Laborie Credit Union demonstration workspace (clearly marked fictional and never implying endorsement) so your leadership can inspect every workflow live before spending a cent.
+
+WHAT GFP DELIVERS TO YOUR CREDIT COMMITTEE ON DAY ONE
+1. Automated Bankable Financials: Every farmer/fisher records daily sales and expenses on their phone (including hands-free Kwéyòl voice for older/low-vision members); GFP generates a reconciled Double-Entry Trial Balance, Income Statement, Balance Sheet, Cash-Flow Forecast, and Climate-Stressed DSCR automatically.
+2. Independent Verification &amp; Maker-Checker Governance: Extension officers independently sign off farm plots and yields via SHA-256 Digital Enterprise Passports (blocking self-verification) before your Credit Officer reviews the file.
+3. Emortelle-Ready Integration Architecture: Documented OpenAPI 3.1 Emortelle integration adapter with member identity mapping, consent revocation, and regulator-grade audit logs.
+4. New Climate-Smart Equipment Loan Pipeline: Inside GFP’s Farm Automation Hub (https://gfp-oecs.web.app/?view=automation), members can calculate ROI on low-cost solar drip irrigation, poultry heat-stress fans, and sea moss drying kits (US$165–US$1,950) and submit a pre-filled Climate-Smart Equipment Loan package directly to your Credit Union.
+
+PROPOSED 90-DAY PILOT (STARTING Q1 2027)
+We have attached our One-Page Credit Union Commercial Rate Card detailing a structured 90-day pilot (EC$28,000 for 50 borrowers — or co-funded under our CDB/IDB Lab pilot facility at zero upfront software cost to the Credit Union).
+
+Could we schedule a focused 30-minute live walkthrough at your Laborie office or via Zoom during the week of January 12, 2027? You may preview the live platform anytime at https://gfp-oecs.web.app/.
+
+Warm regards,
+
+[Your Full Name]
+Managing Director
+The OECS Trading &amp; Investment Company LLC · Powered by The OECS AI Institute
+Tel / WhatsApp: +1 (758) [XXX-XXXX]
+Email: [director@oecstrading.com]</pre>
+      </article>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TRACK 2: OECS UBEC BLUE ECONOMY MSME UNIT & GRANTEES -->
+    <!-- ====================================================================== -->
+    <section class="track-wrap page-break" data-track="ubec">
+      <div class="rate-card">
+        <div class="rc-header ubec">
+          <div>
+            <span class="pill">Commercial Rate Card #2 · OECS UBEC Blue Economy MSMEs (SLU · GRD · SVG)</span>
+            <h2>Turnkey Blue Economy Digital, Traceability &amp; Solar IoT Grant Packs</h2>
+            <div style="font-size:12.5px;opacity:0.9;">Pre-sized for UBEC Window 1 (US$5K–US$25K) &amp; Window 2 Grantees · Business Development Services (BDS) Partner Offer</div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <div><strong>Target Territories:</strong> Saint Lucia · Grenada · SVG</div>
+            <div><strong>Unit Contact:</strong> <code>mgp.unit@oecs.int</code></div>
+          </div>
+        </div>
+        <div class="rc-body">
+          <div class="tier-grid">
+            <div class="tier">
+              <div>
+                <div class="tier-name">Pack 1 · Blue MSME Digital Starter</div>
+                <div class="tier-price">US$1,250</div>
+                <div class="tier-sub">EC$3,375 turnkey · Fits 5%–10% of a UBEC Window 1 grant</div>
+                <ul>
+                  <li>12-month GFP Pro Business OS (Fisheries ERP, Sea Moss / Aquaculture Ledger, POS)</li>
+                  <li>Digital Blue Enterprise Passport + Double-Entry Accounting setup</li>
+                  <li>Zero-subscription ISO QR label setup for retail &amp; export packs</li>
+                  <li>1-on-1 OECS AI Institute onboarding (English / Saint Lucian Kwéyòl)</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--teal);margin-top:10px;">Ideal for solo fishers, boat captains &amp; small processors</div>
+            </div>
+            <div class="tier featured">
+              <div>
+                <div class="tier-name">Pack 2 · Export Traceability + Solar IoT Kit</div>
+                <div class="tier-price">US$2,450</div>
+                <div class="tier-sub">EC$6,615 turnkey · Complete export-readiness upgrade</div>
+                <ul>
+                  <li>Everything in Pack 1 + 10-stage Sea Moss / Seafood Batch Traceability &amp; Mock Recall</li>
+                  <li>Thermal Bluetooth QR printer + 5,000 waterproof synthetic labels + IP65 scale integration</li>
+                  <li>Solar Drying House / Cold-Chain Temperature &amp; Moisture Sensor Kit (≤18% MC GMP gate)</li>
+                  <li>Direct listing on GFP Farm-to-Hotel &amp; Boat-to-Hotel Marketplace</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#8A6209;margin-top:10px;">Best value for Sea Moss processors &amp; fish landing MSMEs</div>
+            </div>
+            <div class="tier">
+              <div>
+                <div class="tier-name">Pack 3 · Cooperative Blue Hub (Up to 25 Members)</div>
+                <div class="tier-price">US$4,900</div>
+                <div class="tier-sub">EC$13,230 turnkey · Shared co-op infrastructure</div>
+                <ul>
+                  <li>Multi-member Cooperative Portal, aggregation DAG &amp; transparent member settlements</li>
+                  <li>Shared LoRaWAN Village Gateway (zero per-sensor SIM fees) + 4 solar telemetry nodes</li>
+                  <li>2-day on-site OECS AI Institute Training-of-Trainers workshop</li>
+                  <li>Quarterly UBEC impact &amp; grant compliance financial reporting exports</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-top:10px;">Built for Fisherfolk &amp; Sea Moss Cooperatives</div>
+            </div>
+          </div>
+          <div class="roi-strip">
+            <div><strong>Grant-Compliant Documentation</strong>Generates clean double-entry accounting &amp; receipts required for World Bank/UBEC audits.</div>
+            <div><strong>Zero Ongoing QR Fees</strong>Internal pure-JS QR engine eliminates US$360–US$900/yr third-party QR subscriptions.</div>
+            <div><strong>Ready in 14 Days</strong>Live today across Saint Lucia, Grenada &amp; SVG at <code>gfp-oecs.web.app/?view=seamoss</code>.</div>
+          </div>
+        </div>
+      </div>
+
+      <article class="email-card">
+        <div class="email-head">
+          <div class="email-meta">
+            <div><strong>To:</strong> <code>mgp.unit@oecs.int</code> (OECS Commission — UBEC Regional MSME Matching Grants &amp; BDS Unit, Morne Fortune, Castries)</div>
+            <div><strong>Subject:</strong> <span id="subj-ubec">Vetted Digital Traceability, Accounting &amp; Solar IoT BDS Support for Newly Funded UBEC Blue Economy MSMEs (Saint Lucia, Grenada &amp; SVG)</span></div>
+            <div><strong>Attach:</strong> <code>GFP_2027_Commercial_Rate_Cards_and_Outreach_Kit.pdf</code> · Link: <code>https://gfp-oecs.web.app/?view=seamoss</code></div>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" onclick="copySalesEmail('ubec')">📋 Copy Email</button>
+            <a class="btn btn-mail" href="#" onclick="openSalesMail('ubec', 'mgp.unit@oecs.int');return false;">✉️ Open in Mail App</a>
+          </div>
+        </div>
+        <pre class="email-pre" id="body-ubec">Dear Regional MSME Matching Grants Programme (UBEC) Team,
+
+Congratulations on completing the Third and Final Window 1 Call for Proposals under the World Bank-funded Unleashing the Blue Economy of the Caribbean (UBEC) Project across Saint Lucia, Grenada, and Saint Vincent and the Grenadines.
+
+As newly awarded Fisheries, Sea Moss, Aquaculture, and Coastal MSMEs move into Q1 2027 grant implementation and Business Development Services (BDS) deployment, we are writing on behalf of The OECS Trading &amp; Investment Company LLC and The OECS AI Institute (headquartered in Castries, Saint Lucia) to offer GFP-Grow, Finance Prosper (v4.5.0) as an OECS-built digital compliance, traceability, financial management, and solar IoT vendor/BDS resource for UBEC grantees.
+
+HOW GFP HELPS UBEC GRANTEES MAXIMIZE GRANT IMPACT &amp; STAY AUDIT-READY
+1. Built-In Financial &amp; Grant Accountability: Offline-first mobile double-entry accounting, trip/catch profitability logs, and clean income/cash-flow reports so MSMEs maintain the banking and financial discipline UBEC requires.
+2. Turnkey Sea Moss &amp; Seafood Export Traceability: Live 10-stage CTE/KDE traceability with Zero-PII public buyer QR codes (US$0/year recurring QR fee) and sub-second mock recall — preview live at https://gfp-oecs.web.app/?view=seamoss.
+3. Low-Cost Solar Cold-Chain &amp; Drying Telemetry: Pre-configured SIDS Solar IoT kits (drying house ≤18% moisture GMP gates, ice/cold-chain temperature monitoring, aquaculture aerator automation) at https://gfp-oecs.web.app/?view=automation.
+4. Inclusive Access for Older, Low-Vision &amp; Kwéyòl-Speaking Producers: Full-screen mobile phone PWA with 3-tap Water Mode and Saint Lucian Kwéyòl voice guidance (https://gfp-oecs.web.app/?view=mobile).
+
+PRE-SIZED UBEC GRANTEE PACKAGES (US$1,250 – US$4,900)
+We have enclosed our One-Page UBEC Blue Economy Turnkey Rate Card specifically sized to fit comfortably within UBEC US$5,000–US$25,000 matching grant budgets, complete with OECS AI Institute hands-on training.
+
+We would welcome a brief 20-minute meeting at Morne Fortune or via Zoom in early January 2027 to discuss listing GFP / The OECS AI Institute as an approved BDS &amp; digital technology service provider for UBEC Window 1 and Window 2 recipients.
+
+Respectfully yours,
+
+[Your Full Name]
+Managing Director
+The OECS Trading &amp; Investment Company LLC · Powered by The OECS AI Institute
+Castries, Saint Lucia
+Tel / WhatsApp: +1 (758) [XXX-XXXX]
+Email: [director@oecstrading.com]</pre>
+      </article>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TRACK 3: SUPERMARKETS, HOTELS (HoReCa) & EXPORTERS -->
+    <!-- ====================================================================== -->
+    <section class="track-wrap page-break" data-track="horeca">
+      <div class="rate-card">
+        <div class="rc-header horeca">
+          <div>
+            <span class="pill">Commercial Rate Card #3 · Supermarkets, Resorts (HoReCa) &amp; Exporters</span>
+            <h2>GFP Forward-Harvest Procurement &amp; Verified Farm-to-Fork Traceability Portal</h2>
+            <div style="font-size:12.5px;opacity:0.9;">Built for Massy Stores, RAMS, Foodland, Sandals Resorts, Boutique Resorts &amp; Regional Produce/Sea Moss Exporters</div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <div><strong>Catalog Ready:</strong> 36+ Caribbean Crops, Poultry &amp; Seafood</div>
+            <div><strong>Compliance:</strong> Zero-PII QR + Cold-Chain Logs</div>
+          </div>
+        </div>
+        <div class="rc-body">
+          <div class="tier-grid">
+            <div class="tier">
+              <div>
+                <div class="tier-name">Tier 1 · Resort / Restaurant Buyer</div>
+                <div class="tier-price">US$450 / mo</div>
+                <div class="tier-sub">EC$1,215 / mo · Single hotel, resort or restaurant group</div>
+                <ul>
+                  <li>30-to-60-day Projected Harvest Calendar across Saint Lucia &amp; OECS farms</li>
+                  <li>1-click Forward Supply Reservations &amp; recurring weekly standing orders</li>
+                  <li>Verified Grade A/B specs, GAP/Organic flags &amp; withdrawal-period clearance</li>
+                  <li>Farm-to-Table QR story cards for guest dining &amp; ESG local-sourcing reports</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-top:10px;">First 30 days free pilot on 5 local produce lines</div>
+            </div>
+            <div class="tier featured">
+              <div>
+                <div class="tier-name">Tier 2 · Supermarket Chain / Multi-Resort</div>
+                <div class="tier-price">US$1,100 / mo</div>
+                <div class="tier-sub">EC$2,970 / mo · Multi-store procurement &amp; aggregation</div>
+                <ul>
+                  <li>Unlimited buyer seats across Fresh Produce, Meat/Poultry &amp; Seafood desks</li>
+                  <li>Multi-farm volume aggregation &amp; automated PO / delivery-window scheduling</li>
+                  <li>Live SLUMPA / NAMIS / JAMIS farmgate-vs-wholesale benchmark feed</li>
+                  <li>Batch cold-chain temperature verification &amp; 1-second recall trace</li>
+                  <li>Dedicated supplier onboarding for 25–100 local contract growers</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#8A6209;margin-top:10px;">Cuts air-freight import leakage &amp; out-of-stock waste</div>
+            </div>
+            <div class="tier">
+              <div>
+                <div class="tier-name">Tier 3 · Exporter Verification &amp; Escrow</div>
+                <div class="tier-price">US$290 / mo</div>
+                <div class="tier-sub">Or EC$0.25 per verified export QR lot label + 1.5% settled contract fee</div>
+                <ul>
+                  <li>SHA-256 verified lot certificates for UK, EU, US &amp; CARICOM buyers</li>
+                  <li>Full farm-to-pack CTE lineage for Sea Moss, Hot Peppers, Dasheen &amp; Cocoa</li>
+                  <li>Automated moisture (≤18% MC) &amp; pesticide withdrawal compliance checks</li>
+                  <li>Zero-PII public buyer scan page protecting producer privacy</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--teal);margin-top:10px;">Unlocks premium export pricing immediately</div>
+            </div>
+          </div>
+          <div class="roi-strip">
+            <div><strong>30–60 Day Forward Visibility</strong>Reserve tomatoes, sweet peppers, yams, eggs &amp; sea moss weeks before harvest.</div>
+            <div><strong>Lower Import Freight Costs</strong>Replace volatile imported produce with reliable, pre-graded local supply.</div>
+            <div><strong>Auditable Local-Content ESG</strong>Export monthly local-farmer spend &amp; food-safety compliance reports in 1 click.</div>
+          </div>
+        </div>
+      </div>
+
+      <article class="email-card">
+        <div class="email-head">
+          <div class="email-meta">
+            <div><strong>Target Recipient:</strong> Head of Fresh Produce Procurement / Purchasing Director — Massy Stores Saint Lucia, RAMS, Sandals Resorts &amp; Soufrière/Rodney Bay Hotels</div>
+            <div><strong>Subject:</strong> <span id="subj-horeca">Reliable 30–60 Day Forward Local Produce &amp; Seafood Supply + QR Farm-to-Fork Traceability — 30-Day Free Buyer Pilot (GFP)</span></div>
+            <div><strong>Attach:</strong> <code>GFP_2027_Commercial_Rate_Cards_and_Outreach_Kit.pdf</code> · Link: <code>https://gfp-oecs.web.app/?role=buyer</code></div>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" onclick="copySalesEmail('horeca')">📋 Copy Email</button>
+            <a class="btn btn-mail" href="#" onclick="openSalesMail('horeca', '');return false;">✉️ Open in Mail App</a>
+          </div>
+        </div>
+        <pre class="email-pre" id="body-horeca">Dear Procurement Director / Head of Fresh Produce &amp; Culinary Purchasing,
+
+Every supermarket chain and resort group in Saint Lucia and the OECS wants to source more fresh local produce, poultry, eggs, and seafood — yet purchasing teams constantly battle the same three headaches: zero visibility into what will be ready 30–60 days out, inconsistent grading/cold-chain records, and dozens of fragmented WhatsApp calls to individual farmers.
+
+The OECS Trading &amp; Investment Company LLC has built GFP-Grow, Finance Prosper (v4.5.0) to solve local agricultural procurement end-to-end — and we would like to offer your purchasing team a complimentary 30-day Buyer Portal pilot.
+
+WHAT YOUR PURCHASING TEAM GETS INSIDE GFP
+1. Forward-Harvest Supply Calendar: See both "Ready Now" inventory and "Projected Harvest" dates across 36+ Caribbean staples (Roma tomatoes, sweet peppers, yellow yam, dasheen, lettuce, broilers, Grade A eggs, fresh catch, and GMP-dried sea moss) so you can lock in recurring standing orders weeks ahead.
+2. Verified Quality, Cold-Chain &amp; Food Safety: Every listed lot tracks Grade A/B sorting, pesticide/veterinary withdrawal-date clearance, cold-chain temperature logs, and Zero-PII QR traceability from farm plot to receiving dock.
+3. Live Regional Price Benchmarks: Compare Saint Lucia SLUMPA, NAMIS, and regional wholesale spreads in one view (https://gfp-oecs.web.app/?view=prices).
+4. Automated Local-Sourcing ESG Reports: Download verified monthly reports documenting your spend with local Saint Lucian smallholders, women-led farms, and coastal cooperatives.
+
+Preview the live Buyer/HoReCa workspace directly at https://gfp-oecs.web.app/?role=buyer (no login required for preview). Our One-Page Commercial Rate Card is enclosed (starting at US$450/mo for single properties and US$1,100/mo for supermarket chains/multi-resort groups, following a free 30-day pilot on 5 priority items).
+
+May we schedule a 20-minute live demo with your Fresh Produce / Purchasing team the week of January 12, 2027?
+
+Warm regards,
+
+[Your Full Name]
+Managing Director
+The OECS Trading &amp; Investment Company LLC · Powered by The OECS AI Institute
+Tel / WhatsApp: +1 (758) [XXX-XXXX]
+Email: [director@oecstrading.com]</pre>
+      </article>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TRACK 4: MINISTRY OF AGRICULTURE & FISHERIES (B2G NATIONAL LICENSE) -->
+    <!-- ====================================================================== -->
+    <section class="track-wrap page-break" data-track="b2g">
+      <div class="rate-card">
+        <div class="rc-header b2g">
+          <div>
+            <span class="pill">Commercial Rate Card #4 · OECS Ministries of Agriculture &amp; Fisheries (B2G)</span>
+            <h2>National Digital Extension, Market Intelligence &amp; Food Security Operating System</h2>
+            <div style="font-size:12.5px;opacity:0.9;">Engineered for the Ministry of Agriculture, Fisheries, Food Security &amp; Rural Development (Saint Lucia) &amp; OECS Member States</div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            <div><strong>Policy Alignment:</strong> CARICOM Vision 25×2025+5</div>
+            <div><strong>Data Sovereignty:</strong> Country-Isolated Tenant + Open Exports</div>
+          </div>
+        </div>
+        <div class="rc-body">
+          <div class="tier-grid">
+            <div class="tier">
+              <div>
+                <div class="tier-name">Phase 1 · 90-Day National Pilot</div>
+                <div class="tier-price">US$14,500</div>
+                <div class="tier-sub">EC$39,150 Ministry co-share (or US$0 via CDB/FAO/CRFM co-funding)</div>
+                <ul>
+                  <li>200 registered farmers/fishers + 15 Ministry Extension &amp; Fisheries Officers</li>
+                  <li>Accredited Verifier Workbench (<code>/?view=verifier</code>) with bulk Farmer/Vessel ID sync</li>
+                  <li>Live SLUMPA / Marketing Board Price Feed Enumerator deployment (<code>/?view=prices</code>)</li>
+                  <li>20-farm Solar IoT Automation Field Trial + 90-day Ministerial KPI Impact Report</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--teal);margin-top:10px;">Zero lock-in · Full pilot MOU ready at /docs/saint-lucia-pilot-kit.html</div>
+            </div>
+            <div class="tier featured">
+              <div>
+                <div class="tier-name">Phase 2 · National Annual B2G License</div>
+                <div class="tier-price">US$36,000 / yr</div>
+                <div class="tier-sub">EC$97,200 / yr · Unlimited farmers, fishers &amp; Ministry officers</div>
+                <ul>
+                  <li>Nationwide AskJACS AI + 100% Offline On-Device Vision Triage (Top 15 OECS pests/diseases)</li>
+                  <li>Vision-First WCAG AAA &amp; Saint Lucian Kwéyòl Voice OS for aging/low-vision farmers</li>
+                  <li>National Sea Moss &amp; Produce Traceability Portal + Backyard/Greenhouse National Programme</li>
+                  <li>Continuous post-2026 Agriculture &amp; Fisheries Census production &amp; price telemetry</li>
+                  <li>Role-based MFA governance, full sovereign data export &amp; quarterly software updates</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#8A6209;margin-top:10px;">Costs &lt; US$4/farmer/year at 10,000 national producers</div>
+            </div>
+            <div class="tier">
+              <div>
+                <div class="tier-name">Add-On · OECS AI Institute Certification</div>
+                <div class="tier-price">US$4,500 / cohort</div>
+                <div class="tier-sub">EC$12,150 · Up to 30 Extension Officers, SALCC students or Co-op Leads</div>
+                <ul>
+                  <li>2-day practical field &amp; mobile PWA Training-of-Trainers certification</li>
+                  <li>Digital Extension, Offline Vision Triage, Price Enumeration &amp; Traceability SOPs</li>
+                  <li>Aligned with SALCC agricultural syllabus &amp; FAO/CARDI extension standards</li>
+                  <li>Includes printed English/Kwéyòl field quick-reference manuals</li>
+                </ul>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-top:10px;">Can be funded via national TVET / CDB capacity budgets</div>
+            </div>
+          </div>
+          <div class="roi-strip">
+            <div><strong>Direct Food Import Bill Impact</strong>Matches national planting &amp; harvest forecasts directly to local supermarket/hotel demand.</div>
+            <div><strong>3x Extension Officer Reach</strong>1 officer verifies 50+ farms offline with SHA-256 audit proof &amp; instant pest triage.</div>
+            <div><strong>Donor Co-Funding Ready</strong>Aligned 1-to-1 with CDB, IDB, FAO, CRFM &amp; GEF funding tracks already prepared.</div>
+          </div>
+        </div>
+      </div>
+
+      <article class="email-card">
+        <div class="email-head">
+          <div class="email-meta">
+            <div><strong>Target Recipient:</strong> Permanent Secretary, Chief Agricultural Officer &amp; Chief Fisheries Officer — Ministry of Agriculture, Fisheries, Food Security &amp; Rural Development (Saint Lucia)</div>
+            <div><strong>Subject:</strong> <span id="subj-b2g">National Digital Extension, Post-2026 Census Continuity &amp; Food Security Pilot Proposal — GFP-Grow, Finance Prosper (Saint Lucia)</span></div>
+            <div><strong>Attach:</strong> <code>GFP_2027_Commercial_Rate_Cards_and_Outreach_Kit.pdf</code> · <code>GFP_Multilateral_Partnership_and_Funding_Proposal.pdf</code></div>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" onclick="copySalesEmail('b2g')">📋 Copy Email</button>
+            <a class="btn btn-mail" href="#" onclick="openSalesMail('b2g', '');return false;">✉️ Open in Mail App</a>
+          </div>
+        </div>
+        <pre class="email-pre" id="body-b2g">Dear Permanent Secretary, Chief Agricultural Officer, and Chief Fisheries Officer,
+
+Greetings from Castries.
+
+As Saint Lucia advances CARICOM Vision 25×2025+5 — lowering the national food import bill, modernizing agricultural and fisheries extension services, building on the 2026 Agriculture &amp; Fisheries Census, and strengthening rural climate resilience — The OECS Trading &amp; Investment Company LLC and The OECS AI Institute are honored to present GFP-Grow, Finance Prosper (v4.5.0) for a formal Ministry partnership and 90-day Saint Lucia Flagship Pilot.
+
+BUILT IN SAINT LUCIA FOR SAINT LUCIA’S FARMERS, FISHERS &amp; EXTENSION OFFICERS
+Unlike generic foreign farm apps, GFP v4.5.0 is already live, tested, and specifically engineered for Saint Lucia’s realities:
+1. Accredited Extension Officer Verifier Workbench (https://gfp-oecs.web.app/?view=verifier): Bulk-sync official Ministry Farmer &amp; Vessel IDs and sign off farm visits, yields, and sea moss lots with tamper-evident SHA-256 attestations — unlocking Credit Union financing for verified producers.
+2. Live SLUMPA Market Price Feed &amp; Offline Enumerator Hub (https://gfp-oecs.web.app/?view=prices): Allows Ministry enumerators to capture farmgate, wholesale, and retail prices offline at markets and publish live dashboards that curb middleman arbitrage.
+3. 100% Offline Pest/Disease Vision Triage + AskJACS AI (https://gfp-oecs.web.app/?view=offline-triage): Runs directly on rural smartphones with zero cell signal for the Top 15 OECS crop, livestock, and sea moss conditions (Black Sigatoka, Taro Leaf Blight, Sweet Potato Weevil, Ice-Ice, Coccidiosis, etc.).
+4. Vision-First WCAG AAA &amp; Saint Lucian Kwéyòl Accessibility (https://gfp-oecs.web.app/?view=mobile): Empowers older, low-vision, non-typing, and Kwéyòl-speaking farmers and fishers to use the platform hands-free by voice.
+5. Saint Lucia Sea Moss Traceability &amp; Solar Farm Automation (https://gfp-oecs.web.app/?view=seamoss | /?view=automation): Ready-made national traceability for Southeast Coast sea moss clusters plus low-cost solar drip, greenhouse, and poultry automation kits.
+
+CO-FUNDED NATIONAL PILOT &amp; TRANSPARENT B2G PRICING
+We have attached our One-Page Ministry Rate Card alongside our 7-Page Multilateral Partnership Proposal (already structured for CDB, FAO, IDB Lab, CARDI, and CRFM co-funding so the Ministry can launch a 90-day flagship pilot with minimal or zero upfront treasury strain) and our ready-to-review Saint Lucia Pilot MOU Term Sheet (https://gfp-oecs.web.app/docs/saint-lucia-pilot-kit.html).
+
+We respectfully request a 30-minute executive briefing with your leadership and Extension/Fisheries technical heads during the week of January 12, 2027 to demonstrate the live system and explore a Saint Lucia Flagship Pilot MOU.
+
+With highest respect,
+
+[Your Full Name]
+Managing Director
+The OECS Trading &amp; Investment Company LLC · Powered by The OECS AI Institute
+Castries, Saint Lucia
+Tel / WhatsApp: +1 (758) [XXX-XXXX]
+Email: [director@oecstrading.com]</pre>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script type="module">
+    import { renderQrSvg } from "/js/qr-share.js";
+    const qrHost = document.getElementById("salesHeroQr");
+    if (qrHost) qrHost.innerHTML = renderQrSvg("https://gfp-oecs.web.app/", 128, "#103D30");
+  </script>
+  <script>
+    const baseTemplates = {};
+    ["cu", "ubec", "horeca", "b2g"].forEach((k) => {
+      baseTemplates[k] = document.getElementById("body-" + k).textContent;
+    });
+    function syncSender() {
+      const name = document.getElementById("sName").value.trim() || "[Your Full Name]";
+      const title = document.getElementById("sTitle").value.trim() || "Managing Director";
+      const phone = document.getElementById("sPhone").value.trim() || "+1 (758) [XXX-XXXX]";
+      const email = document.getElementById("sEmail").value.trim() || "[director@oecstrading.com]";
+      Object.keys(baseTemplates).forEach((k) => {
+        document.getElementById("body-" + k).textContent = baseTemplates[k]
+          .replaceAll("[Your Full Name]", name)
+          .replaceAll("Managing Director", title)
+          .replaceAll("+1 (758) [XXX-XXXX]", phone)
+          .replaceAll("[director@oecstrading.com]", email);
+      });
+    }
+    function filterTrack(track, btn) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".track-wrap").forEach((sec) => {
+        sec.style.display = (track === "all" || sec.dataset.track === track) ? "grid" : "none";
+      });
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2400);
+    }
+    function copySalesEmail(key) {
+      syncSender();
+      const subj = document.getElementById("subj-" + key).textContent;
+      const body = document.getElementById("body-" + key).textContent;
+      navigator.clipboard.writeText("Subject: " + subj + "\n\n" + body).then(() => showToast("Email copied to clipboard!"));
+    }
+    function openSalesMail(key, toEmail) {
+      syncSender();
+      const subj = encodeURIComponent(document.getElementById("subj-" + key).textContent);
+      const body = encodeURIComponent(document.getElementById("body-" + key).textContent);
+      window.location.href = `mailto:${toEmail}?subject=${subj}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
