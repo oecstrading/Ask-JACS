@@ -2119,5 +2119,14 @@ const { pathToFileURL } = require("node:url");
   assert.ok(!legacyBrandRe.test(pilotKitHtml), "Saint Lucia Pilot Kit must contain zero legacy brand strings");
   assert.ok(fs.existsSync(path.join(__dirname, "public", "docs", "GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf")), "Comparative Analysis PDF must exist in public/docs/");
 
-  console.log("ALL GFP-Grow, Finance Prosper v4.5.0 Regional Gap-Closure (OG1/OG3/OG4/OG5/OG6/OG7/OG8) + Farm Automation Hub (v4.4.0) + Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Full-Screen Mobile PWA + RBAC User Management + AskJACS Parity smoke tests passed!");
+  // Multilateral Partnership Proposal (HTML + PDF) & CDB/IDB/FAO/CARDI/IICA/CRFM Zoom Outreach Emails
+  const multiPropHtml = fs.readFileSync(path.join(__dirname, "public", "docs", "multilateral-partnership-proposal.html"), "utf8");
+  assert.ok(multiPropHtml.includes("US$1,850,000") && multiPropHtml.includes("US$385,000") && multiPropHtml.includes("Zoom"), "Multilateral Proposal must include Pilot & Full Funding budget and Zoom meeting request");
+  assert.ok(!legacyBrandRe.test(multiPropHtml), "Multilateral Proposal must contain zero legacy brand strings");
+  assert.ok(fs.existsSync(path.join(__dirname, "public", "docs", "GFP_Multilateral_Partnership_and_Funding_Proposal.pdf")), "Multilateral Proposal PDF must exist in public/docs/");
+  const multiEmailHtml = fs.readFileSync(path.join(__dirname, "public", "launch", "multilateral-outreach-emails.html"), "utf8");
+  assert.ok(multiEmailHtml.includes("Caribbean Development Bank") && multiEmailHtml.includes("IDB Lab") && multiEmailHtml.includes("CARDI") && multiEmailHtml.includes("FAO") && multiEmailHtml.includes("Zoom"), "Multilateral Outreach Emails must address CDB, IDB, FAO, CARDI, IICA/CRFM and request a Zoom briefing");
+  assert.ok(!legacyBrandRe.test(multiEmailHtml), "Multilateral Outreach Emails must contain zero legacy brand strings");
+
+  console.log("ALL GFP-Grow, Finance Prosper v4.5.0 Regional Gap-Closure (OG1/OG3/OG4/OG5/OG6/OG7/OG8) + Multilateral Proposal & Outreach Suite + Farm Automation Hub (v4.4.0) + Prompts 01–34 + 7-Role UI + Zero-Effort Field/Water + BE-CLME+ Sea Moss + Full-Screen Mobile PWA + RBAC User Management + AskJACS Parity smoke tests passed!");
 })();

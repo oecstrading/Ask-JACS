@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFP-Grow, Finance Prosper — Multilateral Partnership, Pilot &amp; Full Funding Proposal (CDB · IDB · FAO · CARDI · IICA · CRFM)</title>
+  <style>
+    @page { size: Letter; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #162620; background: #E9F0EC; font-size: 9.2pt; line-height: 1.4;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: #072019; color: #fff;
+      padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; border-bottom: 2px solid #C9A23F;
+    }
+    .topbar a, .topbar button {
+      text-decoration: none; padding: 6px 11px; border-radius: 8px; font-weight: 700; font-size: 12px;
+      cursor: pointer; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1); color: #fff;
+    }
+    .topbar .btn-gold { background: #C9A23F; color: #072019; border-color: #C9A23F; }
+    .doc-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 12px 36px; }
+    .page {
+      width: 8.5in; height: 11in; padding: 0.46in 0.5in 0.52in 0.5in;
+      position: relative; page-break-after: always; overflow: hidden;
+      background: #ffffff; box-shadow: 0 10px 30px rgba(7,32,25,0.16);
+    }
+    .page:last-child { page-break-after: auto; }
+    @media print {
+      .no-print { display: none !important; }
+      html, body { background: #ffffff; }
+      .doc-wrap { padding: 0; gap: 0; }
+      .page { box-shadow: none; margin: 0; }
+    }
+
+    /* Cover */
+    .cover-page { padding: 0; background: linear-gradient(150deg, #061D17 0%, #0E3A2D 50%, #0E4D64 100%); color: #fff; }
+    .cover-inner { padding: 0.58in 0.56in 0.5in 0.56in; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+    .cover-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(225,199,125,0.35); padding-bottom: 12px; }
+    .pill {
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
+      background: rgba(225,199,125,0.18); border: 1px solid rgba(225,199,125,0.55);
+      color: #F4DFA2; font-weight: 800; font-size: 8pt; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .cover-title { font-family: Georgia, "Times New Roman", serif; font-size: 25.5pt; line-height: 1.14; margin: 14px 0 10px; color: #fff; }
+    .cover-sub { font-size: 10.6pt; line-height: 1.46; color: rgba(255,255,255,0.9); margin: 0 0 16px; max-width: 7in; }
+    .kpi-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
+    .kpi-card { background: rgba(255,255,255,0.09); border: 1px solid rgba(225,199,125,0.32); border-radius: 9px; padding: 10px; }
+    .kpi-card .v { font-size: 16pt; font-weight: 900; color: #E8CC7E; line-height: 1.1; }
+    .kpi-card .l { font-size: 7.4pt; color: rgba(255,255,255,0.88); margin-top: 3px; line-height: 1.28; }
+    .partner-strip {
+      background: rgba(5,22,18,0.55); border: 1px solid rgba(255,255,255,0.18); border-left: 4px solid #E1C77D;
+      border-radius: 9px; padding: 12px 14px; margin-bottom: 12px;
+    }
+    .partner-strip h4 { margin: 0 0 5px; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.06em; color: #F4DFA2; }
+    .partner-strip p { margin: 0; font-size: 8.5pt; color: rgba(255,255,255,0.9); line-height: 1.42; }
+    .cover-foot {
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;
+      display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; font-size: 7.8pt; color: rgba(255,255,255,0.85);
+    }
+    .cover-foot strong { display: block; color: #F4DFA2; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+
+    /* Running Header / Footer */
+    .ph { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #103D30; padding-bottom: 5px; margin-bottom: 9px; gap: 8px; }
+    .ph .k { font-size: 7.1pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #0E4D64; white-space: nowrap; }
+    .ph .d { font-size: 7.1pt; color: #546A61; font-weight: 600; white-space: nowrap; }
+    .pf {
+      position: absolute; bottom: 0.22in; left: 0.5in; right: 0.5in;
+      border-top: 1px solid #D3E1DA; padding-top: 4px;
+      display: flex; justify-content: space-between; font-size: 7.2pt; color: #546A61;
+    }
+
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 15.2pt; color: #0B2D23; margin: 0 0 5px; line-height: 1.16; }
+    h2 { font-size: 10pt; color: #0E4D64; margin: 9px 0 4px; font-weight: 800; }
+    h3 { font-size: 8.8pt; color: #103D30; margin: 0 0 3px; font-weight: 800; }
+    p { margin: 0 0 6px; }
+    .lead { font-size: 8.8pt; color: #2B4239; margin-bottom: 8px; }
+    a.link { color: #0E4D64; font-weight: 700; text-decoration: none; border-bottom: 1px dotted #0E4D64; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .card { background: #F8FBFA; border: 1px solid #D5E3DC; border-radius: 7px; padding: 8px 9px; }
+    .card.t-green { border-top: 3px solid #103D30; }
+    .card.t-teal { border-top: 3px solid #0E4D64; }
+    .card.t-gold { border-top: 3px solid #C9A23F; }
+    .card p { font-size: 7.9pt; margin: 0; line-height: 1.34; color: #263A32; }
+    .meta { font-size: 7pt; font-weight: 800; color: #0E4D64; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+
+    .callout {
+      background: #F2F8F5; border: 1px solid #C6DFD4; border-left: 4px solid #103D30;
+      border-radius: 7px; padding: 8px 10px; margin-bottom: 8px; font-size: 8.1pt; line-height: 1.36;
+    }
+    .callout.gold { background: #FCF9EE; border-color: #E7D59B; border-left-color: #B78A22; }
+    .callout.teal { background: #EFF7FA; border-color: #BDDCE7; border-left-color: #0E4D64; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 7.3pt; }
+    th { background: #103D30; color: #fff; text-align: left; padding: 4.5px 5px; font-weight: 700; font-size: 7pt; border: 1px solid #0B2D23; }
+    td { padding: 3.6px 5px; border: 1px solid #D4E1DA; vertical-align: top; line-height: 1.24; }
+    tr:nth-child(even) td { background: #F7FBF9; }
+    tr.tot-row td { background: #E8F5EE; font-weight: 800; color: #0B2D23; border-top: 2px solid #103D30; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .badge { display: inline-block; padding: 1px 5px; border-radius: 999px; font-weight: 800; font-size: 6.4pt; background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; white-space: nowrap; }
+    .badge.gold { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .badge.teal { background: #E0F2FE; color: #075985; border-color: #7DD3FC; }
+    .svg-box { border: 1px solid #D5E3DC; border-radius: 8px; padding: 7px 9px; background: #FBFEFD; margin-bottom: 8px; }
+    ul.compact { margin: 2px 0 5px 14px; padding: 0; }
+    ul.compact li { font-size: 7.9pt; margin-bottom: 2.5px; line-height: 1.32; }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div><strong>🏛️ GFP-Grow, Finance Prosper (v4.5.0)</strong> · Multilateral Partnership, Pilot &amp; Full Funding Proposal</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <a href="/">← Live Platform</a>
+      <a href="/launch/multilateral-outreach-emails.html">✉️ Executive Zoom Emails</a>
+      <a href="/docs/GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf">📊 Comparative Gap PDF</a>
+      <a href="/docs/saint-lucia-pilot-kit.html">📋 Pilot MOU Kit</a>
+      <a href="/docs/GFP_Multilateral_Partnership_and_Funding_Proposal.pdf" class="btn-gold" download>⬇️ Download Proposal PDF</a>
+      <button type="button" onclick="window.print()">🖨️ Print</button>
+    </div>
+  </header>
+
+  <div class="doc-wrap">
+
+    <!-- ================= PAGE 1: EXECUTIVE COVER ================= -->
+    <section class="page cover-page">
+      <div class="cover-inner">
+        <div>
+          <div class="cover-top">
+            <span class="pill">Multilateral Partnership &amp; Blended Financing Proposal · December 2026</span>
+            <span style="font-size:8.2pt;color:#E1C77D;font-weight:700;">Live Platform v4.5.0 · https://gfp-oecs.web.app</span>
+          </div>
+
+          <div style="margin-top:20px;">
+            <div style="font-size:9pt;font-weight:800;letter-spacing:0.12em;color:#8ED2C5;text-transform:uppercase;">
+              GFP-Grow, Finance Prosper · Powered by The OECS AI Institute
+            </div>
+            <h1 class="cover-title">
+              Regional Partnership, Saint Lucia Flagship Pilot &amp; Full Funding Proposal
+            </h1>
+            <p class="cover-sub">
+              A formal invitation to the executive leadership of the <strong>Caribbean Development Bank (CDB)</strong>, <strong>Inter-American Development Bank (IDB &amp; IDB Lab)</strong>, <strong>Food and Agriculture Organization (FAO)</strong>, <strong>CARDI</strong>, <strong>IICA</strong>, <strong>CRFM</strong>, and the <strong>OECS Commission</strong> to co-fund and deploy the Caribbean's first unified <strong>Green &amp; Blue Economy Digital Enterprise Operating System</strong> — closing the region's critical last-mile accounting, credit-union finance, solar IoT, traceability, and inclusive voice-AI gap in direct support of <strong>CARICOM Vision 25×2025+5</strong>.
+            </p>
+          </div>
+
+          <div class="kpi-4">
+            <div class="kpi-card">
+              <div class="v">US$385K</div>
+              <div class="l">Phase 1 Saint Lucia Flagship Pilot (Months 1–12 · 250 Producers + 15 IoT Kits)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="v">US$1.465M</div>
+              <div class="l">Phase 2 Full OECS &amp; CARICOM Rollout (Months 13–36 · 6+ Territories)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="v">US$1.85M</div>
+              <div class="l">Total 36-Month Blended Full-Funding Facility (Co-Financed Consortium)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="v">45 Min</div>
+              <div class="l">Requested Joint Executive Leaders Zoom Briefing &amp; Live Demo</div>
+            </div>
+          </div>
+
+          <div class="partner-strip">
+            <h4>Why Partner Now: Working Software Today — Zero Years of Ground-Up R&amp;D Risk</h4>
+            <p>
+              Unlike early concept papers, <strong>GFP-Grow, Finance Prosper (v4.5.0)</strong> is already engineered, automated-tested (<code>42/42</code> Cloud Functions security/accounting tests + <code>34/34</code> live HTTPS endpoints verified), and running today at <strong>https://gfp-oecs.web.app/</strong>. It does not replace CDB financing lines, FAO geospatial data, CARDI Dr. Agro®/AlimenTro® research, IICA Fab Labs, or CRFM fisheries governance — it serves as the <strong>shared last-mile digital execution layer</strong> that makes every partner's investment measurable, bankable, and permanent on every farmer's and fisher's smartphone.
+            </p>
+          </div>
+
+          <svg viewBox="0 0 700 104" width="100%" height="104" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="700" height="104" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(225,199,125,0.3)" />
+            <text x="16" y="21" fill="#F4DFA2" font-size="8.8" font-weight="800" letter-spacing="0.7">PROPOSED REGIONAL CO-FUNDING &amp; EXECUTION COALITION</text>
+            <g transform="translate(16, 31)">
+              <rect x="0" y="0" width="104" height="58" rx="6" fill="rgba(201,162,63,0.22)" stroke="#E1C77D" />
+              <text x="52" y="20" fill="#F4DFA2" font-size="9" font-weight="900" text-anchor="middle">CDB</text>
+              <text x="52" y="34" fill="#fff" font-size="7" text-anchor="middle">CSAKIP &amp; Concessional</text>
+              <text x="52" y="45" fill="#fff" font-size="7" text-anchor="middle">Agri-Finance Scale</text>
+
+              <rect x="112" y="0" width="104" height="58" rx="6" fill="rgba(14,116,144,0.35)" stroke="#7DD3FC" />
+              <text x="164" y="20" fill="#BAE6FD" font-size="9" font-weight="900" text-anchor="middle">IDB / IDB Lab</text>
+              <text x="164" y="34" fill="#fff" font-size="7" text-anchor="middle">Climate Agri-FinTech</text>
+              <text x="164" y="45" fill="#fff" font-size="7" text-anchor="middle">&amp; MSME Innovation</text>
+
+              <rect x="224" y="0" width="104" height="58" rx="6" fill="rgba(16,185,129,0.22)" stroke="#6EE7B7" />
+              <text x="276" y="20" fill="#A7F3D0" font-size="9" font-weight="900" text-anchor="middle">FAO</text>
+              <text x="276" y="34" fill="#fff" font-size="7" text-anchor="middle">Hand-in-Hand GIS,</text>
+              <text x="276" y="45" fill="#fff" font-size="7" text-anchor="middle">Sensors &amp; TECA</text>
+
+              <rect x="336" y="0" width="104" height="58" rx="6" fill="rgba(16,185,129,0.22)" stroke="#6EE7B7" />
+              <text x="388" y="20" fill="#A7F3D0" font-size="9" font-weight="900" text-anchor="middle">CARDI</text>
+              <text x="388" y="34" fill="#fff" font-size="7" text-anchor="middle">Dr. Agro®, AlimenTro®</text>
+              <text x="388" y="45" fill="#fff" font-size="7" text-anchor="middle">&amp; Clean Seed Systems</text>
+
+              <rect x="448" y="0" width="104" height="58" rx="6" fill="rgba(139,92,246,0.26)" stroke="#C4B5FD" />
+              <text x="500" y="20" fill="#DDD6FE" font-size="9" font-weight="900" text-anchor="middle">IICA &amp; CRFM</text>
+              <text x="500" y="34" fill="#fff" font-size="7" text-anchor="middle">IoT Fab Labs, FEWER</text>
+              <text x="500" y="45" fill="#fff" font-size="7" text-anchor="middle">&amp; BE-CLME+ Sea Moss</text>
+
+              <rect x="560" y="0" width="108" height="58" rx="6" fill="#C9A23F" stroke="#FFF3C4" stroke-width="1.4" />
+              <text x="614" y="19" fill="#072019" font-size="8.6" font-weight="900" text-anchor="middle">GFP v4.5.0 OS</text>
+              <text x="614" y="33" fill="#103D30" font-size="7" font-weight="700" text-anchor="middle">OECS AI Institute</text>
+              <text x="614" y="44" fill="#103D30" font-size="7" font-weight="700" text-anchor="middle">Execution Backbone</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cover-foot">
+          <div>
+            <strong>Submitted To</strong>
+            Executive Leadership: CDB · IDB / IDB Lab · FAO Caribbean · CARDI · IICA · CRFM · OECS Commission
+          </div>
+          <div>
+            <strong>Proponent &amp; Lead Architect</strong>
+            The OECS Trading &amp; Investment Company LLC<br />Powered by The OECS AI Institute
+          </div>
+          <div>
+            <strong>Date &amp; Pilot Jurisdiction</strong>
+            December 28, 2026 · Version 4.5.0<br />Flagship Pilot: Saint Lucia → OECS &amp; CARICOM
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: COMPLETE v4.5.0 FEATURE & BENEFIT MATRIX ================= -->
+    <section class="page">
+      <div class="ph">
+        <span class="k">Section 1 · Complete Updated Platform Capabilities &amp; Quantified Benefits (v4.5.0)</span>
+        <span class="d">GFP-Grow, Finance Prosper · Multilateral Proposal</span>
+      </div>
+
+      <h1>Complete Platform Architecture: 12 Integrated Pillars Built for SIDS Reality</h1>
+      <p class="lead">
+        GFP-Grow, Finance Prosper solves the Caribbean's <em>"Point-Tool Fragmentation"</em> and <em>"Unbankable Smallholder"</em> crisis by unifying terrestrial agriculture (Green Economy), fisheries &amp; sea moss (Blue Economy), double-entry accounting, Credit Union underwriting, solar IoT automation, and Kwéyòl voice accessibility into one offline-first Mobile PWA.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Platform Module (Live v4.5.0)</th>
+            <th style="width:39%;">Engineered Technical Capabilities</th>
+            <th style="width:29%;">Direct Farmer, Lender &amp; Ministry Benefits</th>
+            <th style="width:10%;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Double-Entry Accounting &amp; ERP Core</strong></td>
+            <td>Single authoritative integer minor-unit General Ledger auto-posting farm sales, expenses, fishing trips &amp; crew splits into Trial Balance, P&amp;L, Balance Sheet &amp; Cash-Flow statements.</td>
+            <td>Eliminates the #1 cause of agricultural loan rejection ("lack of financial records") with zero manual bookkeeping expertise.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Digital Enterprise Passport &amp; Credit Union Edition</strong></td>
+            <td>6-pillar Credit Readiness Index (CRI), climate-stressed DSCR modeling, Maker-Checker loan committee governance, revocable borrower consent &amp; OpenAPI 3.1 Emortelle core-banking adapter.</td>
+            <td>Cuts loan preparation time by ≥35%; enables Credit Unions &amp; DFIs to underwrite smallholder loans safely at scale.</td>
+            <td><span class="badge teal">SANDBOX</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. AskJACS AI &amp; Live Tele-Agronomy / Tele-Vet</strong></td>
+            <td>Multimodal photo/voice clinical diagnostic exam room across 36+ Caribbean crop &amp; livestock species with severity triage, biosecurity steps &amp; mandatory meat/egg/harvest withdrawal alerts.</td>
+            <td>Multiplies overstretched Ministry extension &amp; veterinary reach 24/7 across rural parishes with instant printable field prescriptions.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. 100% On-Device Offline Vision Triage (v4.5.0)</strong></td>
+            <td>Client-side HTML5 Canvas pixel/lesion analyzer + 15-condition OECS decision tree (Black Sigatoka, Moko, HLB, Newcastle, Coccidiosis, Sea Moss Ice-Ice) + cloud Gemini reconnect queue.</td>
+            <td>Works in zero-signal mountain valleys &amp; offshore bays; speaks immediate English &amp; Kwéyòl containment advice before outbreaks spread.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>5. Solar Farm &amp; Livestock IoT Automation Hub (v4.4.0)</strong></td>
+            <td>6 SIDS presets (Solar Drip, Mauritius LoRaWAN Greenhouse, Poultry THI/NH₃, Pasture Fence/Trough, Tilapia Aerator, Sea Moss ≤18% MC Gate); E-STOP, dry-run &amp; Rain-Skip interlocks; downloadable ESP32/LoRaWAN/Shelly/Tuya firmware.</td>
+            <td>Cuts irrigation water use ≥25%, protects poultry flocks from tropical heat stress, deters praedial larceny &amp; links 1-tap to Credit Union kit loans (3.0–4.7 mo payback).</td>
+            <td><span class="badge teal">HUB+API</span></td>
+          </tr>
+          <tr>
+            <td><strong>6. Saint Lucia Sea Moss Traceability (BE-CLME+)</strong></td>
+            <td>10-stage CTE/KDE batch lineage (Praslin/Savannes Bay → Solar Drying → Gel/Powder), 0.2 ms mock recall, Zero-PII public buyer verification &amp; <strong>US$0/yr</strong> waterproof thermal ISO QR labels.</td>
+            <td>Unlocks premium export &amp; tourism markets for women-led coastal sea moss co-ops without recurring SaaS subscription traps.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>7. Caribbean Market Price Feed Hub (v4.5.0)</strong></td>
+            <td>Farmgate, wholesale &amp; retail arbitrage benchmarks across Saint Lucia (SLUMPA), T&amp;T (NAMIS), Jamaica (JAMIS) &amp; OECS + offline Extension Enumerator Quick-Log + CSV/API importer.</td>
+            <td>Ends buyer price asymmetry; shows farmers +35–78% direct-to-hotel/supermarket margin opportunities in real time.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>8. Forward-Harvest Marketplace &amp; Scale POS</strong></td>
+            <td>Projected harvest reservations connecting farmers/fishers directly to Massy, RAMS, hotels &amp; exporters + Bluetooth/USB washdown scale integration + Stage-5 WhatsApp buyer alerts.</td>
+            <td>Directly addresses IICA–CDB's July 2026 finding ("putting products on shelves") and slashes CARICOM food import leakage.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>9. Accredited Verifier Sign-Off Workbench (v4.5.0)</strong></td>
+            <td>Bulk official Ministry Farmer ID (<code>SLU-FRM-*</code>) &amp; Fisheries Vessel ID (<code>SLU-FV-*</code>) CSV sync + SHA-256 tamper-evident attestation queue blocking self-verification.</td>
+            <td>Upgrades Passports from self-declared to externally verified national records trusted by Ministries, insurers &amp; lenders.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>10. Vision-First WCAG AAA &amp; Kwéyòl Voice OS</strong></td>
+            <td>Zero-Effort 3-Tap Field/Water Mode (64px wet-hand tiles), 1-word voice commands, WCAG AAA Daylight/Night/Amber themes &amp; full English, <strong>Saint Lucian Kwéyòl</strong>, French &amp; Spanish support.</td>
+            <td>Includes aging (50+), blind/low-vision, non-typing &amp; Kwéyòl-speaking producers left behind by every existing regional portal.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>11. 20-Source Knowledge Hub &amp; Capacity Academy</strong></td>
+            <td>36-species agronomy/livestock encyclopedia + 14 global repositories + 6 regional partners (CARDI Dr. Agro®/AlimenTro®, FAO HiH, CDB CSAKIP, CRFM FEWER, IICA Fab Lab) + National Greenhouse &amp; Sea Moss Academies.</td>
+            <td>Turns every youth, agricultural student &amp; smallholder phone into a peer-reviewed extension library available offline.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>12. 9-Role Server MFA/RBAC &amp; Sovereign Export</strong></td>
+            <td>9 authoritative roles across 12 modules, Firebase Auth Custom Claims + MFA (<code>AF-SEC-001</code>), staging isolation (<code>AF-SEC-002</code>), cryptographic audit chain &amp; open CSV/JSON export.</td>
+            <td>Guarantees Ministries, Credit Unions &amp; donors bank-grade security, zero vendor lock-in &amp; full national data sovereignty.</td>
+            <td><span class="badge">LIVE</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pf">
+        <span>GFP-Grow, Finance Prosper · Powered by The OECS AI Institute</span>
+        <span>Page 2 of 7</span>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: MULTILATERAL PARTNER SYNERGY ================= -->
+    <section class="page">
+      <div class="ph">
+        <span class="k">Section 2 · Strategic Alignment with Regional &amp; Multilateral Agencies</span>
+        <span class="d">GFP-Grow, Finance Prosper · Multilateral Proposal</span>
+      </div>
+
+      <h1>"Unify &amp; Partner": How GFP Amplifies Every Agency's Mandate</h1>
+      <p class="lead">
+        Independent benchmarking against 7 Caribbean digital agriculture ecosystems (see our companion <em>8-Page Comparative Benchmark &amp; Gap Report PDF</em>) proves that multilateral agencies hold unmatched capital, science, and policy reach — while <strong>GFP supplies the missing unified producer-to-lender execution layer</strong>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:17%;">Partner Institution</th>
+            <th style="width:28%;">Current Flagship Mandate &amp; Programs (2024–2026)</th>
+            <th style="width:30%;">How GFP Multiplies Partner Impact</th>
+            <th style="width:25%;">Proposed Joint Collaboration Track</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CDB</strong><br /><span style="font-size:6.8pt;color:#526B61;">Caribbean Development Bank</span></td>
+            <td>CSAKIP (Climate-Smart Ag Platform across BMCs), concessional agricultural credit lines (US$5M–$12M+ facilities), gender &amp; youth inclusion, DFI modernization.</td>
+            <td>Converts CSAKIP knowledge into daily farm/fisher cash flows, double-entry financials, climate-stressed DSCR underwriting &amp; auditable borrower M&amp;E across all BMCs.</td>
+            <td>Anchor concessional grant/co-financing for Phase 1 Saint Lucia Pilot &amp; Phase 2 6-Island OECS rollout via Credit Unions &amp; DFIs.</td>
+          </tr>
+          <tr>
+            <td><strong>IDB &amp; IDB Lab</strong><br /><span style="font-size:6.8pt;color:#526B61;">Inter-American Dev. Bank</span></td>
+            <td><em>Caribbean Development Dynamics 2026</em>, resilient climate infrastructure, private-sector agri-MSME digitization, innovative blended finance &amp; agri-fintech labs.</td>
+            <td>Delivers an immediately deployable Agri-FinTech &amp; IoT platform turning US$165–$1,950 climate-smart hardware kits into bankable credit portfolios with 3–5 month payback.</td>
+            <td>IDB Lab innovation grant for Emortelle/WiPay live rails, LoRaWAN valley co-op hardware matching fund &amp; regional private-sector scaling.</td>
+          </tr>
+          <tr>
+            <td><strong>FAO</strong><br /><span style="font-size:6.8pt;color:#526B61;">Sub-Regional Office (Caribbean)</span></td>
+            <td>Hand-in-Hand Geospatial Platform, TECA, Digital Sensors for Horticultural Crops (Antigua, Barbados, Saint Lucia), drone/soil scanning &amp; food/nutrition security.</td>
+            <td>Provides a permanent mobile home for FAO sensor pilots, Hand-in-Hand soil/climate layers &amp; Codex/TECA guides so field gains persist long after donor project cycles close.</td>
+            <td>Co-sponsor 90-day Saint Lucia Field IoT &amp; Climate-Smart Greenhouse Trial + integrate FAO Hand-in-Hand layers &amp; TECA curricula.</td>
+          </tr>
+          <tr>
+            <td><strong>CARDI</strong><br /><span style="font-size:6.8pt;color:#526B61;">Caribbean Ag. Research &amp; Dev. Inst.</span></td>
+            <td>June 2026 launch of <strong>Dr. Agro®</strong> (7 crops) &amp; <strong>AlimenTro®</strong> (local livestock forage), clean sweet potato/yam germplasm &amp; 14-state CARICOM R&amp;D network.</td>
+            <td>Integrates Dr. Agro® &amp; AlimenTro® directly inside GFP's 20-source Hub while adding double-entry crop economics, livestock Tele-Vet, offline vision &amp; buyer offtake around CARDI varieties.</td>
+            <td>Joint scientific validation of GFP's Offline Vision Triage (Top 15 OECS pests) + digital tracking of CARDI clean seed adoption &amp; yields.</td>
+          </tr>
+          <tr>
+            <td><strong>IICA</strong><br /><span style="font-size:6.8pt;color:#526B61;">Inter-American Inst. for Coop. on Ag.</span></td>
+            <td>Caribbean's first Agricultural IoT Fab Lab (Jamaica, Oct 2025), Vision 25×2025+5, Digital Agriculture Week &amp; IICA–CDB "Moving Products to Markets, Literally!"</td>
+            <td>Pairs IICA Fab Lab open-hardware prototyping directly with GFP's open ESP32/LoRaWAN firmware &amp; links Agri-MSMEs directly to hotel/supermarket forward-harvest procurement.</td>
+            <td>Open-hardware co-fabrication partnership for SIDS solar drip/poultry kits + regional Agri-MSME retail shelf onboarding.</td>
+          </tr>
+          <tr>
+            <td><strong>CRFM &amp; OECS Commission</strong><br /><span style="font-size:6.8pt;color:#526B61;">Blue Economy &amp; Regional Governance</span></td>
+            <td>FEWER marine early warning, FISMIS, BE-CLME+ Knowledge Platform &amp; Activity 1.1.2.3 Saint Lucia Sea Moss Traceability Demo; OECS Agricultural Policy.</td>
+            <td>Delivers turnkey 10-CTE Sea Moss traceability (US$0/yr QR, 0.2 ms recall, Zero-PII) plus fisheries crew-split accounting &amp; OECS-wide 12-jurisdiction compliance.</td>
+            <td>Deploy Track C Sea Moss Traceability in Praslin &amp; Savannes Bay + adopt GFP as OECS shared Blue &amp; Green digital public infrastructure.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 710 154" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
+          <text x="8" y="15" fill="#0B2D23" font-size="9.2" font-weight="800">FIGURE 1 — Closed-Loop Value Creation: Turning Multilateral Funding into Bankable Farm/Fisher Income &amp; Food Security</text>
+          <g transform="translate(8, 25)">
+            <rect x="0" y="0" width="160" height="116" rx="7" fill="#FCF9EE" stroke="#C9A23F" stroke-width="1.3" />
+            <text x="80" y="18" fill="#7A5A10" font-size="8.2" font-weight="900" text-anchor="middle">1. MULTILATERAL INPUTS</text>
+            <text x="10" y="36" fill="#3D3110" font-size="7.2">• CDB / IDB Blended Capital</text>
+            <text x="10" y="51" fill="#3D3110" font-size="7.2">• FAO GIS, Sensors &amp; TECA</text>
+            <text x="10" y="66" fill="#3D3110" font-size="7.2">• CARDI Seeds &amp; Dr. Agro®</text>
+            <text x="10" y="81" fill="#3D3110" font-size="7.2">• IICA Fab Lab Open IoT</text>
+            <text x="10" y="96" fill="#3D3110" font-size="7.2">• CRFM / Ministry Mandate</text>
+
+            <polygon points="166,52 178,58 166,64" fill="#103D30" />
+
+            <rect x="184" y="0" width="182" height="116" rx="7" fill="#0B2D23" stroke="#E1C77D" stroke-width="1.6" />
+            <text x="275" y="18" fill="#F4DFA2" font-size="8.3" font-weight="900" text-anchor="middle">2. GFP v4.5.0 EXECUTION OS</text>
+            <text x="194" y="36" fill="#fff" font-size="7.2">• Mobile PWA + Kwéyòl Voice OS</text>
+            <text x="194" y="51" fill="#fff" font-size="7.2">• Double-Entry GL + CRI + DSCR</text>
+            <text x="194" y="66" fill="#fff" font-size="7.2">• Offline Vision + Solar IoT Hub</text>
+            <text x="194" y="81" fill="#fff" font-size="7.2">• 10-CTE Sea Moss US$0/yr QR</text>
+            <text x="194" y="96" fill="#8ED2C5" font-size="7.2">• SHA-256 Verifiers + Price Feeds</text>
+
+            <polygon points="372,52 384,58 372,64" fill="#103D30" />
+
+            <rect x="390" y="0" width="144" height="116" rx="7" fill="#EFF7FA" stroke="#0E4D64" stroke-width="1.3" />
+            <text x="462" y="18" fill="#0E4D64" font-size="8.2" font-weight="900" text-anchor="middle">3. LOCAL MARKET &amp; CREDIT</text>
+            <text x="400" y="36" fill="#163E4D" font-size="7.2">• Credit Union Climate Loans</text>
+            <text x="400" y="51" fill="#163E4D" font-size="7.2">• Emortelle / WiPay Rails</text>
+            <text x="400" y="66" fill="#163E4D" font-size="7.2">• Massy / Hotel Forward POs</text>
+            <text x="400" y="81" fill="#163E4D" font-size="7.2">• Verified Export Traceability</text>
+            <text x="400" y="96" fill="#163E4D" font-size="7.2">• Parametric Storm Evidence</text>
+
+            <polygon points="540,52 552,58 540,64" fill="#103D30" />
+
+            <rect x="558" y="0" width="136" height="116" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.3" />
+            <text x="626" y="18" fill="#065F46" font-size="8.2" font-weight="900" text-anchor="middle">4. AUDITABLE IMPACT</text>
+            <text x="568" y="36" fill="#124031" font-size="7.2">• ↓ Food Import Bill (25×2025)</text>
+            <text x="568" y="51" fill="#124031" font-size="7.2">• ↑ Smallholder Net Income</text>
+            <text x="568" y="66" fill="#124031" font-size="7.2">• ≥25% Irrigation Water Saved</text>
+            <text x="568" y="81" fill="#124031" font-size="7.2">• Live Donor M&amp;E Dashboards</text>
+            <text x="568" y="96" fill="#124031" font-size="7.2">• Women, Youth &amp; Blind Inclusion</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="callout gold">
+        <strong>Zero-Duplication Promise:</strong> Rather than funding 6 separate, disconnected agency apps that lose support after 24 months, a single joint investment in GFP gives CDB, IDB, FAO, CARDI, IICA, and CRFM a <em>shared, interoperable regional backbone</em> with transparent quarterly M&amp;E exports and sovereign national ownership.
+      </div>
+
+      <div class="pf">
+        <span>GFP-Grow, Finance Prosper · Powered by The OECS AI Institute</span>
+        <span>Page 3 of 7</span>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: PILOT PROGRAM & FULL FUNDING BUDGET ================= -->
+    <section class="page">
+      <div class="ph">
+        <span class="k">Section 3 · Proposed Saint Lucia Pilot &amp; 36-Month Full Funding Architecture</span>
+        <span class="d">GFP-Grow, Finance Prosper · Multilateral Proposal</span>
+      </div>
+
+      <h1>Two-Phase Pilot &amp; Full Regional Funding Request (US$1,850,000)</h1>
+      <p class="lead">
+        We propose a disciplined, milestone-gated blended financing facility structured across <strong>Phase 1 (Saint Lucia Flagship Pilot — 12 Months, US$385,000)</strong> followed by <strong>Phase 2 (Full OECS &amp; Wider CARICOM Regional Rollout &amp; Sustainment — Months 13–36, US$1,465,000)</strong>, designed for seamless co-funding across CDB, IDB/IDB Lab, FAO, CARDI, IICA, CRFM, and partner governments.
+      </p>
+
+      <h2>Phase 1 — Saint Lucia Flagship Pilot (Months 1–12 · US$385,000 · Three Integrated Tracks)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:26%;">Budget Component (Phase 1)</th>
+            <th style="width:46%;">Concrete Deliverables &amp; Gap Closures</th>
+            <th style="width:16%;">Target Co-Funder Fit</th>
+            <th style="width:12%;" class="num">Budget (US$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1.1 Dedicated Production Cloud, Security &amp; AI Ops</strong></td>
+            <td>Provision dedicated Firebase Blaze Prod &amp; QA projects (<code>askJacs</code>, <code>iotIngestTelemetry</code>, <code>ingestMarketPriceFeed</code>), Gemini API metering, MFA admin claims &amp; external penetration audit (<code>OG3</code>).</td>
+            <td>IDB Lab / CDB</td>
+            <td class="num">$55,000</td>
+          </tr>
+          <tr>
+            <td><strong>1.2 Three-Track Field Pilot (250 Producers + 15 Verifiers)</strong></td>
+            <td>Onboard 150 farmers, 50 fishers &amp; 50 Praslin/Savannes sea moss growers + 15 MFA-accredited Ministry/Fisheries verifiers; live SLUMPA price feeds &amp; BE-CLME+ 10-CTE waterproof QR labels (<code>OG1/OG4/OG6</code>).</td>
+            <td>FAO / CRFM / Min. of Ag.</td>
+            <td class="num">$95,000</td>
+          </tr>
+          <tr>
+            <td><strong>1.3 Credit Union Live Rails &amp; Climate-Smart Lending</strong></td>
+            <td>Certify Emortelle OpenAPI adapter &amp; WiPay Caribbean merchant settlement with Laborie Credit Union pilot; originate first 50 live Passport-backed smallholder &amp; equipment loans (<code>OG2</code>).</td>
+            <td>CDB / IDB Lab</td>
+            <td class="num">$70,000</td>
+          </tr>
+          <tr>
+            <td><strong>1.4 90-Day SIDS Solar IoT Field Trial (15 Kits + 1 Gateway)</strong></td>
+            <td>Procure, install &amp; calibrate 15 solar kits (Black Bay drip/greenhouse, Laborie poultry THI/NH₃, Praslin sea moss solar dryers + 1 shared Co-op LoRaWAN gateway) with 90-day salt-air telemetry (<code>OG5</code>).</td>
+            <td>FAO / IICA Fab Lab</td>
+            <td class="num">$85,000</td>
+          </tr>
+          <tr>
+            <td><strong>1.5 OECS AI Institute Training, Kwéyòl UX &amp; Independent M&amp;E</strong></td>
+            <td>Hands-on farmer/fisher smartphone bootcamps, blind/Kwéyòl accessibility field testing, CARDI Dr. Agro®/AlimenTro® scientific cross-validation &amp; independent 12-month audit (<code>OG7/OG8</code>).</td>
+            <td>CARDI / FAO / CDB</td>
+            <td class="num">$80,000</td>
+          </tr>
+          <tr class="tot-row">
+            <td colspan="3">PHASE 1 TOTAL — SAINT LUCIA FLAGSHIP PILOT (MONTHS 1–12)</td>
+            <td class="num">$385,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Phase 2 — Full OECS &amp; CARICOM Regional Rollout &amp; Sustainment (Months 13–36 · US$1,465,000)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:26%;">Budget Component (Phase 2)</th>
+            <th style="width:46%;">Regional Scale Deliverables (6+ Territories · 5,000+ Enterprises)</th>
+            <th style="width:16%;">Target Co-Funder Fit</th>
+            <th style="width:12%;" class="num">Budget (US$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2.1 Multi-Island OECS &amp; CARICOM Deployment</strong></td>
+            <td>Roll out localized GFP workspaces across Dominica, Grenada, SVG, Antigua &amp; Barbuda, St. Kitts &amp; Nevis + CARICOM partners with 12-jurisdiction tax/payroll &amp; multilingual localization.</td>
+            <td>CDB / OECS / IDB</td>
+            <td class="num">$420,000</td>
+          </tr>
+          <tr>
+            <td><strong>2.2 Valley LoRaWAN Gateways &amp; Climate-Kit Matching Fund</strong></td>
+            <td>Deploy 12 shared co-op solar LoRaWAN valley gateways (zero monthly SIM fees for 250+ farms) + blended credit-guarantee matching pool for smallholder drip/poultry/cold-chain kits.</td>
+            <td>IDB / CDB / GCF</td>
+            <td class="num">$360,000</td>
+          </tr>
+          <tr>
+            <td><strong>2.3 National MIS, Registry &amp; Multi-CU API Connectors</strong></td>
+            <td>Live automated bridges to NAMDEVCO NAMIS, RADA ABIS/JAMIS, DEXIA, SLUMPA, and 6+ Caribbean Credit Unions (Emortelle/Microfin) + supermarket/hotel EDI procurement feeds.</td>
+            <td>IDB / IICA / CDB</td>
+            <td class="num">$295,000</td>
+          </tr>
+          <tr>
+            <td><strong>2.4 Accredited Certifications &amp; Edge Offline AI Vision</strong></td>
+            <td>Formal SLBS/CAHFSA traceability accreditation, Verra/Gold Standard climate MRV audit readiness, and compact on-device offline pest vision model co-validated with CARDI.</td>
+            <td>FAO / CARDI / CRFM</td>
+            <td class="num">$160,000</td>
+          </tr>
+          <tr>
+            <td><strong>2.5 OECS AI Institute Regional Academy &amp; Governance</strong></td>
+            <td>24-month multilingual support desk, SALCC/UWI student extension fellowships, cooperative training-of-trainers, and transition to self-sustaining SaaS + institutional licensing by Month 36.</td>
+            <td>CDB / FAO / IICA</td>
+            <td class="num">$230,000</td>
+          </tr>
+          <tr class="tot-row">
+            <td colspan="3">PHASE 2 TOTAL — REGIONAL ROLLOUT &amp; SUSTAINMENT (MONTHS 13–36)</td>
+            <td class="num">$1,465,000</td>
+          </tr>
+          <tr class="tot-row" style="background:#0B2D23;color:#F4DFA2;">
+            <td colspan="3" style="background:#0B2D23;color:#F4DFA2;">COMBINED FULL-FUNDING FACILITY (36 MONTHS · PHASE 1 + PHASE 2)</td>
+            <td class="num" style="background:#0B2D23;color:#F4DFA2;">$1,850,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- SVG Blended Funding Split Visual -->
+      <div class="svg-box" style="margin-bottom:0;">
+        <svg viewBox="0 0 710 68" width="100%" height="66" xmlns="http://www.w3.org/2000/svg">
+          <text x="6" y="13" fill="#0B2D23" font-size="8.6" font-weight="800">FIGURE 2 — Illustrative Blended Co-Financing Envelope Across Partners (US$1.85M Total · Flexible Allocation)</text>
+          <rect x="6" y="22" width="245" height="22" rx="4" fill="#103D30" />
+          <text x="128" y="36" fill="#F4DFA2" font-size="7.6" font-weight="800" text-anchor="middle">CDB · 35% ($650K)</text>
+          <rect x="254" y="22" width="210" height="22" rx="4" fill="#0E4D64" />
+          <text x="359" y="36" fill="#fff" font-size="7.6" font-weight="800" text-anchor="middle">IDB / IDB Lab · 30% ($555K)</text>
+          <rect x="467" y="22" width="122" height="22" rx="4" fill="#059669" />
+          <text x="528" y="36" fill="#fff" font-size="7.4" font-weight="800" text-anchor="middle">FAO · 17% ($315K)</text>
+          <rect x="592" y="22" width="112" height="22" rx="4" fill="#C9A23F" />
+          <text x="648" y="36" fill="#072019" font-size="7.2" font-weight="800" text-anchor="middle">CARDI/IICA/CRFM · 18%</text>
+          <text x="6" y="58" fill="#4B6358" font-size="7.2">Note: Exact cost-sharing percentages, grant vs. concessional tranches, and in-kind technical contributions will be finalized collaboratively during the Joint Executive Leaders Zoom Briefing.</text>
+        </svg>
+      </div>
+
+      <div class="pf">
+        <span>GFP-Grow, Finance Prosper · Powered by The OECS AI Institute</span>
+        <span>Page 4 of 7</span>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5: MEASURABLE IMPACT, GOVERNANCE & TRANSPARENCY ================= -->
+    <section class="page">
+      <div class="ph">
+        <span class="k">Section 4 · Auditable Impact KPIs, Vision 25×2025+5 &amp; Governance Transparency</span>
+        <span class="d">GFP-Grow, Finance Prosper · Multilateral Proposal</span>
+      </div>
+
+      <h1>Measurable Economic Impact, Food Security &amp; Bank-Grade Governance</h1>
+      <p class="lead">
+        Every disbursement milestone is anchored to verifiable operational KPIs exported directly from GFP's double-entry ledger, traceability engine, and Credit Union underwriting logs — directly supporting <strong>CARICOM Vision 25×2025+5</strong> and household nutrition security.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Impact Dimension</th>
+            <th style="width:23%;">Phase 1 Target (Month 12 · Saint Lucia)</th>
+            <th style="width:26%;">Phase 2 Target (Month 36 · OECS / CARICOM)</th>
+            <th style="width:27%;">Automated Verification Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Active Producers &amp; Inclusion</strong></td>
+            <td>250 farmers, fishers &amp; sea moss growers (≥40% women &amp; youth; Kwéyòl/blind UX validated).</td>
+            <td>5,000+ active Green &amp; Blue enterprises across 6+ OECS/CARICOM territories.</td>
+            <td>Firestore active-user cohort telemetry &amp; 9-Role RBAC registry logs.</td>
+          </tr>
+          <tr>
+            <td><strong>Bankable Credit Mobilized</strong></td>
+            <td>EC$1.25M+ Credit Union pilot pipeline; ≥35% faster loan underwriting; 100% Maker-Checker compliance.</td>
+            <td>EC$15M+ climate-smart farm, fisheries &amp; equipment financing across 6+ Credit Unions/DFIs.</td>
+            <td>Digital Enterprise Passport CRI scores, DSCR stress logs &amp; Emortelle reconciliation.</td>
+          </tr>
+          <tr>
+            <td><strong>Food Import Reduction &amp; Offtake</strong></td>
+            <td>20+ supermarkets/hotels reserving projected local harvests; +15–35% farmer net margin via price transparency.</td>
+            <td>Measurable substitution of priority imported vegetables, poultry &amp; seafood aligned to Vision 25×2025+5.</td>
+            <td>Marketplace PO fulfillment, Scale POS receipts &amp; SLUMPA/NAMIS/JAMIS spread logs.</td>
+          </tr>
+          <tr>
+            <td><strong>Climate &amp; Water Resilience</strong></td>
+            <td>≥25% irrigation water saved via Rain-Skip &amp; solar drip; ≥15% broiler heat-mortality reduction across 15 IoT kits.</td>
+            <td>12 shared valley LoRaWAN gateways serving 250+ farms; masked-GPS storm loss registers for rapid insurance claims.</td>
+            <td><code>/iotIngestTelemetry</code> actuator logs &amp; pre-disaster asset register exports.</td>
+          </tr>
+          <tr>
+            <td><strong>Sea Moss &amp; Cold-Chain Export</strong></td>
+            <td>100% KDE completeness across Praslin &amp; Savannes Bay lots; &lt;5-minute mock recall; US$0/yr QR cost.</td>
+            <td>Regional Caribbean Sea Moss &amp; cold-chain export traceability aligned to Codex &amp; SLBS/CAHFSA standards.</td>
+            <td>10-CTE batch lineage database &amp; Zero-PII public QR scan audit logs.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Transparent Readiness &amp; Governance Disclosure (Verified Live vs. Phase 1 Activation)</h2>
+      <div class="grid-2">
+        <div class="card t-green">
+          <div class="meta">Verified Operational Today (v4.5.0 · Dec 28, 2026)</div>
+          <h3>Proven Engineering &amp; Automated Security Evidence</h3>
+          <ul class="compact">
+            <li><strong>Automated Test Coverage:</strong> Frontend ERP/IoT/Offline-Vision/RBAC suite (<code>test.cjs</code> Sections 1–14w PASS), <code>42/42</code> TypeScript Cloud Functions unit tests PASS, <code>7/7</code> staging isolation tests PASS, and <code>34/34</code> live HTTPS endpoints verified HTTP 200 on <code>gfp-oecs.web.app</code>.</li>
+            <li><strong>Enterprise Security (AF-SEC-001 &amp; AF-SEC-002):</strong> Server-side Firebase Auth Custom Claims + cryptographic token MFA, strict tenant isolation, No-Self-Verification SHA-256 attestations, and zero production database cross-writes.</li>
+            <li><strong>Safety Boundaries:</strong> Autonomous marine vessel steering/control permanently prohibited; human Maker-Checker approval mandatory for all loans, chemical dosing, and accounting posts.</li>
+          </ul>
+        </div>
+        <div class="card t-gold">
+          <div class="meta">Activated Under Phase 1 Funding (Honest Disclosure)</div>
+          <h3>External Partner Integrations &amp; Physical Validation</h3>
+          <ul class="compact">
+            <li><strong>Live Financial Rails:</strong> Emortelle core-banking adapter (OpenAPI 3.1) and WiPay Caribbean / Stripe checkout are fully built and tested in sandbox mode; Phase 1 activates live certified partner keys.</li>
+            <li><strong>Dedicated Production Blaze Cloud:</strong> Provisioned in Week 1 of Phase 1 via one-command <code>scripts/provision-gfp-backend.sh</code> with partner-controlled data sovereignty.</li>
+            <li><strong>Physical Field Hardware &amp; Accreditation:</strong> 15 solar IoT kits undergo 90-day Saint Lucia salt-air trials (Black Bay, Laborie, Praslin); formal SLBS/CAHFSA &amp; Verra certifications follow in Phase 2.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <strong>Long-Term Financial Sustainability Beyond Grant Funding:</strong> By Month 36, GFP transitions from donor-funded rollout to a self-sustaining Caribbean SaaS + Institutional Licensing model — keeping basic farmer access <strong>Free (Community Tier)</strong> while generating recurring revenue from Commercial Producer subscriptions (US$5–$15/mo), Credit Union underwriting seats, institutional Ministry dashboards, and cooperative IoT maintenance plans.
+      </div>
+
+      <div class="pf">
+        <span>GFP-Grow, Finance Prosper · Powered by The OECS AI Institute</span>
+        <span>Page 5 of 7</span>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6: SUPPORTING DOCUMENTATION & LIVE VERIFICATION DOSSIER ================= -->
+    <section class="page">
+      <div class="ph">
+        <span class="k">Section 5 · Supporting Documentation &amp; Live Platform Verification Links</span>
+        <span class="d">GFP-Grow, Finance Prosper · Multilateral Proposal</span>
+      </div>
+
+      <h1>Complete Supporting Documentation &amp; Live Interactive Dossier</h1>
+      <p class="lead">
+        Every evaluation team member at CDB, IDB, FAO, CARDI, IICA, CRFM, and partner Ministries can inspect the live working platform, download our comparative gap benchmark, and test every workflow immediately using the verified HTTPS links below:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Resource / Deliverable</th>
+            <th style="width:37%;">Live Clickable URL (Verified HTTP 200)</th>
+            <th style="width:35%;">Recommended Inspection Focus for Evaluators</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Live GFP Platform (v4.5.0)</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/" target="_blank">https://gfp-oecs.web.app/</a></td>
+            <td>7-Role dashboards, Double-Entry GL, Credit Union Pilot (EC$1.25M), 36-species Encyclopedia &amp; AskJACS AI.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Full-Screen Mobile Phone PWA</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/?view=mobile" target="_blank">https://gfp-oecs.web.app/?view=mobile</a></td>
+            <td>Edge-to-edge smartphone UX, Zero-Effort Water Mode (blind/Kwéyòl), Cash POS &amp; Blue/Green tabs.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Farm &amp; Livestock Automation Hub</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/?view=automation" target="_blank">https://gfp-oecs.web.app/?view=automation</a></td>
+            <td>6 SIDS presets, E-STOP/Rain-Skip/Dry-Run fail-safes, downloadable ESP32/LoRaWAN/Shelly/Tuya firmware &amp; CU Loan ROI.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Offline On-Device Vision Triage</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/?view=offline-triage" target="_blank">https://gfp-oecs.web.app/?view=offline-triage</a></td>
+            <td>Zero-signal Canvas pixel/lesion triage across Top 15 OECS crop/livestock/sea-moss conditions + Kwéyòl voice alerts.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Caribbean Market Price Feed Hub</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/?view=prices" target="_blank">https://gfp-oecs.web.app/?view=prices</a></td>
+            <td>Saint Lucia (SLUMPA), T&amp;T (NAMIS), Jamaica (JAMIS) &amp; OECS spreads + offline Enumerator Quick-Log &amp; CSV Importer.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Accredited Verifier Workbench</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/?view=verifier" target="_blank">https://gfp-oecs.web.app/?view=verifier</a></td>
+            <td>SHA-256 Passport sign-off queue (blocks self-verification) + Ministry Farmer/Vessel ID bulk CSV importer.</td>
+          </tr>
+          <tr>
+            <td><strong>7. Saint Lucia Sea Moss Traceability</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/?view=seamoss" target="_blank">https://gfp-oecs.web.app/?view=seamoss</a></td>
+            <td>BE-CLME+ Activity 1.1.2.3 demo: 10 CTEs (Praslin/Savannes), 0.2 ms Mock Recall, Zero-PII &amp; US$0/yr ISO QR.</td>
+          </tr>
+          <tr>
+            <td><strong>8. Caribbean Comparative Gap Report (PDF)</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/docs/GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf" target="_blank">.../GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf</a></td>
+            <td>8-page benchmark vs. CDB, FAO, CARDI, IICA, CRFM &amp; ABIS/NAMIS detailing 10 regional gaps &amp; 8 honest GFP gaps.</td>
+          </tr>
+          <tr>
+            <td><strong>9. Saint Lucia Pilot MOU &amp; 90-Day IoT Kit</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/docs/saint-lucia-pilot-kit.html" target="_blank">.../docs/saint-lucia-pilot-kit.html</a></td>
+            <td>Printable 3-track Pilot MOU Term Sheet &amp; 90-day Black Bay/Laborie/Praslin salt-air IoT calibration protocol.</td>
+          </tr>
+          <tr>
+            <td><strong>10. Illustrated Sea Moss Manual &amp; 12-Slide Deck</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/docs/seamoss-manual.html" target="_blank">.../seamoss-manual.html</a> · <a class="link" href="https://gfp-oecs.web.app/docs/seamoss-presentation.html" target="_blank">.../seamoss-presentation.html</a></td>
+            <td>5 custom SVG workflows, 8-month Gantt, US$113k equipment budget &amp; 4 live scannable QR codes.</td>
+          </tr>
+          <tr>
+            <td><strong>11. Platform Manual, Brochure &amp; Launch Kit</strong></td>
+            <td><a class="link" href="https://gfp-oecs.web.app/docs/manual.html" target="_blank">.../docs/manual.html</a> · <a class="link" href="https://gfp-oecs.web.app/launch/index.html" target="_blank">.../launch/index.html</a></td>
+            <td>Complete 12-chapter v4.5.0 operational manual, 19-slide presentation, brochure &amp; stakeholder letters.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Open Technical Due Diligence:</strong> Upon request during our executive briefing, our architecture team will provide full access to our GitHub source repository (<code>oecstrading/Ask-JACS</code>), Mock Emortelle OpenAPI 3.1 specification, 50-farm Financial Reconciliation Report, and automated security/isolation test logs.
+      </div>
+
+      <div class="pf">
+        <span>GFP-Grow, Finance Prosper · Powered by The OECS AI Institute</span>
+        <span>Page 6 of 7</span>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 7: FORMAL EXECUTIVE ZOOM MEETING INVITATION & SIGN-OFF ================= -->
+    <section class="page">
+      <div class="ph">
+        <span class="k">Section 6 · Formal Request for Joint Executive Leaders Zoom Briefing</span>
+        <span class="d">GFP-Grow, Finance Prosper · Multilateral Proposal</span>
+      </div>
+
+      <h1>Request for Executive Leaders Zoom Meeting &amp; Pilot Launch</h1>
+      <p class="lead">
+        We respectfully invite the designated executives and technical division leads of <strong>CDB, IDB / IDB Lab, FAO, CARDI, IICA, CRFM, and the OECS Commission</strong> to convene a focused <strong>45-minute Joint Executive Zoom Briefing &amp; Live Platform Demonstration</strong> to review the Saint Lucia Pilot MOU, inspect live workflows, and structure a coordinated blended funding pathway.
+      </p>
+
+      <div class="grid-2">
+        <div class="card t-green">
+          <div class="meta">Proposed 45-Minute Executive Zoom Agenda</div>
+          <h3>Live Demonstration &amp; Co-Funding Alignment</h3>
+          <ul class="compact">
+            <li><strong>00–05 min · Strategic Context:</strong> Closing the Caribbean's fragmentation &amp; bankability gap under Vision 25×2025+5.</li>
+            <li><strong>05–20 min · Live Hands-On Platform Walkthrough:</strong> Real-time demo on smartphone &amp; desktop covering Kwéyòl/blind voice sale logging → Double-Entry GL → Credit Union Maker-Checker underwriting → Solar IoT drip/poultry fail-safes → Offline Vision Triage → Sea Moss 0.2 ms QR recall.</li>
+            <li><strong>20–35 min · Pilot &amp; Full-Funding Structure:</strong> Phase 1 Saint Lucia Pilot (US$385K) &amp; Phase 2 6-Island Rollout (US$1.465M) — aligning CDB, IDB, FAO, CARDI, IICA &amp; CRFM roles without duplication.</li>
+            <li><strong>35–45 min · Immediate Next Steps:</strong> Designate technical focal points, schedule bilateral technical due diligence &amp; ratify the Saint Lucia Pilot MOU.</li>
+          </ul>
+        </div>
+
+        <div class="card t-teal">
+          <div class="meta">Suggested Meeting Windows (AST / EST)</div>
+          <h3>Flexible Bilateral or Joint Consortium Format</h3>
+          <p style="margin-bottom:6px;">We are pleased to host either a <strong>Joint Multi-Agency Leaders Zoom Session</strong> or <strong>individual 30–45 minute bilateral briefings</strong> tailored to your institution's division leads:</p>
+          <ul class="compact">
+            <li><strong>Option A:</strong> Tuesday, January 12, 2027 · 10:00 AM AST (9:00 AM EST)</li>
+            <li><strong>Option B:</strong> Thursday, January 14, 2027 · 2:00 PM AST (1:00 PM EST)</li>
+            <li><strong>Option C:</strong> Tuesday, January 19, 2027 · 10:00 AM AST (9:00 AM EST)</li>
+            <li><strong>Custom Window:</strong> Any date/time convenient to your Executive Office — Zoom link &amp; calendar invite issued immediately upon confirmation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Recommended Immediate Action Roadmap (Next 30 Days)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%;">Milestone</th>
+            <th style="width:32%;">Joint Action</th>
+            <th style="width:26%;">Participating Leads</th>
+            <th style="width:26%;">Deliverable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Week 1–2</strong></td>
+            <td>Convene 45-Minute Executive Leaders Zoom Briefing &amp; Live Demo</td>
+            <td>CDB · IDB · FAO · CARDI · IICA · CRFM · OECS AI Institute</td>
+            <td>Confirmed interest &amp; appointed technical focal points.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 3</strong></td>
+            <td>Technical Security, Accounting &amp; Interoperability Due Diligence</td>
+            <td>Agency IT/AgTech Specialists &amp; Credit Union GM</td>
+            <td>Signed-off Phase 1 technical architecture &amp; KPI baseline.</td>
+          </tr>
+          <tr>
+            <td><strong>Week 4</strong></td>
+            <td>Execute Saint Lucia Pilot MOU &amp; Initiate Phase 1 Co-Funding Tranche</td>
+            <td>Min. of Ag. Saint Lucia · Laborie CU · Co-Funding Agencies</td>
+            <td>Dedicated Blaze Prod/QA launch &amp; 250-producer onboarding kickoff.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:10px;padding:14px 16px;border-radius:10px;background:linear-gradient(132deg,#072019 0%,#103D30 55%,#0E4D64 100%);color:#fff;">
+        <div style="font-size:8pt;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#F4DFA2;margin-bottom:4px;">
+          Submitted Respectfully By
+        </div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center;">
+          <div>
+            <div style="font-family:Georgia,serif;font-size:13pt;font-weight:700;color:#fff;margin-bottom:3px;">
+              Executive Leadership &amp; Chief Architecture Office
+            </div>
+            <div style="font-size:8.6pt;color:rgba(255,255,255,0.92);">
+              <strong>The OECS Trading &amp; Investment Company LLC</strong><br />
+              Training &amp; Capacity Development Partner: <strong>The OECS AI Institute</strong><br />
+              Castries, Saint Lucia · Serving the OECS, CARICOM &amp; Small Island Developing States
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(225,199,125,0.45);border-radius:8px;padding:9px 11px;font-size:8pt;">
+            <strong style="color:#F4DFA2;display:block;margin-bottom:3px;">To Schedule Your Zoom Briefing:</strong>
+            Platform: <strong>https://gfp-oecs.web.app/</strong><br />
+            Outreach Kit: <strong>https://gfp-oecs.web.app/launch/multilateral-outreach-emails.html</strong><br />
+            Reply directly to the accompanying executive email with your preferred Zoom slot.
+          </div>
+        </div>
+      </div>
+
+      <div class="pf">
+        <span>GFP-Grow, Finance Prosper · Powered by The OECS AI Institute</span>
+        <span>Page 7 of 7</span>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

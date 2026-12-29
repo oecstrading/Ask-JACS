@@ -176,12 +176,13 @@
     <a class="brand" href="../">
       <span class="emblem">GFP</span>
       <div>
-        <strong style="display:block;font-size:15px;">GFP-Grow, Finance Prosper v4.3.2 · Official User Manual</strong>
+        <strong style="display:block;font-size:15px;">GFP-Grow, Finance Prosper v4.5.0 · Official User Manual</strong>
         <span style="font-size:11.5px;color:var(--gold);">Powered by The OECS AI Institute · AskJACS AI</span>
       </div>
     </a>
     <div class="topbar-actions">
       <a class="btn btn-outline" href="../">← Back to Platform</a>
+      <a class="btn btn-outline" href="/docs/multilateral-partnership-proposal.html">🏛️ Multilateral Proposal</a>
       <a class="btn btn-outline" href="/docs/seamoss-manual.html">🪸 Sea Moss Manual</a>
       <a class="btn btn-outline" href="/docs/seamoss-presentation.html">📽️ Sea Moss Deck</a>
       <a class="btn btn-outline" href="/launch/brochure.html">📄 Brochure</a>
@@ -207,14 +208,14 @@
         <a href="#ch8">8. Double-Entry GL &amp; Document Migration</a>
         <a href="#ch9">9. Digital Passport &amp; Credit Union Edition</a>
         <a href="#ch10">10. Co-ops, Marketplace, Equipment &amp; Pay</a>
-        <a href="#ch11">11. Compliance, IoT, Climate, Support &amp; SaaS</a>
+        <a href="#ch11">11. Compliance, IoT, Offline Vision, Prices &amp; SaaS</a>
         <a href="#ch12">12. RBAC User Management &amp; Live Updates</a>
       </nav>
     </aside>
 
     <main>
       <section class="cover">
-        <span class="eyebrow">Official Operational Guide · Version 4.3.2 · Sea Moss Traceability, Full-Screen Mobile PWA &amp; 9-Role RBAC</span>
+        <span class="eyebrow">Official Operational Guide · Version 4.5.0 · Solar Farm IoT, Offline Vision Triage, Caribbean Price Feeds, Verifier Workbench &amp; Sea Moss Traceability</span>
         <h1>GFP-Grow, Finance Prosper Platform User Manual</h1>
         <p>
           Complete step-by-step guide for Farmers, Sea Moss Growers, Agricultural Scientists, Extension Officers, Fisherfolk, Aquaculture Producers, Cooperatives, Hotels &amp; Supermarkets, Credit Unions, Students, and Ministries of Agriculture &amp; Fisheries across Saint Lucia, the OECS, CARICOM, and Small Island Developing States.
@@ -236,7 +237,7 @@
         <ol class="steps">
           <li><strong>Android (Chrome):</strong> Open GFP-Grow, Finance Prosper, tap <strong>⬇ Install App</strong> in the mobile header (or Chrome menu → <em>Add to Home screen</em>). Launches full-screen directly into <code>/?view=mobile&amp;source=pwa</code> with the <strong>GFP</strong> icon.</li>
           <li><strong>iPhone / iPad (Safari):</strong> Open the platform URL in Safari, tap <strong>Share</strong> (square with upward arrow), and select <strong>Add to Home Screen</strong>.</li>
-          <li><strong>Offline Sync &amp; Zero-Effort Water Mode:</strong> Service Worker (<code>gfp-shell-v49</code>) caches the entire shell offline and queues farm logs, sea moss harvests, fishing trips, expenses, and orders in IndexedDB with idempotency keys so reconnecting never creates duplicate journals. Tap <strong>🎙️ Water Mode</strong> for giant 64px wet-hand buttons and Kwéyòl/English voice operation.</li>
+          <li><strong>Offline Sync &amp; Zero-Effort Water Mode:</strong> Service Worker (<code>gfp-shell-v52</code>) caches the entire shell offline and queues farm logs, sea moss harvests, fishing trips, expenses, offline vision cases, and orders in IndexedDB with idempotency keys so reconnecting never creates duplicate journals. Tap <strong>🎙️ Water Mode</strong> for giant 64px wet-hand buttons and Kwéyòl/English voice operation.</li>
         </ol>
         <div class="callout">
           <strong>Desktop vs. Mobile Phone Mode:</strong> Smartphones automatically open the full-length, full-width Phone PWA. Desktop users see the collapsible 12-module sidebar (including the unified <strong>🌊 Blue &amp; Green Economy</strong> tab) and can preview the Mobile Phone PWA anytime via <code>/?view=mobile</code>.
@@ -420,7 +421,8 @@
         <h2>Regulatory Compliance, IoT, Climate Resilience, Support &amp; SaaS Plans</h2>
         <ul>
           <li><strong>12-Jurisdiction Caribbean Compliance Engine (Prompt 60):</strong> Configurable rules for Saint Lucia, Grenada, Dominica, SVG, Antigua &amp; Barbuda, St. Kitts &amp; Nevis, Montserrat, Barbados, Trinidad &amp; Tobago, Jamaica, Guyana, and Belize—pinning VAT, agri-exemptions, closed fishing seasons, and Caribbean Payroll NIC exports by effective date so historical records never silently change.</li>
-          <li><strong>Smallholder Farm &amp; Livestock Automation Hub (v4.4.0 · <a href="/?view=automation"><code>/?view=automation</code></a>):</strong> Interactive SIDS control center embedded inside the <strong>🌊 Blue &amp; Green Economy</strong> tab and <strong>📱 Mobile Phone PWA</strong> covering <strong>6 presets</strong> (Vegetable Solar Drip, Greenhouse Shade/Fan, Poultry THI/NH₃ Cooling, Pasture Trough &amp; Fence Guard, Tilapia Pond Aerator, and Sea Moss Solar Drying ≤18% MC → CTE-06) with master <strong>E-STOP</strong>, rainwater cistern dry-run floor (&lt;15%), automatic <strong>Rain-Skip</strong> (≥4 mm), 25-min hard max-run cap, dual <strong>LoRaWAN (TTN/ChirpStack) + ESP32</strong> &amp; <strong>Shelly/Tuya Wi-Fi</strong> webhooks (<code>/iotIngestTelemetry</code>, <code>/iotPollCommands</code>) with private GPS masking, 4-tier Hardware ROI Calculator with <strong>1-Tap Credit Union Climate-Smart Loan</strong> pre-fill, and human-confirmed Stage-5 Auto-Marketing WhatsApp alerts (English &amp; Kwéyòl). Autonomous marine vessel steering/control remains permanently prohibited.</li>
+          <li><strong>Smallholder Farm &amp; Livestock Automation Hub (v4.4.0 · <a href="/?view=automation"><code>/?view=automation</code></a>):</strong> Interactive SIDS control center embedded inside the <strong>🌊 Blue &amp; Green Economy</strong> tab and <strong>📱 Mobile Phone PWA</strong> covering <strong>6 presets</strong> (Vegetable Solar Drip, Greenhouse Shade/Fan, Poultry THI/NH₃ Cooling, Pasture Trough &amp; Fence Guard, Tilapia Pond Aerator, and Sea Moss Solar Drying ≤18% MC → CTE-06) with master <strong>E-STOP</strong>, rainwater cistern dry-run floor (&lt;15%), automatic <strong>Rain-Skip</strong> (≥4 mm), 25-min hard max-run cap, dual <strong>LoRaWAN (TTN/ChirpStack) + ESP32</strong> &amp; <strong>Shelly/Tuya Wi-Fi</strong> webhooks (<code>/iotIngestTelemetry</code>, <code>/iotPollCommands</code>) + downloadable flash-ready firmware bundle, 4-tier Hardware ROI Calculator with <strong>1-Tap Credit Union Climate-Smart Loan</strong> pre-fill, and human-confirmed Stage-5 Auto-Marketing WhatsApp alerts (English &amp; Kwéyòl). Autonomous marine vessel steering/control remains permanently prohibited.</li>
+          <li><strong>Regional Gap-Closure Suite (v4.5.0 · <a href="/?view=offline-triage">Offline Vision</a> · <a href="/?view=prices">Market Prices</a> · <a href="/?view=verifier">Verifier Workbench</a>):</strong> Adds <strong>100% On-Device Offline Vision &amp; Symptom Triage</strong> (Top 15 OECS crop/livestock/sea-moss issues via HTML5 Canvas with zero internet + cloud Gemini reconnect queue), <strong>Caribbean Market Price Intelligence</strong> (Saint Lucia SLUMPA, T&amp;T NAMDEVCO NAMIS, Jamaica RADA JAMIS &amp; OECS spreads + offline Extension Enumerator Quick-Log + CSV importer), <strong>Accredited Verifier SHA-256 Sign-Off Workbench</strong> (Ministry Farmer/Vessel ID bulk sync + No-Self-Verification enforcement), <strong>20 Regional &amp; Global Partner Sources</strong> (adding CARDI Dr. Agro®, CARDI AlimenTro®, FAO Hand-in-Hand GIS, CDB CSAKIP, CRFM FEWER &amp; IICA Fab Lab), and the printable <a href="/docs/saint-lucia-pilot-kit.html"><strong>Saint Lucia Pilot MOU &amp; 90-Day IoT Trial Kit</strong></a>.</li>
           <li><strong>Disaster Recovery, Grants &amp; Pre-Audit MRV (Prompts 51–53):</strong> Pre-disaster asset inventories with masked-GPS loss packages, curated grant intelligence (CBF, GEF, CDB, FAO, GCF—blocking expired drafts and fake approvals), and pre-audit emissions estimates (<code>0</code> carbon credits issued without accredited third-party validation).</li>
           <li><strong>Multilingual AI Support, 6 Growth Agents &amp; SaaS Plans (Prompts 62–64):</strong> 24/7 EN/Kwéyòl/FR/ES support desk with strict cross-tenant isolation and human escalation for financial/security tickets; 6 governed marketing/sales/partnership agents requiring human approval before outreach or spend; and transparent subscription tiers: <strong>Community (Free)</strong>, <strong>Producer (US$5/mo)</strong>, <strong>Professional (US$15/mo)</strong>, and <strong>Institutional (Negotiated)</strong>.</li>
         </ul>
