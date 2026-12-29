@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECCB “The Big Push” Executive Concept Note &amp; Outreach Suite (Governor · ECPCGC · Monetary Council) | GFP-Grow, Finance Prosper</title>
+  <style>
+    :root {
+      --forest:#072019;
+      --emerald:#103D30;
+      --teal:#0E4D64;
+      --navy:#13294B;
+      --gold:#C9A23F;
+      --gold-soft:#F4DFA2;
+      --ink:#14221B;
+      --muted:#4C5F55;
+      --border:#CFE0D7;
+      --bg:#F3F7F5;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+    .topbar { position:sticky; top:0; z-index:40; background:var(--navy); color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:2px solid var(--gold); }
+    .topbar a, .topbar button { text-decoration:none; padding:6px 11px; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.1); color:#fff; }
+    .topbar .btn-gold { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+    main { max-width:1040px; margin:20px auto; padding:0 16px 56px; display:grid; gap:20px; }
+    .hero { background:linear-gradient(132deg,#0E1E38 0%,#13294B 44%,#103D30 100%); color:#fff; border-radius:18px; padding:28px 30px; display:grid; grid-template-columns:1fr 205px; gap:22px; align-items:center; box-shadow:0 12px 30px rgba(14,30,56,0.2); }
+    @media (max-width:780px){ .hero { grid-template-columns:1fr; } }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; background:rgba(225,199,125,0.2); border:1px solid rgba(225,199,125,0.55); color:var(--gold-soft); }
+    .hero h1 { font-family:Georgia,serif; margin:10px 0 8px; font-size:clamp(22px,3vw,30px); line-height:1.18; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; }
+    @media (max-width:700px){ .kpi-grid { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:11px; padding:10px 12px; }
+    .kpi strong { display:block; font-family:Georgia,serif; font-size:19px; color:var(--gold-soft); }
+    .kpi span { font-size:11px; color:rgba(255,255,255,0.88); }
+    .qr-box { background:#fff; color:var(--navy); border-radius:14px; padding:12px; text-align:center; }
+    .qr-box small { display:block; font-size:10px; color:var(--muted); margin-top:4px; font-family:monospace; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px 24px; box-shadow:0 4px 16px rgba(11,45,35,0.05); }
+    .card h2 { font-family:Georgia,serif; margin:4px 0 10px; color:var(--navy); font-size:21px; }
+    .card h3 { font-family:Georgia,serif; margin:14px 0 6px; color:var(--emerald); font-size:16px; }
+    .eyebrow { font-size:11px; font-weight:800; letter-spacing:0.07em; text-transform:uppercase; color:var(--teal); display:block; }
+    .callout { background:#F2F7FA; border:1px solid #C5DCE8; border-left:4px solid var(--navy); border-radius:10px; padding:13px 15px; font-size:13px; color:#18324A; margin:12px 0; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; margin:10px 0; }
+    th { background:var(--navy); color:#fff; text-align:left; padding:8px 10px; font-size:11.5px; }
+    td { padding:8px 10px; border-bottom:1px solid #DCE7E1; vertical-align:top; }
+    tr:nth-child(even) td { background:#FAFDFB; }
+    .track-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px; }
+    @media (max-width:760px){ .track-grid { grid-template-columns:1fr; } }
+    .track-box { border:1px solid #CFE0D7; border-top:4px solid var(--emerald); border-radius:11px; padding:13px 14px; background:#FAFDFB; font-size:12.5px; }
+    .track-box.navy { border-top-color:var(--navy); }
+    .track-box.gold { border-top-color:var(--gold); }
+    .track-box h4 { margin:0 0 6px; font-size:13.5px; color:var(--navy); }
+    .customizer { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; background:#F5FAF7; border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .field label { display:block; font-size:10.5px; font-weight:800; color:var(--navy); text-transform:uppercase; margin-bottom:3px; }
+    .field input { width:100%; padding:8px 10px; border:1px solid #BFD3C8; border-radius:8px; font-size:13px; font-family:inherit; background:#fff; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab-btn { padding:8px 14px; border-radius:10px; border:1px solid #C6D8CE; background:#fff; color:var(--navy); font-weight:800; font-size:12.5px; cursor:pointer; }
+    .tab-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .letter-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:0 4px 16px rgba(14,30,56,0.06); }
+    .letter-head { background:#F4F7FA; border-bottom:1px solid #D5E0EA; padding:13px 18px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .letter-meta { font-size:12.5px; color:#1E3247; display:grid; gap:3px; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { padding:8px 13px; border-radius:9px; font-weight:800; font-size:12px; cursor:pointer; border:none; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+    .btn-primary { background:var(--navy); color:#fff; }
+    .btn-mail { background:#EFF7FA; color:var(--teal); border:1px solid var(--teal); }
+    .letter-body { padding:22px 26px; font-size:13px; color:#182A23; background:#fff; }
+    .letter-body p { margin:0 0 10px; }
+    .letter-body ul, .letter-body ol { margin:4px 0 10px 20px; padding:0; }
+    .letter-body li { margin-bottom:4px; }
+    .lh { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid var(--navy); padding-bottom:10px; margin-bottom:14px; flex-wrap:wrap; }
+    .lh-brand { font-family:Georgia,serif; font-size:17px; font-weight:700; color:var(--navy); }
+    .lh-sub { font-size:11px; color:var(--emerald); font-weight:700; }
+    .lh-right { text-align:right; font-size:11px; color:var(--muted); }
+    .toast { position:fixed; bottom:18px; right:18px; background:var(--navy); color:var(--gold-soft); padding:10px 16px; border-radius:10px; font-weight:800; font-size:12.5px; display:none; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:60; }
+    .page-break { page-break-before:always; break-before:page; }
+    @page { size: letter; margin: 0.42in 0.48in; }
+    @media print {
+      .no-print, .topbar, .tabs, .customizer-wrap { display:none !important; }
+      body { background:#fff; line-height:1.38; }
+      main { max-width:none; margin:0; padding:0; gap:10px; }
+      .hero { box-shadow:none; padding:20px 22px; }
+      .card { box-shadow:none; padding:14px 16px; border-color:#D5E0EA; }
+      .card h2 { font-size:17.5px; margin:2px 0 6px; }
+      .card h3 { font-size:14px; margin:10px 0 4px; }
+      table { font-size:10.6px; margin:6px 0; }
+      th, td { padding:5px 7px; }
+      .track-grid { grid-template-columns:repeat(3,1fr) !important; gap:9px; }
+      .track-box { padding:10px; font-size:10.8px; }
+      .callout { padding:9px 11px; font-size:11px; margin:8px 0; }
+      .letter-card { display:block !important; box-shadow:none; border:none; page-break-before:always; break-before:page; break-inside:avoid; }
+      .letter-head { display:none !important; }
+      .letter-body { padding:0; font-size:10.9px; line-height:1.38; }
+      .letter-body p { margin:0 0 7px; }
+      .letter-body li { margin-bottom:3px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div><strong>🏛️ ECCB “The Big Push” Executive Concept Note &amp; Letters</strong> · Governor · ECPCGC · Monetary Council</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <a href="/launch/index.html">← Launch Center</a>
+      <a href="/docs/multilateral-partnership-proposal.html">🌎 CDB/IDB/FAO Proposal</a>
+      <a href="/launch/commercial-sales-kit.html">💼 Commercial Rate Cards</a>
+      <a href="/docs/GFP_ECCB_Big_Push_Concept_Note_and_Letters.pdf" class="btn-gold">⬇️ Download Executive PDF</a>
+      <button type="button" onclick="window.print()">🖨️ Print Customized PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: COVER & STRATEGIC ALIGNMENT -->
+    <section class="hero">
+      <div>
+        <span class="pill">Executive Concept Note &amp; Formal Outreach Suite · ECCB Strategic Plan 2026–2031</span>
+        <h1>Operationalizing “The Big Push” in Agriculture, Fisheries &amp; Rural Credit Across the ECCU</h1>
+        <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.92);">
+          Submitted by <strong>The OECS Trading &amp; Investment Company LLC</strong> in partnership with <strong>The OECS AI Institute</strong> — positioning <strong>GFP-Grow, Finance Prosper (v4.5.1)</strong> as the turnkey last-mile execution layer connecting smallholder farmers, fisherfolk, Credit Unions, <strong>ECPCGC</strong> guarantees, and regional food-import substitution across all <strong>8 ECCU territories</strong>.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi"><strong>EC$1.4B</strong><span>2030 ECCU Food Import Target (25×2025+5)</span></div>
+          <div class="kpi"><strong>EC$1.41B</strong><span>ECCU Excess Liquidity to Unlock for MSMEs</span></div>
+          <div class="kpi"><strong>300+ / EC$30M</strong><span>ECPCGC Guarantees Ready for Agri/Blue Scale</span></div>
+          <div class="kpi"><strong>6 of 7</strong><span>Big Push Transformation Theatres Operationalized</span></div>
+        </div>
+      </div>
+      <div class="qr-box">
+        <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:#13294B;">Inspect Live GFP OS</div>
+        <div id="eccbQr" style="margin:6px auto;display:inline-block;"></div>
+        <small>https://gfp-oecs.web.app/</small>
+        <div style="font-size:10px;color:#4C5F55;margin-top:4px;">Live v4.5.1 · 74/74 E2E Verified</div>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE CONCEPT NOTE: PART 1 -->
+    <section class="card">
+      <span class="eyebrow">Section 1 · Executive Context &amp; The Big Push Execution Gap</span>
+      <h2>Bridging the Last Mile Between ECCB Policy Firepower and Farm-Level Output</h2>
+      <p style="font-size:13px;margin:0 0 8px;">
+        On March 31, 2026, the Eastern Caribbean Central Bank (ECCB) launched its 2026–2031 Strategic Plan, <em>“The Big Push: Collective Action for Shared Prosperity in the ECCU,”</em> challenging the eight member territories to double regional GDP and per-capita wealth over a decade (~7% annual growth). Crucially, Governor Timothy N. J. Antoine named <strong>Food &amp; Nutrition Security</strong> and <strong>Unlocking Credit for Farmers, Fishers, and MSMEs</strong> among the Monetary Council’s highest transformation priorities—while emphasizing that <em>“plans do not change outcomes; execution, partnerships, and collective action do.”</em>
+      </p>
+      <div class="callout">
+        <strong>Two Verified ECCB Structural Bottlenecks GFP Directly Resolves:</strong><br/>
+        <strong>1. Diverging Food Import Bill:</strong> Over <strong>80%</strong> of ECCU food is imported (climbing from 12% of GDP in 2019 to <strong>14% of GDP</strong> in 2023–2024, led by meat/poultry, cereals, and fruits &amp; vegetables). While ECCB’s <em>Food Import Bill Tracker</em> monitors imports, policymakers, supermarkets, and hotels lack real-time visibility into <strong>local production</strong> 30–60 days ahead.<br/>
+        <strong>2. The Agri-Credit Paradox:</strong> ECCU financial institutions hold <strong>EC$1.41 billion</strong> in excess liquidity, the <strong>ECCU Credit Bureau</strong> is onboarding credit unions across five+ states, and the <strong>ECPCGC</strong> has surpassed 300 guarantees (EC$30M)—yet rural farmers and fishers remain unbankable because they lack double-entry financial statements, verified yields, and collateral documentation.
+      </div>
+
+      <h3>1-to-1 Alignment with Six of the Seven ECCB “Big Push” Theatres of Transformation</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:190px;">Big Push Theatre</th>
+            <th>ECCB Priority / Structural Constraint</th>
+            <th>Live GFP-Grow, Finance Prosper (v4.5.1) Capability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Food &amp; Nutrition Security</strong></td>
+            <td>Reverse food import dependency toward the <strong>EC$1.4B (2030)</strong> target; expand domestic poultry, livestock, vegetable, and fisheries output.</td>
+            <td>36-species Caribbean Agronomy &amp; Livestock Hub, National Backyard/Greenhouse programme, SLUMPA/NAMIS Market Price Feed (<code>/?view=prices</code>), and 30–60 day Forward-Harvest Marketplace.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Financial Deepening &amp; Wealth Creation</strong></td>
+            <td>Unlock credit via <strong>ECPCGC</strong> guarantees (Classic, Working Capital, Start-Up, Growth, Taiwan Women’s Growth) &amp; Credit Bureau onboarding for Credit Unions.</td>
+            <td>Automated <strong>Chartered Double-Entry Accounting</strong>, <strong>SHA-256 Verified Digital Farm &amp; Fisheries Passport</strong> (<code>/?view=verifier</code>), Credit Readiness Index, Climate-Stressed DSCR, and OpenAPI 3.1 <strong>Emortelle</strong> Credit Union adapter.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Energy Security &amp; Climate Resilience</strong></td>
+            <td>Cut ~90% fossil-fuel dependence, deploy US$120M Renewable Energy Infrastructure / <strong>RREIIF</strong> inside ECPCGC, and manage macro-critical climate risk.</td>
+            <td><strong>SIDS Solar Farm &amp; Livestock IoT Kits</strong> (US$165–US$1,950: solar drip, greenhouse climate, poultry THI fans, sea moss solar drying) with 1-tap Credit Union Climate-Smart Equipment Loan pre-fill (<code>/?view=automation</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Digital Transformation &amp; Accountable AI</strong></td>
+            <td>Build a digital, data-driven ECCU culture with accountable AI, Fast Payment Systems, and CDB–ECCB digital finance modernization.</td>
+            <td><strong>AskJACS AI</strong> grounded in CARDI, FAO, CABI &amp; WOAH repositories + <strong>100% On-Device Offline Vision Pest Triage</strong> (<code>/?view=offline-triage</code>) + future-ready ECCU Fast Payment / CAPSS / WiPay hooks.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Human Capital &amp; Productivity</strong></td>
+            <td>Overcome aging/shrinking rural populations by growing output per worker (<em>“grow by productivity”</em>).</td>
+            <td><strong>Vision-First WCAG AAA &amp; Saint Lucian Kwéyòl Voice OS</strong> (<code>/?view=mobile</code>) keeping older/low-vision farmers productive + <strong>The OECS AI Institute &amp; SALCC Academy</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Tourism 2.0 &amp; Blue Economy</strong></td>
+            <td>Shift tourism from volume to local value; formalize sustainable fisheries, aquaculture, and sea moss value chains.</td>
+            <td><strong>Farm-to-Hotel &amp; Boat-to-Hotel Procurement Portal</strong> + <strong>Saint Lucia Sea Moss 10-CTE Zero-PII QR Traceability</strong> (<code>/?view=seamoss</code>, US$0/yr QR cost, 0.2 ms mock recall).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EXECUTIVE CONCEPT NOTE: PART 2 -->
+    <section class="card page-break">
+      <span class="eyebrow">Section 2 · Proposed Three-Track ECCU Partnership Architecture</span>
+      <h2>Concrete, Zero-Conflict Collaboration Pathways (2027–2029)</h2>
+      <p style="font-size:13px;margin:0 0 8px;">
+        Recognizing the ECCB’s core statutory mandate for monetary and financial stability, this concept note does <strong>not</strong> propose direct central-bank lending or balance-sheet risk. Instead, it establishes three strictly governed, market-enabling pathways leveraging existing ECCU institutions and blended donor co-financing:
+      </p>
+      <div class="track-grid">
+        <div class="track-box navy">
+          <h4>Track 1 · ECPCGC &amp; Credit Union Agri-Underwriting Pipeline</h4>
+          <p style="margin:0 0 6px;">Deploy GFP’s <strong>Digital Farm &amp; Fisheries Passport</strong> and automated Double-Entry Financial Pack across participating Credit Unions (anchored by our Saint Lucia Laborie pilot model) and commercial banks.</p>
+          <ul style="margin:0;padding-left:16px;">
+            <li>Pre-qualifies farmers, fishers &amp; women agri-entrepreneurs for <strong>ECPCGC’s 5 guarantee products</strong> (up to 75%–80% collateral coverage).</li>
+            <li>Links Solar IoT &amp; greenhouse kits to <strong>RREIIF</strong> climate-resilient energy goals.</li>
+            <li>Standardizes repayment data for <strong>ECCU Credit Bureau</strong> reporting.</li>
+          </ul>
+        </div>
+        <div class="track-box">
+          <h4>Track 2 · ECCU Local Production &amp; Farmgate Price Companion</h4>
+          <p style="margin:0 0 6px;">Pair ECCB’s <strong>Food Import Bill Tracker</strong> with an anonymized, real-time <strong>ECCU Local Production &amp; Farmgate Price Feed</strong> aggregated from Ministry enumerators and cooperative harvest calendars.</p>
+          <ul style="margin:0;padding-left:16px;">
+            <li>Tracks domestic supply of top import-substitution lines (poultry, eggs, vegetables, root crops, fish, sea moss).</li>
+            <li>Provides Ministries &amp; ECCB Research (RSDAD) live import-substitution KPIs toward <strong>EC$1.4B by 2030</strong>.</li>
+            <li>Strict sovereign tenant isolation &amp; Zero-PII aggregation.</li>
+          </ul>
+        </div>
+        <div class="track-box gold">
+          <h4>Track 3 · Blended Saint Lucia → 8-Territory ECCU Rollout</h4>
+          <p style="margin:0 0 6px;">Anchor execution through our co-funded <strong>12-Month Saint Lucia Flagship Pilot (US$385,000)</strong> and <strong>36-Month Regional Blended Facility (US$1.85M)</strong> aligned with CDB–ECCB Digital Finance, IDB Lab, FAO, CARDI &amp; CRFM.</p>
+          <ul style="margin:0;padding-left:16px;">
+            <li>500 producers, 25 Ministry verifiers, 2 Credit Unions &amp; 20 Solar IoT farms in Year 1.</li>
+            <li>Replicable across all <strong>8 ECCU member countries</strong> in Years 2–3.</li>
+            <li>Showcased at the <strong>11th Annual Growth &amp; Resilience Dialogue (GRD)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Illustrative 12-Month Flagship Pilot Budget &amp; Co-Financing Split (Saint Lucia → ECCU)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Workstream</th>
+            <th>Pilot Deliverable &amp; Big Push KPI</th>
+            <th style="text-align:right;width:120px;">Budget (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Credit Union &amp; ECPCGC Underwriting Bridge</strong></td><td>2 Credit Unions onboarded, OpenAPI 3.1 Emortelle sandbox, 100 ECPCGC-ready Digital Passports</td><td style="text-align:right;">$95,000</td></tr>
+          <tr><td><strong>2. Local Production, Price Feed &amp; HoReCa Linkage</strong></td><td>SLUMPA/NAMIS enumerator deployment, 500 farmers/fishers &amp; 15 supermarket/resort buyers</td><td style="text-align:right;">$85,000</td></tr>
+          <tr><td><strong>3. 20-Farm SIDS Solar IoT &amp; Sea Moss Field Trial</strong></td><td>20 solar drip/greenhouse/poultry/sea moss drying kits + 90-day yield &amp; energy telemetry</td><td style="text-align:right;">$90,000</td></tr>
+          <tr><td><strong>4. OECS AI Institute Training &amp; Kwéyòl Inclusion</strong></td><td>Training-of-Trainers for 25 Extension/Fisheries Officers, Credit Officers &amp; women/youth co-ops</td><td style="text-align:right;">$75,000</td></tr>
+          <tr><td><strong>5. Independent M&amp;E, Security Audit &amp; ECCU Blueprint</strong></td><td>Independent financial/security audit + 8-territory ECCU scale-up report for Monetary Council</td><td style="text-align:right;">$40,000</td></tr>
+          <tr style="background:#EFF5F9;font-weight:800;"><td colspan="2">TOTAL 12-MONTH SAINT LUCIA FLAGSHIP PILOT (Target Blended Funding: CDB / IDB Lab / FAO / CRFM / Private Co-Share)</td><td style="text-align:right;">US$385,000</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout" style="margin-bottom:0;">
+        <strong>Governance, Regulatory &amp; Privacy Safeguards:</strong> GFP operates strictly as a software, accounting, and traceability infrastructure platform. All credit decisions remain 100% under human lender Credit Committees and ECPCGC underwriting rules; no unauthorized live core-banking or payment custody occurs; public buyer QR codes enforce Zero-PII privacy; and all demonstration datasets are clearly labeled fictional until formal partner MOUs and MFA-enforced production tenants are authorized.
+      </div>
+    </section>
+
+    <!-- SENDER CUSTOMIZER (NO-PRINT) -->
+    <section class="card customizer-wrap no-print">
+      <span class="eyebrow">Step 1 · Personalize All 3 Formal Outreach Letters</span>
+      <h2>Customize Sender Details, Copy or Open Directly in Email</h2>
+      <div class="customizer">
+        <div class="field"><label for="eName">Authorized Signatory Name</label><input id="eName" value="[Your Full Name]" oninput="syncLetters()" /></div>
+        <div class="field"><label for="eTitle">Title</label><input id="eTitle" value="Managing Director" oninput="syncLetters()" /></div>
+        <div class="field"><label for="ePhone">Direct Phone / WhatsApp</label><input id="ePhone" value="+1 (758) [XXX-XXXX]" oninput="syncLetters()" /></div>
+        <div class="field"><label for="eEmail">Official Email</label><input id="eEmail" value="[director@oecstrading.com]" oninput="syncLetters()" /></div>
+      </div>
+      <div class="tabs" style="margin-top:12px;" role="tablist" aria-label="Filter ECCB Outreach Letters">
+        <button type="button" class="tab-btn active" onclick="filterLetter('all', this)">🏛️ Show All 3 Letters</button>
+        <button type="button" class="tab-btn" onclick="filterLetter('gov', this)">1. Governor Timothy N. J. Antoine (ECCB)</button>
+        <button type="button" class="tab-btn" onclick="filterLetter('ecpcgc', this)">2. Ms. Carmen Gomez-Trigg (ECPCGC CEO)</button>
+        <button type="button" class="tab-btn" onclick="filterLetter('council', this)">3. Hon. Dr. Irving McIntyre &amp; Monetary Council</button>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- LETTER 1: ECCB GOVERNOR TIMOTHY N. J. ANTOINE -->
+    <!-- ================================================================== -->
+    <article class="letter-card" data-letter="gov">
+      <div class="letter-head no-print">
+        <div class="letter-meta">
+          <div><strong>Letter 1 of 3 — To:</strong> Mr. Timothy N. J. Antoine, Governor, Eastern Caribbean Central Bank (<code>info@eccb-centralbank.org</code>)</div>
+          <div><strong>Subject:</strong> <span id="subj-gov">Operationalizing “The Big Push” in Agriculture, Fisheries &amp; Credit Union Lending — Executive Concept Note &amp; Zoom Briefing Request (GFP)</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="copyLetter('gov')">📋 Copy Letter</button>
+          <a class="btn btn-mail" href="#" onclick="openLetterMail('gov', 'info@eccb-centralbank.org');return false;">✉️ Open in Mail App</a>
+        </div>
+      </div>
+      <div class="letter-body" id="body-gov">
+        <div class="lh">
+          <div>
+            <div class="lh-brand">The OECS Trading &amp; Investment Company LLC</div>
+            <div class="lh-sub">In Partnership with The OECS AI Institute · GFP-Grow, Finance Prosper (v4.5.1)</div>
+          </div>
+          <div class="lh-right">
+            <div>Castries, Saint Lucia</div>
+            <div>Live Platform: https://gfp-oecs.web.app/</div>
+            <div>Date: January 2027</div>
+          </div>
+        </div>
+
+        <p>
+          <strong>Mr. Timothy N. J. Antoine</strong><br/>
+          Governor, Eastern Caribbean Central Bank (ECCB)<br/>
+          Bird Rock Road, P.O. Box 89, Basseterre<br/>
+          Saint Christopher (St. Kitts) and Nevis
+        </p>
+
+        <p><strong>Subject: Operationalizing “The Big Push” in Food Security, Rural Productivity &amp; Credit Union Lending — Executive Concept Note &amp; Request for Briefing</strong></p>
+
+        <p>Dear Governor Antoine,</p>
+
+        <p>Warm greetings from Saint Lucia, and our sincere congratulations on your re-appointment and the landmark launch of the ECCB Strategic Plan 2026–2031, <em>“The Big Push: Collective Action for Shared Prosperity in the ECCU.”</em></p>
+
+        <p>Your clear call at the March 31, 2026 launch resonated deeply across our region: while the ECCB safeguards monetary and financial stability, actual transformation requires private-sector execution, accountable artificial intelligence, and practical partnerships that enable a Caribbean farmer or fisher to produce competitively, access credit, and meaningfully cut our food import bill toward the <strong>EC$1.4 billion (2030)</strong> target.</p>
+
+        <p>Over the past year, <strong>The OECS Trading &amp; Investment Company LLC</strong> and our training partner, <strong>The OECS AI Institute</strong>, engineered and live-tested <strong>GFP-Grow, Finance Prosper (v4.5.1)</strong> (https://gfp-oecs.web.app/) specifically to close the last-mile execution gap inside six of the seven Big Push Theatres of Transformation:</p>
+        <ol>
+          <li><strong>Unlocking Credit for Farmers &amp; Fishers:</strong> Automates Chartered Double-Entry financials, SHA-256 Ministry-verified Digital Farm &amp; Fisheries Passports (<code>/?view=verifier</code>), Climate-Stressed DSCR, and an OpenAPI 3.1 <em>Emortelle</em> Credit Union adapter—equipping credit unions and participating banks to channel excess liquidity into bankable, <strong>ECPCGC-guaranteed</strong> and <strong>ECCU Credit Bureau-ready</strong> agricultural loans.</li>
+          <li><strong>Local Production Companion to the ECCB Food Import Bill Tracker:</strong> Combines live SLUMPA/NAMIS market price feeds (<code>/?view=prices</code>) and 30–60 day forward-harvest calendars (poultry, eggs, vegetables, root crops, seafood &amp; sea moss) so hotels, supermarkets, and policymakers can actively substitute food imports.</li>
+          <li><strong>Productivity &amp; Solar Climate Resilience for an Aging Workforce:</strong> Integrates Vision-First WCAG AAA &amp; Saint Lucian Kwéyòl hands-free voice operation (<code>/?view=mobile</code>), 100% offline pest/disease vision triage (<code>/?view=offline-triage</code>), and low-cost Solar Farm &amp; Livestock IoT Automation Kits (<code>/?view=automation</code>).</li>
+        </ol>
+
+        <p>We have enclosed our formal <strong>ECCB “Big Push” Executive Concept Note</strong> (also available at https://gfp-oecs.web.app/docs/eccb-big-push-concept-note.html) outlining three strictly governed collaboration pathways—including alignment with the <strong>ECPCGC</strong>, the <strong>CDB–ECCB Digital Finance &amp; Financial Inclusion programme</strong>, and a showcase at the upcoming <strong>Annual Growth &amp; Resilience Dialogue</strong>.</p>
+
+        <p>We respectfully request a <strong>30-minute Executive Zoom Briefing</strong> with your office and relevant ECCB technical leads (Research/Statistics, Financial Sector Supervision, and Payments/Financial Inclusion) during mid-January 2027 to demonstrate the live platform and explore how GFP can serve the ECCU’s Big Push execution agenda.</p>
+
+        <p style="margin-top:14px;">
+          With highest esteem and commitment to regional transformation,<br/><br/>
+          <strong data-bind="name">[Your Full Name]</strong><br/>
+          <span data-bind="title">Managing Director</span>, The OECS Trading &amp; Investment Company LLC · Powered by The OECS AI Institute<br/>
+          Tel / WhatsApp: <span data-bind="phone">+1 (758) [XXX-XXXX]</span> · Email: <span data-bind="email">[director@oecstrading.com]</span>
+        </p>
+      </div>
+    </article>
+
+    <!-- ================================================================== -->
+    <!-- LETTER 2: ECPCGC CEO CARMEN GOMEZ-TRIGG -->
+    <!-- ================================================================== -->
+    <article class="letter-card" data-letter="ecpcgc">
+      <div class="letter-head no-print">
+        <div class="letter-meta">
+          <div><strong>Letter 2 of 3 — To:</strong> Ms. Carmen Gomez-Trigg, Chief Executive Officer, Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC) · <em>cc: Dr. Stephen Louis (Saint Lucia Director)</em></div>
+          <div><strong>Subject:</strong> <span id="subj-ecpcgc">Scaling ECPCGC Agricultural, Fisheries &amp; Women-Led MSME Guarantees via Verified Digital Farm Passports — Partnership Proposal (GFP)</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="copyLetter('ecpcgc')">📋 Copy Letter</button>
+          <a class="btn btn-mail" href="#" onclick="openLetterMail('ecpcgc', '');return false;">✉️ Open in Mail App</a>
+        </div>
+      </div>
+      <div class="letter-body" id="body-ecpcgc">
+        <div class="lh">
+          <div>
+            <div class="lh-brand">The OECS Trading &amp; Investment Company LLC</div>
+            <div class="lh-sub">In Partnership with The OECS AI Institute · GFP-Grow, Finance Prosper (v4.5.1)</div>
+          </div>
+          <div class="lh-right">
+            <div>Castries, Saint Lucia</div>
+            <div>Live Platform: https://gfp-oecs.web.app/</div>
+            <div>Date: January 2027</div>
+          </div>
+        </div>
+
+        <p>
+          <strong>Ms. Carmen Gomez-Trigg</strong><br/>
+          Chief Executive Officer, Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC)<br/>
+          Bird Rock Road, P.O. Box 188, Basseterre, Saint Christopher (St. Kitts) and Nevis<br/>
+          <em>cc: Dr. Stephen Louis, Director (Government of Saint Lucia), ECPCGC Board of Directors</em>
+        </p>
+
+        <p><strong>Subject: De-Risking &amp; Scaling ECPCGC Guarantees for Farmers, Fishers, Women Entrepreneurs &amp; Solar AgTech MSMEs Across the Six Participating ECCU States</strong></p>
+
+        <p>Dear Ms. Gomez-Trigg,</p>
+
+        <p>Congratulations to you and the entire ECPCGC team on surpassing <strong>300 guaranteed loans exceeding EC$30 million</strong> across Antigua &amp; Barbuda, Dominica, Grenada, St. Kitts &amp; Nevis, Saint Lucia, and St. Vincent and the Grenadines—and on expanding access through the <strong>Growth Guarantee</strong>, <strong>Taiwan Women’s Growth Guarantee</strong>, and the emerging <strong>Caribbean Resilient Renewable Energy Infrastructure Investment Facility (RREIIF)</strong>.</p>
+
+        <p>As Governor Antoine highlighted in the ECCB’s 2026–2031 <em>Big Push</em> Strategic Plan, scaling ECPCGC guarantees specifically into <strong>agriculture, fisheries, and blue/green MSMEs</strong> is vital to reducing our regional food import bill. Yet participating banks, development banks, and credit unions still hesitate to submit rural agri-borrowers to ECPCGC because farmers and fishers rarely possess reliable financial statements, cash-flow stress tests, or verified production records—forcing viable producers toward high-interest informal lenders.</p>
+
+        <p><strong>How GFP-Grow, Finance Prosper Solves This Pre-Underwriting Gap for ECPCGC &amp; Participating Lenders:</strong></p>
+        <ul>
+          <li><strong>Bankable Double-Entry Financials from a Smartphone:</strong> Farmers, fishers, sea moss processors, and women-led agri-MSMEs log daily operations via phone or hands-free Kwéyòl voice; GFP automatically produces reconciled Income Statements, Balance Sheets, Cash-Flow Forecasts, Credit Readiness Indices, and Climate-Stressed DSCR packs aligned with lender credit review.</li>
+          <li><strong>Independent Third-Party Verification:</strong> Accredited Ministry Extension &amp; Fisheries Officers attest to plot acreage, herd/vessel assets, and harvest history via SHA-256 Digital Enterprise Passports (https://gfp-oecs.web.app/?view=verifier), strictly blocking borrower self-verification.</li>
+          <li><strong>Ready-Made Climate-Smart &amp; Solar Equipment Pipeline (RREIIF Synergy):</strong> Our Farm &amp; Livestock Automation Hub (https://gfp-oecs.web.app/?view=automation) enables MSMEs to model payback on solar drip irrigation, poultry heat-stress cooling, and solar sea moss drying kits (US$165–US$1,950) and generate a pre-packaged equipment loan file for your Participating Lenders.</li>
+          <li><strong>Credit Union Readiness:</strong> Features a documented OpenAPI 3.1 <em>Emortelle</em> adapter and live 50-borrower / EC$1.25M Saint Lucia Credit Union demonstration workspace ready for inspection today.</li>
+        </ul>
+
+        <p>We would be honored to host a <strong>30-minute live Zoom demonstration</strong> for you, Senior Credit Officer Chaz Nisbett, and your technical team during the week of January 12, 2027 to explore a joint Saint Lucia pilot linking GFP-prepared borrowers directly to ECPCGC Participating Lenders.</p>
+
+        <p style="margin-top:14px;">
+          Warmest Caribbean regards,<br/><br/>
+          <strong data-bind="name">[Your Full Name]</strong><br/>
+          <span data-bind="title">Managing Director</span>, The OECS Trading &amp; Investment Company LLC · Powered by The OECS AI Institute<br/>
+          Tel / WhatsApp: <span data-bind="phone">+1 (758) [XXX-XXXX]</span> · Email: <span data-bind="email">[director@oecstrading.com]</span>
+        </p>
+      </div>
+    </article>
+
+    <!-- ================================================================== -->
+    <!-- LETTER 3: ECCB MONETARY COUNCIL CHAIRMAN & MEMBERS -->
+    <!-- ================================================================== -->
+    <article class="letter-card" data-letter="council">
+      <div class="letter-head no-print">
+        <div class="letter-meta">
+          <div><strong>Letter 3 of 3 — To:</strong> Honourable Dr. Irving McIntyre, Chairman of the ECCB Monetary Council &amp; Minister for Finance (Dominica), and Members of the ECCB Monetary Council (8 ECCU Ministers for Finance)</div>
+          <div><strong>Subject:</strong> <span id="subj-council">Request for Regional Execution Showcase: Operationalizing “The Big Push” in Food Security, Rural Credit &amp; Blue/Green Economy Across All 8 ECCU States (GFP)</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="copyLetter('council')">📋 Copy Letter</button>
+          <a class="btn btn-mail" href="#" onclick="openLetterMail('council', 'info@eccb-centralbank.org');return false;">✉️ Open in Mail App</a>
+        </div>
+      </div>
+      <div class="letter-body" id="body-council">
+        <div class="lh">
+          <div>
+            <div class="lh-brand">The OECS Trading &amp; Investment Company LLC</div>
+            <div class="lh-sub">In Partnership with The OECS AI Institute · GFP-Grow, Finance Prosper (v4.5.1)</div>
+          </div>
+          <div class="lh-right">
+            <div>Castries, Saint Lucia</div>
+            <div>Live Platform: https://gfp-oecs.web.app/</div>
+            <div>Date: January 2027</div>
+          </div>
+        </div>
+
+        <p>
+          <strong>The Honourable Dr. Irving McIntyre</strong><br/>
+          Chairman, Monetary Council of the Eastern Caribbean Central Bank &amp; Minister for Finance, Commonwealth of Dominica<br/>
+          <strong>And Honourable Members of the ECCB Monetary Council</strong> (Anguilla · Antigua &amp; Barbuda · Dominica · Grenada · Montserrat · St. Kitts &amp; Nevis · Saint Lucia · St. Vincent &amp; the Grenadines)<br/>
+          <em>Through the Office of the Governor, Eastern Caribbean Central Bank, Basseterre, St. Kitts &amp; Nevis</em>
+        </p>
+
+        <p><strong>Subject: Advancing Monetary Council “Big Push” Priorities — Regional Green &amp; Blue Economy Digital Execution Platform (GFP-Grow, Finance Prosper)</strong></p>
+
+        <p>Honourable Chairman and Honourable Members of the Monetary Council,</p>
+
+        <p>We commend the Monetary Council’s decisive leadership across its 112th, 113th, and 114th Meetings in endorsing <strong>“The Big Push”</strong>—committing the Eastern Caribbean Currency Union to double regional output over the next decade through urgent collective action in <strong>Food &amp; Nutrition Security, Energy Security, Financial Deepening, Digital Transformation, and Climate Resilience</strong>.</p>
+
+        <p>As the Council noted in October 2026, the cost of delay rises over time. With ECCU food imports standing at 14% of GDP and widening trade deficits draining valuable foreign reserves that underpin our 50-year EC$2.70 currency peg, every member territory urgently needs a unified, sovereign, low-cost execution platform that turns policy into measurable farm output, bankable rural credit, and import substitution.</p>
+
+        <p>Built right here in the OECS by <strong>The OECS Trading &amp; Investment Company LLC</strong> and <strong>The OECS AI Institute</strong>, <strong>GFP-Grow, Finance Prosper (v4.5.1)</strong> is live today (https://gfp-oecs.web.app/) and already configured for all eight ECCU member states:</p>
+        <ul>
+          <li><strong>Country-Isolated Sovereign Architecture:</strong> Each Ministry of Agriculture &amp; Fisheries retains full data sovereignty, deploying accredited Extension Officer verifiers (<code>/?view=verifier</code>), live national market price enumerators (<code>/?view=prices</code>), and national Backyard/Greenhouse &amp; Sea Moss Traceability programmes (<code>/?view=seamoss</code>).</li>
+          <li><strong>Mobilizing Domestic Liquidity Without Fiscal Strain:</strong> Equips credit unions and banks to lend excess liquidity safely under <strong>ECPCGC</strong> and <strong>RREIIF</strong> frameworks using automated double-entry farmer financials and Solar IoT ROI packages—while our Saint Lucia Flagship Pilot (US$385K) and 8-territory scale-up (US$1.85M) are structured for blended <strong>CDB, IDB Lab, FAO, CARDI, and CRFM</strong> co-funding.</li>
+          <li><strong>Inclusive &amp; Accessible by Design:</strong> Supports English, Saint Lucian/Dominican Kwéyòl, French, and Spanish, with 100% offline pest triage and hands-free voice operation for aging, visually impaired, and coastal producers.</li>
+        </ul>
+
+        <p>We respectfully request the opportunity to present a concise <strong>15-minute live technical demonstration</strong> of GFP-Grow, Finance Prosper to the Council’s technical working group or as a featured regional innovation showcase at the upcoming <strong>11th Annual ECCB Growth &amp; Resilience Dialogue (GRD)</strong>, alongside our enclosed Executive Concept Note and Multilateral Funding Proposal.</p>
+
+        <p style="margin-top:14px;">
+          We remain at the full service of the Monetary Council and the people of the ECCU.<br/><br/>
+          Respectfully submitted,<br/><br/>
+          <strong data-bind="name">[Your Full Name]</strong><br/>
+          <span data-bind="title">Managing Director</span>, The OECS Trading &amp; Investment Company LLC · Powered by The OECS AI Institute<br/>
+          Tel / WhatsApp: <span data-bind="phone">+1 (758) [XXX-XXXX]</span> · Email: <span data-bind="email">[director@oecstrading.com]</span>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script type="module">
+    import { renderQrSvg } from "/js/qr-share.js";
+    const host = document.getElementById("eccbQr");
+    if (host) host.innerHTML = renderQrSvg("https://gfp-oecs.web.app/", 128, "#13294B");
+  </script>
+  <script>
+    function syncLetters() {
+      const vals = {
+        name: document.getElementById("eName").value.trim() || "[Your Full Name]",
+        title: document.getElementById("eTitle").value.trim() || "Managing Director",
+        phone: document.getElementById("ePhone").value.trim() || "+1 (758) [XXX-XXXX]",
+        email: document.getElementById("eEmail").value.trim() || "[director@oecstrading.com]"
+      };
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const k = el.getAttribute("data-bind");
+        if (vals[k] !== undefined) el.textContent = vals[k];
+      });
+    }
+    function filterLetter(key, btn) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".letter-card").forEach((card) => {
+        card.style.display = (key === "all" || card.dataset.letter === key) ? "block" : "none";
+      });
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2400);
+    }
+    function copyLetter(key) {
+      syncLetters();
+      const subj = document.getElementById("subj-" + key).textContent;
+      const body = document.getElementById("body-" + key).innerText.trim();
+      navigator.clipboard.writeText("Subject: " + subj + "\n\n" + body).then(() => showToast("Formal letter copied to clipboard!"));
+    }
+    function openLetterMail(key, toAddr) {
+      syncLetters();
+      const subj = encodeURIComponent(document.getElementById("subj-" + key).textContent);
+      const body = encodeURIComponent(document.getElementById("body-" + key).innerText.trim());
+      window.location.href = `mailto:${toAddr}?subject=${subj}&body=${body}`;
+    }
+  </script>
+</body>
+</html>

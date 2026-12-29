@@ -118,6 +118,8 @@ if (liveArg) {
     ["/docs/GFP_CRFM_Sea_Moss_RFP_Submission_Kit.pdf", "%PDF-"],
     ["/launch/commercial-sales-kit.html", "mgp.unit@oecs.int"],
     ["/docs/GFP_2027_Commercial_Rate_Cards_and_Outreach_Kit.pdf", "%PDF-"],
+    ["/docs/eccb-big-push-concept-note.html", "Carmen Gomez-Trigg"],
+    ["/docs/GFP_ECCB_Big_Push_Concept_Note_and_Letters.pdf", "%PDF-"],
     ["/docs/manual.html", "v4.5.0"],
     ["/docs/deck.html", "19 Slides"],
     ["/docs/seamoss-manual.html", "BE-CLME+ Activity 1.1.2.3"],
