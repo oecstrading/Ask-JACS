@@ -9197,10 +9197,29 @@ function renderCreditUnionLaborie() {
   return renderCreditUnionLaboriePage(state.afLaborie, state.afLaborieRole, parChartHtml);
 }
 
+function safeRenderBlock(label, fn) {
+  try {
+    return fn();
+  } catch (err) {
+    console.error(`[GFP Render Guard] Error rendering ${label}:`, err);
+    return `
+      <section class="surface-card" role="alert" style="border-left:4px solid #b45309;padding:18px 20px;">
+        <h3 style="margin:0 0 6px;color:#92400e;">⚠️ Section temporarily unavailable (${esc(label)})</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:#4c5f55;">A display error occurred in this section: <code>${esc(err?.message || "Unexpected render error")}</code>. Your data is safe.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="__AF.go(14)">← Return to Dashboard</button>
+          <button type="button" class="btn-ghost" onclick="window.location.reload()">🔄 Reload App</button>
+        </div>
+      </section>
+    `;
+  }
+}
+
 function renderGreenBlueHub() {
   if (!state.afGbBluePassport) {
     state.afGbBluePassport = createBlueEnterprisePassport(state.afGbFisheries);
   }
+  const activeCountry = getSelectedCountry();
   return renderGreenBlueWorkspacePage({
     subTab: state.afGbSubTab,
     pilotDataset: state.afGbPilot,
@@ -9216,11 +9235,21 @@ function renderGreenBlueHub() {
     lastConvResult: state.afGbLastConv,
     lastInsuranceReferral: state.afGbLastInsurance,
     lastGrantConcept: state.afGbLastGrant,
-    seaMossHtml: renderSeaMossTraceabilityPage(state.seaMossTrace, { online: state.online }),
-    automationHtml: renderFarmAutomationHub(state.farmAutomation, { online: state.online }),
-    offlineVisionHtml: renderOfflineVisionTriagePanel(state.offlineVision, { territoryName: territory().name }),
-    marketPricesHtml: renderMarketPriceIntelligenceHub(state.marketPrices),
-    verifierHtml: renderVerifierWorkbench(state.verifierWorkbench),
+    seaMossHtml: safeRenderBlock("Sea Moss Traceability", () =>
+      renderSeaMossTraceabilityPage(state.seaMossTrace, { online: state.online })
+    ),
+    automationHtml: safeRenderBlock("Farm & Livestock Automation", () =>
+      renderFarmAutomationHub(state.farmAutomation, { online: state.online })
+    ),
+    offlineVisionHtml: safeRenderBlock("Offline Field Vision Triage", () =>
+      renderOfflineVisionTriagePanel(state.offlineVision, { territoryName: activeCountry?.name || "Saint Lucia" })
+    ),
+    marketPricesHtml: safeRenderBlock("Caribbean Market Price Feed", () =>
+      renderMarketPriceIntelligenceHub(state.marketPrices)
+    ),
+    verifierHtml: safeRenderBlock("Accredited Verifier Workbench", () =>
+      renderVerifierWorkbench(state.verifierWorkbench)
+    ),
     regionalPartners: REGIONAL_PARTNER_PLATFORMS,
     seaMossTraining: SEAMOSS_TRAINING_MODULES,
     seaMossRepos: SEAMOSS_GLOBAL_REPOSITORIES,
@@ -9301,7 +9330,11 @@ function renderMobilePwaPage() {
 }
 
 function render() {
-  renderChrome();
+  try {
+    renderChrome();
+  } catch (err) {
+    console.error("[GFP Render Guard] renderChrome error:", err);
+  }
   const mainEl = $("appMain");
   if (!mainEl) return;
 
@@ -9339,17 +9372,25 @@ function render() {
         isAuthenticated: Boolean(state.user),
         requestedPage: state.page,
       });
-    renderModal();
+    try { renderModal(); } catch (err) { console.error("[GFP Render Guard] renderModal error:", err); }
     return;
   }
 
   const viewFn = views[state.page] || renderDashboard;
-  mainEl.innerHTML =
+  const pageHtml = safeRenderBlock(`Workspace View #${state.page}`, () =>
     state.page === 21
       ? viewFn()
-      : renderLiveUpdateBanner(state.releaseUpdate) + renderTopBanners() + viewFn();
-  if (state.page === 10) actions.forecast();
-  renderModal();
+      : renderLiveUpdateBanner(state.releaseUpdate) + renderTopBanners() + viewFn()
+  );
+  mainEl.innerHTML = pageHtml;
+  if (state.page === 10) {
+    try { actions.forecast(); } catch (err) { console.error("[GFP Render Guard] forecast error:", err); }
+  }
+  try {
+    renderModal();
+  } catch (err) {
+    console.error("[GFP Render Guard] renderModal error:", err);
+  }
 }
 
 // Role-Based Access Control (RBAC) & User Management Actions
@@ -9992,7 +10033,7 @@ actions.ovAnalyzePhotoFile = (inputEl) => {
       speciesQuery: state.offlineVision.speciesQuery,
       symptomChips: state.offlineVision.selectedChips,
       visualMetrics: metrics,
-      territory: territory().name,
+      territory: getSelectedCountry()?.name || "Saint Lucia",
     });
     state.offlineVision.statusNote = `Analyzed "${file.name}" on-device (${metrics.sampledPixels} px · Dominant: ${metrics.dominantVisualSignal}). Zero internet required.`;
     render();
@@ -10007,7 +10048,7 @@ actions.ovRunTriage = () => {
     speciesQuery: state.offlineVision.speciesQuery,
     symptomChips: state.offlineVision.selectedChips,
     visualMetrics: state.offlineVision.lastResult?.visualMetrics || null,
-    territory: territory().name,
+    territory: getSelectedCountry()?.name || "Saint Lucia",
   });
   state.offlineVision.statusNote = `On-device triage completed (${state.offlineVision.lastResult.primary.name}).`;
   render();
@@ -10029,7 +10070,7 @@ actions.ovSpeak = (lang) => {
       subject: state.offlineVision.subject,
       speciesQuery: state.offlineVision.speciesQuery,
       symptomChips: state.offlineVision.selectedChips,
-      territory: territory().name,
+      territory: getSelectedCountry()?.name || "Saint Lucia",
     });
   zeSpeak(lang === "kw" ? res.kweyolSpeech : res.enSpeech);
   showToast(lang === "kw" ? "🗣️ Kwéyòl triage alert spoken" : "🔊 English triage alert spoken");
@@ -17765,4 +17806,19 @@ async function boot() {
   });
 }
 
-boot();
+boot().catch((err) => {
+  console.error("[GFP Boot Guard] Startup error:", err);
+  const mainEl = $("appMain");
+  if (mainEl) {
+    mainEl.innerHTML = `
+      <section class="surface-card" role="alert" style="border-left:4px solid #b45309;padding:20px 22px;">
+        <h3 style="margin:0 0 8px;color:#92400e;">⚠️ GFP-Grow, Finance Prosper encountered a startup issue</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:#4c5f55;"><code>${esc(err?.message || "Unexpected startup error")}</code></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="window.location.href='/'">🏠 Open Dashboard</button>
+          <button type="button" class="btn-ghost" onclick="window.location.reload()">🔄 Hard Reload</button>
+        </div>
+      </section>
+    `;
+  }
+});

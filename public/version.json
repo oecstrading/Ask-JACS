@@ -1,10 +1,10 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.5.0",
-  "buildId": "20261228-gfp450",
-  "cacheName": "gfp-shell-v52",
-  "releasedAt": "2026-12-28T17:55:00Z",
+  "version": "4.5.1",
+  "buildId": "20261229-gfp451",
+  "cacheName": "gfp-shell-v53",
+  "releasedAt": "2026-12-29T16:00:00Z",
   "branch": "agriforte-dev",
   "channels": {
     "staging": "https://gfp-oecs.web.app/",

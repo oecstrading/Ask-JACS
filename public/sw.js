@@ -1,4 +1,4 @@
-const CACHE_NAME = "gfp-shell-v52";
+const CACHE_NAME = "gfp-shell-v53";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -7,11 +7,13 @@ const APP_SHELL = [
   "/docs/seamoss-manual.html",
   "/docs/seamoss-presentation.html",
   "/docs/seamoss-rfp-proposal.html",
+  "/docs/crfm-rfp-submission-kit.html",
   "/docs/saint-lucia-pilot-kit.html",
   "/launch/index.html",
   "/launch/user-manual.html",
   "/launch/brochure.html",
   "/launch/launch-letters.html",
+  "/launch/commercial-sales-kit.html",
   "/styles.css",
   "/manifest.webmanifest",
   "/icons/icon.svg",
@@ -95,7 +97,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => Promise.allSettled(APP_SHELL.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
