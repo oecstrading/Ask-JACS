@@ -1,10 +1,10 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.6.5",
-  "buildId": "20261230-gfp465",
-  "cacheName": "gfp-shell-v59",
-  "releasedAt": "2026-12-30T03:18:00Z",
+  "version": "4.6.6",
+  "buildId": "20261230-gfp466",
+  "cacheName": "gfp-shell-v60",
+  "releasedAt": "2026-12-30T05:05:00Z",
   "branch": "agriforte-dev",
   "defaultUrl": "https://gfp-oecs.web.app/",
   "canonicalUrl": "https://gfp-oecs.web.app/",
@@ -15,8 +15,8 @@
     "publishWorkflow": "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml"
   },
   "highlights": [
-    "📐 Document, Table & Print Layout Overhaul (v4.6.5) — Eliminated crushed status columns, letter-by-letter text breaks, and card overflows across the Loan & ECPCGC Studio, Checklist, Annex tables, Printable PDFs, User Manual, 20-Slide Deck, and Sea Moss Manual so every document fits cleanly inside the viewing area.",
-    "✍️ Bank-Compliant Digital Signing, Wet-Ink Printing & Direct Bank Email Dispatch (v4.6.4) — Sign any OECS Bank or Credit Union loan application digitally (SHA-256 Seal) OR print wet-ink branch boxes with full AML/PEP/FATCA & ECCU Credit Bureau consents and 1-click Mail/Gmail/.eml delivery.",
-    "📚 Updated v4.6 Documentation, 15-Module Academy & Open Public Executive Review exclusively at https://gfp-oecs.web.app/."
+    "📊 AI What-If Financial Statements & 8-Point Bankability Engine (v4.6.6) — Auto-generates reconciled 3-Year P&L (Annex B1), Opening & 3-Year Double-Entry Balance Sheet verified to EC$0.00 (Annex B2), ECCB/Bank/Credit Union 8-Point Bankability & Climate Stress-Test Scorecard with exact Gap Remediation + 1-Click Auto-Optimize to Bankable (Annex B3), 12-Month Seasonal Cash Flow (Annex C1), and Full Amortization (Annex C2) — all automatically attached to every printed & emailed loan pack.",
+    "📐 Document, Table & Print Layout Overhaul (v4.6.5) — Zero column crushing or overflow across all UI cards, manuals, decks, and PDFs.",
+    "✍️ Bank-Compliant Digital Signing (SHA-256 Seal), Wet-Ink Branch Print & Direct Bank Email Dispatch (v4.6.4) exclusively at https://gfp-oecs.web.app/."
   ]
 }

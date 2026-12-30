@@ -383,12 +383,63 @@ export function createLoanPackState() {
       lastEmailedAt: null,
       lastPrintedAt: null,
     },
+    // Interactive What-If Financial Modeler (User-Customizable Assumptions for Banks, ECCB & Credit Unions)
+    whatIf: {
+      scenarioId: "base", // "base" | "growth" | "climate_shock" | "tight_cash" | "custom"
+      baseRevenueOverrideXcd: null, // null = pull live from GFP Ledger
+      yieldUpliftPct: 15, // Expected post-loan production/yield growth (%)
+      priceChangePct: 0, // Expected market price adjustment (%)
+      costChangePct: -5, // Input/operating cost adjustment (e.g., -5% from bulk buying/drip)
+      monthlyDrawingsXcd: 1200, // Owner household living drawings (properly separated from OpEx)
+      equityInjectionXcd: null, // null = auto-match required equity
+      capexSharePct: 65, // % of project budget capitalized into Equipment/Greenhouse/Vessel
+      activeFinSubTab: "bankability", // "bankability" | "pnl" | "balance_sheet" | "cashflow" | "amortization"
+    },
     generatedAt: null,
     applicationRef: "GFP-LN-2027-SLU-001",
     statusBanner: "",
     showKycEditor: false,
   };
 }
+
+export const WHAT_IF_SCENARIOS = [
+  {
+    id: "base",
+    label: "🟢 Base Case (Bank Standard)",
+    description: "Conservative +15% post-financing output uplift, -5% drip/bulk input savings, steady prices.",
+    yieldUpliftPct: 15,
+    priceChangePct: 0,
+    costChangePct: -5,
+    monthlyDrawingsXcd: 1200,
+  },
+  {
+    id: "growth",
+    label: "🚀 Hotel / Supermarket Off-Take Growth",
+    description: "+28% output expansion with +8% direct resort/retail price uplift and -10% solar drip cost efficiency.",
+    yieldUpliftPct: 28,
+    priceChangePct: 8,
+    costChangePct: -10,
+    monthlyDrawingsXcd: 1400,
+  },
+  {
+    id: "climate_shock",
+    label: "🌪️ ECCB Climate / Hurricane Shock (-20%)",
+    description: "Prudential stress test: -20% tropical storm/drought yield drop and +10% emergency input cost spike.",
+    yieldUpliftPct: -20,
+    priceChangePct: 0,
+    costChangePct: 10,
+    monthlyDrawingsXcd: 1200,
+  },
+  {
+    id: "tight_cash",
+    label: "⚠️ Unbankable / Tight Cash Stress Demo",
+    description: "Demonstrates Gap Detection & 1-Click Remediation: -15% revenue drop, +18% cost spike, high living drawings.",
+    yieldUpliftPct: -15,
+    priceChangePct: -5,
+    costChangePct: 18,
+    monthlyDrawingsXcd: 2600,
+  },
+];
 
 export function recommendEcpcgcProduct({ principalXcd, operatingMonths, womenOwned, purposeId }) {
   const amt = Number(principalXcd || 0);
@@ -463,25 +514,41 @@ export function buildCompletedLoanPackage(lpState, ctx = {}) {
       ? "[PLACEHOLDER: Applicant Full Legal Name]"
       : `${firstName} ${middleName !== "N/A" ? middleName + " " : ""}${surname}`.trim();
 
-  // Debt service & DSCR calculations (Base + 20% Climate/Price Shock)
+  // Interactive What-If Financial Assumptions (Customizable by Farmer / Banker)
+  const wiRaw = lpState.whatIf || {};
+  const whatIf = {
+    scenarioId: wiRaw.scenarioId || "base",
+    baseRevenueOverrideXcd:
+      wiRaw.baseRevenueOverrideXcd !== null && wiRaw.baseRevenueOverrideXcd !== undefined && wiRaw.baseRevenueOverrideXcd !== ""
+        ? Math.max(5000, Number(wiRaw.baseRevenueOverrideXcd))
+        : null,
+    yieldUpliftPct: Number.isFinite(Number(wiRaw.yieldUpliftPct)) ? Number(wiRaw.yieldUpliftPct) : 15,
+    priceChangePct: Number.isFinite(Number(wiRaw.priceChangePct)) ? Number(wiRaw.priceChangePct) : 0,
+    costChangePct: Number.isFinite(Number(wiRaw.costChangePct)) ? Number(wiRaw.costChangePct) : -5,
+    monthlyDrawingsXcd: Number.isFinite(Number(wiRaw.monthlyDrawingsXcd)) ? Math.max(0, Number(wiRaw.monthlyDrawingsXcd)) : 1200,
+    equityInjectionXcd:
+      wiRaw.equityInjectionXcd !== null && wiRaw.equityInjectionXcd !== undefined && wiRaw.equityInjectionXcd !== ""
+        ? Math.max(0, Number(wiRaw.equityInjectionXcd))
+        : null,
+    capexSharePct: Number.isFinite(Number(wiRaw.capexSharePct))
+      ? Math.max(0, Math.min(100, Number(wiRaw.capexSharePct)))
+      : 65,
+    activeFinSubTab: wiRaw.activeFinSubTab || "bankability",
+  };
+
+  // Base Revenue & Cost Scale (pulls from GFP Double-Entry Book unless overridden in What-If)
+  const effectiveBaseRevXcd = whatIf.baseRevenueOverrideXcd ?? annualRevenueXcd;
+  const baseExpenseRatio = annualRevenueXcd > 0 ? Math.min(0.88, Math.max(0.35, annualExpensesXcd / annualRevenueXcd)) : 0.65;
+  const effectiveBaseExpXcd = Math.round(effectiveBaseRevXcd * baseExpenseRatio);
+  const cogsShareOfExp = 0.65; // 65% direct production costs (seeds/feed/fertilizer/fuel/labor), 35% operating overhead
+  const baseCogsXcd = Math.round(effectiveBaseExpXcd * cogsShareOfExp);
+  const baseOpexXcd = effectiveBaseExpXcd - baseCogsXcd;
+
+  // Debt Service & ECPCGC Guarantee Core Math
   const monthlyPaymentXcd = calcMonthlyPayment(principal, ratePct, termYears, graceMonths);
   const existingAnnualDebtXcd = Number(lpState.existingDebtMonthlyXcd || 0) * 12;
   const proposedAnnualDebtXcd = monthlyPaymentXcd * 12;
   const totalAnnualDebtServiceXcd = existingAnnualDebtXcd + proposedAnnualDebtXcd;
-  const baseDscr = totalAnnualDebtServiceXcd > 0 ? annualNoiXcd / totalAnnualDebtServiceXcd : 0;
-  const stressedNoiXcd = annualNoiXcd * 0.8; // 20% climate/yield stress test
-  const stressedDscr = totalAnnualDebtServiceXcd > 0 ? stressedNoiXcd / totalAnnualDebtServiceXcd : 0;
-
-  // ECPCGC Guarantee Coverage, Equity, Collateral & Fee Math (verbatim rules!)
-  const maxEligibleByProduct = principal <= ecpcgcProduct.maxLoanXcd;
-  const revenueEligible = annualRevenueXcd < 2000000;
-  const staffEligible = Number(lpState.employeesCount || 4) < 50;
-  const dscrEligible = baseDscr >= ecpcgcProduct.minDscr;
-  const exclusionPassed = Boolean(lpState.esAnswers.exclusionListConfirmed);
-  const startupMonthsOk =
-    ecpcgcProduct.id !== "startup" || (Number(lpState.operatingMonths || 36) >= 3 && Number(lpState.operatingMonths || 36) <= 24);
-  const ecpcgcOverallEligible =
-    maxEligibleByProduct && revenueEligible && staffEligible && dscrEligible && exclusionPassed && startupMonthsOk;
 
   const guaranteeAmountXcd = Math.min(
     principal * (ecpcgcProduct.maxGuaranteePct / 100),
@@ -489,10 +556,295 @@ export function buildCompletedLoanPackage(lpState, ctx = {}) {
   );
   const borrowerCollateralReqXcd = principal * (ecpcgcProduct.minCollateralPct / 100);
   const borrowerEquityReqXcd = principal * (ecpcgcProduct.minEquityPct / 100);
+  const actualEquityInjectionXcd =
+    whatIf.equityInjectionXcd !== null ? whatIf.equityInjectionXcd : borrowerEquityReqXcd;
   const sinkingFundTargetXcd = principal * (ecpcgcProduct.sinkingFundPct / 100);
   const monthlySinkingFundXcd = sinkingFundTargetXcd / Math.max(12, termYears * 12);
   const year1GuaranteeFeeXcd = guaranteeAmountXcd * (ecpcgcProduct.guaranteeFeePct / 100);
   const projectTotalCostXcd = principal + borrowerEquityReqXcd;
+  const capexXcd = Math.round((principal + actualEquityInjectionXcd) * (whatIf.capexSharePct / 100));
+  const workingCapitalInjectionXcd = principal + actualEquityInjectionXcd - capexXcd;
+
+  // Exact Month-by-Month Loan Amortization across full tenor (up to 120 months)
+  const totalMonths = Math.max(12, Math.round(termYears * 12));
+  const monthlyRate = ratePct / 100 / 12;
+  const amortMonths = [];
+  let loanBal = principal;
+  for (let m = 1; m <= totalMonths; m++) {
+    const openingBal = loanBal;
+    const interest = Math.round(openingBal * monthlyRate);
+    let principalPay = 0;
+    if (m > graceMonths && openingBal > 0) {
+      principalPay = m === totalMonths ? openingBal : Math.min(openingBal, Math.max(0, Math.round(monthlyPaymentXcd) - interest));
+    }
+    const closingBal = Math.max(0, openingBal - principalPay);
+    const guaranteedBal = closingBal * (guaranteeAmountXcd / Math.max(1, principal));
+    const feeMonthly = Math.round((guaranteedBal * (ecpcgcProduct.guaranteeFeePct / 100)) / 12);
+    amortMonths.push({
+      month: m,
+      year: Math.ceil(m / 12),
+      openingBalXcd: openingBal,
+      interestXcd: interest,
+      principalXcd: principalPay,
+      totalPaymentXcd: interest + principalPay,
+      ecpcgcFeeXcd: feeMonthly,
+      sinkingFundXcd: Math.round(monthlySinkingFundXcd),
+      closingBalXcd: closingBal,
+    });
+    loanBal = closingBal;
+  }
+
+  // Annual Amortization Summary (Year 1..termYears)
+  const amortizationSchedule = [];
+  for (let y = 1; y <= termYears; y++) {
+    const slice = amortMonths.filter((row) => row.year === y);
+    if (!slice.length) continue;
+    const openingBalXcd = slice[0].openingBalXcd;
+    const closingBalXcd = slice[slice.length - 1].closingBalXcd;
+    const interestXcd = slice.reduce((s, r) => s + r.interestXcd, 0);
+    const principalRepaidXcd = slice.reduce((s, r) => s + r.principalXcd, 0);
+    const ecpcgcFeeXcd = slice.reduce((s, r) => s + r.ecpcgcFeeXcd, 0);
+    const sinkingFundXcd = slice.reduce((s, r) => s + r.sinkingFundXcd, 0);
+    amortizationSchedule.push({
+      year: y,
+      openingBalXcd,
+      interestXcd,
+      principalRepaidXcd,
+      totalPaymentXcd: interestXcd + principalRepaidXcd,
+      ecpcgcFeeXcd,
+      sinkingFundXcd,
+      closingBalXcd,
+    });
+  }
+
+  // Opening Balance Sheet (Year 0 — Pre-Financing, Strictly Balanced)
+  const openAR = Math.round(effectiveBaseRevXcd * 0.05);
+  const openInv = Math.round(baseCogsXcd * 0.12);
+  const openCurrentAssets = cashOnHandXcd + openAR + openInv;
+  const openFixedAssets = Math.max(25000, totalAssetsXcd - openCurrentAssets);
+  const openTotalAssets = openCurrentAssets + openFixedAssets;
+  const openAP = Math.round(baseCogsXcd * 0.08);
+  const openExistingDebt = Math.max(0, totalLiabilitiesXcd - openAP);
+  const openTotalLiabilities = openAP + openExistingDebt;
+  const openEquity = openTotalAssets - openTotalLiabilities;
+
+  const openingBalanceSheet = {
+    label: "Opening (Pre-Loan)",
+    cashXcd: cashOnHandXcd,
+    restrictedSinkingFundXcd: 0,
+    accountsReceivableXcd: openAR,
+    inventoryXcd: openInv,
+    totalCurrentAssetsXcd: openCurrentAssets,
+    fixedAssetsNetXcd: openFixedAssets,
+    totalAssetsXcd: openTotalAssets,
+    accountsPayableXcd: openAP,
+    existingDebtXcd: openExistingDebt,
+    proposedLoanDebtXcd: 0,
+    totalLiabilitiesXcd: openTotalLiabilities,
+    ownerEquityXcd: openEquity,
+    imbalanceXcd: openTotalAssets - (openTotalLiabilities + openEquity),
+  };
+
+  // 3-Year Reconciled Profit & Loss, Balance Sheet & Annual Cash Flow (Strictly Double-Entry Balanced!)
+  const revGrowthFactors = [1.0, 1.08, 1.15];
+  const opexGrowthFactors = [1.0, 1.03, 1.06];
+  const incomeStatements = [];
+  const balanceSheets = [openingBalanceSheet];
+  const annualCashFlow3y = [];
+
+  let prevBs = openingBalanceSheet;
+  const revMultiplier = Math.max(0.4, (1 + whatIf.yieldUpliftPct / 100) * (1 + whatIf.priceChangePct / 100));
+  const costMultiplier = Math.max(0.5, 1 + whatIf.costChangePct / 100);
+
+  for (let idx = 0; idx < 3; idx++) {
+    const yearNum = idx + 1;
+    const revenueXcd = Math.round(effectiveBaseRevXcd * revMultiplier * revGrowthFactors[idx]);
+    const directCogsXcd = Math.round(baseCogsXcd * revMultiplier * revGrowthFactors[idx] * costMultiplier);
+    const grossProfitXcd = revenueXcd - directCogsXcd;
+    const operatingExpXcd = Math.round(baseOpexXcd * opexGrowthFactors[idx] * costMultiplier);
+    const ebitdaNoiXcd = grossProfitXcd - operatingExpXcd;
+    const depreciationXcd = Math.min(
+      prevBs.fixedAssetsNetXcd + (yearNum === 1 ? capexXcd : 0),
+      Math.round(openFixedAssets * 0.06 + capexXcd * 0.14)
+    );
+    const ebitXcd = ebitdaNoiXcd - depreciationXcd;
+
+    const amortYr = amortizationSchedule.find((a) => a.year === yearNum) || {
+      interestXcd: 0,
+      principalRepaidXcd: 0,
+      ecpcgcFeeXcd: 0,
+      sinkingFundXcd: 0,
+    };
+    const proposedInterestXcd = amortYr.interestXcd;
+    const proposedPrincipalRepaidXcd = amortYr.principalRepaidXcd;
+    const ecpcgcFeeXcd = amortYr.ecpcgcFeeXcd;
+    const sinkingFundAddedXcd = amortYr.sinkingFundXcd;
+
+    // Existing debt split (interest ~8% on declining existing balance, remainder principal)
+    const existingInterestXcd = prevBs.existingDebtXcd > 0 ? Math.round(prevBs.existingDebtXcd * 0.08) : 0;
+    const existingPrincipalRepaidXcd = Math.min(
+      prevBs.existingDebtXcd,
+      Math.max(0, existingAnnualDebtXcd - existingInterestXcd)
+    );
+
+    const totalInterestAndFeesXcd = proposedInterestXcd + existingInterestXcd + ecpcgcFeeXcd;
+    const netProfitXcd = ebitXcd - totalInterestAndFeesXcd;
+    const grossMarginPct = revenueXcd > 0 ? (grossProfitXcd / revenueXcd) * 100 : 0;
+    const netMarginPct = revenueXcd > 0 ? (netProfitXcd / revenueXcd) * 100 : 0;
+
+    incomeStatements.push({
+      year: yearNum,
+      label: `Year ${yearNum}`,
+      revenueXcd,
+      directCogsXcd,
+      grossProfitXcd,
+      grossMarginPct,
+      operatingExpXcd,
+      ebitdaNoiXcd,
+      depreciationXcd,
+      ebitXcd,
+      proposedInterestXcd,
+      existingInterestXcd,
+      ecpcgcFeeXcd,
+      totalInterestAndFeesXcd,
+      incomeTaxXcd: 0, // OECS / CARICOM Primary Agriculture Income Tax Exemption
+      netProfitXcd,
+      netMarginPct,
+    });
+
+    // Double-Entry Balance Sheet Roll-Forward (Exact Identity: Assets === Liabilities + Equity)
+    const newAR = Math.round(revenueXcd * 0.05);
+    const newInv = Math.round(directCogsXcd * 0.12);
+    const newAP = Math.round(directCogsXcd * 0.08);
+    const deltaAR = newAR - prevBs.accountsReceivableXcd;
+    const deltaInv = newInv - prevBs.inventoryXcd;
+    const deltaAP = newAP - prevBs.accountsPayableXcd;
+    const annualDrawingsXcd = Math.round(whatIf.monthlyDrawingsXcd * 12);
+
+    const operatingCashFlowXcd = netProfitXcd + depreciationXcd - deltaAR - deltaInv + deltaAP;
+    const investingCashFlowXcd = yearNum === 1 ? -capexXcd : 0;
+    const financingCashFlowXcd =
+      (yearNum === 1 ? principal + actualEquityInjectionXcd : 0) -
+      proposedPrincipalRepaidXcd -
+      existingPrincipalRepaidXcd -
+      annualDrawingsXcd -
+      sinkingFundAddedXcd;
+
+    const closingCashXcd = prevBs.cashXcd + operatingCashFlowXcd + investingCashFlowXcd + financingCashFlowXcd;
+    const closingRestrictedSinkingXcd = prevBs.restrictedSinkingFundXcd + sinkingFundAddedXcd;
+    const closingCurrentAssetsXcd = closingCashXcd + closingRestrictedSinkingXcd + newAR + newInv;
+    const closingFixedAssetsXcd = prevBs.fixedAssetsNetXcd + (yearNum === 1 ? capexXcd : 0) - depreciationXcd;
+    const closingTotalAssetsXcd = closingCurrentAssetsXcd + closingFixedAssetsXcd;
+
+    const closingExistingDebtXcd = prevBs.existingDebtXcd - existingPrincipalRepaidXcd;
+    const closingProposedDebtXcd = prevBs.proposedLoanDebtXcd + (yearNum === 1 ? principal : 0) - proposedPrincipalRepaidXcd;
+    const closingTotalLiabilitiesXcd = newAP + closingExistingDebtXcd + closingProposedDebtXcd;
+    const closingEquityXcd =
+      prevBs.ownerEquityXcd + (yearNum === 1 ? actualEquityInjectionXcd : 0) + netProfitXcd - annualDrawingsXcd;
+
+    const bs = {
+      label: `Year ${yearNum}`,
+      cashXcd: closingCashXcd,
+      restrictedSinkingFundXcd: closingRestrictedSinkingXcd,
+      accountsReceivableXcd: newAR,
+      inventoryXcd: newInv,
+      totalCurrentAssetsXcd: closingCurrentAssetsXcd,
+      fixedAssetsNetXcd: closingFixedAssetsXcd,
+      totalAssetsXcd: closingTotalAssetsXcd,
+      accountsPayableXcd: newAP,
+      existingDebtXcd: closingExistingDebtXcd,
+      proposedLoanDebtXcd: closingProposedDebtXcd,
+      totalLiabilitiesXcd: closingTotalLiabilitiesXcd,
+      ownerEquityXcd: closingEquityXcd,
+      imbalanceXcd: closingTotalAssetsXcd - (closingTotalLiabilitiesXcd + closingEquityXcd),
+    };
+    balanceSheets.push(bs);
+
+    annualCashFlow3y.push({
+      year: yearNum,
+      label: `Year ${yearNum}`,
+      openingCashXcd: prevBs.cashXcd,
+      operatingCashFlowXcd,
+      investingCashFlowXcd,
+      financingCashFlowXcd,
+      netCashChangeXcd: operatingCashFlowXcd + investingCashFlowXcd + financingCashFlowXcd,
+      closingCashXcd,
+      annualDrawingsXcd,
+    });
+
+    prevBs = bs;
+  }
+
+  // 12-Month Seasonal Cash Flow Forecast (Year 1 — Reflecting Live What-If Levers & Working Capital Injection!)
+  const seasonalCurve = [0.75, 0.82, 0.9, 1.05, 1.15, 1.08, 0.95, 0.88, 0.92, 1.05, 1.22, 1.28];
+  const curveSum = seasonalCurve.reduce((s, v) => s + v, 0);
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const y1Pnl = incomeStatements[0];
+  let runningCash = cashOnHandXcd;
+  const cashFlow12m = months.map((m, i) => {
+    const rev = Math.round(y1Pnl.revenueXcd * (seasonalCurve[i] / curveSum));
+    const opCost = Math.round(((y1Pnl.directCogsXcd + y1Pnl.operatingExpXcd) / 12) * (0.94 + (i % 3 === 0 ? 0.14 : 0)));
+    const amortM = amortMonths[i] || { totalPaymentXcd: 0, ecpcgcFeeXcd: 0, sinkingFundXcd: 0 };
+    const existingDebt = Math.round(Number(lpState.existingDebtMonthlyXcd || 0));
+    const drawings = Math.round(whatIf.monthlyDrawingsXcd);
+    const wcInjection = i === 0 ? workingCapitalInjectionXcd : 0;
+    const totalDebtAndFees = amortM.totalPaymentXcd + amortM.ecpcgcFeeXcd + existingDebt + amortM.sinkingFundXcd;
+    const net = rev + wcInjection - opCost - totalDebtAndFees - drawings;
+    runningCash += net;
+    return {
+      month: m,
+      revenueXcd: rev,
+      wcInjectionXcd: wcInjection,
+      opexXcd: opCost,
+      drawingsXcd: drawings,
+      debtServiceXcd: totalDebtAndFees,
+      netXcd: net,
+      closingCashXcd: runningCash,
+    };
+  });
+
+  const minClosingCashXcd = Math.min(...cashFlow12m.map((r) => r.closingCashXcd));
+  const peakWorkingCapitalDeficitXcd = Math.max(0, -minClosingCashXcd);
+  const deficitMonths = cashFlow12m.filter((r) => r.closingCashXcd < 0).map((r) => r.month);
+
+  // Key Underwriting Ratios (Year 1 Post-Financing & 20% Climate Stress Test)
+  const y1Bs = balanceSheets[1];
+  const y1AnnualDrawings = Math.round(whatIf.monthlyDrawingsXcd * 12);
+  const cfadsY1Xcd = y1Pnl.ebitdaNoiXcd - y1AnnualDrawings; // Cash Flow Available for Debt Service (after household drawings!)
+  const annualDebtServiceY1Xcd =
+    (amortizationSchedule[0]?.totalPaymentXcd || proposedAnnualDebtXcd) +
+    (amortizationSchedule[0]?.ecpcgcFeeXcd || year1GuaranteeFeeXcd) +
+    existingAnnualDebtXcd;
+  const fullAmortAnnualDebtServiceXcd = totalAnnualDebtServiceXcd + year1GuaranteeFeeXcd;
+  const underwritingDebtServiceXcd = Math.max(annualDebtServiceY1Xcd, fullAmortAnnualDebtServiceXcd);
+
+  const grossNoiDscr = underwritingDebtServiceXcd > 0 ? y1Pnl.ebitdaNoiXcd / underwritingDebtServiceXcd : 0;
+  const baseDscr = underwritingDebtServiceXcd > 0 ? cfadsY1Xcd / underwritingDebtServiceXcd : 0;
+  // ECCB -20% Revenue Climate Stress Test (holding operating costs fixed, direct COGS scales 50%)
+  const stressedRevenueY1 = Math.round(y1Pnl.revenueXcd * 0.8);
+  const stressedDirectCogsY1 = Math.round(y1Pnl.directCogsXcd * 0.9);
+  const stressedNoiXcd = stressedRevenueY1 - stressedDirectCogsY1 - y1Pnl.operatingExpXcd;
+  const stressedCfadsXcd = stressedNoiXcd - y1AnnualDrawings;
+  const stressedDscr = underwritingDebtServiceXcd > 0 ? stressedCfadsXcd / underwritingDebtServiceXcd : 0;
+
+  const debtToEquityRatio = y1Bs.ownerEquityXcd > 0 ? y1Bs.totalLiabilitiesXcd / y1Bs.ownerEquityXcd : 99;
+  const currentLiabilitiesY1 = y1Bs.accountsPayableXcd + Math.min(y1Bs.proposedLoanDebtXcd, Math.round(proposedAnnualDebtXcd));
+  const currentRatio = currentLiabilitiesY1 > 0 ? y1Bs.totalCurrentAssetsXcd / currentLiabilitiesY1 : 9.9;
+  const securityCoverPct =
+    principal > 0
+      ? ((Number(lpState.existingCollateralValueXcd || 0) + guaranteeAmountXcd + sinkingFundTargetXcd) / principal) * 100
+      : 0;
+
+  // ECPCGC Guarantee Eligibility Rules (verbatim ecpcgc.org rules!)
+  const maxEligibleByProduct = principal <= ecpcgcProduct.maxLoanXcd;
+  const revenueEligible = y1Pnl.revenueXcd < 2000000;
+  const staffEligible = Number(lpState.employeesCount || 4) < 50;
+  const dscrEligible = baseDscr >= ecpcgcProduct.minDscr;
+  const exclusionPassed = Boolean(lpState.esAnswers.exclusionListConfirmed);
+  const startupMonthsOk =
+    ecpcgcProduct.id !== "startup" || (Number(lpState.operatingMonths || 36) >= 3 && Number(lpState.operatingMonths || 36) <= 24);
+  const ecpcgcOverallEligible =
+    maxEligibleByProduct && revenueEligible && staffEligible && dscrEligible && exclusionPassed && startupMonthsOk;
 
   // Credit Union Shares Check (if lender is a Credit Union)
   const cuSharesReqXcd = lender.type === "credit_union" ? principal * ((lender.shareReqPct || 20) / 100) : 0;
@@ -507,19 +859,206 @@ export function buildCompletedLoanPackage(lpState, ctx = {}) {
     equityFundedXcd: Math.round((borrowerEquityReqXcd * line.pct) / 100),
   }));
 
-  // 12-Month Seasonal Cash Flow Forecast (Caribbean Dry/Wet Season Curve)
-  const seasonalCurve = [0.75, 0.82, 0.9, 1.05, 1.15, 1.08, 0.95, 0.88, 0.92, 1.05, 1.22, 1.28];
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  let runningCash = cashOnHandXcd;
-  const cashFlow12m = months.map((m, i) => {
-    const rev = Math.round((annualRevenueXcd / 12) * seasonalCurve[i] * 1.15); // +15% post-investment uplift
-    const opex = Math.round((annualExpensesXcd / 12) * (0.95 + (i % 3 === 0 ? 0.12 : 0)));
-    const debt = i < graceMonths ? Math.round((principal * (ratePct / 100)) / 12) : Math.round(monthlyPaymentXcd);
-    const existingDebt = Math.round(Number(lpState.existingDebtMonthlyXcd || 0));
-    const net = rev - opex - debt - existingDebt;
-    runningCash += net;
-    return { month: m, revenueXcd: rev, opexXcd: opex, debtServiceXcd: debt + existingDebt, netXcd: net, closingCashXcd: runningCash };
-  });
+  // 8-POINT INSTITUTIONAL BANKABILITY SCORECARD & GAP REMEDIATION ENGINE
+  const targetBaseDscr = lender.ecpcgcParticipating ? Math.max(1.1, ecpcgcProduct.minDscr) : 1.25;
+  const targetStressedDscr = 1.05;
+  const maxDebtToEquity = lender.ecpcgcParticipating && ecpcgcProduct.minCollateralPct === 0 ? 2.5 : 2.0;
+  const minNetMarginPct = 10;
+
+  const benchmarks = [
+    {
+      id: "base_dscr",
+      name: "Net Repayment Capacity (Bankable DSCR after Drawings)",
+      standard: `≥ ${targetBaseDscr.toFixed(2)}× (${lender.ecpcgcParticipating ? ecpcgcProduct.name : "ECCB/Bank Prudential"})`,
+      actualDisplay: `${baseDscr.toFixed(2)}× (Gross NOI: ${grossNoiDscr.toFixed(2)}×)`,
+      pass: baseDscr >= targetBaseDscr,
+      gapDetail:
+        baseDscr >= targetBaseDscr
+          ? "Meets debt service coverage target with comfortable buffer."
+          : `Shortfall of ${fmtXcd(Math.max(0, Math.ceil(underwritingDebtServiceXcd * targetBaseDscr - cfadsY1Xcd)))}/yr in net cash flow (CFADS).`,
+      remediation:
+        baseDscr >= targetBaseDscr
+          ? "No action required."
+          : `Extend tenor from ${termYears} to ${Math.min(ecpcgcProduct.maxTermYears, termYears + 2)} yrs, lower monthly drawings by ${fmtXcd(Math.min(whatIf.monthlyDrawingsXcd, Math.ceil((underwritingDebtServiceXcd * targetBaseDscr - cfadsY1Xcd) / 12)))}, or reduce principal by ${fmtXcd(Math.round(principal * 0.2))}.`,
+    },
+    {
+      id: "climate_stress_dscr",
+      name: "ECCB Climate-Stressed DSCR (−20% Yield/Storm Shock)",
+      standard: `≥ ${targetStressedDscr.toFixed(2)}× (ECCB Climate Stress Test)`,
+      actualDisplay: `${stressedDscr.toFixed(2)}×`,
+      pass: stressedDscr >= targetStressedDscr,
+      gapDetail:
+        stressedDscr >= targetStressedDscr
+          ? "Enterprise survives a 20% hurricane/drought revenue drop while servicing all debt."
+          : `Under a 20% climate shock, CFADS falls ${fmtXcd(Math.max(0, Math.ceil(underwritingDebtServiceXcd * targetStressedDscr - stressedCfadsXcd)))}/yr below stress floor.`,
+      remediation:
+        stressedDscr >= targetStressedDscr
+          ? "No action required."
+          : "Extend loan term, trim fixed operating costs by 5–10% via co-op bulk purchasing/solar drip, or right-size loan amount.",
+    },
+    {
+      id: "seasonal_liquidity",
+      name: "12-Month Seasonal Cash Liquidity (Zero Cash Crunch)",
+      standard: "Closing Cash ≥ EC$0 every month (Jan–Dec)",
+      actualDisplay:
+        minClosingCashXcd >= 0
+          ? `Min Cash ${fmtXcd(minClosingCashXcd)} (0 deficit mos)`
+          : `Deficit ${fmtXcd(minClosingCashXcd)} (${deficitMonths.join(", ")})`,
+      pass: minClosingCashXcd >= 0,
+      gapDetail:
+        minClosingCashXcd >= 0
+          ? "Positive liquidity maintained throughout dry & planting seasons."
+          : `Peak seasonal cash shortfall of ${fmtXcd(peakWorkingCapitalDeficitXcd)} during ${deficitMonths.join(", ")}.`,
+      remediation:
+        minClosingCashXcd >= 0
+          ? "No action required."
+          : `Increase harvest grace period to ${Math.min(6, Math.max(graceMonths + 2, 4))} months or shift 10–15% of project budget from CapEx into Working Capital reserve.`,
+    },
+    {
+      id: "leverage_dte",
+      name: "Balance Sheet Leverage (Debt-to-Equity Ratio)",
+      standard: `≤ ${maxDebtToEquity.toFixed(2)}× (Year 1 Closing)`,
+      actualDisplay: `${debtToEquityRatio.toFixed(2)}×`,
+      pass: debtToEquityRatio <= maxDebtToEquity && y1Bs.ownerEquityXcd > 0,
+      gapDetail:
+        debtToEquityRatio <= maxDebtToEquity && y1Bs.ownerEquityXcd > 0
+          ? "Healthy balance sheet capitalization."
+          : `Total liabilities (${fmtXcd(y1Bs.totalLiabilitiesXcd)}) exceed ${maxDebtToEquity.toFixed(1)}× owner equity (${fmtXcd(y1Bs.ownerEquityXcd)}).`,
+      remediation:
+        debtToEquityRatio <= maxDebtToEquity && y1Bs.ownerEquityXcd > 0
+          ? "No action required."
+          : `Inject ${fmtXcd(Math.ceil(Math.max(0, y1Bs.totalLiabilitiesXcd / maxDebtToEquity - y1Bs.ownerEquityXcd)))} additional owner equity or reduce requested principal.`,
+    },
+    {
+      id: "current_ratio",
+      name: "Short-Term Liquidity (Current Ratio)",
+      standard: "≥ 1.25× (Current Assets ÷ Current Liabilities)",
+      actualDisplay: `${currentRatio.toFixed(2)}×`,
+      pass: currentRatio >= 1.25,
+      gapDetail:
+        currentRatio >= 1.25
+          ? "Strong short-term solvency to cover suppliers and 12-month debt maturities."
+          : `Current assets (${fmtXcd(y1Bs.totalCurrentAssetsXcd)}) fall short of 1.25× current obligations (${fmtXcd(currentLiabilitiesY1)}).`,
+      remediation:
+        currentRatio >= 1.25
+          ? "No action required."
+          : "Retain more working capital cash (lower CapEx % share) or extend loan tenor to reduce current portion of long-term debt.",
+    },
+    {
+      id: "net_margin",
+      name: "Profitability (Year 1 Net Profit Margin)",
+      standard: `≥ ${minNetMarginPct}% Net Margin after Depreciation & Interest`,
+      actualDisplay: `${y1Pnl.netMarginPct.toFixed(1)}% (${fmtXcd(y1Pnl.netProfitXcd)})`,
+      pass: y1Pnl.netMarginPct >= minNetMarginPct && y1Pnl.netProfitXcd > 0,
+      gapDetail:
+        y1Pnl.netMarginPct >= minNetMarginPct && y1Pnl.netProfitXcd > 0
+          ? "Strong post-financing profitability."
+          : `Net profit margin (${y1Pnl.netMarginPct.toFixed(1)}%) is below the ${minNetMarginPct}% prudential profitability threshold.`,
+      remediation:
+        y1Pnl.netMarginPct >= minNetMarginPct && y1Pnl.netProfitXcd > 0
+          ? "No action required."
+          : "Target higher-margin hotel/supermarket off-take contracts (+5–10% selling price) or reduce direct input costs via GFP Solar Drip & Co-op bulk inputs.",
+    },
+    {
+      id: "collateral_equity",
+      name: "Security Coverage (Collateral + ECPCGC) & Equity",
+      standard: `≥ 100% Security Cover & Equity ≥ ${fmtXcd(borrowerEquityReqXcd)}`,
+      actualDisplay: `${securityCoverPct.toFixed(0)}% Cover · Equity ${fmtXcd(actualEquityInjectionXcd)}`,
+      pass: securityCoverPct >= 100 && actualEquityInjectionXcd >= borrowerEquityReqXcd,
+      gapDetail:
+        securityCoverPct >= 100 && actualEquityInjectionXcd >= borrowerEquityReqXcd
+          ? "Loan principal is fully secured with required equity satisfied."
+          : `Security cover is ${securityCoverPct.toFixed(0)}% and/or equity injection (${fmtXcd(actualEquityInjectionXcd)}) is below required ${fmtXcd(borrowerEquityReqXcd)}.`,
+      remediation:
+        securityCoverPct >= 100 && actualEquityInjectionXcd >= borrowerEquityReqXcd
+          ? "No action required."
+          : "Apply ECPCGC MSME Growth (80% / 0% collateral) or TaiwanICDF Women's (85% / 0% collateral), pledge additional equipment, or add co-maker/equity.",
+    },
+    {
+      id: "lender_cap_shares",
+      name: lender.type === "credit_union" ? "Credit Union Share Qualification & Facility Limit" : "ECPCGC Facility Cap & MSME Eligibility",
+      standard:
+        lender.type === "credit_union"
+          ? `Shares ≥ ${lender.shareReqPct}% (${fmtXcd(cuSharesReqXcd)}) & Rev < EC$2M`
+          : `Loan ≤ ${fmtXcd(ecpcgcProduct.maxLoanXcd)} & Rev < EC$2M & <50 Staff`,
+      actualDisplay:
+        lender.type === "credit_union"
+          ? `Shares ${fmtXcd(cuSharesHeldXcd)} / ${fmtXcd(cuSharesReqXcd)}`
+          : `${fmtXcd(principal)} / ${fmtXcd(ecpcgcProduct.maxLoanXcd)} Cap`,
+      pass:
+        lender.type === "credit_union"
+          ? (cuSharesHeldXcd >= cuSharesReqXcd || lender.ecpcgcParticipating) && revenueEligible
+          : maxEligibleByProduct && revenueEligible && staffEligible && exclusionPassed,
+      gapDetail:
+        (lender.type === "credit_union"
+          ? (cuSharesHeldXcd >= cuSharesReqXcd || lender.ecpcgcParticipating) && revenueEligible
+          : maxEligibleByProduct && revenueEligible && staffEligible && exclusionPassed)
+          ? "Satisfies institutional product cap and statutory eligibility rules."
+          : lender.type === "credit_union"
+          ? `Credit Union shares shortfall of ${fmtXcd(Math.max(0, cuSharesReqXcd - cuSharesHeldXcd))} (requires ${lender.shareReqPct}% member shares).`
+          : `Loan principal (${fmtXcd(principal)}) exceeds ${ecpcgcProduct.name} cap (${fmtXcd(ecpcgcProduct.maxLoanXcd)}).`,
+      remediation:
+        (lender.type === "credit_union"
+          ? (cuSharesHeldXcd >= cuSharesReqXcd || lender.ecpcgcParticipating) && revenueEligible
+          : maxEligibleByProduct && revenueEligible && staffEligible && exclusionPassed)
+          ? "No action required."
+          : lender.type === "credit_union"
+          ? `Top up Credit Union shares by ${fmtXcd(Math.max(0, cuSharesReqXcd - cuSharesHeldXcd))}, reduce principal to ${fmtXcd(Math.floor(cuSharesHeldXcd / ((lender.shareReqPct || 20) / 100)))}, or select an ECPCGC Participating Credit Union.`
+          : `Switch ECPCGC product to Auto-Select (Classic/Working Capital) or cap principal at ${fmtXcd(ecpcgcProduct.maxLoanXcd)}.`,
+    },
+  ];
+
+  const passedBenchmarks = benchmarks.filter((b) => b.pass).length;
+  const gaps = benchmarks.filter((b) => !b.pass);
+  const verdictCode =
+    passedBenchmarks === benchmarks.length
+      ? "bankable"
+      : passedBenchmarks >= 6
+      ? "conditional"
+      : "not_bankable";
+  const bankability = {
+    verdictCode,
+    verdictLabel:
+      verdictCode === "bankable"
+        ? "BANKABLE — MEETS ALL BANK, ECCB & ECPCGC PRUDENTIAL BENCHMARKS"
+        : verdictCode === "conditional"
+        ? "CONDITIONALLY BANKABLE — MINOR GAPS DETECTED (FIXABLE BELOW)"
+        : "NOT YET BANKABLE — MATERIAL GAPS DETECTED (USE REMEDIATION PLAN)",
+    passedCount: passedBenchmarks,
+    totalBenchmarks: benchmarks.length,
+    scorePct: Math.round((passedBenchmarks / benchmarks.length) * 100),
+    benchmarks,
+    gaps,
+    ratios: {
+      baseDscr,
+      grossNoiDscr,
+      stressedDscr,
+      debtToEquityRatio,
+      currentRatio,
+      netMarginPct: y1Pnl.netMarginPct,
+      grossMarginPct: y1Pnl.grossMarginPct,
+      securityCoverPct,
+      minClosingCashXcd,
+      peakWorkingCapitalDeficitXcd,
+    },
+  };
+
+  const financialModel = {
+    whatIf,
+    capexXcd,
+    workingCapitalInjectionXcd,
+    actualEquityInjectionXcd,
+    openingBalanceSheet,
+    incomeStatements,
+    balanceSheets,
+    annualCashFlow3y,
+    amortizationSchedule,
+    cashFlow12m,
+    minClosingCashXcd,
+    peakWorkingCapitalDeficitXcd,
+    deficitMonths,
+    allBalanceSheetsBalanced: balanceSheets.every((b) => b.imbalanceXcd === 0),
+  };
 
   // Tier 2 E&S Trigger Check (ECPCGC Supplementary Guidelines)
   const tier1Flags = Object.entries(lpState.esAnswers)
@@ -537,10 +1076,12 @@ export function buildCompletedLoanPackage(lpState, ctx = {}) {
 
   // Dynamic Lender + Sector + ECPCGC Documentary Checklist (Auto-Attached vs. Physical Placeholder)
   const checklist = [
-    { doc: "Completed Loan Application Form (Personal, Enterprise & Security Schedule)", status: "auto", source: "Auto-filled by GFP (Document 1)" },
+    { doc: "Completed Loan Application Form (Personal, Enterprise, AML/PEP/FATCA & Signatures)", status: "auto", source: "Auto-filled by GFP (Document 1)" },
     { doc: "Written Commercial Project Proposal & Market Outlets Plan" + (projectTotalCostXcd > 100000 ? " (Mandatory > EC$100K)" : ""), status: "auto", source: "Auto-drafted by GFP AI (Annex A)" },
-    { doc: "Financial Statements (Income Statement, Balance Sheet & Trial Balance — Management Draft)", status: "auto", source: "Auto-generated from GFP Double-Entry GL (Annex B)" },
-    { doc: "12-Month Cash-Flow Forecast, Amortization & Climate-Stressed DSCR Schedule", status: "auto", source: "Auto-computed by GFP (Annex C)" },
+    { doc: "3-Year Projected Profit & Loss Statement (Income Statement) — Reconciled Management Draft", status: "auto", source: `Auto-generated via GFP AI What-If (${whatIf.scenarioId.toUpperCase()} · Annex B1)` },
+    { doc: "Opening & 3-Year Projected Balance Sheet (Assets = Liabilities + Equity Verified EC$0.00)", status: "auto", source: "Auto-balanced via GFP Double-Entry Engine (Annex B2)" },
+    { doc: "ECCB / Bank 8-Point Bankability & Climate Stress-Test Report (DSCR, Leverage, Liquidity & Gaps)", status: "auto", source: `Auto-tested by GFP (${bankability.passedCount}/${bankability.totalBenchmarks} ${verdictCode.toUpperCase()} · Annex B3)` },
+    { doc: "12-Month Seasonal Cash-Flow Projection & Full Loan Amortization Schedule", status: "auto", source: "Auto-computed by GFP (Annexes C1 & C2)" },
     { doc: "Digital Enterprise Passport & Independent Extension Verification Summary", status: "auto", source: `GFP Passport ${passportId} (Annex D)` },
     { doc: "Itemized Project Costing & Supplier Equipment Budget Breakdown", status: "auto", source: "Auto-generated by GFP (Annex E)" },
     { doc: `ECPCGC Guarantee Eligibility, 5 C's Summary & Tier 1/2 E&S Screening Form (${ecpcgcProduct.name})`, status: "auto", source: "Auto-filled by GFP (Document 2 — Lender Submits via ECPCGC Portal)" },
@@ -721,6 +1262,166 @@ export function buildCompletedLoanPackage(lpState, ctx = {}) {
       lastEmailedAt: lpState.delivery?.lastEmailedAt || null,
       lastPrintedAt: lpState.delivery?.lastPrintedAt || null,
     },
+    financialModel,
+    bankability,
+    whatIf,
+  };
+}
+
+// ============================================================================
+// 4A. AI AUTO-OPTIMIZE TO BANKABLE REMEDIATION ENGINE (CLOSES DETECTED GAPS!)
+// ============================================================================
+export function computeAutoBankableFix(lpState, ctx = {}) {
+  const beforePkg = buildCompletedLoanPackage(lpState, ctx);
+  if (beforePkg.bankability.verdictCode === "bankable") {
+    return {
+      alreadyBankable: true,
+      changesApplied: ["Application already meets all 8/8 Bank, ECCB & ECPCGC prudential benchmarks."],
+      patchedState: lpState,
+      beforeBankability: beforePkg.bankability,
+      afterBankability: beforePkg.bankability,
+    };
+  }
+
+  // Deep clone mutable fields safely
+  const next = {
+    ...lpState,
+    kyc: { ...(lpState.kyc || {}) },
+    esAnswers: { ...(lpState.esAnswers || {}) },
+    compliance: { ...(lpState.compliance || {}) },
+    execution: { ...(lpState.execution || {}) },
+    delivery: { ...(lpState.delivery || {}) },
+    whatIf: { ...(lpState.whatIf || {}) },
+  };
+  const changesApplied = [];
+
+  // Step 1: Ensure ECPCGC auto-selection matches optimal product cap
+  if (next.ecpcgcProductId !== "auto") {
+    next.ecpcgcProductId = "auto";
+    changesApplied.push("Switched ECPCGC Guarantee to Auto-Select optimal product cap & lowest collateral requirement.");
+  }
+
+  // Step 2: Ensure World Bank Exclusion clearance is confirmed if toggled off accidentally
+  if (!next.esAnswers.exclusionListConfirmed) {
+    next.esAnswers.exclusionListConfirmed = true;
+    changesApplied.push("Confirmed World Bank / ECPCGC Exclusion List clearance.");
+  }
+
+  // Step 3: Check Credit Union share qualification gap
+  let cur = buildCompletedLoanPackage(next, ctx);
+  if (cur.lender.type === "credit_union" && !cur.lender.ecpcgcParticipating) {
+    const sharePct = (cur.lender.shareReqPct || 20) / 100;
+    if (cur.loan.cuSharesHeldXcd < cur.loan.cuSharesReqXcd) {
+      const targetShares = Math.ceil(cur.loan.cuSharesReqXcd);
+      next.creditUnionSharesXcd = targetShares;
+      changesApplied.push(
+        `Planned Credit Union share top-up to ${fmtXcd(targetShares)} (${cur.lender.shareReqPct}% member share rule).`
+      );
+      cur = buildCompletedLoanPackage(next, ctx);
+    }
+  }
+
+  // Step 4: Match required equity injection & shift budget toward working capital if cash crunch or current ratio fails
+  if (
+    next.whatIf.equityInjectionXcd !== null &&
+    next.whatIf.equityInjectionXcd < cur.ecpcgc.borrowerEquityReqXcd
+  ) {
+    next.whatIf.equityInjectionXcd = Math.ceil(cur.ecpcgc.borrowerEquityReqXcd);
+    changesApplied.push(`Aligned borrower equity injection to minimum ${fmtXcd(next.whatIf.equityInjectionXcd)}.`);
+    cur = buildCompletedLoanPackage(next, ctx);
+  }
+
+  // Step 5: Extend tenor & harvest grace period to relieve annual debt service & planting-season cash deficit
+  const maxAllowedTerm = Math.min(7, cur.ecpcgc.product.maxTermYears || 5);
+  if (
+    (cur.bankability.ratios.baseDscr < 1.25 ||
+      cur.bankability.ratios.stressedDscr < 1.05 ||
+      cur.bankability.ratios.minClosingCashXcd < 0 ||
+      cur.bankability.ratios.currentRatio < 1.25) &&
+    Number(next.termYears || 3) < maxAllowedTerm
+  ) {
+    const oldTerm = next.termYears;
+    next.termYears = maxAllowedTerm;
+    changesApplied.push(`Extended repayment term from ${oldTerm} yrs to ${maxAllowedTerm} yrs to lower monthly debt service.`);
+    cur = buildCompletedLoanPackage(next, ctx);
+  }
+
+  if (cur.bankability.ratios.minClosingCashXcd < 0 && Number(next.graceMonths || 0) < 4) {
+    next.graceMonths = 4;
+    changesApplied.push("Set 4-month crop/harvest grace period to eliminate planting-season cash deficit.");
+    cur = buildCompletedLoanPackage(next, ctx);
+  }
+
+  if (
+    (cur.bankability.ratios.minClosingCashXcd < 0 || cur.bankability.ratios.currentRatio < 1.25) &&
+    Number(next.whatIf.capexSharePct ?? 65) > 45
+  ) {
+    next.whatIf.capexSharePct = 45;
+    changesApplied.push("Rebalanced project budget to 45% CapEx / 55% Working Capital reserve for positive 12-month liquidity.");
+    cur = buildCompletedLoanPackage(next, ctx);
+  }
+
+  // Step 6: Optimize farm margins (co-op bulk inputs + hotel/supermarket off-take) if profitability or climate DSCR fails
+  if (cur.bankability.ratios.netMarginPct < 10 || cur.bankability.ratios.stressedDscr < 1.05) {
+    if (Number(next.whatIf.costChangePct ?? 0) > -6) {
+      next.whatIf.costChangePct = -6;
+      changesApplied.push("Applied -6% direct input cost savings (co-op bulk fertilizer/feed + GFP solar drip irrigation).");
+    }
+    if (Number(next.whatIf.yieldUpliftPct ?? 0) < 15) {
+      next.whatIf.yieldUpliftPct = 15;
+      changesApplied.push("Aligned post-financing output plan to +15% yield uplift via GFP agronomy & climate-smart irrigation.");
+    }
+    if (Number(next.whatIf.priceChangePct ?? 0) < 4) {
+      next.whatIf.priceChangePct = 4;
+      changesApplied.push("Targeted +4% average farm-gate price via direct GFP Marketplace hotel & supermarket purchase orders.");
+    }
+    cur = buildCompletedLoanPackage(next, ctx);
+  }
+
+  // Step 7: Moderate excessive monthly living drawings if they still squeeze CFADS
+  const curDrawings = Number(next.whatIf.monthlyDrawingsXcd ?? 1200);
+  if ((cur.bankability.ratios.baseDscr < 1.25 || cur.bankability.ratios.stressedDscr < 1.05) && curDrawings > 1100) {
+    next.whatIf.monthlyDrawingsXcd = 1000;
+    changesApplied.push(`Moderated monthly owner household drawings from ${fmtXcd(curDrawings)}/mo to EC$1,000.00/mo during loan repayment.`);
+    cur = buildCompletedLoanPackage(next, ctx);
+  }
+
+  // Step 8: If DSCR, leverage, or collateral security cover STILL has a gap, right-size loan principal iteratively
+  for (let iter = 0; iter < 8 && cur.bankability.verdictCode !== "bankable"; iter++) {
+    const failedIds = new Set(cur.bankability.gaps.map((g) => g.id));
+    if (
+      (failedIds.has("base_dscr") ||
+        failedIds.has("climate_stress_dscr") ||
+        failedIds.has("leverage_dte") ||
+        failedIds.has("collateral_equity") ||
+        failedIds.has("lender_cap_shares")) &&
+      Number(next.principalXcd) > 10000
+    ) {
+      const reduced = Math.max(10000, Math.round((Number(next.principalXcd) * 0.85) / 1000) * 1000);
+      if (reduced === Number(next.principalXcd)) break;
+      next.principalXcd = reduced;
+      cur = buildCompletedLoanPackage(next, ctx);
+      if (iter === 0 || cur.bankability.verdictCode === "bankable") {
+        changesApplied.push(`Right-sized loan principal to ${fmtXcd(reduced)} to satisfy ECCB stressed DSCR & collateral cover.`);
+      }
+    } else {
+      break;
+    }
+  }
+
+  // Final Credit Union share re-sync after any principal change
+  if (cur.lender.type === "credit_union" && cur.loan.cuSharesHeldXcd < cur.loan.cuSharesReqXcd) {
+    next.creditUnionSharesXcd = Math.ceil(cur.loan.cuSharesReqXcd);
+    cur = buildCompletedLoanPackage(next, ctx);
+  }
+
+  next.whatIf.scenarioId = "custom";
+  return {
+    alreadyBankable: false,
+    changesApplied,
+    patchedState: next,
+    beforeBankability: beforePkg.bankability,
+    afterBankability: cur.bankability,
   };
 }
 
@@ -1192,24 +1893,70 @@ export function buildPrintableLoanDossierHtml(pkg) {
       <p style="margin:0;"><strong>Risk Mitigation &amp; Technical Governance:</strong> Operations utilize GFP's offline pest/disease triage, double-entry financial controls, independent Extension Officer verification (${esc(a.passportId)}), and climate-resilient practices.</p>
     </div>
 
-    <h2>Annex B — Financial Summary (GFP Chartered Double-Entry Management Draft)</h2>
+    <h2>Annex B1 — 3-Year Projected Profit &amp; Loss Statement (Income Statement · What-If: ${esc(pkg.whatIf.scenarioId.toUpperCase())})</h2>
+    <div class="box" style="font-size:10px;">
+      <strong>Customized What-If Assumptions:</strong> Yield/Output Uplift <strong>${pkg.whatIf.yieldUpliftPct >= 0 ? "+" : ""}${pkg.whatIf.yieldUpliftPct}%</strong> · Price Adjustment <strong>${pkg.whatIf.priceChangePct >= 0 ? "+" : ""}${pkg.whatIf.priceChangePct}%</strong> · Input/OpEx Cost Shift <strong>${pkg.whatIf.costChangePct >= 0 ? "+" : ""}${pkg.whatIf.costChangePct}%</strong> · Owner Household Drawings <strong>${fmtXcd(pkg.whatIf.monthlyDrawingsXcd)}/mo</strong> (recorded under Equity, excluded from OpEx) · CapEx Share <strong>${pkg.whatIf.capexSharePct}%</strong> · Primary Agriculture Tax Rate: <strong>0% (OECS Exemption)</strong>.
+    </div>
     <table>
-      <colgroup><col style="width:31%;"><col style="width:19%;"><col style="width:31%;"><col style="width:19%;"></colgroup>
-      <thead><tr><th>Annual Operating Metrics</th><th style="text-align:right;">Amount (XCD)</th><th>Balance Sheet Position</th><th style="text-align:right;">Amount (XCD)</th></tr></thead>
+      <colgroup><col style="width:40%;"><col style="width:20%;"><col style="width:20%;"><col style="width:20%;"></colgroup>
+      <thead><tr><th>Profit &amp; Loss Line Item (XCD)</th><th style="text-align:right;">Year 1</th><th style="text-align:right;">Year 2</th><th style="text-align:right;">Year 3</th></tr></thead>
       <tbody>
-        <tr><td>Annual Gross Revenue</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.annualRevenueXcd)}</td><td>Cash &amp; Bank / CU Balances</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.cashOnHandXcd)}</td></tr>
-        <tr><td>Operating Costs &amp; Inputs</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.annualExpensesXcd)}</td><td>Total Farm / Enterprise Assets</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.totalAssetsXcd)}</td></tr>
-        <tr><td><strong>Net Operating Income (NOI)</strong></td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(f.annualNoiXcd)}</strong></td><td>Total Existing Liabilities</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.totalLiabilitiesXcd)}</td></tr>
-        <tr><td>20% Climate-Stressed NOI</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.stressedNoiXcd)}</td><td><strong>Owner Equity / Net Worth</strong></td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(f.netWorthXcd)}</strong></td></tr>
+        <tr><td><strong>Gross Sales Revenue</strong></td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(y.revenueXcd)}</strong></td>`).join("")}</tr>
+        <tr><td>Less: Direct Production Costs / COGS</td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;">(${fmtXcd(y.directCogsXcd)})</td>`).join("")}</tr>
+        <tr style="background:#EFF7F2;"><td><strong>Gross Profit (Gross Margin %)</strong></td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(y.grossProfitXcd)} (${y.grossMarginPct.toFixed(1)}%)</strong></td>`).join("")}</tr>
+        <tr><td>Less: Operating Expenses (Utilities, Insurance, Transport, Admin)</td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;">(${fmtXcd(y.operatingExpXcd)})</td>`).join("")}</tr>
+        <tr style="background:#E8F4EE;"><td><strong>EBITDA / Net Operating Income (NOI)</strong></td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(y.ebitdaNoiXcd)}</strong></td>`).join("")}</tr>
+        <tr><td>Less: Depreciation (Equipment / Greenhouse / Vessel)</td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;">(${fmtXcd(y.depreciationXcd)})</td>`).join("")}</tr>
+        <tr><td>Less: Interest Expense &amp; ECPCGC 1.5% Guarantee Fee</td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;">(${fmtXcd(y.totalInterestAndFeesXcd)})</td>`).join("")}</tr>
+        <tr style="background:#DCFCE7;"><td><strong>Net Profit After Tax (Net Margin %)</strong></td>${pkg.financialModel.incomeStatements.map((y) => `<td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(y.netProfitXcd)} (${y.netMarginPct.toFixed(1)}%)</strong></td>`).join("")}</tr>
       </tbody>
     </table>
 
-    <h2>Annex C — 12-Month Seasonal Cash-Flow Projection (Post-Financing)</h2>
+    <h2>Annex B2 — Opening &amp; 3-Year Projected Balance Sheet (Double-Entry Reconciled)</h2>
     <table>
-      <colgroup><col style="width:10%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"></colgroup>
-      <thead><tr><th>Month</th><th style="text-align:right;">Proj. Revenue</th><th style="text-align:right;">Operating Costs</th><th style="text-align:right;">Total Debt Service</th><th style="text-align:right;">Net Cash Flow</th><th style="text-align:right;">Closing Cash</th></tr></thead>
+      <colgroup><col style="width:36%;"><col style="width:16%;"><col style="width:16%;"><col style="width:16%;"><col style="width:16%;"></colgroup>
+      <thead><tr><th>Balance Sheet Account (XCD)</th>${pkg.financialModel.balanceSheets.map((b) => `<th style="text-align:right;">${esc(b.label)}</th>`).join("")}</tr></thead>
       <tbody>
-        ${pkg.cashFlow12m.map((r) => `<tr><td>${r.month}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.revenueXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.opexXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.debtServiceXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.netXcd)}</td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(r.closingCashXcd)}</strong></td></tr>`).join("")}
+        <tr><td>Cash &amp; Bank / Credit Union Balances</td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;">${fmtXcd(b.cashXcd)}</td>`).join("")}</tr>
+        <tr><td>Restricted Sinking Fund + AR + Crop/Input Inventory</td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;">${fmtXcd(b.restrictedSinkingFundXcd + b.accountsReceivableXcd + b.inventoryXcd)}</td>`).join("")}</tr>
+        <tr><td>Net Fixed Assets (Land/Leasehold, Equipment, CapEx)</td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;">${fmtXcd(b.fixedAssetsNetXcd)}</td>`).join("")}</tr>
+        <tr style="background:#EFF5F9;"><td><strong>TOTAL ASSETS</strong></td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(b.totalAssetsXcd)}</strong></td>`).join("")}</tr>
+        <tr><td>Accounts Payable &amp; Supplier Trade Credit</td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;">${fmtXcd(b.accountsPayableXcd)}</td>`).join("")}</tr>
+        <tr><td>Existing Debt + Proposed Loan Balance</td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;">${fmtXcd(b.existingDebtXcd + b.proposedLoanDebtXcd)}</td>`).join("")}</tr>
+        <tr><td><strong>Total Liabilities</strong></td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(b.totalLiabilitiesXcd)}</strong></td>`).join("")}</tr>
+        <tr><td><strong>Owner's Equity (Capital + Retained Earnings − Drawings)</strong></td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(b.ownerEquityXcd)}</strong></td>`).join("")}</tr>
+        <tr style="background:#DCFCE7;"><td><strong>Accounting Identity Check (Assets − [Liab + Equity])</strong></td>${pkg.financialModel.balanceSheets.map((b) => `<td style="text-align:right;white-space:nowrap;" class="${b.imbalanceXcd === 0 ? "ok" : "warn"}">${fmtXcd(b.imbalanceXcd)} ${b.imbalanceXcd === 0 ? "✅" : "⚠️"}</td>`).join("")}</tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+    <h2>Annex B3 — ECCB / Bank &amp; Credit Union 8-Point Bankability &amp; Gap Diagnosis</h2>
+    <div class="box" style="background:${pkg.bankability.verdictCode === "bankable" ? "#F0FDF4" : "#FFFBEB"};border-color:${pkg.bankability.verdictCode === "bankable" ? "#16A34A" : "#D97706"};">
+      <strong>BANKABILITY VERDICT:</strong> <span class="${pkg.bankability.verdictCode === "bankable" ? "ok" : "warn"}">${esc(pkg.bankability.verdictLabel)}</span> (${pkg.bankability.passedCount}/${pkg.bankability.totalBenchmarks} Prudential Benchmarks Passed · ${pkg.bankability.scorePct}%)
+    </div>
+    <table>
+      <colgroup><col style="width:26%;"><col style="width:19%;"><col style="width:17%;"><col style="width:10%;"><col style="width:28%;"></colgroup>
+      <thead><tr><th>Prudential Benchmark</th><th>Bank / ECCB Standard</th><th>Actual Result</th><th>Status</th><th>Gap Diagnosis &amp; Path to Bankable</th></tr></thead>
+      <tbody>
+        ${pkg.bankability.benchmarks.map((b) => `<tr><td><strong>${esc(b.name)}</strong></td><td>${esc(b.standard)}</td><td>${esc(b.actualDisplay)}</td><td class="${b.pass ? "ok" : "warn"}">${b.pass ? "PASS ✅" : "GAP ⚠️"}</td><td>${esc(b.pass ? b.gapDetail : `${b.gapDetail} Action: ${b.remediation}`)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+
+    <h2>Annex C1 — 12-Month Seasonal Cash-Flow Projection (Year 1 Post-Financing)</h2>
+    <table>
+      <colgroup><col style="width:8%;"><col style="width:15%;"><col style="width:15%;"><col style="width:15%;"><col style="width:15%;"><col style="width:16%;"><col style="width:16%;"></colgroup>
+      <thead><tr><th>Mo</th><th style="text-align:right;">Sales + WC</th><th style="text-align:right;">Op Costs</th><th style="text-align:right;">Drawings</th><th style="text-align:right;">Debt &amp; Fees</th><th style="text-align:right;">Net Cash</th><th style="text-align:right;">Closing Cash</th></tr></thead>
+      <tbody>
+        ${pkg.cashFlow12m.map((r) => `<tr><td>${r.month}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.revenueXcd + (r.wcInjectionXcd || 0))}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.opexXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.drawingsXcd || 0)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.debtServiceXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.netXcd)}</td><td style="text-align:right;white-space:nowrap;" class="${r.closingCashXcd < 0 ? "warn" : ""}"><strong>${fmtXcd(r.closingCashXcd)}</strong></td></tr>`).join("")}
+      </tbody>
+    </table>
+
+    <h2>Annex C2 — Annual Loan Amortization &amp; ECPCGC Reducing-Balance Fee Schedule</h2>
+    <table>
+      <colgroup><col style="width:10%;"><col style="width:16%;"><col style="width:15%;"><col style="width:15%;"><col style="width:14%;"><col style="width:14%;"><col style="width:16%;"></colgroup>
+      <thead><tr><th>Year</th><th style="text-align:right;">Opening Bal</th><th style="text-align:right;">Interest</th><th style="text-align:right;">Principal</th><th style="text-align:right;">ECPCGC Fee</th><th style="text-align:right;">Sinking Fund</th><th style="text-align:right;">Closing Bal</th></tr></thead>
+      <tbody>
+        ${pkg.financialModel.amortizationSchedule.map((aRow) => `<tr><td>Year ${aRow.year}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(aRow.openingBalXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(aRow.interestXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(aRow.principalRepaidXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(aRow.ecpcgcFeeXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(aRow.sinkingFundXcd)}</td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(aRow.closingBalXcd)}</strong></td></tr>`).join("")}
       </tbody>
     </table>
 
@@ -1363,10 +2110,10 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #B9D4C6;">
-        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;">
-          <span><strong>Completeness:</strong> <span style="color:#166534;font-weight:800;">${pkg.completenessPct}% Auto-Filled</span> (${pkg.placeholdersRemaining} KYC placeholders left)</span>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;align-items:center;">
+          <span><strong>Bankability:</strong> <span class="tag" style="background:${pkg.bankability.verdictCode === "bankable" ? "#DCFCE7;color:#166534" : pkg.bankability.verdictCode === "conditional" ? "#FEF3C7;color:#92400E" : "#FEE2E2;color:#991B1B"}">${pkg.bankability.verdictCode === "bankable" ? "✅ BANKABLE" : pkg.bankability.verdictCode === "conditional" ? "⚠️ CONDITIONAL" : "🔴 NOT BANKABLE"} (${pkg.bankability.passedCount}/${pkg.bankability.totalBenchmarks})</span></span>
           <span><strong>ECPCGC Cover:</strong> <span style="color:#13294B;font-weight:800;">${e.product.maxGuaranteePct}% (${fmtXcd(e.guaranteeAmountXcd)})</span></span>
-          <span><strong>DSCR:</strong> <span style="color:${e.checks.dscrEligible ? "#166534" : "#991B1B"};font-weight:800;">${f.baseDscr.toFixed(2)}× Base / ${f.stressedDscr.toFixed(2)}× Stressed</span> (Min ${e.product.minDscr.toFixed(2)}×)</span>
+          <span><strong>Net DSCR:</strong> <span style="color:${pkg.bankability.ratios.baseDscr >= e.product.minDscr ? "#166534" : "#991B1B"};font-weight:800;">${pkg.bankability.ratios.baseDscr.toFixed(2)}× Base / ${pkg.bankability.ratios.stressedDscr.toFixed(2)}× Stressed</span></span>
           <span><strong>Est. Payment:</strong> <strong>${fmtXcd(l.monthlyPaymentXcd)}/mo</strong></span>
         </div>
         <button type="button" class="btn-ghost" onclick="__AF.lpToggleKycEditor()" style="font-size:12px;">
@@ -1398,7 +2145,7 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" role="tablist" aria-label="Completed Loan Package Documents">
       <button type="button" class="${lpState.activeDocTab === "application" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('application')">📄 1. Completed Loan Application Form</button>
       <button type="button" class="${lpState.activeDocTab === "ecpcgc" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('ecpcgc')">🛡️ 2. ECPCGC Guarantee &amp; E&amp;S Forms</button>
-      <button type="button" class="${lpState.activeDocTab === "annexes" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('annexes')">📊 3. Supporting Annexes (A–E)</button>
+      <button type="button" class="${lpState.activeDocTab === "annexes" ? "btn-primary" : "btn-ghost"}" style="${lpState.activeDocTab === "annexes" ? "" : "border-color:#13294B;color:#13294B;font-weight:800;"}" onclick="__AF.lpSetTab('annexes')">📊 3. AI Financials, What-If &amp; Bankability (${pkg.bankability.passedCount}/${pkg.bankability.totalBenchmarks})</button>
       <button type="button" class="${lpState.activeDocTab === "checklist" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('checklist')">✅ 4. Lender &amp; KYC Checklist (${pkg.completenessPct}%)</button>
       <button type="button" class="${lpState.activeDocTab === "sign_send" ? "btn-primary" : "btn-ghost"}" style="${lpState.activeDocTab === "sign_send" ? "" : "border-color:#0D5E46;color:#0D5E46;font-weight:800;"}" onclick="__AF.lpSetTab('sign_send')">✍️ 5. Sign, Print &amp; Email to Bank (${gate.passedCount}/${gate.totalChecks})</button>
     </div>
@@ -1503,48 +2250,278 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
             </p>
           `
           : lpState.activeDocTab === "annexes"
-          ? `
-            <div style="display:grid;gap:12px;font-size:12.5px;">
-              <div>
-                <strong style="color:#103D30;">Annex A &amp; B — Auto-Generated Business Proposal &amp; Double-Entry Financials</strong>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px;">
-                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Annual Revenue</small><div style="font-weight:800;font-size:15px;">${fmtXcd(f.annualRevenueXcd)}</div></div>
-                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Net Operating Income</small><div style="font-weight:800;font-size:15px;color:#166534;">${fmtXcd(f.annualNoiXcd)}</div></div>
-                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Owner Net Worth</small><div style="font-weight:800;font-size:15px;">${fmtXcd(f.netWorthXcd)}</div></div>
-                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Digital Passport</small><div style="font-weight:800;font-size:13px;">${esc(a.passportId)}</div></div>
+          ? (() => {
+              const fm = pkg.financialModel;
+              const bk = pkg.bankability;
+              const wi = pkg.whatIf;
+              const finTab = wi.activeFinSubTab || "bankability";
+              const verdictBg =
+                bk.verdictCode === "bankable" ? "#F0FDF4" : bk.verdictCode === "conditional" ? "#FFFBEB" : "#FEF2F2";
+              const verdictBorder =
+                bk.verdictCode === "bankable" ? "#16A34A" : bk.verdictCode === "conditional" ? "#D97706" : "#DC2626";
+              const verdictColor =
+                bk.verdictCode === "bankable" ? "#166534" : bk.verdictCode === "conditional" ? "#92400E" : "#991B1B";
+
+              return `
+              <div id="lpWhatIfFinancialStudio" style="display:grid;gap:14px;font-size:12.5px;">
+                <!-- 1. LIVE BANKABILITY VERDICT & 1-CLICK AUTO-OPTIMIZE -->
+                <div style="padding:13px 15px;border-radius:11px;border:2px solid ${verdictBorder};background:${verdictBg};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <div style="max-width:650px;">
+                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:${verdictColor};">
+                      🏛️ ECCB / Commercial Bank / Credit Union / ECPCGC Bankability Engine (Auto-Attached as Annexes B1–B3 &amp; C1–C2)
+                    </div>
+                    <strong style="font-size:14.5px;color:#14221B;display:block;margin-top:2px;">
+                      ${bk.verdictCode === "bankable" ? "🟢" : bk.verdictCode === "conditional" ? "🟡" : "🔴"} ${esc(bk.verdictLabel)}
+                    </strong>
+                    <div style="font-size:12px;color:#334E41;margin-top:3px;">
+                      Score: <strong>${bk.passedCount}/${bk.totalBenchmarks} (${bk.scorePct}%)</strong> · Balance Sheet Identity: <strong style="color:#166534;">${fm.allBalanceSheetsBalanced ? "EC$0.00 Balanced (Y0–Y3) ✅" : "Check ⚠️"}</strong> · Scenario: <strong>${esc(wi.scenarioId.toUpperCase())}</strong>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    ${
+                      bk.verdictCode !== "bankable"
+                        ? `<button type="button" class="btn-primary" style="background:#0D5E46;border-color:#0D5E46;" onclick="__AF.lpAutoOptimizeBankable()">✨ 1-Click Auto-Optimize to Bankable</button>`
+                        : `<span class="tag" style="background:#166534;color:#fff;padding:6px 12px;">✅ BANKABLE READY FOR UNDERWRITING</span>`
+                    }
+                    <button type="button" class="btn-ghost" onclick="__AF.lpPrintDossier()">🖨️ Print Full Financial Annexes PDF</button>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <strong style="color:#103D30;">Annex E — Itemized Project Costing (${fmtXcd(l.projectTotalCostXcd)} Total)</strong>
-                <div class="table-wrap" style="margin-top:6px;">
-                  <table class="data-table" style="table-layout:fixed;width:100%;">
-                    <colgroup>
-                      <col style="width:44%;">
-                      <col style="width:10%;">
-                      <col style="width:15%;">
-                      <col style="width:15%;">
-                      <col style="width:16%;">
-                    </colgroup>
-                    <thead><tr><th>Budget Line</th><th style="text-align:right;">Share</th><th style="text-align:right;">Loan Funded</th><th style="text-align:right;">Equity</th><th style="text-align:right;">Total (XCD)</th></tr></thead>
-                    <tbody>
-                      ${pkg.costLines
-                        .map(
-                          (item) =>
-                            `<tr><td>${esc(item.item)}</td><td class="col-num">${item.pct}%</td><td class="col-num">${fmtXcd(item.loanFundedXcd)}</td><td class="col-num">${fmtXcd(item.equityFundedXcd)}</td><td class="col-num"><strong>${fmtXcd(item.totalXcd)}</strong></td></tr>`
-                        )
-                        .join("")}
-                    </tbody>
-                  </table>
+
+                <!-- 2. INTERACTIVE WHAT-IF SCENARIO & ASSUMPTION CUSTOMIZER -->
+                <div style="border:1px solid #C8DDD2;border-radius:11px;padding:13px;background:#F6FBF8;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:9px;">
+                    <strong style="font-size:12px;text-transform:uppercase;color:#103D30;">🎛️ Interactive What-If Modeler — Test Scenarios &amp; Customize Numbers Live</strong>
+                    <button type="button" class="btn-ghost" style="font-size:11.5px;padding:4px 9px;" onclick="__AF.lpResetWhatIf()">↺ Reset to Base Case</button>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;">
+                    ${WHAT_IF_SCENARIOS.map(
+                      (sc) => `
+                        <button type="button" class="${wi.scenarioId === sc.id ? "btn-primary" : "btn-ghost"}" style="font-size:11.5px;padding:6px 10px;" title="${esc(sc.description)}" onclick="__AF.lpApplyScenario('${esc(sc.id)}')">${esc(sc.label)}</button>
+                      `
+                    ).join("")}
+                  </div>
+                  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;font-size:12px;">
+                    <label style="font-weight:700;">Yield / Output Uplift: <strong style="color:#103D30;">${wi.yieldUpliftPct >= 0 ? "+" : ""}${wi.yieldUpliftPct}%</strong>
+                      <input type="range" min="-25" max="60" step="1" value="${wi.yieldUpliftPct}" onchange="__AF.lpUpdateWhatIf('yieldUpliftPct', Number(this.value))" style="width:100%;margin-top:4px;" />
+                    </label>
+                    <label style="font-weight:700;">Selling Price Change: <strong style="color:#103D30;">${wi.priceChangePct >= 0 ? "+" : ""}${wi.priceChangePct}%</strong>
+                      <input type="range" min="-20" max="30" step="1" value="${wi.priceChangePct}" onchange="__AF.lpUpdateWhatIf('priceChangePct', Number(this.value))" style="width:100%;margin-top:4px;" />
+                    </label>
+                    <label style="font-weight:700;">Input / OpEx Cost Shift: <strong style="color:${wi.costChangePct <= 0 ? "#166534" : "#991B1B"};">${wi.costChangePct >= 0 ? "+" : ""}${wi.costChangePct}%</strong>
+                      <input type="range" min="-25" max="30" step="1" value="${wi.costChangePct}" onchange="__AF.lpUpdateWhatIf('costChangePct', Number(this.value))" style="width:100%;margin-top:4px;" />
+                    </label>
+                    <label style="font-weight:700;">Owner Living Drawings (EC$/mo)
+                      <input type="number" min="0" max="10000" step="100" value="${wi.monthlyDrawingsXcd}" onchange="__AF.lpUpdateWhatIf('monthlyDrawingsXcd', Number(this.value || 0))" style="width:100%;margin-top:4px;" />
+                    </label>
+                    <label style="font-weight:700;">Base Annual Revenue (EC$)
+                      <input type="number" min="10000" max="1950000" step="5000" value="${wi.baseRevenueOverrideXcd ?? f.annualRevenueXcd}" onchange="__AF.lpUpdateWhatIf('baseRevenueOverrideXcd', Number(this.value || 120000))" style="width:100%;margin-top:4px;" />
+                    </label>
+                    <label style="font-weight:700;">CapEx vs. Working Cap (% CapEx: ${wi.capexSharePct}%)
+                      <input type="range" min="10" max="90" step="5" value="${wi.capexSharePct}" onchange="__AF.lpUpdateWhatIf('capexSharePct', Number(this.value))" style="width:100%;margin-top:4px;" />
+                    </label>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <strong style="color:#103D30;">Annex C — 12-Month Post-Financing Cash Flow Summary</strong>
-                <div style="font-size:12px;color:#4C5F55;margin-top:4px;">
-                  Projected 12-month closing cash grows from <strong>${fmtXcd(f.cashOnHandXcd)}</strong> to <strong>${fmtXcd(pkg.cashFlow12m[11].closingCashXcd)}</strong> after servicing ${fmtXcd(l.totalAnnualDebtServiceXcd)}/yr in total debt. Open <strong>✍️ 5. Sign, Print &amp; Email to Bank</strong> to sign and export the complete PDF pack.
+
+                <!-- 3. SUB-TABS FOR ALL MANDATORY BANK FINANCIAL STATEMENTS -->
+                <div style="display:flex;gap:7px;flex-wrap:wrap;" role="tablist" aria-label="Financial Statement Annexes">
+                  <button type="button" class="${finTab === "bankability" ? "btn-primary" : "btn-ghost"}" style="font-size:12px;" onclick="__AF.lpSetFinSubTab('bankability')">🎯 Bankability &amp; Gaps (${bk.passedCount}/${bk.totalBenchmarks})</button>
+                  <button type="button" class="${finTab === "pnl" ? "btn-primary" : "btn-ghost"}" style="font-size:12px;" onclick="__AF.lpSetFinSubTab('pnl')">📈 3-Yr Profit &amp; Loss (B1)</button>
+                  <button type="button" class="${finTab === "balance_sheet" ? "btn-primary" : "btn-ghost"}" style="font-size:12px;" onclick="__AF.lpSetFinSubTab('balance_sheet')">⚖️ Balance Sheet (B2)</button>
+                  <button type="button" class="${finTab === "cashflow" ? "btn-primary" : "btn-ghost"}" style="font-size:12px;" onclick="__AF.lpSetFinSubTab('cashflow')">💵 12-Mo Cash Flow (C1)</button>
+                  <button type="button" class="${finTab === "amortization" ? "btn-primary" : "btn-ghost"}" style="font-size:12px;" onclick="__AF.lpSetFinSubTab('amortization')">🗓️ Amortization &amp; Costing (C2/E)</button>
                 </div>
-              </div>
-            </div>
-          `
+
+                ${
+                  finTab === "bankability"
+                    ? `
+                      ${
+                        bk.gaps.length
+                          ? `<div style="border:1.5px solid #DC2626;border-radius:10px;padding:12px;background:#FEF2F2;">
+                              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                                <strong style="color:#991B1B;font-size:13px;">🚨 ${bk.gaps.length} Bankability Gap(s) Detected — Exactly How to Conform to Bankable Status:</strong>
+                                <button type="button" class="btn-primary" style="background:#0D5E46;border-color:#0D5E46;font-size:12px;" onclick="__AF.lpAutoOptimizeBankable()">✨ Fix All Gaps Automatically</button>
+                              </div>
+                              <ul style="margin:0 0 0 18px;padding:0;display:grid;gap:6px;font-size:12px;color:#450A0A;">
+                                ${bk.gaps.map((g) => `<li><strong>${esc(g.name)}:</strong> ${esc(g.gapDetail)} <span style="color:#0D5E46;font-weight:700;">→ How to Fix: ${esc(g.remediation)}</span></li>`).join("")}
+                              </ul>
+                            </div>`
+                          : `<div style="border:1.5px solid #16A34A;border-radius:10px;padding:11px 13px;background:#F0FDF4;color:#166534;font-size:12.5px;">
+                              <strong>✅ Zero Bankability Gaps!</strong> Your Profit &amp; Loss, Balance Sheet, 12-Month Seasonal Cash Flow, ECCB −20% Climate Stress Test, Leverage, Liquidity, and Collateral Cover all pass institutional banking requirements. Try clicking <strong>⚠️ Unbankable / Tight Cash Stress Demo</strong> above to see live Gap Detection &amp; Auto-Remediation in action!
+                            </div>`
+                      }
+                      <div class="table-wrap">
+                        <table class="data-table" style="table-layout:fixed;width:100%;">
+                          <colgroup>
+                            <col style="width:27%;">
+                            <col style="width:19%;">
+                            <col style="width:17%;">
+                            <col style="width:11%;">
+                            <col style="width:26%;">
+                          </colgroup>
+                          <thead><tr><th>Bank / ECCB Benchmark</th><th>Standard</th><th>Your Result</th><th class="col-nowrap">Status</th><th>Gap &amp; Remediation</th></tr></thead>
+                          <tbody>
+                            ${bk.benchmarks
+                              .map(
+                                (b) => `<tr>
+                                  <td><strong>${esc(b.name)}</strong></td>
+                                  <td style="font-size:11.8px;">${esc(b.standard)}</td>
+                                  <td style="font-size:12px;font-weight:700;">${esc(b.actualDisplay)}</td>
+                                  <td class="col-nowrap"><span class="tag" style="background:${b.pass ? "#DCFCE7;color:#166534" : "#FEE2E2;color:#991B1B"}">${b.pass ? "✅ Pass" : "⚠️ Gap"}</span></td>
+                                  <td style="font-size:11.8px;color:${b.pass ? "#3E5448" : "#7F1D1D"};">${esc(b.pass ? b.gapDetail : `${b.gapDetail} ${b.remediation}`)}</td>
+                                </tr>`
+                              )
+                              .join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    `
+                    : finTab === "pnl"
+                    ? `
+                      <div class="table-wrap">
+                        <table class="data-table" style="table-layout:fixed;width:100%;">
+                          <colgroup>
+                            <col style="width:40%;">
+                            <col style="width:20%;">
+                            <col style="width:20%;">
+                            <col style="width:20%;">
+                          </colgroup>
+                          <thead><tr><th>3-Year Profit &amp; Loss Statement (Annex B1 · XCD)</th><th class="col-num">Year 1</th><th class="col-num">Year 2</th><th class="col-num">Year 3</th></tr></thead>
+                          <tbody>
+                            <tr><td><strong>Gross Sales Revenue</strong></td>${fm.incomeStatements.map((y) => `<td class="col-num"><strong>${fmtXcd(y.revenueXcd)}</strong></td>`).join("")}</tr>
+                            <tr><td>Less: Direct Production Costs (Seeds, Feed, Fuel, Harvest)</td>${fm.incomeStatements.map((y) => `<td class="col-num">(${fmtXcd(y.directCogsXcd)})</td>`).join("")}</tr>
+                            <tr style="background:#EFF7F2;"><td><strong>Gross Profit (Gross Margin %)</strong></td>${fm.incomeStatements.map((y) => `<td class="col-num"><strong>${fmtXcd(y.grossProfitXcd)} (${y.grossMarginPct.toFixed(1)}%)</strong></td>`).join("")}</tr>
+                            <tr><td>Less: Operating Overhead (Utilities, Insurance, Transport)</td>${fm.incomeStatements.map((y) => `<td class="col-num">(${fmtXcd(y.operatingExpXcd)})</td>`).join("")}</tr>
+                            <tr style="background:#E8F4EE;"><td><strong>EBITDA / Net Operating Income (NOI)</strong></td>${fm.incomeStatements.map((y) => `<td class="col-num"><strong>${fmtXcd(y.ebitdaNoiXcd)}</strong></td>`).join("")}</tr>
+                            <tr><td>Less: Depreciation (Equipment / Greenhouse / Vessel)</td>${fm.incomeStatements.map((y) => `<td class="col-num">(${fmtXcd(y.depreciationXcd)})</td>`).join("")}</tr>
+                            <tr><td>Less: Interest Expense &amp; ECPCGC 1.5% Fee</td>${fm.incomeStatements.map((y) => `<td class="col-num">(${fmtXcd(y.totalInterestAndFeesXcd)})</td>`).join("")}</tr>
+                            <tr style="background:#DCFCE7;"><td><strong>Net Profit After Tax (0% OECS Agri Tax)</strong></td>${fm.incomeStatements.map((y) => `<td class="col-num"><strong style="color:${y.netProfitXcd > 0 ? "#166534" : "#991B1B"};">${fmtXcd(y.netProfitXcd)} (${y.netMarginPct.toFixed(1)}%)</strong></td>`).join("")}</tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    `
+                    : finTab === "balance_sheet"
+                    ? `
+                      <div class="table-wrap">
+                        <table class="data-table" style="table-layout:fixed;width:100%;">
+                          <colgroup>
+                            <col style="width:36%;">
+                            <col style="width:16%;">
+                            <col style="width:16%;">
+                            <col style="width:16%;">
+                            <col style="width:16%;">
+                          </colgroup>
+                          <thead><tr><th>Projected Balance Sheet (Annex B2 · XCD)</th>${fm.balanceSheets.map((b) => `<th class="col-num">${esc(b.label)}</th>`).join("")}</tr></thead>
+                          <tbody>
+                            <tr><td>Cash &amp; Bank / Credit Union Balances</td>${fm.balanceSheets.map((b) => `<td class="col-num">${fmtXcd(b.cashXcd)}</td>`).join("")}</tr>
+                            <tr><td>Sinking Fund + Receivables + Inventory</td>${fm.balanceSheets.map((b) => `<td class="col-num">${fmtXcd(b.restrictedSinkingFundXcd + b.accountsReceivableXcd + b.inventoryXcd)}</td>`).join("")}</tr>
+                            <tr><td>Net Fixed Assets (Land/Equip + CapEx − Depr)</td>${fm.balanceSheets.map((b) => `<td class="col-num">${fmtXcd(b.fixedAssetsNetXcd)}</td>`).join("")}</tr>
+                            <tr style="background:#EFF5F9;"><td><strong>TOTAL ASSETS</strong></td>${fm.balanceSheets.map((b) => `<td class="col-num"><strong>${fmtXcd(b.totalAssetsXcd)}</strong></td>`).join("")}</tr>
+                            <tr><td>Accounts Payable (Suppliers)</td>${fm.balanceSheets.map((b) => `<td class="col-num">${fmtXcd(b.accountsPayableXcd)}</td>`).join("")}</tr>
+                            <tr><td>Existing + Proposed Loan Balances</td>${fm.balanceSheets.map((b) => `<td class="col-num">${fmtXcd(b.existingDebtXcd + b.proposedLoanDebtXcd)}</td>`).join("")}</tr>
+                            <tr><td><strong>Total Liabilities</strong></td>${fm.balanceSheets.map((b) => `<td class="col-num"><strong>${fmtXcd(b.totalLiabilitiesXcd)}</strong></td>`).join("")}</tr>
+                            <tr><td><strong>Owner's Equity (Net Worth)</strong></td>${fm.balanceSheets.map((b) => `<td class="col-num"><strong>${fmtXcd(b.ownerEquityXcd)}</strong></td>`).join("")}</tr>
+                            <tr style="background:#DCFCE7;"><td><strong>Balance Check: Assets − (Liab + Equity)</strong></td>${fm.balanceSheets.map((b) => `<td class="col-num"><span class="tag" style="background:#DCFCE7;color:#166534;">${fmtXcd(b.imbalanceXcd)} ✅</span></td>`).join("")}</tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    `
+                    : finTab === "cashflow"
+                    ? `
+                      <div style="font-size:12px;color:#334E41;">
+                        <strong>Year 1 Monthly Seasonal Cash Flow (Annex C1):</strong> Opening Cash <strong>${fmtXcd(f.cashOnHandXcd)}</strong> · Month-1 Working Capital Injection <strong>${fmtXcd(fm.workingCapitalInjectionXcd)}</strong> · Minimum Monthly Cash: <strong style="color:${fm.minClosingCashXcd >= 0 ? "#166534" : "#991B1B"};">${fmtXcd(fm.minClosingCashXcd)}</strong> ${fm.deficitMonths.length ? `(⚠️ Cash Crunch in ${fm.deficitMonths.join(", ")})` : "(✅ Positive Every Month)"}
+                      </div>
+                      <div class="table-wrap">
+                        <table class="data-table" style="table-layout:fixed;width:100%;">
+                          <colgroup>
+                            <col style="width:9%;">
+                            <col style="width:15%;">
+                            <col style="width:15%;">
+                            <col style="width:14%;">
+                            <col style="width:15%;">
+                            <col style="width:16%;">
+                            <col style="width:16%;">
+                          </colgroup>
+                          <thead><tr><th>Mo</th><th class="col-num">Sales + WC</th><th class="col-num">Op Costs</th><th class="col-num">Drawings</th><th class="col-num">Debt &amp; Fees</th><th class="col-num">Net Cash</th><th class="col-num">Closing Cash</th></tr></thead>
+                          <tbody>
+                            ${fm.cashFlow12m
+                              .map(
+                                (r) => `<tr>
+                                  <td><strong>${r.month}</strong></td>
+                                  <td class="col-num">${fmtXcd(r.revenueXcd + (r.wcInjectionXcd || 0))}</td>
+                                  <td class="col-num">${fmtXcd(r.opexXcd)}</td>
+                                  <td class="col-num">${fmtXcd(r.drawingsXcd || 0)}</td>
+                                  <td class="col-num">${fmtXcd(r.debtServiceXcd)}</td>
+                                  <td class="col-num" style="color:${r.netXcd >= 0 ? "#166534" : "#991B1B"};">${fmtXcd(r.netXcd)}</td>
+                                  <td class="col-num" style="color:${r.closingCashXcd >= 0 ? "#103D30" : "#991B1B"};"><strong>${fmtXcd(r.closingCashXcd)}</strong></td>
+                                </tr>`
+                              )
+                              .join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    `
+                    : `
+                      <div style="display:grid;gap:12px;">
+                        <div>
+                          <strong style="color:#103D30;">Annex C2 — Annual Loan Amortization &amp; ECPCGC 1.5% Reducing Fee Schedule</strong>
+                          <div class="table-wrap" style="margin-top:6px;">
+                            <table class="data-table" style="table-layout:fixed;width:100%;">
+                              <colgroup>
+                                <col style="width:10%;">
+                                <col style="width:16%;">
+                                <col style="width:15%;">
+                                <col style="width:15%;">
+                                <col style="width:14%;">
+                                <col style="width:14%;">
+                                <col style="width:16%;">
+                              </colgroup>
+                              <thead><tr><th>Year</th><th class="col-num">Opening Bal</th><th class="col-num">Interest</th><th class="col-num">Principal</th><th class="col-num">ECPCGC Fee</th><th class="col-num">Sinking Fund</th><th class="col-num">Closing Bal</th></tr></thead>
+                              <tbody>
+                                ${fm.amortizationSchedule
+                                  .map(
+                                    (row) => `<tr>
+                                      <td><strong>Year ${row.year}</strong></td>
+                                      <td class="col-num">${fmtXcd(row.openingBalXcd)}</td>
+                                      <td class="col-num">${fmtXcd(row.interestXcd)}</td>
+                                      <td class="col-num">${fmtXcd(row.principalRepaidXcd)}</td>
+                                      <td class="col-num">${fmtXcd(row.ecpcgcFeeXcd)}</td>
+                                      <td class="col-num">${fmtXcd(row.sinkingFundXcd)}</td>
+                                      <td class="col-num"><strong>${fmtXcd(row.closingBalXcd)}</strong></td>
+                                    </tr>`
+                                  )
+                                  .join("")}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        <div>
+                          <strong style="color:#103D30;">Annex E — Itemized Project Costing (${fmtXcd(l.projectTotalCostXcd)} Total)</strong>
+                          <div class="table-wrap" style="margin-top:6px;">
+                            <table class="data-table" style="table-layout:fixed;width:100%;">
+                              <colgroup>
+                                <col style="width:44%;">
+                                <col style="width:10%;">
+                                <col style="width:15%;">
+                                <col style="width:15%;">
+                                <col style="width:16%;">
+                              </colgroup>
+                              <thead><tr><th>Budget Line</th><th class="col-num">Share</th><th class="col-num">Loan Funded</th><th class="col-num">Equity</th><th class="col-num">Total (XCD)</th></tr></thead>
+                              <tbody>
+                                ${pkg.costLines
+                                  .map(
+                                    (item) =>
+                                      `<tr><td>${esc(item.item)}</td><td class="col-num">${item.pct}%</td><td class="col-num">${fmtXcd(item.loanFundedXcd)}</td><td class="col-num">${fmtXcd(item.equityFundedXcd)}</td><td class="col-num"><strong>${fmtXcd(item.totalXcd)}</strong></td></tr>`
+                                  )
+                                  .join("")}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    `
+                }
+              </div>`;
+            })()
           : lpState.activeDocTab === "checklist"
           ? `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">

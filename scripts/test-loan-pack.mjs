@@ -7,9 +7,11 @@ import {
   OECS_LENDER_CATALOG,
   LOAN_PURPOSE_PRESETS,
   ECPCGC_EXCLUSION_ITEMS,
+  WHAT_IF_SCENARIOS,
   createLoanPackState,
   recommendEcpcgcProduct,
   buildCompletedLoanPackage,
+  computeAutoBankableFix,
   computeExecutionSealHash,
   evaluateBankComplianceGate,
   buildBankEmailDraft,
@@ -173,13 +175,18 @@ assert.ok(
   "Credit Union application must include member share qualification checklist item"
 );
 
-// 6. Verify Printable Dossier HTML & In-App UI Renderer (including Tab 5 Sign/Print/Email)
+// 6. Verify Printable Dossier HTML & In-App UI Renderer (including Tab 3 What-If Financials & Tab 5 Sign/Print/Email)
 const printableHtml = buildPrintableLoanDossierHtml(pkgWomen);
 assert.ok(printableHtml.includes("Document 1 · Bank &amp; Credit Union Compliant Agricultural &amp; Blue Economy Loan Application"));
 assert.ok(printableHtml.includes("Section C — AML / CFT, PEP, FATCA &amp; Beneficial Ownership Disclosure"));
 assert.ok(printableHtml.includes("Section D — Mandatory Statutory Declarations, ECCU Credit Bureau &amp; Data Consents"));
 assert.ok(printableHtml.includes("ELECTRONIC EXECUTION INTEGRITY SEAL"));
 assert.ok(printableHtml.includes(stWomen.execution.sealHash));
+assert.ok(printableHtml.includes("Annex B1 — 3-Year Projected Profit &amp; Loss Statement"));
+assert.ok(printableHtml.includes("Annex B2 — Opening &amp; 3-Year Projected Balance Sheet"));
+assert.ok(printableHtml.includes("Annex B3 — ECCB / Bank &amp; Credit Union 8-Point Bankability"));
+assert.ok(printableHtml.includes("Annex C1 — 12-Month Seasonal Cash-Flow Projection"));
+assert.ok(printableHtml.includes("Annex C2 — Annual Loan Amortization"));
 assert.ok(printableHtml.includes("Annex G — Bank Regulatory Compliance &amp; Execution Audit Certificate"));
 assert.ok(printableHtml.includes("Document 2 · Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC) Pre-Submission Pack"));
 assert.ok(printableHtml.includes("ECPCGC Annex 1 — Tier 1 Environmental &amp; Social (E&amp;S) Information Form"));
@@ -187,6 +194,51 @@ assert.ok(printableHtml.includes("Annex A — AI-Drafted Executive Business &amp
 assert.ok(printableHtml.includes("Annex F — Official Documentary Checklist"));
 assert.ok(printableHtml.includes("ECPCGC TaiwanICDF Women&#39;s Guarantee"));
 assert.ok(printableHtml.includes("GFP-Grow, Finance Prosper"));
+
+// 7. Verify 3-Year P&L, Double-Entry Balance Sheet Reconciliation (EC$0.00), What-If Stress Testing, Gap Detection & 1-Click Auto-Optimize to Bankable!
+assert.equal(WHAT_IF_SCENARIOS.length, 4, "Must expose 4 interactive What-If scenarios");
+assert.equal(pkgWomen.financialModel.incomeStatements.length, 3, "Must project 3-year P&L");
+assert.equal(pkgWomen.financialModel.balanceSheets.length, 4, "Must produce Opening + 3-year Balance Sheets");
+assert.equal(pkgWomen.financialModel.allBalanceSheetsBalanced, true, "All 4 Balance Sheets must balance to EC$0.00");
+for (const bs of pkgWomen.financialModel.balanceSheets) {
+  assert.equal(bs.imbalanceXcd, 0, `Balance Sheet ${bs.label} must have EC$0.00 imbalance`);
+}
+const lastAmort = pkgWomen.financialModel.amortizationSchedule.at(-1);
+assert.equal(lastAmort.closingBalXcd, 0, "Loan amortization schedule must amortize to EC$0.00 at maturity");
+assert.equal(pkgWomen.bankability.verdictCode, "bankable", "Healthy women-led TaiwanICDF case must pass 8/8 Bankable");
+assert.equal(pkgWomen.bankability.passedCount, 8);
+
+// 7B. Deliberately create an UNBANKABLE Tight-Cash / High-Debt Credit Union case -> verify Gaps detected -> Auto-Optimize to BANKABLE!
+const stUnbankable = createLoanPackState();
+stUnbankable.lenderId = "laborie_cu";
+stUnbankable.principalXcd = 95000;
+stUnbankable.termYears = 2;
+stUnbankable.graceMonths = 0;
+stUnbankable.creditUnionSharesXcd = 4000; // Short of 20% Credit Union share rule
+stUnbankable.whatIf.scenarioId = "tight_cash";
+stUnbankable.whatIf.yieldUpliftPct = -15;
+stUnbankable.whatIf.priceChangePct = -5;
+stUnbankable.whatIf.costChangePct = 18;
+stUnbankable.whatIf.monthlyDrawingsXcd = 2600;
+
+const pkgUnbankable = buildCompletedLoanPackage(stUnbankable, { territoryName: "Saint Lucia", annualRevenueXcd: 110000, annualExpensesXcd: 76000 });
+assert.equal(pkgUnbankable.financialModel.allBalanceSheetsBalanced, true, "Even unbankable stress scenario must balance to EC$0.00!");
+assert.equal(pkgUnbankable.bankability.verdictCode, "not_bankable", "Stressed over-leveraged loan must be flagged NOT YET BANKABLE");
+assert.ok(pkgUnbankable.bankability.gaps.length >= 3, `Expected >=3 bankability gaps, got ${pkgUnbankable.bankability.gaps.length}`);
+assert.ok(pkgUnbankable.bankability.gaps.every((g) => g.gapDetail && g.remediation), "Every gap must show exact shortfall & remediation");
+
+const fixResult = computeAutoBankableFix(stUnbankable, { territoryName: "Saint Lucia", annualRevenueXcd: 110000, annualExpensesXcd: 76000 });
+assert.equal(fixResult.alreadyBankable, false);
+assert.ok(fixResult.changesApplied.length >= 2, "Auto-Optimize must explain concrete remediation steps");
+assert.equal(fixResult.afterBankability.verdictCode, "bankable", `Auto-Optimize must achieve BANKABLE status (got ${fixResult.afterBankability.passedCount}/8)`);
+assert.equal(fixResult.afterBankability.passedCount, 8);
+
+stUnbankable.activeDocTab = "annexes";
+const tab3Html = renderLoanAutoPackPanel(stUnbankable, { territoryName: "Saint Lucia" });
+assert.ok(tab3Html.includes("lpWhatIfFinancialStudio"));
+assert.ok(tab3Html.includes("__AF.lpAutoOptimizeBankable()"));
+assert.ok(tab3Html.includes("__AF.lpApplyScenario("));
+assert.ok(tab3Html.includes("__AF.lpUpdateWhatIf("));
 
 stWomen.activeDocTab = "sign_send";
 stWomen.execution.applicantSignMethod = "draw";
@@ -202,5 +254,6 @@ assert.ok(panelHtml.includes("__AF.lpVoiceAssist()"));
 
 console.log(
   `LOAN PACK ENGINE TESTS PASSED: 5 ECPCGC products, 21 Participating Lenders + Credit Unions, ` +
-    `8/8 Bank Compliance Gate (AML/PEP/FATCA/Credit Bureau), Digital SHA-256 Sealing, Wet-Ink Branch Print, Gmail/mailto/.eml Email Dispatch & 12-mo cash flow verified!`
+    `3-Yr P&L, Double-Entry Balance Sheet (EC$0.00 Y0-Y3), What-If Stress Testing, Gap Detection -> Auto-Optimize (${pkgUnbankable.bankability.passedCount}/8 -> ${fixResult.afterBankability.passedCount}/8 BANKABLE), ` +
+    `8/8 Bank Compliance Gate, SHA-256 Sealing & Email/.eml Dispatch verified!`
 );

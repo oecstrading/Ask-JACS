@@ -135,12 +135,14 @@ import {
   buildBankEmailDraft,
   buildCompletedLoanPackage,
   buildPrintableLoanDossierHtml,
+  computeAutoBankableFix,
   computeExecutionSealHash,
   createLoanPackState,
   evaluateBankComplianceGate,
   LOAN_PURPOSE_PRESETS,
   OECS_LENDER_CATALOG,
   renderLoanAutoPackPanel,
+  WHAT_IF_SCENARIOS,
 } from "./gfp-loan-pack-generator.js";
 import { REGIONAL_PARTNER_PLATFORMS } from "./knowledgeRepositories.js";
 import {
@@ -10558,6 +10560,65 @@ actions.lpApplyCoApplicantSignature = async () => {
 actions.lpSetTab = (tab) => {
   state.loanPack.activeDocTab = tab || "application";
   render();
+};
+
+actions.lpApplyScenario = (scenarioId) => {
+  const sc = WHAT_IF_SCENARIOS.find((s) => s.id === scenarioId);
+  if (!sc) return;
+  if (!state.loanPack.whatIf) state.loanPack.whatIf = {};
+  state.loanPack.whatIf.scenarioId = sc.id;
+  state.loanPack.whatIf.yieldUpliftPct = sc.yieldUpliftPct;
+  state.loanPack.whatIf.priceChangePct = sc.priceChangePct;
+  state.loanPack.whatIf.costChangePct = sc.costChangePct;
+  state.loanPack.whatIf.monthlyDrawingsXcd = sc.monthlyDrawingsXcd;
+  lpInvalidateSignatureSeal(`What-If scenario changed to ${sc.label}`);
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  state.loanPack.statusBanner = `🎛️ Applied "${sc.label}" — Bankability: ${pkg.bankability.passedCount}/${pkg.bankability.totalBenchmarks} (${pkg.bankability.verdictCode.toUpperCase()}). ${pkg.bankability.gaps.length ? `${pkg.bankability.gaps.length} gap(s) detected — click "✨ 1-Click Auto-Optimize to Bankable" to remediate!` : "All 8 bank/ECCB benchmarks passed!"}`;
+  render();
+};
+
+actions.lpUpdateWhatIf = (field, value) => {
+  if (!field) return;
+  if (!state.loanPack.whatIf) state.loanPack.whatIf = {};
+  state.loanPack.whatIf[field] = value;
+  state.loanPack.whatIf.scenarioId = "custom";
+  lpInvalidateSignatureSeal(`What-If assumption ${field} updated`);
+  render();
+};
+
+actions.lpSetFinSubTab = (subTab) => {
+  if (!state.loanPack.whatIf) state.loanPack.whatIf = {};
+  state.loanPack.whatIf.activeFinSubTab = subTab || "bankability";
+  render();
+};
+
+actions.lpResetWhatIf = () => {
+  actions.lpApplyScenario("base");
+  state.loanPack.whatIf.baseRevenueOverrideXcd = null;
+  state.loanPack.whatIf.equityInjectionXcd = null;
+  state.loanPack.whatIf.capexSharePct = 65;
+  render();
+  showToast("↺ What-If financial assumptions reset to Bank Base Case.");
+};
+
+actions.lpAutoOptimizeBankable = () => {
+  const ctx = getLoanPackContext();
+  const res = computeAutoBankableFix(state.loanPack, ctx);
+  state.loanPack = res.patchedState;
+  state.loanPack.activeDocTab = "annexes";
+  state.loanPack.whatIf.activeFinSubTab = "bankability";
+  lpInvalidateSignatureSeal("auto-optimized to bankable structure");
+  lpRecordAudit(
+    `AI Auto-Optimized Financials: ${res.beforeBankability.passedCount}/${res.beforeBankability.totalBenchmarks} -> ${res.afterBankability.passedCount}/${res.afterBankability.totalBenchmarks} (${res.afterBankability.verdictCode.toUpperCase()})`
+  );
+  state.loanPack.statusBanner = `✨ Auto-Optimized to ${res.afterBankability.verdictCode === "bankable" ? "BANKABLE ✅" : "IMPROVED"} (${res.beforeBankability.passedCount}/${res.beforeBankability.totalBenchmarks} → ${res.afterBankability.passedCount}/${res.afterBankability.totalBenchmarks})! Changes applied: ${res.changesApplied.join(" · ")}`;
+  render();
+  showToast(`✨ Optimized to ${res.afterBankability.passedCount}/${res.afterBankability.totalBenchmarks} Bankable!`);
+  try {
+    zeSpeak(
+      `Auto-optimization complete. Your application improved from ${res.beforeBankability.passedCount} to ${res.afterBankability.passedCount} out of ${res.afterBankability.totalBenchmarks} bankability benchmarks.`
+    );
+  } catch (_) {}
 };
 
 actions.lpToggleKycEditor = () => {
