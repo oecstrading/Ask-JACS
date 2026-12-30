@@ -8,9 +8,6 @@
       "hosting": {
         "gfp": [
           "gfp-oecs"
-        ],
-        "legacy-prod": [
-          "askfordy"
         ]
       }
     }

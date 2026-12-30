@@ -1,4 +1,5 @@
 {
+  "id": "https://gfp-oecs.web.app/",
   "name": "GFP-Grow, Finance Prosper",
   "short_name": "GFP Mobile",
   "description": "GFP-Grow, Finance Prosper — Powered by The OECS AI Institute (featuring AskJACS AI). Full-screen mobile PWA for Caribbean farmers, fishers, sea moss producers, buyers & credit unions.",
@@ -19,6 +20,12 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "AI Loan & ECPCGC Auto-Pack",
+      "short_name": "Loan Pack",
+      "url": "/?view=loan-pack",
+      "description": "Auto-fill OECS Bank, Credit Union & ECPCGC Guarantee loan applications"
+    },
     {
       "name": "AskJACS AI Assistant",
       "short_name": "AskJACS AI",

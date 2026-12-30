@@ -9756,15 +9756,15 @@ actions.applyPlatformUpdate = async () => {
 
 actions.copyPublishCmd = async (kind) => {
   const cmds = {
-    staging: "npx firebase-tools hosting:channel:deploy agriforte-staging --project askfordy --expires 30d",
-    production: "git checkout main && git merge --no-ff agriforte-dev && npx firebase-tools deploy --only hosting,firestore:rules,functions --project askfordy",
-    rollback: "git checkout pre-agriforte-cutover && npx firebase-tools deploy --only hosting --project askfordy",
+    default: "npx --yes firebase-tools deploy --only hosting:gfp --project askfordy",
+    staging: "npx --yes firebase-tools deploy --only hosting:gfp --project askfordy",
+    rollback: "git checkout pre-agriforte-cutover && npx --yes firebase-tools deploy --only hosting:gfp --project askfordy",
   };
-  const cmd = cmds[kind] || cmds.staging;
+  const cmd = cmds[kind] || cmds.default;
   try {
     await navigator.clipboard?.writeText(cmd);
-    state.releaseUpdate.statusMsg = `Copied ${kind} publish command to clipboard.`;
-    showToast(`📋 Copied ${kind} command!`);
+    state.releaseUpdate.statusMsg = `Copied GFP publish command for https://gfp-oecs.web.app/ to clipboard.`;
+    showToast(`📋 Copied GFP publish command!`);
     if (state.modal === "publishCenter") renderModal();
   } catch {
     showToast("Select and copy the command shown above.");

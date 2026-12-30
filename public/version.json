@@ -1,22 +1,23 @@
 {
   "app": "GFP-Grow, Finance Prosper",
   "poweredBy": "The OECS AI Institute",
-  "version": "4.6.0",
-  "buildId": "20261230-gfp460",
-  "cacheName": "gfp-shell-v54",
-  "releasedAt": "2026-12-30T02:15:00Z",
+  "version": "4.6.1",
+  "buildId": "20261230-gfp461",
+  "cacheName": "gfp-shell-v55",
+  "releasedAt": "2026-12-30T02:35:00Z",
   "branch": "agriforte-dev",
+  "defaultUrl": "https://gfp-oecs.web.app/",
+  "canonicalUrl": "https://gfp-oecs.web.app/",
   "channels": {
-    "staging": "https://gfp-oecs.web.app/",
+    "default": "https://gfp-oecs.web.app/",
     "gfp": "https://gfp-oecs.web.app/",
-    "production": "https://askfordy.web.app/",
     "repository": "https://github.com/oecstrading/Ask-JACS",
     "publishWorkflow": "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml"
   },
   "highlights": [
-    "🏦 AI Automated OECS Loan Application & ECPCGC Dossier Engine (v4.6.0) — Zero-effort auto-prefill for SLDB Agriculture/Fishing, OECS Credit Unions (Emortelle), and all 21 official ECPCGC Participating Lenders across 6 ECCU states, incorporating all 5 ECPCGC Guarantee products (Classic 75%, Working Capital 80%, Start-Up 80%, MSME Growth 80% 0%-collateral sinking fund, TaiwanICDF Women's 85% 0%-collateral), official Tier 1 & Tier 2 E&S Screening Forms, 5 C's Credit Analysis, 12-Month Seasonal Cash-Flow Schedule, 3-question Voice-Fill, Printable PDF Pack & JSON/Emortelle export.",
-    "🛡️ Stability & Render Guard Hotfix (v4.5.1) — Hardened render() and boot() error boundaries and verified 74+ live E2E view & action checks.",
-    "⚡ Regional Gap-Closure Release (v4.5.0) — 100% On-Device Offline Field Vision Triage, Caribbean Market Price Feed (SLUMPA/NAMIS/JAMIS), Accredited Verifier SHA-256 Sign-Off Workbench, and 20-Source Regional Partner Integrations.",
-    "🤖 Smallholder Farm & Livestock Automation Hub (v4.4.0) — 6 SIDS presets, fail-safe E-STOP/Rain-Skip/Max-Run interlocks, LoRaWAN + ESP32 + Shelly + Tuya webhooks & 1-tap Credit Union Climate Loan handoff."
+    "🌐 Single Default Canonical URL Enforcement (v4.6.1) — Permanently consolidated Firebase Hosting, GitHub Actions CI/CD, PWA manifest, and Update & Publish Center to one single default URL: https://gfp-oecs.web.app/ (with automatic redirect from mirror hostnames).",
+    "🏦 AI Automated OECS Loan Application & ECPCGC Dossier Engine (v4.6.0) — Zero-effort auto-prefill for SLDB Agriculture/Fishing, OECS Credit Unions (Emortelle), and all 21 official ECPCGC Participating Lenders across 6 ECCU states, all 5 ECPCGC Guarantees (up to 85% / 0% collateral), Tier 1/2 E&S Screening Forms, 12-month cash flow, 3-question Voice-Fill & PDF/Word outreach kits.",
+    "🛡️ Stability & Render Guard Hotfix (v4.5.1) — Hardened render() and boot() error boundaries and verified 82/82 live E2E checks.",
+    "⚡ Regional Gap-Closure & Solar IoT Automation (v4.4–v4.5) — On-Device Offline Field Vision Triage, Caribbean Market Price Feed (SLUMPA/NAMIS/JAMIS), Accredited Verifier SHA-256 Sign-Off Workbench & SIDS Solar IoT Hub."
   ]
 }

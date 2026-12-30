@@ -4,20 +4,20 @@
 export const CLIENT_RELEASE = {
   app: "GFP-Grow, Finance Prosper",
   poweredBy: "The OECS AI Institute",
-  version: "4.6.0",
-  buildId: "20261230-gfp460",
-  cacheName: "gfp-shell-v54",
-  releasedAt: "2026-12-30T02:15:00Z",
+  version: "4.6.1",
+  buildId: "20261230-gfp461",
+  cacheName: "gfp-shell-v55",
+  releasedAt: "2026-12-30T02:35:00Z",
   branch: "agriforte-dev",
-  stagingUrl: "https://gfp-oecs.web.app/",
-  productionUrl: "https://askfordy.web.app/",
+  defaultUrl: "https://gfp-oecs.web.app/",
+  canonicalUrl: "https://gfp-oecs.web.app/",
   repoUrl: "https://github.com/oecstrading/Ask-JACS",
   publishWorkflowUrl: "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml",
   highlights: [
-    "🏦 AI Automated OECS Loan Application & ECPCGC Dossier Engine (v4.6.0) — Zero-effort auto-prefill for SLDB Agriculture/Fishing, OECS Credit Unions (Emortelle), and all 21 official ECPCGC Participating Lenders across 6 ECCU states, with all 5 ECPCGC Guarantee products (Classic, Working Capital, Start-Up, MSME Growth 0%-collateral, TaiwanICDF Women's 85%), official Tier 1/2 E&S Screening Forms, 5 C's Credit Analysis, 12-Month Cash-Flow Schedule, 3-question Voice-Fill & Printable PDF Dossier.",
-    "🛡️ Stability & Render Guard Hotfix (v4.5.1) — Fixed ReferenceError on Blue & Green Economy views, hardened render() and boot() error boundaries, and verified live E2E checks.",
-    "⚡ Regional Gap-Closure Release (v4.5.0) — 100% On-Device Offline Field Vision Triage, Caribbean Market Price Feed (SLUMPA/NAMIS/JAMIS), Accredited Verifier SHA-256 Sign-Off Workbench & 20-Source Regional Partner Integrations.",
-    "🤖 Smallholder Farm & Livestock Automation Hub (v4.4.0) — 6 SIDS presets, fail-safe E-STOP/Rain-Skip/Max-Run interlocks, LoRaWAN + ESP32 + Shelly + Tuya webhooks & 1-tap Credit Union Climate Loan handoff.",
+    "🌐 Single Default Canonical URL Enforcement (v4.6.1) — Permanently consolidated Firebase Hosting, GitHub Actions CI/CD, PWA manifest, and Update & Publish Center to one single default URL: https://gfp-oecs.web.app/ (with automatic redirect from mirror hostnames).",
+    "🏦 AI Automated OECS Loan Application & ECPCGC Dossier Engine (v4.6.0) — Zero-effort auto-prefill for SLDB Agriculture/Fishing, OECS Credit Unions (Emortelle), and all 21 official ECPCGC Participating Lenders across 6 ECCU states, all 5 ECPCGC Guarantees (up to 85% / 0% collateral), Tier 1/2 E&S Screening Forms, 12-month cash flow, 3-question Voice-Fill & PDF/Word outreach kits.",
+    "🛡️ Stability & Render Guard Hotfix (v4.5.1) — Hardened render() and boot() error boundaries and verified 82/82 live E2E checks.",
+    "⚡ Regional Gap-Closure & Solar IoT Automation (v4.4–v4.5) — On-Device Offline Field Vision Triage, Caribbean Market Price Feed (SLUMPA/NAMIS/JAMIS), Accredited Verifier SHA-256 Sign-Off Workbench & SIDS Solar IoT Hub.",
   ],
 };
 
@@ -42,9 +42,9 @@ export function createReleaseUpdateState() {
     statusMsg: "",
     serverManifest: null,
     environment:
-      typeof window !== "undefined" && /--agriforte-staging|localhost|127\.0\.0\.1/i.test(window.location.hostname)
-        ? "Isolated Staging Preview"
-        : "Production Hosting",
+      typeof window !== "undefined" && /localhost|127\.0\.0\.1/i.test(window.location.hostname)
+        ? "Local Development Preview"
+        : "GFP Default Live URL (gfp-oecs.web.app)",
   };
 }
 
@@ -166,12 +166,11 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
   const srv = st.serverManifest;
   const highlights = (srv?.highlights && srv.highlights.length ? srv.highlights : CLIENT_RELEASE.highlights);
   const tab = st.tab || "update";
-  const isStaging = /staging/i.test(st.environment || "");
+  const isLocal = /Local/i.test(st.environment || "");
   const checkedLabel = st.checkedAt ? new Date(st.checkedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "Not checked yet";
 
-  const stagingCmd = `npx firebase-tools deploy --only hosting:gfp --project askfordy`;
-  const prodCmd = `git checkout main && git merge --no-ff agriforte-dev && npx firebase-tools deploy --only hosting:legacy-prod,firestore:rules,functions --project askfordy`;
-  const rollbackCmd = `git checkout pre-agriforte-cutover && npx firebase-tools deploy --only hosting:legacy-prod --project askfordy`;
+  const defaultCmd = `npx --yes firebase-tools deploy --only hosting:gfp --project askfordy`;
+  const rollbackCmd = `git checkout pre-agriforte-cutover && npx --yes firebase-tools deploy --only hosting:gfp --project askfordy`;
 
   return `
     <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gfpPublishTitle" onclick="if(event.target===this)__AF.closeModal()">
@@ -180,7 +179,7 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
           <div>
             <b class="tag" style="margin-bottom:4px">GFP-Grow, Finance Prosper · Release &amp; Continuity Engine</b>
             <h2 id="gfpPublishTitle" style="margin:0;color:#103D30;">🚀 Platform Update &amp; Publish Center</h2>
-            <small style="color:var(--muted);">Keep every smartphone &amp; desktop on the latest features safely, and publish new releases through verified CI/CD.</small>
+            <small style="color:var(--muted);">Single canonical default URL: <strong>${esc(CLIENT_RELEASE.defaultUrl)}</strong></small>
           </div>
           <button type="button" class="icon-btn" aria-label="Close Update and Publish Center" onclick="__AF.closeModal()">✕</button>
         </div>
@@ -218,9 +217,9 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
               <small style="color:var(--muted);">Checked: ${esc(checkedLabel)}</small>
             </article>
             <article style="margin:0;padding:12px;border:1px solid #D7E5EC;border-radius:12px;background:#F8FBFD;">
-              <small style="font-weight:800;color:var(--muted);">ENVIRONMENT</small>
-              <div style="font-size:14px;font-weight:800;color:#0E4D64;margin-top:4px;">${esc(st.environment)}</div>
-              <small style="color:var(--muted);">${isStaging ? "Isolated QA / Demo" : "Live Public App"}</small>
+              <small style="font-weight:800;color:var(--muted);">DEFAULT LIVE URL</small>
+              <div style="font-size:13.5px;font-weight:800;color:#0E4D64;margin-top:4px;">${esc(st.environment)}</div>
+              <small style="color:var(--muted);">${isLocal ? "Local Dev Server" : "Single Canonical Host"}</small>
             </article>
             <article style="margin:0;padding:12px;border:1px solid #D7E5EC;border-radius:12px;background:#F8FBFD;">
               <small style="font-weight:800;color:var(--muted);">OFFLINE CACHE</small>
@@ -251,7 +250,7 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
             : `
           <div class="banner info" style="margin-bottom:14px;">
             <div>
-              <strong>Zero-Secret Browser Security:</strong> Deployment credentials never live in the browser. Use our verified <strong>GitHub Actions Publish Pipeline</strong> (or authorized Firebase CLI) to run automated tests, stamp <code>/version.json</code>, and publish to GFP Staging or Legacy Production. Every connected smartphone &amp; desktop automatically sees the new build via the <strong>🔄 Update</strong> button.
+              <strong>Single Canonical Default URL:</strong> All CI/CD and CLI updates publish exclusively to <strong>${esc(CLIENT_RELEASE.defaultUrl)}</strong> (target <code>gfp</code> → site <code>gfp-oecs</code>). Mirror hostnames automatically redirect to <strong>https://gfp-oecs.web.app/</strong>.
             </div>
           </div>
 
@@ -260,7 +259,7 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
               <b class="tag">1. One-Click Cloud Publish (Recommended)</b>
               <h3 style="margin:6px 0 6px;color:#0E4D64;">GitHub Actions Automated Release</h3>
               <p style="margin:0 0 10px;font-size:12.5px;color:#355260;">
-                Runs all automated smoke, isolation &amp; Cloud Functions tests, updates <code>public/version.json</code>, and deploys cleanly to <strong>GFP Hosting (gfp-oecs.web.app)</strong> or (with owner confirmation) legacy production.
+                Runs all automated unit, link, isolation &amp; Cloud Functions tests, stamps <code>public/version.json</code>, and deploys exclusively to <strong>https://gfp-oecs.web.app/</strong>.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <a class="go" style="text-decoration:none;display:inline-block;" href="${esc(CLIENT_RELEASE.publishWorkflowUrl)}" target="_blank" rel="noopener">🚀 Open Publish Workflow ↗</a>
@@ -269,11 +268,11 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
             </article>
 
             <article style="margin:0;padding:14px;border:1px solid #C5DFDA;border-radius:14px;background:#F2FAF8;">
-              <b class="tag">2. Live Channels &amp; Rollback Safety</b>
-              <h3 style="margin:6px 0 6px;color:#103D30;">GFP Platform vs. Legacy Production</h3>
+              <b class="tag">2. Canonical Live Destination</b>
+              <h3 style="margin:6px 0 6px;color:#103D30;">Single Unified Platform URL</h3>
               <ul style="margin:0 0 10px;padding-left:18px;font-size:12.5px;color:#355260;">
-                <li><strong>GFP Platform URL:</strong> <a href="${esc(CLIENT_RELEASE.stagingUrl)}" target="_blank" rel="noopener">gfp-oecs.web.app ↗</a></li>
-                <li><strong>Legacy Production (Protected):</strong> <a href="${esc(CLIENT_RELEASE.productionUrl)}" target="_blank" rel="noopener">askfordy.web.app ↗</a></li>
+                <li><strong>Default Platform URL:</strong> <a href="${esc(CLIENT_RELEASE.defaultUrl)}" target="_blank" rel="noopener">https://gfp-oecs.web.app/ ↗</a></li>
+                <li><strong>Hosting Target:</strong> <code>hosting:gfp</code> (<code>gfp-oecs</code> only)</li>
                 <li><strong>Rollback Tag:</strong> <code>pre-agriforte-cutover</code> preserved</li>
                 <li><strong>Release Branch:</strong> <code>${esc(CLIENT_RELEASE.branch)}</code></li>
               </ul>
@@ -285,21 +284,14 @@ export function renderPublishUpdateModal(uState, ctx = {}) {
             <div style="display:grid;gap:10px;margin-top:8px;">
               <div>
                 <div class="row between" style="margin-bottom:4px;">
-                  <strong style="font-size:12.5px;color:#0E4D64;">Publish to GFP Platform Site (https://gfp-oecs.web.app)</strong>
-                  <button type="button" class="ghost" style="padding:4px 9px;font-size:11.5px;" onclick="__AF.copyPublishCmd('staging')">📋 Copy</button>
+                  <strong style="font-size:12.5px;color:#0E4D64;">Publish to Default GFP URL (https://gfp-oecs.web.app/)</strong>
+                  <button type="button" class="ghost" style="padding:4px 9px;font-size:11.5px;" onclick="__AF.copyPublishCmd('default')">📋 Copy</button>
                 </div>
-                <pre style="margin:0;padding:9px 11px;border-radius:9px;background:#0F241D;color:#E7F5EE;font-size:11.5px;overflow-x:auto;">${esc(stagingCmd)}</pre>
+                <pre style="margin:0;padding:9px 11px;border-radius:9px;background:#0F241D;color:#E7F5EE;font-size:11.5px;overflow-x:auto;">${esc(defaultCmd)}</pre>
               </div>
               <div>
                 <div class="row between" style="margin-bottom:4px;">
-                  <strong style="font-size:12.5px;color:#103D30;">Authorized Production Cutover (After Owner Sign-Off)</strong>
-                  <button type="button" class="ghost" style="padding:4px 9px;font-size:11.5px;" onclick="__AF.copyPublishCmd('production')">📋 Copy</button>
-                </div>
-                <pre style="margin:0;padding:9px 11px;border-radius:9px;background:#0F241D;color:#E7F5EE;font-size:11.5px;overflow-x:auto;">${esc(prodCmd)}</pre>
-              </div>
-              <div>
-                <div class="row between" style="margin-bottom:4px;">
-                  <strong style="font-size:12.5px;color:#8A3B12;">Emergency Instant Rollback</strong>
+                  <strong style="font-size:12.5px;color:#8A3B12;">Emergency Instant Rollback (on gfp-oecs)</strong>
                   <button type="button" class="ghost" style="padding:4px 9px;font-size:11.5px;" onclick="__AF.copyPublishCmd('rollback')">📋 Copy</button>
                 </div>
                 <pre style="margin:0;padding:9px 11px;border-radius:9px;background:#2A1810;color:#FCEBE4;font-size:11.5px;overflow-x:auto;">${esc(rollbackCmd)}</pre>

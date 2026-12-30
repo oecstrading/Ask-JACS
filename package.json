@@ -1,16 +1,16 @@
 {
   "name": "askfordy-saas",
   "version": "2.0.0",
-  "description": "AskFordy · Caribbean farm companion — Firebase Auth, Cloud Firestore, Cloud Functions (Gemini API), and SaaS monetization.",
+  "description": "GFP-Grow, Finance Prosper (https://gfp-oecs.web.app/) — Powered by The OECS AI Institute.",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "npm --prefix functions run build",
-    "test": "node test.cjs && node scripts/test-staging-isolation.mjs && npm --prefix functions test",
+    "test": "node scripts/test-loan-pack.mjs && node scripts/verify-links.mjs && node scripts/test-staging-isolation.mjs && npm --prefix functions test",
     "test:isolation": "node scripts/test-staging-isolation.mjs",
     "test:rules": "npx --yes firebase-tools@13.35.1 emulators:exec --only firestore --project demo-askfordy-rules-test \"node scripts/test-firestore-rules-emulator.mjs\"",
     "emulators": "npm run build && firebase emulators:start",
-    "deploy": "firebase deploy"
+    "deploy": "npx --yes firebase-tools deploy --only hosting:gfp --project askfordy"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.2",

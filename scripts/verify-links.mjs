@@ -81,12 +81,28 @@ for (const fp of walkAll(PUBLIC_DIR)) {
 assert.equal(staleHits.length, 0, `Stale askfordy--agriforte-staging URLs remain in: ${staleHits.join(", ")}`);
 console.log("GFP URL MIGRATION CHECK PASSED: 0 stale askfordy--agriforte-staging URLs remain in public/.");
 
+// Permanent Single Default URL Guard (https://gfp-oecs.web.app/)
+const fbJson = JSON.parse(fs.readFileSync(path.resolve("firebase.json"), "utf8"));
+assert.equal(fbJson.hosting.length, 1, "firebase.json must define EXACTLY 1 hosting target (gfp -> gfp-oecs)");
+assert.equal(fbJson.hosting[0].target, "gfp", "Single hosting target in firebase.json must be 'gfp'");
+const fbRc = JSON.parse(fs.readFileSync(path.resolve(".firebaserc"), "utf8"));
+assert.deepEqual(Object.keys(fbRc.targets.askfordy.hosting), ["gfp"], ".firebaserc must only map hosting target 'gfp'");
+assert.deepEqual(fbRc.targets.askfordy.hosting.gfp, ["gfp-oecs"], ".firebaserc gfp target must map strictly to ['gfp-oecs']");
+const idxHtml = fs.readFileSync(path.join(PUBLIC_DIR, "index.html"), "utf8");
+assert.ok(idxHtml.includes('<link rel="canonical" href="https://gfp-oecs.web.app/">'), "index.html must declare canonical https://gfp-oecs.web.app/");
+const verJson = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, "version.json"), "utf8"));
+assert.equal(verJson.defaultUrl, "https://gfp-oecs.web.app/", "version.json defaultUrl must be https://gfp-oecs.web.app/");
+assert.equal(verJson.canonicalUrl, "https://gfp-oecs.web.app/", "version.json canonicalUrl must be https://gfp-oecs.web.app/");
+const wfYaml = fs.readFileSync(path.resolve(".github/workflows/publish-platform.yml"), "utf8");
+assert.ok(!wfYaml.includes("legacy-prod"), "publish-platform.yml must not reference legacy-prod");
+console.log("SINGLE DEFAULT URL GUARD PASSED: firebase.json, .firebaserc, CI workflow, index.html & version.json locked exclusively to https://gfp-oecs.web.app/.");
+
 // Optional live HTTP verification when passed --live=https://gfp-oecs.web.app
 const liveArg = process.argv.find((a) => a.startsWith("--live="));
 if (liveArg) {
   const base = liveArg.slice("--live=".length).replace(/\/$/, "");
   const endpoints = [
-    ["/", "GFP-Grow, Finance Prosper"],
+    ["/", "https://gfp-oecs.web.app/"],
     ["/?view=mobile", "GFP-Grow, Finance Prosper"],
     ["/?view=automation", "GFP-Grow, Finance Prosper"],
     ["/?view=offline-triage", "GFP-Grow, Finance Prosper"],
@@ -98,9 +114,9 @@ if (liveArg) {
     ["/?view=blue", "GFP-Grow, Finance Prosper"],
     ["/?view=users", "GFP-Grow, Finance Prosper"],
     ["/?view=academy&tab=seamoss", "GFP-Grow, Finance Prosper"],
-    ["/version.json", "4.6.0"],
-    ["/manifest.webmanifest", "standalone"],
-    ["/sw.js", "gfp-shell-v54"],
+    ["/version.json", "4.6.1"],
+    ["/manifest.webmanifest", "https://gfp-oecs.web.app/"],
+    ["/sw.js", "gfp-shell-v55"],
     ["/styles.css", "data-mobile-pwa"],
     ["/js/app.js", "renderLoanAutoPackPanel"],
     ["/js/gfp-loan-pack-generator.js", "ECPCGC_PRODUCTS"],
