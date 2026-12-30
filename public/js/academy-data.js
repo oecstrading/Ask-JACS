@@ -3,8 +3,8 @@ export const ACADEMY_PLATFORM = {
   "scope": "Saint Lucia pilot edition for Ministries of Agriculture in the OECS and wider Caribbean",
   "intro": "Use field observation, farmer experience and approved technical guidance to make decisions. Use AI to prepare records, referral briefs, farmer messages and district reports. An accountable officer verifies drafts and authorises release.",
   "notice": "Original training curriculum informed by the resources listed. External providers issue their own credentials. This programme is prepared for Ministry adaptation and local approval.",
-  "status": "Public provider listings reviewed on 10 December 2026. Access, fees, session dates and certificate terms can change. Check the provider before scheduling or paying.",
-  "totalHours": 49,
+  "status": "Updated December 2026 (v4.6.3) — includes Module 15 on Automated Bank, Credit Union & ECPCGC Loan Packaging. Check external providers for latest certificate terms.",
+  "totalHours": 53,
   "pathways": [
     {
       "id": "Core",
@@ -335,6 +335,28 @@ export const ACADEMY_PLATFORM = {
       ],
       "answer": 2,
       "explanation": "Local ownership and official sources make the shared curriculum operational."
+    },
+    {
+      "id": "15",
+      "track": "Technical",
+      "hours": 4,
+      "title": "Automated Bank, Credit Union & ECPCGC Loan Packaging",
+      "roles": "Extension officers, credit liaison officers, cooperative managers and farmers",
+      "source": "ECPCGC Guarantee Guidelines & ESMF (Revised 2023); SLDB Agriculture & Fishing; ECCB Big Push (2026–2031)",
+      "objective": "Guide a smallholder farmer, fisher or women-led cooperative to produce a complete, lender-ready Bank, Credit Union (Emortelle) and ECPCGC Partial Credit Guarantee loan dossier in under 10 minutes with zero manual spreadsheet drafting.",
+      "lesson": "Open GFP's AI Loan & ECPCGC Studio (/?view=loan-pack). Select the target Participating Lender (any of the 21 official ECPCGC lenders across 6 ECCU states, SLDB, AID Bank, GDB, or Laborie Credit Union), choose the enterprise preset (Crop Expansion, Solar IoT Greenhouse, Poultry/Livestock, Fisheries Vessel, Sea Moss Export, or Women-Led Micro-Growth), and confirm the loan amount or use 3-Question Voice-Fill for non-typing producers. Review how GFP auto-matches the optimal ECPCGC Guarantee product—including zero-upfront-collateral MSME Growth (80% up to EC$50,000) and TaiwanICDF Women's Guarantee (85% up to EC$40,000)—completes the 5 C's underwriting matrix, calculates Base and 20% Climate-Stressed DSCR, populates official ECPCGC Annex 1 (Tier 1) and Annex 2 (Tier 2 Pest Management / Coastal-Marine) E&S screening forms, and highlights only physical KYC placeholders (National ID, NIC, IRD Tax, DoF/MoH/DCA permits). Always remind borrowers that applications are submitted to their Participating Lender—never directly to ECPCGC—and that human Credit Committees make final lending decisions.",
+      "case": "A women-led sea moss and herb cooperative in Praslin, Saint Lucia needs EC$38,000 for a hurricane-resilient solar drying house and irrigation upgrade. They have strong GFP double-entry sales (EC$120,000/yr) but no titled land for collateral and feel intimidated by bank paperwork.",
+      "practice": "Open /?view=loan-pack, select Saint Lucia Development Bank (SLDB), choose 'Solar IoT Greenhouse' or 'Women-Led Micro-Growth', tick 'Women-Owned / Led Enterprise', verify automatic matching to the ECPCGC TaiwanICDF Women's Guarantee (85% cover = EC$32,300, 0% upfront collateral, 20% sinking fund), review the Tier 2 E&S checklist, and export both the printable PDF Pack and WhatsApp Loan Officer summary.",
+      "prompt": "Review this de-identified GFP loan pre-qualification draft for SLDB and ECPCGC TaiwanICDF Women's Guarantee. Verify DSCR against the 1.10:1 minimum, list remaining physical KYC placeholders the farmer must bring to branch signing, and confirm Tier 2 coastal/IPM E&S readiness without promising loan approval.",
+      "evidence": "Generated Loan & ECPCGC PDF pack, verified KYC placeholder checklist, and signed Extension Officer SHA-256 Passport attestation.",
+      "question": "How must a farmer submit a completed GFP ECPCGC Partial Credit Guarantee loan package?",
+      "options": [
+        "Email it directly to ECPCGC without a bank or credit union",
+        "Submit it to an authorized Participating Lender (Bank, Development Bank, or Credit Union) for ECPCGC Portal adjudication",
+        "Approve the loan automatically inside the mobile app"
+      ],
+      "answer": 1,
+      "explanation": "Borrowers never apply directly to ECPCGC; completed packs are submitted through Participating Lenders, and human Credit Committees retain 100% of lending authority."
     }
   ],
   "labs": [
@@ -361,6 +383,12 @@ export const ACADEMY_PLATFORM = {
       "brief": "Cases A01–A20 opened in one period. Twelve of those cases closed. The extra extract repeats A04, A07 and A19. Two completion dates are blank.",
       "modelDraft": "The case cohort contains 20 unique IDs. The supplied closure count implies 60%, subject to checking the original cohort and reconciling two blank completion dates. The repeated records should be reviewed before aggregation.",
       "verify": "Verify whether the missing dates belong to the 12 closures. A closure figure remains provisional until the evidence is reconciled."
+    },
+    {
+      "title": "ECPCGC loan dossier",
+      "brief": "Women-led farm in Laborie requesting EC$35,000 for solar drip irrigation (4 yrs @ 6.5%). Annual NOI EC$42,000. Existing monthly debt EC$450. Missing: National ID, IRD Tax #, and signed agricultural lease.",
+      "modelDraft": "Recommended Guarantee: ECPCGC TaiwanICDF Women's Guarantee (85% cover = EC$29,750; 0% upfront collateral; 20% sinking fund). Base & Stressed DSCR exceed the 1.10:1 minimum. Status: Unaudited pre-qualification draft ready for Participating Lender (SLDB / BOSL / 1st National) review once 3 KYC placeholders (National ID, IRD Tax #, Notarized Lease) are attached.",
+      "verify": "Confirm ECPCGC cap (≤EC$40,000 for TaiwanICDF), verify 1.5% reducing guarantee fee estimate, and confirm Participating Lender submission rule."
     }
   ],
   "guideSections": [
