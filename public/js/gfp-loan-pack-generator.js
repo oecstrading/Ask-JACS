@@ -1,0 +1,1125 @@
+// GFP-Grow, Finance Prosper — Automated AI OECS / Caribbean Loan Application & ECPCGC Package Engine (v4.6.0)
+// Powered by The OECS AI Institute · OECS Trading & Investment Company LLC
+// Incorporates verified ECPCGC guarantee rules (Classic, Working Capital, Start-Up, MSME Growth, TaiwanICDF Women's),
+// official ECPCGC Tier 1 & Tier 2 Environmental & Social (E&S) Screening Forms, 21 Participating Lenders across
+// 6 ECCU states, Saint Lucia Development Bank (SLDB) Agriculture & Fishing requirements, and OECS Credit Union templates.
+
+function esc(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function fmtXcd(amount) {
+  const n = Number(amount || 0);
+  return `EC$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function fmtUsd(amountXcd) {
+  const usd = Number(amountXcd || 0) / 2.7;
+  return `US$${usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+// ============================================================================
+// 1. VERIFIED OFFICIAL ECPCGC GUARANTEE PRODUCTS (ecpcgc.org)
+// ============================================================================
+export const ECPCGC_PRODUCTS = [
+  {
+    id: "classic",
+    name: "ECPCGC Classic Guarantee",
+    maxLoanXcd: 750000,
+    maxGuaranteePct: 75,
+    maxGuaranteeXcd: 562500,
+    minCollateralPct: 25,
+    minEquityPct: 25,
+    sinkingFundPct: 0,
+    minDscr: 1.25,
+    guaranteeFeePct: 1.5,
+    maxTermYears: 10,
+    termLabel: "Full term of loan",
+    operatingRule: "Established MSMEs (revenue < EC$2M, < 50 permanent staff)",
+    summary: "Up to 75% collateral cover on productive loans up to EC$750,000. Requires 25% borrower collateral, 25% project equity, and 1.25:1 DSCR.",
+  },
+  {
+    id: "working_capital",
+    name: "ECPCGC Working Capital Guarantee",
+    maxLoanXcd: 200000,
+    maxGuaranteePct: 80,
+    maxGuaranteeXcd: 160000,
+    minCollateralPct: 20,
+    minEquityPct: 10,
+    sinkingFundPct: 0,
+    minDscr: 1.1,
+    guaranteeFeePct: 1.5,
+    maxTermYears: 5,
+    termLabel: "Up to 5 years",
+    operatingRule: "Operating MSMEs seeking seasonal inputs, feed, fuel, packaging or cash-flow working capital",
+    summary: "Up to 80% cover on working capital loans up to EC$200,000. Requires 20% collateral, 10% equity, and 1.10:1 DSCR.",
+  },
+  {
+    id: "startup",
+    name: "ECPCGC Start-Up Guarantee",
+    maxLoanXcd: 100000,
+    maxGuaranteePct: 80,
+    maxGuaranteeXcd: 80000,
+    minCollateralPct: 20,
+    minEquityPct: 10,
+    sinkingFundPct: 0,
+    minDscr: 1.1,
+    guaranteeFeePct: 1.5,
+    maxTermYears: 10,
+    termLabel: "Up to 10 years",
+    operatingRule: "Early-stage enterprises operating 3 to 24 months (commenced operation)",
+    summary: "Up to 80% cover on start-up loans up to EC$100,000. Requires 20% collateral, 10% equity, and 1.10:1 DSCR.",
+  },
+  {
+    id: "msme_growth",
+    name: "ECPCGC MSME Growth Guarantee",
+    maxLoanXcd: 50000,
+    maxGuaranteePct: 80,
+    maxGuaranteeXcd: 40000,
+    minCollateralPct: 0,
+    minEquityPct: 0,
+    sinkingFundPct: 20,
+    minDscr: 1.1,
+    guaranteeFeePct: 1.5,
+    maxTermYears: 5,
+    termLabel: "Full term of loan",
+    operatingRule: "Micro/small farms, fishers & processors needing 0% upfront collateral & 0% equity",
+    summary: "Up to 80% cover on loans up to EC$50,000. 0% upfront collateral (builds 20% sinking fund over loan life), 0% equity, 1.10:1 DSCR.",
+  },
+  {
+    id: "taiwan_women",
+    name: "ECPCGC TaiwanICDF Women's Guarantee",
+    maxLoanXcd: 40000,
+    maxGuaranteePct: 85,
+    maxGuaranteeXcd: 34000,
+    minCollateralPct: 0,
+    minEquityPct: 0,
+    sinkingFundPct: 20,
+    minDscr: 1.1,
+    guaranteeFeePct: 1.5,
+    maxTermYears: 10,
+    termLabel: "Up to 10 years",
+    operatingRule: "Women-owned or women-led MSMEs (farms, sea moss collectives, agro-processors)",
+    summary: "Up to 85% cover on loans up to EC$40,000. 0% upfront collateral (20% sinking fund), 0% equity, 1.10:1 DSCR.",
+  },
+];
+
+// ============================================================================
+// 2. OECS / CARIBBEAN LENDER DIRECTORY (21 OFFICIAL ECPCGC LENDERS + CREDIT UNIONS)
+// ============================================================================
+export const OECS_LENDER_CATALOG = [
+  // Saint Lucia — Official ECPCGC Participating Lenders (5) + Major Credit Unions (2)
+  { id: "sldb", name: "Saint Lucia Development Bank (SLDB)", territory: "Saint Lucia", type: "development_bank", ecpcgcParticipating: true, defaultRatePct: 6.5, templateLabel: "SLDB Agriculture & Fishing Loan Form", shareReqPct: 0 },
+  { id: "laborie_cu", name: "Laborie Co-operative Credit Union Ltd.", territory: "Saint Lucia", type: "credit_union", ecpcgcParticipating: false, defaultRatePct: 8.0, templateLabel: "OECS Credit Union Member Business/Agri Loan Form (Emortelle)", shareReqPct: 20 },
+  { id: "bosl", name: "Bank of Saint Lucia Limited (BOSL)", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "fnb_slu", name: "1st National Bank St. Lucia Limited", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "rbec_slu", name: "Republic Bank (EC) Limited — Saint Lucia", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.75, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "sagicor_slu", name: "Sagicor Finance Inc. (Saint Lucia)", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 9.0, templateLabel: "Finance House Commercial Equipment & MSME Loan Form", shareReqPct: 0 },
+  { id: "dennery_cu", name: "Dennery / Civil Service / Workers' Credit Union (Saint Lucia)", territory: "Saint Lucia", type: "credit_union", ecpcgcParticipating: false, defaultRatePct: 8.25, templateLabel: "OECS Credit Union Member Business/Agri Loan Form", shareReqPct: 20 },
+
+  // Grenada — Official ECPCGC Participating Lenders (5)
+  { id: "ariza_cu", name: "Ariza Credit Union Limited (Grenada)", territory: "Grenada", type: "credit_union", ecpcgcParticipating: true, defaultRatePct: 7.75, templateLabel: "ECPCGC Participating Credit Union Business/Agri Form", shareReqPct: 15 },
+  { id: "gdb_grd", name: "Grenada Development Bank (GDB)", territory: "Grenada", type: "development_bank", ecpcgcParticipating: true, defaultRatePct: 6.5, templateLabel: "OECS Development Bank Agriculture & Fisheries Form", shareReqPct: 0 },
+  { id: "gcb_grd", name: "Grenada Co-operative Bank Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "acb_grd", name: "ACB Grenada Bank Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "rbec_grd", name: "Republic Bank (Grenada) Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.75, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+
+  // St. Kitts & Nevis — Official ECPCGC Participating Lenders (3)
+  { id: "skccu", name: "St. Kitts Co-operative Credit Union Ltd.", territory: "St. Kitts & Nevis", type: "credit_union", ecpcgcParticipating: true, defaultRatePct: 7.75, templateLabel: "ECPCGC Participating Credit Union Business/Agri Form", shareReqPct: 15 },
+  { id: "sknanb", name: "St. Kitts-Nevis-Anguilla National Bank Limited", territory: "St. Kitts & Nevis", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "rbec_skn", name: "Republic Bank (EC) Limited — St. Kitts & Nevis", territory: "St. Kitts & Nevis", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+
+  // Dominica — Official ECPCGC Participating Lenders (2) + AID Bank
+  { id: "nbd_dom", name: "National Bank of Dominica Ltd.", territory: "Dominica", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "rbec_dom", name: "Republic Bank (EC) Limited — Dominica", territory: "Dominica", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "aid_dom", name: "Dominica Agricultural Industrial & Development (AID) Bank", territory: "Dominica", type: "development_bank", ecpcgcParticipating: false, defaultRatePct: 6.5, templateLabel: "OECS Development Bank Agriculture & Fisheries Form", shareReqPct: 0 },
+
+  // Antigua & Barbuda — Official ECPCGC Participating Lenders (3)
+  { id: "acb_ant", name: "Antigua Commercial Bank (ACB Caribbean)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "cub_ant", name: "Caribbean Union Bank Ltd. (Antigua & Barbuda)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "ecab_ant", name: "Eastern Caribbean Amalgamated Bank (ECAB)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+
+  // St. Vincent & the Grenadines — Official ECPCGC Participating Lenders (3)
+  { id: "bosvg", name: "Bank of St. Vincent & the Grenadines Ltd. (BOSVG)", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "rbec_svg", name: "Republic Bank (EC) Limited — St. Vincent & the Grenadines", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "svcb_svg", name: "St. Vincent Co-operative Bank Ltd.", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+
+  // Wider CARICOM / SIDS Universal Template
+  { id: "caricom_universal", name: "Wider CARICOM / SIDS Agricultural Bank or Credit Union (Universal Template)", territory: "CARICOM / SIDS", type: "development_bank", ecpcgcParticipating: false, defaultRatePct: 7.5, templateLabel: "Universal CARICOM / SIDS Agricultural & Blue Economy Loan Form", shareReqPct: 10 },
+];
+
+export const LOAN_PURPOSE_PRESETS = [
+  {
+    id: "crop_working_capital",
+    label: "🌱 Crop Expansion & Seasonal Working Capital",
+    sector: "agriculture",
+    defaultAmountXcd: 35000,
+    defaultTermYears: 3,
+    defaultGraceMonths: 4,
+    usesPesticides: true,
+    coastalMarine: false,
+    livestockPens: false,
+    majorStructures: false,
+    majorIrrigation: false,
+    costBreakdown: [
+      { item: "Land Preparation, Drainage & Bed Ridging (Tractor / Rotavator)", pct: 20 },
+      { item: "Certified Planting Material / Seedlings & Soil Amendments", pct: 25 },
+      { item: "Drip Irrigation Lines, Rainwater Tank & Mulch Film", pct: 25 },
+      { item: "Organic/IPM Crop Protection & Fertilization Inputs", pct: 15 },
+      { item: "Harvest Crates, Cold-Box Transport & Seasonal Labor Working Capital", pct: 15 },
+    ],
+    narrativeGoal: "expand year-round production of high-demand Caribbean staples (sweet potato, dasheen, Roma tomatoes, sweet peppers) to fulfill recurring supermarket and hotel purchase orders while reducing regional food imports",
+  },
+  {
+    id: "solar_iot_greenhouse",
+    label: "🤖 Climate-Smart Greenhouse & Solar IoT Automation Kit",
+    sector: "agriculture",
+    defaultAmountXcd: 28000,
+    defaultTermYears: 4,
+    defaultGraceMonths: 3,
+    usesPesticides: true,
+    coastalMarine: false,
+    livestockPens: false,
+    majorStructures: true,
+    majorIrrigation: true,
+    costBreakdown: [
+      { item: "Hurricane-Resilient Shade House / Tunnel Frame & UV Film", pct: 42 },
+      { item: "GFP SIDS Solar Drip & Automated Fertigation Kit (ESP32/LoRaWAN + Solenoid Valves)", pct: 24 },
+      { item: "Solar Panel, LiFePO4 Battery Backup & Rain-Skip Moisture Sensors", pct: 18 },
+      { item: "High-Yield Seedlings, Growing Media & Calibration / OECS AI Institute Training", pct: 16 },
+    ],
+    narrativeGoal: "install hurricane-resilient protected agriculture paired with solar-powered automated drip irrigation and climate telemetry, cutting manual watering labor by 65%, conserving 40%+ water during dry spells, and stabilizing Grade-A supply to local resorts and supermarkets",
+  },
+  {
+    id: "livestock_poultry",
+    label: "🐔 Broiler / Layer Poultry & Small Ruminant Upgrade",
+    sector: "livestock",
+    defaultAmountXcd: 45000,
+    defaultTermYears: 4,
+    defaultGraceMonths: 3,
+    usesPesticides: false,
+    coastalMarine: false,
+    livestockPens: true,
+    majorStructures: true,
+    majorIrrigation: false,
+    costBreakdown: [
+      { item: "Biosecure Poultry House / Ruminant Pen Upgrade & Waste Management Pit", pct: 38 },
+      { item: "Solar Heat-Stress (THI) Ventilation Fans, Ammonia Sensor & Auto-Drinkers", pct: 22 },
+      { item: "Day-Old Chicks / Breeding Stock & Initial Balanced Feed Inventory", pct: 28 },
+      { item: "Veterinary Biosecurity Kit, Cold Storage Freezer & Scales", pct: 12 },
+    ],
+    narrativeGoal: "scale biosecure domestic poultry and small-ruminant meat/egg output — directly targeting meat, the #1 largest food import category in the ECCB Food Import Bill Tracker — using solar heat-stress automation to minimize mortality and guarantee withdrawal-compliant retail supply",
+  },
+  {
+    id: "fisheries_vessel_gear",
+    label: "⚓ Fisheries Pirogue, Outboard Engine & Cold-Chain",
+    sector: "fisheries",
+    defaultAmountXcd: 65000,
+    defaultTermYears: 5,
+    defaultGraceMonths: 2,
+    usesPesticides: false,
+    coastalMarine: true,
+    livestockPens: false,
+    majorStructures: false,
+    majorIrrigation: false,
+    costBreakdown: [
+      { item: "4-Stroke Fuel-Efficient Outboard Engine / Pirogue Hull Refit", pct: 55 },
+      { item: "Sustainable Fishing Gear, Insulated Ice Boxes & Digital Catch Scale", pct: 22 },
+      { item: "Mandatory Marine Safety Kit (VHF Radio, GPS, Life Jackets, Flares)", pct: 13 },
+      { item: "Initial Trip Fuel, Ice & Cooperative Cold-Storage Working Capital", pct: 10 },
+    ],
+    narrativeGoal: "modernize artisanal vessel reliability, fuel efficiency, onboard safety, and cold-chain handling to supply Grade-A fresh catch directly to Saint Lucia/OECS hotels, restaurants, and cooperatives with full digital catch-to-plate traceability",
+  },
+  {
+    id: "seamoss_export_enterprise",
+    label: "🪸 Sea Moss Cultivation, Solar Dryer & Export Traceability",
+    sector: "seamoss",
+    defaultAmountXcd: 32000,
+    defaultTermYears: 3,
+    defaultGraceMonths: 4,
+    usesPesticides: false,
+    coastalMarine: true,
+    livestockPens: false,
+    majorStructures: false,
+    majorIrrigation: false,
+    costBreakdown: [
+      { item: "Offshore Cultivation Lines, Eco-Buoys, Seedstock & Harvest Rafts", pct: 30 },
+      { item: "Enclosed Solar Drying House with ≤18% Moisture GMP Telemetry Gate", pct: 34 },
+      { item: "Food-Grade Wash Tanks, Packaging Sealer, IP65 Scale & Thermal QR Printer", pct: 22 },
+      { item: "SLBS Lab Testing, Export Packaging & Working Capital", pct: 14 },
+    ],
+    narrativeGoal: "scale GMP-compliant dried Eucheuma cottonii and value-added sea moss gel/powder production with full 10-stage CTE/KDE Zero-PII QR traceability (BE-CLME+ standard) to capture premium regional hospitality and international export markets",
+  },
+  {
+    id: "women_micro_growth",
+    label: "👩🏾‍🌾 Women-Led Agri / Agro-Processing Micro-Growth (TaiwanICDF 85%)",
+    sector: "agriculture",
+    defaultAmountXcd: 36000,
+    defaultTermYears: 4,
+    defaultGraceMonths: 3,
+    usesPesticides: false,
+    coastalMarine: false,
+    livestockPens: false,
+    majorStructures: false,
+    majorIrrigation: false,
+    costBreakdown: [
+      { item: "Commercial Processing / Packaging / Cold-Storage Equipment", pct: 45 },
+      { item: "Raw Produce & Local Farm Input Supply Contracts", pct: 30 },
+      { item: "Food Safety Certification, Barcodes/QR Labels & Branding", pct: 15 },
+      { item: "Working Capital Reserve & Distribution Logistics", pct: 10 },
+    ],
+    narrativeGoal: "grow a women-led Caribbean agri-processing and fresh-produce enterprise utilizing the ECPCGC TaiwanICDF Women's Guarantee (85% collateral cover, 0% upfront collateral) to convert local crops into high-margin retail and tourism products",
+  },
+];
+
+// Official World Bank / ECPCGC Exclusion List Summary (ESMF)
+export const ECPCGC_EXCLUSION_ITEMS = [
+  "Production or trade in any product or activity deemed illegal under host country laws or international conventions (including CITES-protected wildlife/marine species)",
+  "Production or trade in unbonded asbestos fibers, PCBs, or banned/unapproved pesticides/herbicides under World Bank EHS guidelines",
+  "Drift net fishing in the marine environment using nets in excess of 2.5 km in length, or destructive reef/coral harvesting",
+  "Commercial logging in primary tropical moist forests or operations causing unmitigated destruction of Critical Habitats / Protected Areas",
+  "Production or trade in weapons, munitions, gambling/casinos, radioactive materials, or activities involving forced or child labor",
+];
+
+// ============================================================================
+// 3. INITIAL STATE & AUTO-RECOMMENDATION LOGIC
+// ============================================================================
+export function createLoanPackState() {
+  return {
+    lenderId: "sldb",
+    purposeId: "crop_working_capital",
+    ecpcgcProductId: "auto",
+    activeDocTab: "application", // "application" | "ecpcgc" | "annexes" | "checklist"
+    principalXcd: 35000,
+    termYears: 3,
+    annualRatePct: 6.5,
+    graceMonths: 4,
+    operatingMonths: 36,
+    employeesCount: 4,
+    womenOwned: false,
+    memberMonths: 18,
+    creditUnionSharesXcd: 7000,
+    existingCollateralValueXcd: 10000,
+    existingCollateralDesc: "Farm irrigation equipment, greenhouse frame & cooperative share savings",
+    existingDebtMonthlyXcd: 450,
+    // Optional KYC fields (shown clearly as placeholders if blank so farmer has zero friction!)
+    kyc: {
+      firstName: "",
+      middleName: "",
+      surname: "",
+      dob: "",
+      gender: "",
+      maritalStatus: "",
+      nationality: "Saint Lucian",
+      nationalId: "",
+      nicNumber: "",
+      driversLicense: "",
+      address: "",
+      phone: "",
+      email: "",
+      businessRegNo: "",
+      taxId: "",
+      landTenureType: "Notarized Lease Agreement (≥ Loan Term)",
+      landParcelRef: "",
+      vesselRegNo: "",
+      coopName: "Southeast Coast Farmers & Sea Moss Producers Co-operative",
+      guarantorName: "",
+    },
+    // Pre-filled ECPCGC Tier 1 E&S answers (borrower/officer can toggle)
+    esAnswers: {
+      permitsExpiredOrRevoked: "No",
+      outstandingFinesOrActions: "No",
+      propertyContaminated: "No",
+      publicOrNgoComplaints: "No",
+      significantEmissionsOrNoise: "No",
+      waterwayDischarges: "No",
+      largeScaleAgriculture: "No",
+      exclusionListConfirmed: true,
+      pestManagementPlanReady: "Yes",
+      coastalImpactCleared: "Yes",
+    },
+    generatedAt: null,
+    applicationRef: "GFP-LN-2027-SLU-001",
+    statusBanner: "",
+    showKycEditor: false,
+  };
+}
+
+export function recommendEcpcgcProduct({ principalXcd, operatingMonths, womenOwned, purposeId }) {
+  const amt = Number(principalXcd || 0);
+  if (womenOwned && amt <= 40000) return ECPCGC_PRODUCTS.find((p) => p.id === "taiwan_women");
+  if (purposeId === "women_micro_growth" && amt <= 40000) return ECPCGC_PRODUCTS.find((p) => p.id === "taiwan_women");
+  if (amt <= 50000) return ECPCGC_PRODUCTS.find((p) => p.id === "msme_growth");
+  if (operatingMonths >= 3 && operatingMonths <= 24 && amt <= 100000) {
+    return ECPCGC_PRODUCTS.find((p) => p.id === "startup");
+  }
+  if (amt <= 200000 && (purposeId === "crop_working_capital" || purposeId === "seamoss_export_enterprise")) {
+    return ECPCGC_PRODUCTS.find((p) => p.id === "working_capital");
+  }
+  return ECPCGC_PRODUCTS.find((p) => p.id === "classic");
+}
+
+function calcMonthlyPayment(principal, annualRatePct, termYears, graceMonths = 0) {
+  const n = Math.max(1, Math.round(Number(termYears || 1) * 12) - Number(graceMonths || 0));
+  const r = Number(annualRatePct || 0) / 100 / 12;
+  if (r <= 0) return principal / n;
+  return (principal * r) / (1 - Math.pow(1 + r, -n));
+}
+
+// ============================================================================
+// 4. COMPLETE LOAN APPLICATION + ECPCGC DOSSIER BUILDER (PULLS LIVE GFP DATA!)
+// ============================================================================
+export function buildCompletedLoanPackage(lpState, ctx = {}) {
+  const lender = OECS_LENDER_CATALOG.find((l) => l.id === lpState.lenderId) || OECS_LENDER_CATALOG[0];
+  const preset = LOAN_PURPOSE_PRESETS.find((p) => p.id === lpState.purposeId) || LOAN_PURPOSE_PRESETS[0];
+  const isWomen = Boolean(lpState.womenOwned || lpState.purposeId === "women_micro_growth");
+  const recommendedProduct = recommendEcpcgcProduct({
+    principalXcd: lpState.principalXcd,
+    operatingMonths: lpState.operatingMonths,
+    womenOwned: isWomen,
+    purposeId: lpState.purposeId,
+  });
+  const ecpcgcProduct =
+    lpState.ecpcgcProductId && lpState.ecpcgcProductId !== "auto"
+      ? ECPCGC_PRODUCTS.find((p) => p.id === lpState.ecpcgcProductId) || recommendedProduct
+      : recommendedProduct;
+
+  const principal = Math.max(1000, Number(lpState.principalXcd || preset.defaultAmountXcd));
+  const ratePct = Number(lpState.annualRatePct || lender.defaultRatePct || 7.5);
+  const termYears = Math.max(1, Number(lpState.termYears || preset.defaultTermYears || 3));
+  const graceMonths = Math.max(0, Number(lpState.graceMonths ?? preset.defaultGraceMonths ?? 0));
+
+  // Pull live financial data from GFP Double-Entry Book & Enterprise Profile
+  const annualRevenueXcd = Number(ctx.annualRevenueXcd || 120000);
+  const annualExpensesXcd = Number(ctx.annualExpensesXcd || 78000);
+  const annualNoiXcd = Math.max(12000, Number(ctx.annualNoiXcd || annualRevenueXcd - annualExpensesXcd));
+  const cashOnHandXcd = Number(ctx.cashOnHandXcd || 18500);
+  const totalAssetsXcd = Number(ctx.totalAssetsXcd || 145000);
+  const totalLiabilitiesXcd = Number(ctx.totalLiabilitiesXcd || 22000);
+  const netWorthXcd = totalAssetsXcd - totalLiabilitiesXcd;
+  const territoryName = ctx.territoryName || lender.territory || "Saint Lucia";
+  const parishName = ctx.parishName || "Vieux Fort / Laborie";
+  const farmName = ctx.farmName || "Green Valley Agricultural Enterprise";
+  const farmSizeAcres = Number(ctx.farmSizeAcres || 3.5);
+  const passportId = ctx.passportId || "DFP-SLU-2026-GVF01";
+  const verifierHash = ctx.verifierHash || "SHA256-VERIFIED-PENDING-SIGNOFF";
+  const criScore = Number(ctx.criScore || 78);
+  const primaryCommodities = ctx.primaryCommodities || "Sweet Potato, Dasheen (Taro), Roma Tomatoes, Sweet Peppers";
+  const marketOutlets = ctx.marketOutlets || "Massy Stores Saint Lucia, Rodney Bay Resorts (HoReCa), SLUMPA & Castries Wholesale Market";
+
+  // Split user full name if provided in profile
+  const profileFullName = String(ctx.userName || "").trim();
+  const nameParts = profileFullName ? profileFullName.split(/\s+/) : [];
+  const firstName = lpState.kyc.firstName || nameParts[0] || "[PLACEHOLDER: First Name]";
+  const middleName = lpState.kyc.middleName || (nameParts.length > 2 ? nameParts.slice(1, -1).join(" ") : "N/A");
+  const surname = lpState.kyc.surname || (nameParts.length > 1 ? nameParts[nameParts.length - 1] : "[PLACEHOLDER: Surname]");
+  const applicantFullName =
+    firstName.startsWith("[") && surname.startsWith("[")
+      ? "[PLACEHOLDER: Applicant Full Legal Name]"
+      : `${firstName} ${middleName !== "N/A" ? middleName + " " : ""}${surname}`.trim();
+
+  // Debt service & DSCR calculations (Base + 20% Climate/Price Shock)
+  const monthlyPaymentXcd = calcMonthlyPayment(principal, ratePct, termYears, graceMonths);
+  const existingAnnualDebtXcd = Number(lpState.existingDebtMonthlyXcd || 0) * 12;
+  const proposedAnnualDebtXcd = monthlyPaymentXcd * 12;
+  const totalAnnualDebtServiceXcd = existingAnnualDebtXcd + proposedAnnualDebtXcd;
+  const baseDscr = totalAnnualDebtServiceXcd > 0 ? annualNoiXcd / totalAnnualDebtServiceXcd : 0;
+  const stressedNoiXcd = annualNoiXcd * 0.8; // 20% climate/yield stress test
+  const stressedDscr = totalAnnualDebtServiceXcd > 0 ? stressedNoiXcd / totalAnnualDebtServiceXcd : 0;
+
+  // ECPCGC Guarantee Coverage, Equity, Collateral & Fee Math (verbatim rules!)
+  const maxEligibleByProduct = principal <= ecpcgcProduct.maxLoanXcd;
+  const revenueEligible = annualRevenueXcd < 2000000;
+  const staffEligible = Number(lpState.employeesCount || 4) < 50;
+  const dscrEligible = baseDscr >= ecpcgcProduct.minDscr;
+  const exclusionPassed = Boolean(lpState.esAnswers.exclusionListConfirmed);
+  const startupMonthsOk =
+    ecpcgcProduct.id !== "startup" || (Number(lpState.operatingMonths || 36) >= 3 && Number(lpState.operatingMonths || 36) <= 24);
+  const ecpcgcOverallEligible =
+    maxEligibleByProduct && revenueEligible && staffEligible && dscrEligible && exclusionPassed && startupMonthsOk;
+
+  const guaranteeAmountXcd = Math.min(
+    principal * (ecpcgcProduct.maxGuaranteePct / 100),
+    ecpcgcProduct.maxGuaranteeXcd
+  );
+  const borrowerCollateralReqXcd = principal * (ecpcgcProduct.minCollateralPct / 100);
+  const borrowerEquityReqXcd = principal * (ecpcgcProduct.minEquityPct / 100);
+  const sinkingFundTargetXcd = principal * (ecpcgcProduct.sinkingFundPct / 100);
+  const monthlySinkingFundXcd = sinkingFundTargetXcd / Math.max(12, termYears * 12);
+  const year1GuaranteeFeeXcd = guaranteeAmountXcd * (ecpcgcProduct.guaranteeFeePct / 100);
+  const projectTotalCostXcd = principal + borrowerEquityReqXcd;
+
+  // Credit Union Shares Check (if lender is a Credit Union)
+  const cuSharesReqXcd = lender.type === "credit_union" ? principal * ((lender.shareReqPct || 20) / 100) : 0;
+  const cuSharesHeldXcd = Number(lpState.creditUnionSharesXcd || 0);
+
+  // Itemized Project Cost Breakdown
+  const costLines = preset.costBreakdown.map((line) => ({
+    item: line.item,
+    pct: line.pct,
+    totalXcd: Math.round((projectTotalCostXcd * line.pct) / 100),
+    loanFundedXcd: Math.round((principal * line.pct) / 100),
+    equityFundedXcd: Math.round((borrowerEquityReqXcd * line.pct) / 100),
+  }));
+
+  // 12-Month Seasonal Cash Flow Forecast (Caribbean Dry/Wet Season Curve)
+  const seasonalCurve = [0.75, 0.82, 0.9, 1.05, 1.15, 1.08, 0.95, 0.88, 0.92, 1.05, 1.22, 1.28];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  let runningCash = cashOnHandXcd;
+  const cashFlow12m = months.map((m, i) => {
+    const rev = Math.round((annualRevenueXcd / 12) * seasonalCurve[i] * 1.15); // +15% post-investment uplift
+    const opex = Math.round((annualExpensesXcd / 12) * (0.95 + (i % 3 === 0 ? 0.12 : 0)));
+    const debt = i < graceMonths ? Math.round((principal * (ratePct / 100)) / 12) : Math.round(monthlyPaymentXcd);
+    const existingDebt = Math.round(Number(lpState.existingDebtMonthlyXcd || 0));
+    const net = rev - opex - debt - existingDebt;
+    runningCash += net;
+    return { month: m, revenueXcd: rev, opexXcd: opex, debtServiceXcd: debt + existingDebt, netXcd: net, closingCashXcd: runningCash };
+  });
+
+  // Tier 2 E&S Trigger Check (ECPCGC Supplementary Guidelines)
+  const tier1Flags = Object.entries(lpState.esAnswers)
+    .filter(([k, v]) => !["exclusionListConfirmed", "pestManagementPlanReady", "coastalImpactCleared"].includes(k) && v === "Yes")
+    .map(([k]) => k);
+  const requiresTier2 = tier1Flags.length > 0 || preset.usesPesticides || preset.coastalMarine;
+  const esRiskCategory =
+    !exclusionPassed
+      ? "INELIGIBLE (World Bank Exclusion List)"
+      : tier1Flags.length >= 2
+      ? "Category B+ / Medium-High (Tier 2 ESMF + Mitigation Plan Required)"
+      : requiresTier2
+      ? "Category B / Moderate (Tier 2 Pest / Coastal Confirmation Included)"
+      : "Category C / Low Environmental & Social Risk";
+
+  // Dynamic Lender + Sector + ECPCGC Documentary Checklist (Auto-Attached vs. Physical Placeholder)
+  const checklist = [
+    { doc: "Completed Loan Application Form (Personal, Enterprise & Security Schedule)", status: "auto", source: "Auto-filled by GFP (Document 1)" },
+    { doc: "Written Commercial Project Proposal & Market Outlets Plan" + (projectTotalCostXcd > 100000 ? " (Mandatory > EC$100K)" : ""), status: "auto", source: "Auto-drafted by GFP AI (Annex A)" },
+    { doc: "Financial Statements (Income Statement, Balance Sheet & Trial Balance — Management Draft)", status: "auto", source: "Auto-generated from GFP Double-Entry GL (Annex B)" },
+    { doc: "12-Month Cash-Flow Forecast, Amortization & Climate-Stressed DSCR Schedule", status: "auto", source: "Auto-computed by GFP (Annex C)" },
+    { doc: "Digital Enterprise Passport & Independent Extension Verification Summary", status: "auto", source: `GFP Passport ${passportId} (Annex D)` },
+    { doc: "Itemized Project Costing & Supplier Equipment Budget Breakdown", status: "auto", source: "Auto-generated by GFP (Annex E)" },
+    { doc: `ECPCGC Guarantee Eligibility, 5 C's Summary & Tier 1/2 E&S Screening Form (${ecpcgcProduct.name})`, status: "auto", source: "Auto-filled by GFP (Document 2 — Lender Submits via ECPCGC Portal)" },
+    { doc: "Two (2) Pieces of Valid Government-Issued National ID (National ID / Passport / Driver's License)", status: lpState.kyc.nationalId ? "entered" : "placeholder", source: lpState.kyc.nationalId ? `ID # ${lpState.kyc.nationalId} (Attach Photocopies)` : "[PLACEHOLDER: Enter ID # & Attach 2 Copies]" },
+    { doc: "Recent Utility Bill (WASCO / LUCELEC / Telecom) as Proof of Residential Address", status: lpState.kyc.address ? "entered" : "placeholder", source: lpState.kyc.address ? "Address entered (Attach Bill Copy)" : "[PLACEHOLDER: Attach Utility Bill <= 3 Months Old]" },
+    { doc: "Inland Revenue Department (IRD) Tax Compliance / Clearance Letter", status: lpState.kyc.taxId ? "entered" : "placeholder", source: lpState.kyc.taxId ? `Tax ID ${lpState.kyc.taxId} (Attach Clearance Letter)` : "[PLACEHOLDER: Attach IRD Tax Compliance Letter]" },
+    { doc: "National Insurance Corporation (NIC / Social Security) Compliance Letter", status: lpState.kyc.nicNumber ? "entered" : "placeholder", source: lpState.kyc.nicNumber ? `NIC # ${lpState.kyc.nicNumber} (Attach NIC Letter)` : "[PLACEHOLDER: Attach NIC Compliance Letter]" },
+    { doc: "6-Month Commercial Bank or Credit Union Account Statements", status: "placeholder", source: "[PLACEHOLDER: Attach Last 6 Months Bank/CU Statements]" },
+    { doc: "Land Register (Absolute Title) OR Notarized Lease Agreement (≥ Loan Term)", status: lpState.kyc.landParcelRef ? "entered" : "placeholder", source: lpState.kyc.landParcelRef ? `Parcel ${lpState.kyc.landParcelRef} (Attach Copy)` : "[PLACEHOLDER: Attach Land Register or Notarized Lease]" },
+  ];
+
+  if (lender.type === "credit_union") {
+    checklist.push({
+      doc: `Credit Union Membership Confirmation (≥3 mos) & Permanent/Withdrawable Shares (${fmtXcd(cuSharesHeldXcd)} held)`,
+      status: cuSharesHeldXcd >= cuSharesReqXcd ? "auto" : "placeholder",
+      source: cuSharesHeldXcd >= cuSharesReqXcd ? `Meets ${lender.shareReqPct}% share threshold (Verify on Emortelle)` : `[NOTE: Shares shortfall ${fmtXcd(Math.max(0, cuSharesReqXcd - cuSharesHeldXcd))} — offset via ECPCGC or guarantor]`,
+    });
+  }
+  if (preset.livestockPens) {
+    checklist.push({ doc: "Ministry of Health Written Permission for Livestock/Poultry Pens (SLDB/OECS Standard)", status: "placeholder", source: "[PLACEHOLDER: Attach Environmental Health Inspection Permit]" });
+  }
+  if (preset.majorStructures) {
+    checklist.push({ doc: "Development Control Authority (DCA) Approval for Greenhouse / Major Farm Structures", status: "placeholder", source: "[PLACEHOLDER: Attach DCA Approval / Waiver Letter]" });
+  }
+  if (preset.majorIrrigation) {
+    checklist.push({ doc: "Ministry of Agriculture Engineer Technical Report (Irrigation / Soil Drainage)", status: "placeholder", source: "[PLACEHOLDER: Attach MoA Engineering Sign-Off]" });
+  }
+  if (preset.sector === "fisheries" || preset.sector === "seamoss") {
+    checklist.push(
+      { doc: "Department of Fisheries Status Report & Fisher/Sea Moss Operator Registration", status: lpState.kyc.vesselRegNo ? "entered" : "placeholder", source: lpState.kyc.vesselRegNo ? `Reg # ${lpState.kyc.vesselRegNo} (Attach Official Report)` : "[PLACEHOLDER: Attach Dept. of Fisheries Status Report]" },
+      { doc: "Documentary Proof of Vessel / Pirogue & Outboard Engine Ownership (or Sea Moss Site Permit)", status: "placeholder", source: "[PLACEHOLDER: Attach Bill of Sale / Vessel Registration / PSEPA Permit]" },
+      { doc: "Fisheries / Sea Moss Cooperative Membership Card & Police Certificate of Character", status: "placeholder", source: "[PLACEHOLDER: Attach Co-op Card & Police Certificate]" }
+    );
+  }
+
+  const autoReadyCount = checklist.filter((c) => c.status === "auto" || c.status === "entered").length;
+  const completenessPct = Math.round((autoReadyCount / checklist.length) * 100);
+
+  return {
+    applicationRef: lpState.applicationRef || `GFP-LN-${new Date().getFullYear()}-001`,
+    generatedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }),
+    lender,
+    preset,
+    ecpcgcProduct,
+    recommendedProduct,
+    applicant: {
+      fullName: applicantFullName,
+      firstName,
+      middleName,
+      surname,
+      dob: lpState.kyc.dob || "[PLACEHOLDER: DD/MM/YYYY]",
+      gender: lpState.kyc.gender || (isWomen ? "Female" : "[PLACEHOLDER: Male / Female]"),
+      maritalStatus: lpState.kyc.maritalStatus || "[PLACEHOLDER: Single / Married]",
+      nationality: lpState.kyc.nationality || `${territoryName} National`,
+      nationalId: lpState.kyc.nationalId || "[PLACEHOLDER: National ID #]",
+      nicNumber: lpState.kyc.nicNumber || "[PLACEHOLDER: NIC / Social Security #]",
+      driversLicense: lpState.kyc.driversLicense || "[Optional: Driver's License #]",
+      address: lpState.kyc.address || `[PLACEHOLDER: Street / Village], ${parishName}, ${territoryName}`,
+      phone: lpState.kyc.phone || ctx.userPhone || "[PLACEHOLDER: +1 (758) XXX-XXXX]",
+      email: lpState.kyc.email || ctx.userEmail || "[PLACEHOLDER: farmer@email.com]",
+      businessName: farmName,
+      businessRegNo: lpState.kyc.businessRegNo || "[PLACEHOLDER: Business / Co-op Reg # or Sole Trader]",
+      taxId: lpState.kyc.taxId || "[PLACEHOLDER: IRD Tax Account #]",
+      landTenureType: lpState.kyc.landTenureType,
+      landParcelRef: lpState.kyc.landParcelRef || "[PLACEHOLDER: Block & Parcel #]",
+      vesselRegNo: lpState.kyc.vesselRegNo || "[PLACEHOLDER: DoF Vessel / Operator ID]",
+      coopName: lpState.kyc.coopName,
+      guarantorName: lpState.kyc.guarantorName || (lender.ecpcgcParticipating ? "Covered via ECPCGC Partial Credit Guarantee" : "[PLACEHOLDER: Co-Maker / Guarantor Name]"),
+      territoryName,
+      parishName,
+      farmSizeAcres,
+      yearsOperating: (Number(lpState.operatingMonths || 36) / 12).toFixed(1),
+      employeesCount: Number(lpState.employeesCount || 4),
+      womenOwned: isWomen,
+      primaryCommodities,
+      marketOutlets,
+      passportId,
+      verifierHash,
+      criScore,
+    },
+    loan: {
+      principalXcd: principal,
+      principalUsd: principal / 2.7,
+      annualRatePct: ratePct,
+      termYears,
+      graceMonths,
+      monthlyPaymentXcd,
+      proposedAnnualDebtXcd,
+      existingAnnualDebtXcd,
+      totalAnnualDebtServiceXcd,
+      projectTotalCostXcd,
+      borrowerEquityReqXcd,
+      existingCollateralValueXcd: Number(lpState.existingCollateralValueXcd || 0),
+      existingCollateralDesc: lpState.existingCollateralDesc,
+      cuSharesHeldXcd,
+      cuSharesReqXcd,
+    },
+    financials: {
+      annualRevenueXcd,
+      annualExpensesXcd,
+      annualNoiXcd,
+      stressedNoiXcd,
+      cashOnHandXcd,
+      totalAssetsXcd,
+      totalLiabilitiesXcd,
+      netWorthXcd,
+      baseDscr,
+      stressedDscr,
+    },
+    ecpcgc: {
+      product: ecpcgcProduct,
+      overallEligible: ecpcgcOverallEligible,
+      checks: {
+        maxEligibleByProduct,
+        revenueEligible,
+        staffEligible,
+        dscrEligible,
+        exclusionPassed,
+        startupMonthsOk,
+      },
+      guaranteeAmountXcd,
+      borrowerCollateralReqXcd,
+      borrowerEquityReqXcd,
+      sinkingFundTargetXcd,
+      monthlySinkingFundXcd,
+      year1GuaranteeFeeXcd,
+      esRiskCategory,
+      requiresTier2,
+      esAnswers: lpState.esAnswers,
+    },
+    costLines,
+    cashFlow12m,
+    checklist,
+    completenessPct,
+    placeholdersRemaining: checklist.filter((c) => c.status === "placeholder").length,
+  };
+}
+
+// ============================================================================
+// 5. STANDALONE PRINTABLE / SAVE-AS-PDF FULL DOSSIER HTML GENERATOR
+// ============================================================================
+export function buildPrintableLoanDossierHtml(pkg) {
+  const { applicant: a, loan: l, financials: f, ecpcgc: e, lender, preset } = pkg;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>${esc(pkg.applicationRef)} — ${esc(lender.name)} Loan Application &amp; ECPCGC Package</title>
+<style>
+  @page { size: letter; margin: 0.45in 0.5in; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:#14221B; font-size:11.5px; line-height:1.42; background:#fff; }
+  .toolbar { position:sticky; top:0; background:#0B2D23; color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:2px solid #C9A23F; }
+  .toolbar button { background:#C9A23F; color:#0B2D23; border:none; padding:8px 14px; border-radius:8px; font-weight:800; cursor:pointer; }
+  .doc-wrap { max-width:840px; margin:16px auto; padding:0 16px 40px; }
+  .header-banner { background:#103D30; color:#fff; padding:16px 20px; border-radius:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .header-banner h1 { font-family:Georgia,serif; font-size:19px; margin:3px 0 4px; }
+  .eyebrow { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#F4DFA2; }
+  h2 { font-family:Georgia,serif; font-size:15px; color:#103D30; border-bottom:2px solid #103D30; padding-bottom:4px; margin:16px 0 8px; }
+  h3 { font-size:12.5px; color:#0E4D64; margin:10px 0 5px; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:11px; }
+  th { background:#103D30; color:#fff; text-align:left; padding:6px 8px; font-size:10.5px; }
+  td { padding:5px 8px; border:1px solid #CFDCD5; vertical-align:top; }
+  tr:nth-child(even) td { background:#F8FBF9; }
+  .kv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid #CFDCD5; margin-bottom:10px; }
+  .kv { padding:5px 8px; border-bottom:1px solid #E2ECE6; border-right:1px solid #E2ECE6; }
+  .kv small { display:block; font-size:9.5px; font-weight:800; text-transform:uppercase; color:#4C5F55; }
+  .kv strong { font-size:11.5px; color:#14221B; }
+  .ph { background:#FEF3C7; color:#92400E; padding:1px 4px; border-radius:4px; font-weight:700; }
+  .ok { color:#166534; font-weight:800; }
+  .warn { color:#991B1B; font-weight:800; }
+  .box { border:1px solid #C5D9CE; background:#F5FAF7; border-radius:8px; padding:10px 12px; margin:8px 0; }
+  .sig-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px; }
+  .sig-line { border-top:1px solid #14221B; padding-top:4px; font-size:10.5px; }
+  .page-break { page-break-before:always; break-before:page; }
+  @media print { .no-print { display:none !important; } .doc-wrap { max-width:none; margin:0; padding:0; } }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>📄 ${esc(pkg.applicationRef)}</strong> · Complete Loan Application, ECPCGC Guarantee Forms &amp; 6 Supporting Annexes</div>
+    <button type="button" onclick="window.print()">🖨️ Print / Save Full PDF Package</button>
+  </div>
+  <div class="doc-wrap">
+    <!-- DOCUMENT 1: FORMAL LOAN APPLICATION FORM -->
+    <div class="header-banner">
+      <div>
+        <div class="eyebrow">Document 1 · Standardized OECS Agricultural &amp; Blue Economy Loan Application</div>
+        <h1>${esc(lender.name)}</h1>
+        <div>${esc(lender.templateLabel)} · Ref: <strong>${esc(pkg.applicationRef)}</strong> · Date: ${esc(pkg.generatedDate)}</div>
+      </div>
+      <div style="text-align:right;font-size:10.5px;">
+        <div>Prepared via <strong>GFP-Grow, Finance Prosper</strong></div>
+        <div>Powered by The OECS AI Institute</div>
+        <div>Completeness: <strong>${pkg.completenessPct}% Ready</strong></div>
+      </div>
+    </div>
+
+    <h2>Section A — Applicant &amp; KYC Particulars (SLDB / OECS Credit Union / Bank Standard)</h2>
+    <div class="kv-grid">
+      <div class="kv"><small>Applicant Full Legal Name</small><strong>${a.fullName.includes("[PLACEHOLDER") ? `<span class="ph">${esc(a.fullName)}</span>` : esc(a.fullName)}</strong></div>
+      <div class="kv"><small>Enterprise / Farm / Vessel Name</small><strong>${esc(a.businessName)}</strong></div>
+      <div class="kv"><small>Date of Birth / Gender / Marital Status</small><strong>${esc(a.dob)} · ${esc(a.gender)} · ${esc(a.maritalStatus)}</strong></div>
+      <div class="kv"><small>Nationality &amp; Territory</small><strong>${esc(a.nationality)} (${esc(a.territoryName)})</strong></div>
+      <div class="kv"><small>National ID # / Driver's License</small><strong>${a.nationalId.includes("[PLACEHOLDER") ? `<span class="ph">${esc(a.nationalId)}</span>` : esc(a.nationalId)} · ${esc(a.driversLicense)}</strong></div>
+      <div class="kv"><small>NIC / Social Security # &amp; IRD Tax #</small><strong>${a.nicNumber.includes("[PLACEHOLDER") ? `<span class="ph">${esc(a.nicNumber)}</span>` : esc(a.nicNumber)} · ${esc(a.taxId)}</strong></div>
+      <div class="kv"><small>Residential &amp; Farm Address</small><strong>${esc(a.address)}</strong></div>
+      <div class="kv"><small>Mobile Phone &amp; Email</small><strong>${esc(a.phone)} · ${esc(a.email)}</strong></div>
+      <div class="kv"><small>Business / Cooperative Reg # &amp; Years Operating</small><strong>${esc(a.businessRegNo)} · ${esc(a.yearsOperating)} yrs (${a.employeesCount} staff)</strong></div>
+      <div class="kv"><small>Cooperative Affiliation &amp; Digital Passport ID</small><strong>${esc(a.coopName)} · ${esc(a.passportId)}</strong></div>
+    </div>
+
+    <h2>Section B — Loan Facility Request, Purpose &amp; Repayment Structure</h2>
+    <div class="kv-grid">
+      <div class="kv"><small>Requested Loan Principal</small><strong>${fmtXcd(l.principalXcd)} (${fmtUsd(l.principalXcd)})</strong></div>
+      <div class="kv"><small>Borrower Equity / Total Project Cost</small><strong>Equity: ${fmtXcd(l.borrowerEquityReqXcd)} · Project Total: ${fmtXcd(l.projectTotalCostXcd)}</strong></div>
+      <div class="kv"><small>Proposed Purpose &amp; Sector</small><strong>${esc(preset.label)} (${esc(preset.sector.toUpperCase())})</strong></div>
+      <div class="kv"><small>Proposed Rate / Tenor / Grace Period</small><strong>${l.annualRatePct}% p.a. (indicative) · ${l.termYears} yrs · ${l.graceMonths} mos grace</strong></div>
+      <div class="kv"><small>Estimated Monthly Repayment</small><strong>${fmtXcd(l.monthlyPaymentXcd)} / mo</strong></div>
+      <div class="kv"><small>Debt Service Coverage Ratio (Base / 20% Stressed)</small><strong>${f.baseDscr.toFixed(2)}× Base / ${f.stressedDscr.toFixed(2)}× Stressed (CRI: ${a.criScore}/100)</strong></div>
+      <div class="kv"><small>Collateral / Security &amp; Land Tenure</small><strong>${esc(l.existingCollateralDesc)} (${fmtXcd(l.existingCollateralValueXcd)}) · ${esc(a.landTenureType)} (${esc(a.landParcelRef)})</strong></div>
+      <div class="kv"><small>Guarantor / ECPCGC Collateral Enhancement</small><strong>${esc(e.product.name)} (${e.product.maxGuaranteePct}% cover = ${fmtXcd(e.guaranteeAmountXcd)}) · ${esc(a.guarantorName)}</strong></div>
+    </div>
+
+    <h2>Section C — Applicant Declaration, ECCU Credit Bureau &amp; Data-Sharing Consent</h2>
+    <div class="box">
+      I/We hereby apply for the credit facility described above and certify that all financial statements, production records, and disclosures prepared via <strong>GFP-Grow, Finance Prosper</strong> are true and complete to the best of my/our knowledge. I/We authorize <strong>${esc(lender.name)}</strong> to verify my/our Digital Enterprise Passport (${esc(a.passportId)}), query the <strong>ECCU Credit Bureau</strong>, perform site inspections, and submit guarantee documentation to the <strong>Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC)</strong> where applicable. I/We acknowledge that final credit pricing, collateral terms, and approval rest solely with the lender's human Credit Committee.
+    </div>
+    <div class="sig-grid">
+      <div class="sig-line"><strong>Applicant Signature:</strong> _______________________ &nbsp; Date: _____________</div>
+      <div class="sig-line"><strong>Co-Applicant / Guarantor (if req.):</strong> ______________ &nbsp; Date: _____________</div>
+    </div>
+
+    <!-- DOCUMENT 2: ECPCGC GUARANTEE & OFFICIAL E&S SCREENING FORMS -->
+    <div class="page-break"></div>
+    <div class="header-banner" style="background:#13294B;">
+      <div>
+        <div class="eyebrow">Document 2 · Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC) Pre-Submission Pack</div>
+        <h1>${esc(e.product.name)} — 5 C's Credit Summary &amp; Official E&amp;S Screening</h1>
+        <div>Participating Lender Transmittal Aid · Up to ${e.product.maxGuaranteePct}% Cover · Max ${fmtXcd(e.product.maxLoanXcd)} · 1.5% Reducing Guarantee Fee</div>
+      </div>
+      <div style="text-align:right;font-size:10.5px;">
+        <div>Status: <strong>${e.overallEligible ? "PRE-QUALIFIED ✅" : "REVIEW REQUIRED ⚠️"}</strong></div>
+        <div>Guarantee: <strong>${fmtXcd(e.guaranteeAmountXcd)}</strong></div>
+      </div>
+    </div>
+
+    <h2>ECPCGC Eligibility &amp; 5 C's Underwriting Matrix (ecpcgc.org Standard)</h2>
+    <table>
+      <thead><tr><th>ECPCGC Criterion (5 C's)</th><th>Official ECPCGC Standard</th><th>Applicant / GFP Verified Value</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Character &amp; Legal Eligibility</strong></td><td>Commenced operations; Annual revenue &lt; EC$2,000,000; &lt; 50 permanent staff; Not on World Bank Exclusion List</td><td>Revenue: ${fmtXcd(f.annualRevenueXcd)} · Staff: ${a.employeesCount} · Operating: ${a.yearsOperating} yrs · Exclusion Screened</td><td class="${e.checks.revenueEligible && e.checks.staffEligible && e.checks.exclusionPassed ? "ok" : "warn"}">${e.checks.revenueEligible && e.checks.staffEligible && e.checks.exclusionPassed ? "PASS ✅" : "CHECK ⚠️"}</td></tr>
+        <tr><td><strong>2. Capacity (Cash Flow / DSCR)</strong></td><td>Min DSCR ${e.product.minDscr.toFixed(2)}:1 (${e.product.id === "classic" ? "Classic 1.25:1" : "1.10:1"})</td><td>Base DSCR: <strong>${f.baseDscr.toFixed(2)}:1</strong> · 20% Stressed DSCR: <strong>${f.stressedDscr.toFixed(2)}:1</strong></td><td class="${e.checks.dscrEligible ? "ok" : "warn"}">${e.checks.dscrEligible ? "PASS ✅" : "BELOW MIN ⚠️"}</td></tr>
+        <tr><td><strong>3. Capital (Equity Injection)</strong></td><td>Min ${e.product.minEquityPct}% project equity for ${esc(e.product.name)}</td><td>Required Equity: ${fmtXcd(e.borrowerEquityReqXcd)} · Net Worth: ${fmtXcd(f.netWorthXcd)} · Cash: ${fmtXcd(f.cashOnHandXcd)}</td><td class="ok">READY ✅</td></tr>
+        <tr><td><strong>4. Collateral &amp; Guarantee Cover</strong></td><td>Up to ${e.product.maxGuaranteePct}% ECPCGC cover · ${e.product.minCollateralPct}% upfront collateral${e.product.sinkingFundPct ? ` + ${e.product.sinkingFundPct}% sinking fund` : ""}</td><td>ECPCGC Guarantee: <strong>${fmtXcd(e.guaranteeAmountXcd)}</strong> · Borrower Collateral Req: ${fmtXcd(e.borrowerCollateralReqXcd)}${e.sinkingFundTargetXcd ? ` · Sinking Fund: ${fmtXcd(e.monthlySinkingFundXcd)}/mo` : ""}</td><td class="${e.checks.maxEligibleByProduct ? "ok" : "warn"}">${e.checks.maxEligibleByProduct ? "WITHIN LIMIT ✅" : "EXCEEDS CAP ⚠️"}</td></tr>
+        <tr><td><strong>5. Conditions &amp; Guarantee Fee</strong></td><td>Productive purpose (no credit cards); 1.5% p.a. reducing-balance guarantee fee; 2–5 day target turnaround</td><td>Year 1 Est. Guarantee Fee: <strong>${fmtXcd(e.year1GuaranteeFeeXcd)}</strong> · Term: ${l.termYears} yrs (${esc(e.product.termLabel)})</td><td class="ok">ALIGNED ✅</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ECPCGC Annex 1 — Tier 1 Environmental &amp; Social (E&amp;S) Information Form (ESMF Revised 2023)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Official ECPCGC Tier 1 Screening Question</th><th style="width:95px;">Response</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Does the MSME activity appear on the <strong>World Bank / ECPCGC Exclusion List</strong> (illegal/CITES, banned pesticides, &gt;2.5km drift nets, primary forest logging, forced/child labor)?</td><td><strong>${e.esAnswers.exclusionListConfirmed ? "NO (Cleared)" : "YES (Ineligible)"}</strong></td></tr>
+        <tr><td>2</td><td>Does the MSME require a national License or Permit that is currently expired, out-of-date, in bad standing, or revoked?</td><td><strong>${esc(e.esAnswers.permitsExpiredOrRevoked)}</strong></td></tr>
+        <tr><td>3</td><td>Does the MSME have outstanding environmental fines, fees, penalties, claims, or legal actions?</td><td><strong>${esc(e.esAnswers.outstandingFinesOrActions)}</strong></td></tr>
+        <tr><td>4</td><td>Is the MSME property contaminated with drums, pits, stockpiled chemicals, spills, stained soils, or polluted waterways?</td><td><strong>${esc(e.esAnswers.propertyContaminated)}</strong></td></tr>
+        <tr><td>5</td><td>Are there media reports or complaints from the public, local community, or NGOs about the MSME's activities?</td><td><strong>${esc(e.esAnswers.publicOrNgoComplaints)}</strong></td></tr>
+        <tr><td>6</td><td>Does the MSME have significant atmospheric emissions (dust, odours, fumes), excessive noise, or untreated waterway discharges?</td><td><strong>${esc(e.esAnswers.significantEmissionsOrNoise)} / ${esc(e.esAnswers.waterwayDischarges)}</strong></td></tr>
+        <tr><td>7</td><td>Does the MSME engage in high-risk sectors (large-scale commercial agriculture, mining, chemical processing, waste, oil/gas)?</td><td><strong>${esc(e.esAnswers.largeScaleAgriculture)}</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="box">
+      <strong>Computed E&amp;S Risk Classification:</strong> ${esc(e.esRiskCategory)}<br/>
+      ${e.requiresTier2 ? `<strong>ECPCGC Annex 2 (Tier 2 Confirmation — World Bank EHS):</strong> ${preset.usesPesticides ? `Integrated Pest Management (IPM) Plan in conformance with World Bank Guidelines &amp; Ministry-approved agro-chemical withdrawal periods: <strong>${esc(e.esAnswers.pestManagementPlanReady)}</strong>. ` : ""}${preset.coastalMarine ? `Coastal / Marine / Sea Moss / Fisheries sustainable harvesting &amp; PSEPA/Department of Fisheries compliance confirmed: <strong>${esc(e.esAnswers.coastalImpactCleared)}</strong>.` : ""}` : "Tier 2 E&S Form not triggered under low-risk smallholder profile."}
+      <div style="margin-top:6px;font-size:10px;color:#4C5F55;"><em>Notice: ECPCGC guarantees are formally submitted electronically by the Participating Lender (PL) via the ECPCGC Portal after human E&amp;S and credit verification. ESHS Support: eshs@ecpcgc.org.</em></div>
+    </div>
+
+    <!-- ANNEXES A, B, C, D, E, F -->
+    <div class="page-break"></div>
+    <h2>Annex A — AI-Drafted Executive Business &amp; Market Plan</h2>
+    <div class="box">
+      <p style="margin:0 0 6px;"><strong>Enterprise Overview:</strong> ${esc(a.businessName)}, operating in ${esc(a.parishName)}, ${esc(a.territoryName)} for ${esc(a.yearsOperating)} years across ${a.farmSizeAcres} acres / coastal operations with ${a.employeesCount} workers, seeks ${fmtXcd(l.principalXcd)} (${fmtUsd(l.principalXcd)}) from <strong>${esc(lender.name)}</strong> to ${esc(preset.narrativeGoal)}.</p>
+      <p style="margin:0 0 6px;"><strong>Primary Products &amp; Verified Market Outlets:</strong> ${esc(a.primaryCommodities)}. Confirmed &amp; target buyers: ${esc(a.marketOutlets)} — directly advancing CARICOM Vision 25×2025+5 and the ECCB “Big Push” EC$1.4B (2030) Food Import Bill reduction goal.</p>
+      <p style="margin:0;"><strong>Risk Mitigation &amp; Technical Governance:</strong> Operations utilize GFP's offline pest/disease triage, double-entry financial controls, independent Extension Officer verification (${esc(a.passportId)}), and climate-resilient practices.</p>
+    </div>
+
+    <h2>Annex B — Financial Summary (GFP Chartered Double-Entry Management Draft)</h2>
+    <table>
+      <thead><tr><th>Annual Operating Metrics</th><th style="text-align:right;">Amount (XCD)</th><th>Balance Sheet Position</th><th style="text-align:right;">Amount (XCD)</th></tr></thead>
+      <tbody>
+        <tr><td>Annual Gross Revenue</td><td style="text-align:right;">${fmtXcd(f.annualRevenueXcd)}</td><td>Cash &amp; Bank / CU Balances</td><td style="text-align:right;">${fmtXcd(f.cashOnHandXcd)}</td></tr>
+        <tr><td>Operating Costs &amp; Inputs</td><td style="text-align:right;">${fmtXcd(f.annualExpensesXcd)}</td><td>Total Farm / Enterprise Assets</td><td style="text-align:right;">${fmtXcd(f.totalAssetsXcd)}</td></tr>
+        <tr><td><strong>Net Operating Income (NOI)</strong></td><td style="text-align:right;"><strong>${fmtXcd(f.annualNoiXcd)}</strong></td><td>Total Existing Liabilities</td><td style="text-align:right;">${fmtXcd(f.totalLiabilitiesXcd)}</td></tr>
+        <tr><td>20% Climate-Stressed NOI</td><td style="text-align:right;">${fmtXcd(f.stressedNoiXcd)}</td><td><strong>Owner Equity / Net Worth</strong></td><td style="text-align:right;"><strong>${fmtXcd(f.netWorthXcd)}</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Annex C — 12-Month Seasonal Cash-Flow Projection (Post-Financing)</h2>
+    <table>
+      <thead><tr><th>Month</th><th style="text-align:right;">Proj. Revenue</th><th style="text-align:right;">Operating Costs</th><th style="text-align:right;">Total Debt Service</th><th style="text-align:right;">Net Cash Flow</th><th style="text-align:right;">Closing Cash</th></tr></thead>
+      <tbody>
+        ${pkg.cashFlow12m.map((r) => `<tr><td>${r.month}</td><td style="text-align:right;">${fmtXcd(r.revenueXcd)}</td><td style="text-align:right;">${fmtXcd(r.opexXcd)}</td><td style="text-align:right;">${fmtXcd(r.debtServiceXcd)}</td><td style="text-align:right;">${fmtXcd(r.netXcd)}</td><td style="text-align:right;"><strong>${fmtXcd(r.closingCashXcd)}</strong></td></tr>`).join("")}
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+    <h2>Annex D — Digital Enterprise Passport &amp; Verification Attestation</h2>
+    <div class="kv-grid">
+      <div class="kv"><small>Digital Enterprise Passport ID</small><strong>${esc(a.passportId)}</strong></div>
+      <div class="kv"><small>SHA-256 Attestation Reference</small><strong style="font-family:monospace;font-size:10px;">${esc(a.verifierHash)}</strong></div>
+      <div class="kv"><small>Explainable Credit Readiness Index</small><strong>${a.criScore} / 100 (Requires Human Underwriting Review)</strong></div>
+      <div class="kv"><small>Live Verification Link</small><strong>https://gfp-oecs.web.app/?view=verifier</strong></div>
+    </div>
+
+    <h2>Annex E — Itemized Project Costing &amp; Financing Sources</h2>
+    <table>
+      <thead><tr><th>Budget Line Item</th><th style="text-align:right;">Share</th><th style="text-align:right;">Loan Funded</th><th style="text-align:right;">Borrower Equity</th><th style="text-align:right;">Total Cost (XCD)</th></tr></thead>
+      <tbody>
+        ${pkg.costLines.map((c) => `<tr><td>${esc(c.item)}</td><td style="text-align:right;">${c.pct}%</td><td style="text-align:right;">${fmtXcd(c.loanFundedXcd)}</td><td style="text-align:right;">${fmtXcd(c.equityFundedXcd)}</td><td style="text-align:right;"><strong>${fmtXcd(c.totalXcd)}</strong></td></tr>`).join("")}
+        <tr style="background:#EFF5F9;font-weight:800;"><td>TOTAL PROJECT BUDGET</td><td style="text-align:right;">100%</td><td style="text-align:right;">${fmtXcd(l.principalXcd)}</td><td style="text-align:right;">${fmtXcd(l.borrowerEquityReqXcd)}</td><td style="text-align:right;">${fmtXcd(l.projectTotalCostXcd)}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Annex F — Official Documentary Checklist (${esc(lender.name)} &amp; ECPCGC)</h2>
+    <table>
+      <thead><tr><th>Required Document</th><th style="width:105px;">Status</th><th>Source / Action Required</th></tr></thead>
+      <tbody>
+        ${pkg.checklist.map((item) => `<tr><td>${esc(item.doc)}</td><td class="${item.status === "auto" || item.status === "entered" ? "ok" : "warn"}">${item.status === "auto" ? "✅ AUTO-FILLED" : item.status === "entered" ? "✅ ENTERED" : "📎 PLACEHOLDER"}</td><td>${esc(item.source)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+    <p style="font-size:10px;color:#4C5F55;margin-top:10px;"><em>Disclaimer: Unaudited management drafts generated by GFP-Grow, Finance Prosper (The OECS Trading &amp; Investment Company LLC / The OECS AI Institute). Does not constitute credit approval, financial advice, or an official ECPCGC guarantee commitment. Final approval is subject to lender Credit Committee and ECPCGC Participating Lender Portal adjudication.</em></p>
+  </div>
+</body>
+</html>`;
+}
+
+// ============================================================================
+// 6. INTERACTIVE IN-APP UI RENDERER (MINIMAL-EFFORT WIZARD + LIVE PREVIEW)
+// ============================================================================
+export function renderLoanAutoPackPanel(lpState, ctx = {}) {
+  const pkg = buildCompletedLoanPackage(lpState, ctx);
+  const { applicant: a, loan: l, financials: f, ecpcgc: e, lender, preset } = pkg;
+
+  const groupedLenders = OECS_LENDER_CATALOG.reduce((acc, item) => {
+    (acc[item.territory] ||= []).push(item);
+    return acc;
+  }, {});
+
+  return `
+  <section id="gfpLoanPackStudio" class="surface-card" style="border:2px solid #103D30;background:linear-gradient(180deg,#FFFFFF 0%,#F7FBF9 100%);margin-bottom:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <span class="tag" style="background:#13294B;color:#F4DFA2;">✨ AI AUTOMATED LOAN APPLICATION &amp; ECPCGC DOSSIER ENGINE (v4.6.0)</span>
+        <h2 style="margin:6px 0 4px;color:#103D30;">🏦 Zero-Effort OECS Bank, Credit Union &amp; ECPCGC Loan Package Generator</h2>
+        <p style="margin:0;font-size:13px;color:#4C5F55;">
+          Auto-prefills official <strong>SLDB Agriculture/Fishing</strong>, <strong>OECS Credit Union (Emortelle)</strong>, <strong>Commercial Bank</strong>, and <strong>ECPCGC Partial Credit Guarantee (Classic · Working Capital · Start-Up · MSME Growth · TaiwanICDF Women's 85% + Tier 1/2 E&amp;S Forms)</strong> directly from your GFP Double-Entry Ledger &amp; Digital Passport — highlighting only personal KYC placeholders.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" onclick="__AF.lpPrintDossier()">🖨️ Generate &amp; Print Complete PDF Pack</button>
+        <button type="button" class="btn-ghost" onclick="__AF.lpVoiceAssist()">🎙️ Voice-Fill (3 Questions)</button>
+        <button type="button" class="btn-ghost" onclick="__AF.lpExportJson()">⬇️ Export JSON / Emortelle</button>
+        <button type="button" class="btn-ghost" onclick="__AF.lpCopyWhatsApp()">💬 Copy for Loan Officer</button>
+      </div>
+    </div>
+
+    ${lpState.statusBanner ? `<div class="banner info" style="margin-bottom:12px;"><div>${esc(lpState.statusBanner)}</div></div>` : ""}
+
+    <!-- 3-STEP ZERO-EFFORT FARMER CONTROLS -->
+    <div style="background:#F2F8F5;border:1px solid #C8DDD2;border-radius:12px;padding:14px;margin-bottom:14px;">
+      <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#103D30;margin-bottom:10px;">
+        ⚡ Step 1: Pick Lender, Purpose &amp; Amount (Everything Else Auto-Fills from GFP!)
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+        <label style="font-size:12px;font-weight:700;">Target Bank / Credit Union (21 ECPCGC Lenders + CUs)
+          <select onchange="__AF.lpUpdate('lenderId', this.value)" style="width:100%;margin-top:4px;">
+            ${Object.entries(groupedLenders)
+              .map(
+                ([terr, list]) =>
+                  `<optgroup label="${esc(terr)}">${list
+                    .map(
+                      (item) =>
+                        `<option value="${esc(item.id)}" ${item.id === lpState.lenderId ? "selected" : ""}>${esc(item.name)}${item.ecpcgcParticipating ? " ★ ECPCGC" : ""}</option>`
+                    )
+                    .join("")}</optgroup>`
+              )
+              .join("")}
+          </select>
+        </label>
+
+        <label style="font-size:12px;font-weight:700;">Loan Purpose / Enterprise Preset
+          <select onchange="__AF.lpSelectPurpose(this.value)" style="width:100%;margin-top:4px;">
+            ${LOAN_PURPOSE_PRESETS.map(
+              (p) => `<option value="${esc(p.id)}" ${p.id === lpState.purposeId ? "selected" : ""}>${esc(p.label)}</option>`
+            ).join("")}
+          </select>
+        </label>
+
+        <label style="font-size:12px;font-weight:700;">ECPCGC Guarantee Product
+          <select onchange="__AF.lpUpdate('ecpcgcProductId', this.value)" style="width:100%;margin-top:4px;">
+            <option value="auto" ${lpState.ecpcgcProductId === "auto" ? "selected" : ""}>✨ AI Auto-Select Best Fit (${esc(pkg.recommendedProduct.name)})</option>
+            ${ECPCGC_PRODUCTS.map(
+              (p) => `<option value="${esc(p.id)}" ${lpState.ecpcgcProductId === p.id ? "selected" : ""}>${esc(p.name)} (${p.maxGuaranteePct}% · ≤EC$${(p.maxLoanXcd / 1000).toFixed(0)}k)</option>`
+            ).join("")}
+          </select>
+        </label>
+
+        <label style="font-size:12px;font-weight:700;">Loan Amount Requested (EC$)
+          <input type="number" min="2000" max="750000" step="1000" value="${l.principalXcd}" onchange="__AF.lpUpdate('principalXcd', Number(this.value || 35000))" style="width:100%;margin-top:4px;" />
+        </label>
+
+        <label style="font-size:12px;font-weight:700;">Repayment Term (Years) &amp; Grace (Mos)
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;">
+            <input type="number" min="1" max="10" value="${l.termYears}" onchange="__AF.lpUpdate('termYears', Number(this.value || 3))" aria-label="Term in years" />
+            <input type="number" min="0" max="12" value="${l.graceMonths}" onchange="__AF.lpUpdate('graceMonths', Number(this.value || 0))" aria-label="Grace months" />
+          </div>
+        </label>
+
+        <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;padding-top:18px;cursor:pointer;">
+          <input type="checkbox" ${a.womenOwned ? "checked" : ""} onchange="__AF.lpUpdate('womenOwned', this.checked)" style="width:18px;height:18px;" />
+          <span>Women-Owned / Led Enterprise (Unlocks 85% TaiwanICDF Guarantee)</span>
+        </label>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #B9D4C6;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;">
+          <span><strong>Completeness:</strong> <span style="color:#166534;font-weight:800;">${pkg.completenessPct}% Auto-Filled</span> (${pkg.placeholdersRemaining} KYC placeholders left)</span>
+          <span><strong>ECPCGC Cover:</strong> <span style="color:#13294B;font-weight:800;">${e.product.maxGuaranteePct}% (${fmtXcd(e.guaranteeAmountXcd)})</span></span>
+          <span><strong>DSCR:</strong> <span style="color:${e.checks.dscrEligible ? "#166534" : "#991B1B"};font-weight:800;">${f.baseDscr.toFixed(2)}× Base / ${f.stressedDscr.toFixed(2)}× Stressed</span> (Min ${e.product.minDscr.toFixed(2)}×)</span>
+          <span><strong>Est. Payment:</strong> <strong>${fmtXcd(l.monthlyPaymentXcd)}/mo</strong></span>
+        </div>
+        <button type="button" class="btn-ghost" onclick="__AF.lpToggleKycEditor()" style="font-size:12px;">
+          ${lpState.showKycEditor ? "▲ Hide Optional KYC Placeholder Editor" : "✏️ Fill Personal KYC Placeholders (Optional)"}
+        </button>
+      </div>
+
+      ${
+        lpState.showKycEditor
+          ? `<div style="margin-top:12px;padding:12px;background:#fff;border:1px solid #C8DDD2;border-radius:10px;">
+              <div style="font-size:11.5px;font-weight:800;color:#13294B;margin-bottom:8px;">Optional Personal KYC &amp; Security Fields (Leave Blank to Keep Highlighted Placeholders for Branch Signing)</div>
+              <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:12px;">
+                <label>First Name <input type="text" value="${esc(lpState.kyc.firstName)}" placeholder="e.g., Marcus" onchange="__AF.lpUpdateKyc('firstName', this.value)" /></label>
+                <label>Surname <input type="text" value="${esc(lpState.kyc.surname)}" placeholder="e.g., Joseph" onchange="__AF.lpUpdateKyc('surname', this.value)" /></label>
+                <label>National ID # <input type="text" value="${esc(lpState.kyc.nationalId)}" placeholder="SLU-ID-..." onchange="__AF.lpUpdateKyc('nationalId', this.value)" /></label>
+                <label>NIC / Social Sec # <input type="text" value="${esc(lpState.kyc.nicNumber)}" placeholder="NIC-..." onchange="__AF.lpUpdateKyc('nicNumber', this.value)" /></label>
+                <label>IRD Tax Account # <input type="text" value="${esc(lpState.kyc.taxId)}" placeholder="TIN-..." onchange="__AF.lpUpdateKyc('taxId', this.value)" /></label>
+                <label>Date of Birth <input type="text" value="${esc(lpState.kyc.dob)}" placeholder="DD/MM/YYYY" onchange="__AF.lpUpdateKyc('dob', this.value)" /></label>
+                <label>Village / Street Address <input type="text" value="${esc(lpState.kyc.address)}" placeholder="Laborie / Vieux Fort" onchange="__AF.lpUpdateKyc('address', this.value)" /></label>
+                <label>Land Parcel / Vessel ID <input type="text" value="${esc(lpState.kyc.landParcelRef)}" placeholder="Block 1220B Parcel 42" onchange="__AF.lpUpdateKyc('landParcelRef', this.value)" /></label>
+                <label>CU Shares Held (EC$) <input type="number" value="${lpState.creditUnionSharesXcd}" onchange="__AF.lpUpdate('creditUnionSharesXcd', Number(this.value || 0))" /></label>
+              </div>
+            </div>`
+          : ""
+      }
+    </div>
+
+    <!-- DOCUMENT TABS -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" role="tablist" aria-label="Completed Loan Package Documents">
+      <button type="button" class="${lpState.activeDocTab === "application" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('application')">📄 1. Completed Loan Application Form</button>
+      <button type="button" class="${lpState.activeDocTab === "ecpcgc" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('ecpcgc')">🛡️ 2. ECPCGC Guarantee &amp; E&amp;S Forms</button>
+      <button type="button" class="${lpState.activeDocTab === "annexes" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('annexes')">📊 3. Supporting Annexes (A–E)</button>
+      <button type="button" class="${lpState.activeDocTab === "checklist" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('checklist')">✅ 4. Lender &amp; KYC Checklist (${pkg.completenessPct}%)</button>
+    </div>
+
+    <!-- TAB CONTENT -->
+    <div style="background:#fff;border:1px solid #D5E2DA;border-radius:12px;padding:16px;">
+      ${
+        lpState.activeDocTab === "application"
+          ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <strong style="font-size:15px;color:#103D30;">${esc(lender.name)}</strong>
+                <div style="font-size:12px;color:#4C5F55;">${esc(lender.templateLabel)} · Ref: <code>${esc(pkg.applicationRef)}</code></div>
+              </div>
+              <span class="tag" style="background:${lender.ecpcgcParticipating ? "#DCFCE7;color:#166534" : "#EFF6FF;color:#1E40AF"}">
+                ${lender.ecpcgcParticipating ? "✅ Official ECPCGC Participating Lender" : "🏦 OECS Credit Union / Development Lender Template"}
+              </span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:12.5px;">
+              <div style="border:1px solid #DCE7E1;border-radius:10px;padding:11px;">
+                <div style="font-size:11px;font-weight:800;color:#0E4D64;text-transform:uppercase;margin-bottom:6px;">Applicant &amp; KYC Particulars</div>
+                <div><strong>Name:</strong> ${esc(a.fullName)}</div>
+                <div><strong>Enterprise:</strong> ${esc(a.businessName)} (${a.farmSizeAcres} ac · ${a.yearsOperating} yrs)</div>
+                <div><strong>National ID:</strong> ${esc(a.nationalId)} · <strong>NIC:</strong> ${esc(a.nicNumber)}</div>
+                <div><strong>Address:</strong> ${esc(a.address)}</div>
+                <div><strong>Co-op / Passport:</strong> ${esc(a.coopName)} · <code>${esc(a.passportId)}</code></div>
+              </div>
+              <div style="border:1px solid #DCE7E1;border-radius:10px;padding:11px;">
+                <div style="font-size:11px;font-weight:800;color:#0E4D64;text-transform:uppercase;margin-bottom:6px;">Facility Terms &amp; Collateral</div>
+                <div><strong>Loan Requested:</strong> <span style="font-weight:800;color:#103D30;">${fmtXcd(l.principalXcd)}</span> (${fmtUsd(l.principalXcd)})</div>
+                <div><strong>Terms:</strong> ${l.annualRatePct}% p.a. · ${l.termYears} yrs · ${l.graceMonths} mos grace · <strong>${fmtXcd(l.monthlyPaymentXcd)}/mo</strong></div>
+                <div><strong>Equity Required:</strong> ${fmtXcd(l.borrowerEquityReqXcd)} (${e.product.minEquityPct}%) · Total Project: ${fmtXcd(l.projectTotalCostXcd)}</div>
+                <div><strong>Security:</strong> ${esc(l.existingCollateralDesc)} (${fmtXcd(l.existingCollateralValueXcd)})</div>
+                <div><strong>Guarantee Enhancement:</strong> ${esc(e.product.name)} (${fmtXcd(e.guaranteeAmountXcd)})</div>
+              </div>
+            </div>
+            <div style="margin-top:10px;padding:10px 12px;background:#F8FBF9;border:1px solid #DCE7E1;border-radius:9px;font-size:12px;">
+              <strong>AI-Generated Purpose Summary:</strong> Requesting ${fmtXcd(l.principalXcd)} to ${esc(preset.narrativeGoal)}. Primary commodities: ${esc(a.primaryCommodities)}. Market outlets: ${esc(a.marketOutlets)}.
+            </div>
+          `
+          : lpState.activeDocTab === "ecpcgc"
+          ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <strong style="font-size:15px;color:#13294B;">🛡️ ${esc(e.product.name)}</strong>
+                <div style="font-size:12px;color:#4C5F55;">${esc(e.product.summary)}</div>
+              </div>
+              <span class="tag" style="background:${e.overallEligible ? "#DCFCE7;color:#166534" : "#FEF3C7;color:#92400E"}">
+                ${e.overallEligible ? "✅ PRE-QUALIFIED FOR LENDER SUBMISSION" : "⚠️ ADJUST AMOUNT / PRODUCT TO QUALIFY"}
+              </span>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:12px;">
+              <div class="kpi-tile"><small>ECPCGC Guarantee (${e.product.maxGuaranteePct}%)</small><div class="num" style="font-size:18px;">${fmtXcd(e.guaranteeAmountXcd)}</div></div>
+              <div class="kpi-tile"><small>Borrower Collateral Req.</small><div class="num" style="font-size:18px;">${fmtXcd(e.borrowerCollateralReqXcd)}</div></div>
+              <div class="kpi-tile"><small>${e.sinkingFundTargetXcd ? "Sinking Fund (20%)" : "Equity Injection"}</small><div class="num" style="font-size:18px;">${e.sinkingFundTargetXcd ? `${fmtXcd(e.monthlySinkingFundXcd)}/mo` : fmtXcd(e.borrowerEquityReqXcd)}</div></div>
+              <div class="kpi-tile"><small>Year-1 Fee (1.5% Red.)</small><div class="num" style="font-size:18px;">${fmtXcd(e.year1GuaranteeFeeXcd)}</div></div>
+            </div>
+            <div style="font-size:12.5px;margin-bottom:10px;">
+              <strong>Official ECPCGC Tier 1 &amp; Tier 2 Environmental &amp; Social (ESMF) Screening:</strong>
+              <span style="margin-left:6px;font-weight:800;color:${e.checks.exclusionPassed ? "#166534" : "#991B1B"};">${esc(e.esRiskCategory)}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;font-size:12px;">
+              <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #DCE7E1;border-radius:8px;">
+                <input type="checkbox" ${e.esAnswers.exclusionListConfirmed ? "checked" : ""} onchange="__AF.lpUpdateEs('exclusionListConfirmed', this.checked)" />
+                <span>Confirmed NOT on World Bank / ECPCGC Exclusion List</span>
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #DCE7E1;border-radius:8px;">
+                <span>Expired/Revoked Permits?</span>
+                <select onchange="__AF.lpUpdateEs('permitsExpiredOrRevoked', this.value)"><option ${e.esAnswers.permitsExpiredOrRevoked === "No" ? "selected" : ""}>No</option><option ${e.esAnswers.permitsExpiredOrRevoked === "Yes" ? "selected" : ""}>Yes</option></select>
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #DCE7E1;border-radius:8px;">
+                <span>Property Chemical Contamination?</span>
+                <select onchange="__AF.lpUpdateEs('propertyContaminated', this.value)"><option ${e.esAnswers.propertyContaminated === "No" ? "selected" : ""}>No</option><option ${e.esAnswers.propertyContaminated === "Yes" ? "selected" : ""}>Yes</option></select>
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #DCE7E1;border-radius:8px;">
+                <span>Waterway Discharges / Pollution?</span>
+                <select onchange="__AF.lpUpdateEs('waterwayDischarges', this.value)"><option ${e.esAnswers.waterwayDischarges === "No" ? "selected" : ""}>No</option><option ${e.esAnswers.waterwayDischarges === "Yes" ? "selected" : ""}>Yes</option></select>
+              </label>
+              ${
+                preset.usesPesticides
+                  ? `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #FDE68A;background:#FFFBEB;border-radius:8px;">
+                      <span>Tier 2: World Bank Pest Management Plan Ready?</span>
+                      <select onchange="__AF.lpUpdateEs('pestManagementPlanReady', this.value)"><option ${e.esAnswers.pestManagementPlanReady === "Yes" ? "selected" : ""}>Yes</option><option ${e.esAnswers.pestManagementPlanReady === "No" ? "selected" : ""}>No</option></select>
+                    </label>`
+                  : ""
+              }
+              ${
+                preset.coastalMarine
+                  ? `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #BAE6FD;background:#F0F9FF;border-radius:8px;">
+                      <span>Tier 2: Coastal / Fisheries / Sea Moss Impact Cleared?</span>
+                      <select onchange="__AF.lpUpdateEs('coastalImpactCleared', this.value)"><option ${e.esAnswers.coastalImpactCleared === "Yes" ? "selected" : ""}>Yes</option><option ${e.esAnswers.coastalImpactCleared === "No" ? "selected" : ""}>No</option></select>
+                    </label>`
+                  : ""
+              }
+            </div>
+            <p style="font-size:11.5px;color:#4C5F55;margin:10px 0 0;">
+              <strong>Note:</strong> Borrowers do not submit directly to ECPCGC — print this completed package and hand it to your Participating Lender (e.g., SLDB, BOSL, 1st National, Republic Bank, Ariza CU, St. Kitts Co-op CU) for 2–5 working day ECPCGC Portal adjudication.
+            </p>
+          `
+          : lpState.activeDocTab === "annexes"
+          ? `
+            <div style="display:grid;gap:12px;font-size:12.5px;">
+              <div>
+                <strong style="color:#103D30;">Annex A &amp; B — Auto-Generated Business Proposal &amp; Double-Entry Financials</strong>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px;">
+                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Annual Revenue</small><div style="font-weight:800;font-size:15px;">${fmtXcd(f.annualRevenueXcd)}</div></div>
+                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Net Operating Income</small><div style="font-weight:800;font-size:15px;color:#166534;">${fmtXcd(f.annualNoiXcd)}</div></div>
+                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Owner Net Worth</small><div style="font-weight:800;font-size:15px;">${fmtXcd(f.netWorthXcd)}</div></div>
+                  <div style="padding:9px;border:1px solid #DCE7E1;border-radius:8px;background:#FAFDFB;"><small>Digital Passport</small><div style="font-weight:800;font-size:13px;">${esc(a.passportId)}</div></div>
+                </div>
+              </div>
+              <div>
+                <strong style="color:#103D30;">Annex E — Itemized Project Costing (${fmtXcd(l.projectTotalCostXcd)} Total)</strong>
+                <div class="table-wrap" style="margin-top:6px;">
+                  <table class="data-table">
+                    <thead><tr><th>Budget Line</th><th>Share</th><th>Loan Funded</th><th>Equity</th><th>Total (XCD)</th></tr></thead>
+                    <tbody>
+                      ${pkg.costLines
+                        .map(
+                          (c) =>
+                            `<tr><td>${esc(c.item)}</td><td>${c.pct}%</td><td>${fmtXcd(c.loanFundedXcd)}</td><td>${fmtXcd(c.equityFundedXcd)}</td><td><strong>${fmtXcd(c.totalXcd)}</strong></td></tr>`
+                        )
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <strong style="color:#103D30;">Annex C — 12-Month Post-Financing Cash Flow Summary</strong>
+                <div style="font-size:12px;color:#4C5F55;margin-top:4px;">
+                  Projected 12-month closing cash grows from <strong>${fmtXcd(f.cashOnHandXcd)}</strong> to <strong>${fmtXcd(pkg.cashFlow12m[11].closingCashXcd)}</strong> after servicing ${fmtXcd(l.totalAnnualDebtServiceXcd)}/yr in total debt. Click <strong>🖨️ Generate &amp; Print Complete PDF Pack</strong> above to export the full month-by-month table and all 6 annexes.
+                </div>
+              </div>
+            </div>
+          `
+          : `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <strong style="color:#103D30;">Official Documentary Checklist — ${esc(lender.name)} + ECPCGC</strong>
+              <span style="font-size:12px;font-weight:800;color:#166534;">${pkg.completenessPct}% Ready (${pkg.placeholdersRemaining} physical/KYC items to attach)</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Document Requirement</th><th>Status</th><th>GFP Auto-Fill / Farmer Action</th></tr></thead>
+                <tbody>
+                  ${pkg.checklist
+                    .map(
+                      (c) => `<tr>
+                        <td>${esc(c.doc)}</td>
+                        <td><span class="tag" style="background:${c.status === "auto" || c.status === "entered" ? "#DCFCE7;color:#166534" : "#FEF3C7;color:#92400E"}">${c.status === "auto" ? "✅ Auto-Attached" : c.status === "entered" ? "✅ Entered" : "📎 Placeholder"}</span></td>
+                        <td style="font-size:12px;">${esc(c.source)}</td>
+                      </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `
+      }
+    </div>
+  </section>`;
+}

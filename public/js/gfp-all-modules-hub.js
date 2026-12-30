@@ -179,6 +179,15 @@ export const ALL_PLATFORM_DIRECTORY_ITEMS = [
     action: "__AF.go(11)",
   },
   {
+    id: "ai-loan-ecpcgc-pack",
+    category: "finance",
+    icon: "✨",
+    badge: "ECPCGC · v4.6",
+    title: "AI Auto-Fill Loan & ECPCGC Dossier",
+    desc: "Zero-effort completed Bank, SLDB, Credit Union (Emortelle) & ECPCGC Guarantee (Classic/MSME Growth/TaiwanICDF 85% + Tier 1/2 E&S) PDF Pack.",
+    action: "__AF.openLoanPack('sldb')",
+  },
+  {
     id: "loans-financing",
     category: "finance",
     icon: "💳",

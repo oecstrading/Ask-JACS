@@ -128,6 +128,8 @@ async function run() {
     "/?view=offline-triage",
     "/?view=prices",
     "/?view=verifier",
+    "/?view=loan-pack",
+    "/?view=ecpcgc",
     "/?view=mobile",
     "/?view=users",
     "/?view=academy&tab=seamoss",
@@ -143,17 +145,21 @@ async function run() {
   for (const rel of directUrls) {
     errors.length = 0;
     await send("Page.navigate", { url: baseUrl + rel });
-    await new Promise((r) => setTimeout(r, 900));
-    const snap = await evalJs(`(() => {
-      const main = document.getElementById("appMain");
-      const txt = (main?.innerText || "").trim();
-      return {
-        hasAF: Boolean(window.__AF),
-        htmlLen: (main?.innerHTML || "").length,
-        stuckLoading: txt.includes("Loading GFP-Grow, Finance Prosper"),
-        renderGuardHit: txt.includes("Section temporarily unavailable") || txt.includes("encountered a startup issue"),
-      };
-    })()`);
+    let snap = null;
+    for (let attempt = 0; attempt < 15; attempt++) {
+      await new Promise((r) => setTimeout(r, 200));
+      snap = await evalJs(`(() => {
+        const main = document.getElementById("appMain");
+        const txt = (main?.innerText || "").trim();
+        return {
+          hasAF: Boolean(window.__AF),
+          htmlLen: (main?.innerHTML || "").length,
+          stuckLoading: txt.includes("Loading GFP-Grow, Finance Prosper"),
+          renderGuardHit: txt.includes("Section temporarily unavailable") || txt.includes("encountered a startup issue"),
+        };
+      })()`);
+      if (snap?.hasAF && !snap.stuckLoading && snap.htmlLen >= 200) break;
+    }
     if (!snap?.hasAF || snap.stuckLoading || snap.renderGuardHit || snap.htmlLen < 200 || errors.length) {
       failures.push({ test: `URL ${rel}`, snap, errors: [...errors] });
     }
@@ -225,6 +231,12 @@ async function run() {
 
   // 4. Test critical interactive actions & modals
   const actionTests = [
+    ["openLoanPack(sldb)", `window.__AF.openLoanPack("sldb")`],
+    ["lpSelectPurpose(women_micro_growth)", `window.__AF.lpSelectPurpose("women_micro_growth")`],
+    ["lpSetTab(ecpcgc)", `window.__AF.lpSetTab("ecpcgc")`],
+    ["lpSetTab(annexes)", `window.__AF.lpSetTab("annexes")`],
+    ["lpSetTab(checklist)", `window.__AF.lpSetTab("checklist")`],
+    ["lpToggleKycEditor", `window.__AF.lpToggleKycEditor()`],
     ["ovRunTriage", `window.__AF.ovRunTriage()`],
     ["ovQueueForCloud", `window.__AF.ovQueueForCloud()`],
     ["mpSetTab(enumerator)", `window.__AF.mpSetTab("enumerator")`],

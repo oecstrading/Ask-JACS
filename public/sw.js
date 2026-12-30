@@ -1,4 +1,4 @@
-const CACHE_NAME = "gfp-shell-v53";
+const CACHE_NAME = "gfp-shell-v54";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -8,6 +8,7 @@ const APP_SHELL = [
   "/docs/seamoss-presentation.html",
   "/docs/seamoss-rfp-proposal.html",
   "/docs/crfm-rfp-submission-kit.html",
+  "/docs/eccb-big-push-concept-note.html",
   "/docs/saint-lucia-pilot-kit.html",
   "/launch/index.html",
   "/launch/user-manual.html",
@@ -27,6 +28,7 @@ const APP_SHELL = [
   "/js/gfp-offline-vision-triage.js",
   "/js/gfp-market-prices.js",
   "/js/gfp-verifier-workbench.js",
+  "/js/gfp-loan-pack-generator.js",
   "/js/gfp-release-updater.js",
   "/js/gfp-all-modules-hub.js",
   "/js/gfp-mobile-pwa.js",

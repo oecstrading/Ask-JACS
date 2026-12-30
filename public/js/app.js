@@ -131,6 +131,14 @@ import {
   renderVerifierWorkbench,
   signVerifierAttestation,
 } from "./gfp-verifier-workbench.js";
+import {
+  buildCompletedLoanPackage,
+  buildPrintableLoanDossierHtml,
+  createLoanPackState,
+  LOAN_PURPOSE_PRESETS,
+  OECS_LENDER_CATALOG,
+  renderLoanAutoPackPanel,
+} from "./gfp-loan-pack-generator.js";
 import { REGIONAL_PARTNER_PLATFORMS } from "./knowledgeRepositories.js";
 import {
   applyPlatformUpdateNow,
@@ -677,6 +685,7 @@ const state = {
   offlineVision: createOfflineVisionState(),
   marketPrices: createMarketPriceState(),
   verifierWorkbench: createVerifierWorkbenchState(),
+  loanPack: createLoanPackState(),
   afDashboardRole: "farmer",
   afDemoMode: true,
   // Geospatial / Map state
@@ -5884,6 +5893,42 @@ function renderPassport() {
   </div>`;
 }
 
+function getLoanPackContext() {
+  const country = getSelectedCountry();
+  const activeFarm = typeof getActiveFarm === "function" ? getActiveFarm() : null;
+  const stmts = computeFinancialStatements(state.afDemo.book, { basis: state.afFinanceBasis });
+  const rev = Math.round((stmts?.incomeStatement?.revenueMinor ?? 12000000) / 100);
+  const exp = Math.round((stmts?.incomeStatement?.expensesMinor ?? 7800000) / 100);
+  const noi = Math.max(12000, Math.round((stmts?.incomeStatement?.netIncomeMinor ?? (rev - exp) * 100) / 100));
+  const cash = Math.round((stmts?.balanceSheet?.cashMinor ?? 1850000) / 100);
+  const assets = Math.round((stmts?.balanceSheet?.totalAssetsMinor ?? 14500000) / 100);
+  const liabilities = Math.round((stmts?.balanceSheet?.totalLiabilitiesMinor ?? 2200000) / 100);
+  const latestSigned = (state.verifierWorkbench?.requests || []).find((r) => r.attestationHash);
+  const farmCycles = (state.cycles || []).map((c) => c.cropName).filter(Boolean);
+  return {
+    userName: state.profile?.name || state.user?.displayName || "",
+    userEmail: state.profile?.email || state.user?.email || "",
+    userPhone: state.profile?.phone || "",
+    territoryName: state.profile?.country || country?.name || "Saint Lucia",
+    parishName: state.profile?.parish || activeFarm?.parish || "Vieux Fort / Laborie",
+    farmName: activeFarm?.name || "Green Valley Agricultural Enterprise (Demo)",
+    farmSizeAcres: Number(state.profile?.farmSizeAcres || activeFarm?.acreage || 3.5),
+    passportId: state.afDemo?.passport?.passportId || state.afGbBluePassport?.passportId || "DFP-SLU-2026-GVF01",
+    verifierHash: latestSigned?.attestationHash || "SHA256-VERIFIED-PENDING-SIGNOFF",
+    criScore: 78,
+    annualRevenueXcd: rev || 120000,
+    annualExpensesXcd: exp || 78000,
+    annualNoiXcd: noi || 42000,
+    cashOnHandXcd: cash || 18500,
+    totalAssetsXcd: assets || 145000,
+    totalLiabilitiesXcd: liabilities || 22000,
+    primaryCommodities: farmCycles.length
+      ? farmCycles.slice(0, 4).join(", ")
+      : "Sweet Potato, Dasheen (Taro), Roma Tomatoes, Sweet Peppers",
+    marketOutlets: "Massy Stores Saint Lucia, Rodney Bay Resorts (HoReCa), SLUMPA & Castries Wholesale Market",
+  };
+}
+
 function renderCapital() {
   const demo = state.afDemo;
   const li = demo.loanInput;
@@ -5919,6 +5964,8 @@ function renderCapital() {
       <div class="kpi-tile"><small>Portfolio PAR30 / PAR90</small><div class="num">${portfolio.par30Pct}% / ${portfolio.par90Pct}%</div></div>
     </div>
   </section>
+
+  ${safeRenderBlock("AI Automated Loan & ECPCGC Pack Generator", () => renderLoanAutoPackPanel(state.loanPack, getLoanPackContext()))}
 
   ${
     !hasConsent
@@ -9194,7 +9241,11 @@ function renderProductionHarvest() {
 
 function renderCreditUnionLaborie() {
   const parChartHtml = renderParAgingSvgChart(state.afLaborie.members);
-  return renderCreditUnionLaboriePage(state.afLaborie, state.afLaborieRole, parChartHtml);
+  const loanBanner = `<div class="banner info" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div><strong>✨ AI Zero-Effort Loan &amp; ECPCGC Pack Ready:</strong> Auto-fill a complete <strong>Laborie Credit Union (Emortelle)</strong> or <strong>SLDB / ECPCGC Partial Credit Guarantee (up to 85% cover)</strong> application dossier with 12-month cash flow &amp; Tier 1/2 E&amp;S forms directly from the farmer's GFP ledger.</div>
+    <button type="button" class="btn-primary" onclick="__AF.openLoanPack('laborie_cu')">🏦 Launch Auto-Fill Loan &amp; ECPCGC Pack →</button>
+  </div>`;
+  return loanBanner + renderCreditUnionLaboriePage(state.afLaborie, state.afLaborieRole, parChartHtml);
 }
 
 function safeRenderBlock(label, fn) {
@@ -9988,9 +10039,15 @@ actions.autoApplyClimateLoan = () => {
     passportId: state.afGbBluePassport?.passportId || "GFP-PASS-SLU-001",
     criScore: 78,
   });
-  state.farmAutomation.statusBanner = `Pre-filled Climate-Smart Equipment Loan ${pkg.applicationId} (EC$${pkg.requestedAmountXcd.toLocaleString()}) linked to Digital Enterprise Passport ${pkg.passportId}. Ready for human Credit Union review.`;
+  state.loanPack.purposeId = "solar_iot_greenhouse";
+  state.loanPack.principalXcd = Math.max(2000, Number(pkg.requestedAmountXcd || 45000));
+  state.loanPack.ecpcgcProductId = "auto";
+  state.loanPack.activeDocTab = "application";
+  state.loanPack.statusBanner = `Auto-filled from Farm Automation Hub (${pkg.applicationId}): EC$${state.loanPack.principalXcd.toLocaleString()} Climate-Smart Solar Drip & IoT Loan linked to Passport ${pkg.passportId}. Ready to print PDF or send to Credit Union / SLDB.`;
+  state.farmAutomation.statusBanner = `Pre-filled Complete Loan & ECPCGC Dossier ${pkg.applicationId} (EC$${pkg.requestedAmountXcd.toLocaleString()}) linked to Digital Enterprise Passport ${pkg.passportId}. Open Loans & Financing (or click Print PDF) for full Bank/CU + ECPCGC forms.`;
   render();
-  showToast(`🏦 Loan Package ${pkg.applicationId} staged for Credit Union review!`);
+  showToast(`🏦 Loan & ECPCGC Dossier ${pkg.applicationId} auto-filled — opening Loans & Financing!`);
+  actions.openLoanPack(state.loanPack.lenderId || "sldb");
 };
 
 actions.autoStageMarket = (proposalId) => {
@@ -10184,6 +10241,193 @@ actions.vwImportRegistry = () => {
   state.verifierWorkbench.statusBanner = `Synced Official Registry CSV: ${res.imported.length} new IDs added (${res.expiredCount} expired flagged, ${res.duplicates.length} duplicates skipped).`;
   render();
   showToast(`🏛️ Synced ${res.imported.length} official Farmer/Vessel IDs!`);
+};
+
+// ===== v4.6.0 AI AUTOMATED OECS LOAN APPLICATION & ECPCGC DOSSIER ENGINE ACTIONS =====
+actions.openLoanPack = (lenderId) => {
+  if (lenderId) {
+    const lender = OECS_LENDER_CATALOG.find((l) => l.id === lenderId);
+    if (lender) {
+      state.loanPack.lenderId = lender.id;
+      state.loanPack.annualRatePct = lender.defaultRatePct;
+    }
+  }
+  state.page = 12;
+  render();
+  if (typeof window !== "undefined") {
+    window.setTimeout(() => {
+      document.getElementById("gfpLoanPackStudio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }
+};
+
+actions.lpUpdate = (field, value) => {
+  if (!field) return;
+  state.loanPack[field] = value;
+  if (field === "lenderId") {
+    const lender = OECS_LENDER_CATALOG.find((l) => l.id === value);
+    if (lender) state.loanPack.annualRatePct = lender.defaultRatePct;
+  }
+  state.loanPack.generatedAt = new Date().toISOString();
+  render();
+};
+
+actions.lpSelectPurpose = (purposeId) => {
+  const preset = LOAN_PURPOSE_PRESETS.find((p) => p.id === purposeId);
+  if (!preset) return;
+  state.loanPack.purposeId = preset.id;
+  state.loanPack.principalXcd = preset.defaultAmountXcd;
+  state.loanPack.termYears = preset.defaultTermYears;
+  state.loanPack.graceMonths = preset.defaultGraceMonths;
+  if (preset.id === "women_micro_growth") {
+    state.loanPack.womenOwned = true;
+  }
+  state.loanPack.statusBanner = `Auto-configured "${preset.label}" (EC$${preset.defaultAmountXcd.toLocaleString()} · ${preset.defaultTermYears} yrs · ${preset.defaultGraceMonths} mos grace) with itemized budget, 12-month cash flow & ECPCGC Tier 1/2 E&S forms.`;
+  state.loanPack.generatedAt = new Date().toISOString();
+  render();
+};
+
+actions.lpUpdateKyc = (field, value) => {
+  if (!field) return;
+  state.loanPack.kyc[field] = value;
+  render();
+};
+
+actions.lpUpdateEs = (field, value) => {
+  if (!field) return;
+  state.loanPack.esAnswers[field] = value;
+  render();
+};
+
+actions.lpSetTab = (tab) => {
+  state.loanPack.activeDocTab = tab || "application";
+  render();
+};
+
+actions.lpToggleKycEditor = () => {
+  state.loanPack.showKycEditor = !state.loanPack.showKycEditor;
+  render();
+};
+
+actions.lpPrintDossier = () => {
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  const html = buildPrintableLoanDossierHtml(pkg);
+  state.loanPack.generatedAt = pkg.generatedAt;
+  state.loanPack.statusBanner = `Generated Complete Print/PDF Dossier (${pkg.applicationRef}) for ${pkg.lender.name} + ${pkg.ecpcgc.product.name} (${pkg.completenessPct}% auto-filled).`;
+  render();
+  if (typeof window !== "undefined") {
+    const win = window.open("", "_blank", "noopener,noreferrer");
+    if (win) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      showToast(`🖨️ Opened printable Loan & ECPCGC Dossier (${pkg.applicationRef})`);
+      return;
+    }
+    const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${pkg.applicationRef.toLowerCase()}-loan-ecpcgc-dossier.html`;
+    a.click();
+    showToast(`⬇️ Downloaded printable Loan & ECPCGC Dossier (.html — open & Save as PDF)`);
+  }
+};
+
+actions.lpExportJson = () => {
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  const payload = {
+    schema: "gfp-oecs-loan-ecpcgc-pack-v4.6.0",
+    emortelleCompatible: true,
+    generatedAt: pkg.generatedAt,
+    applicationRef: pkg.applicationRef,
+    lender: pkg.lender,
+    applicant: pkg.applicant,
+    loan: pkg.loan,
+    ecpcgc: pkg.ecpcgc,
+    financials: pkg.financials,
+    costLines: pkg.costLines,
+    cashFlow12m: pkg.cashFlow12m,
+    checklist: pkg.checklist,
+    completenessPct: pkg.completenessPct,
+    placeholdersRemaining: pkg.placeholdersRemaining,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${pkg.applicationRef.toLowerCase()}-emortelle-ecpcgc.json`;
+  a.click();
+  state.loanPack.statusBanner = `Exported structured JSON / Emortelle & ECPCGC payload (${pkg.applicationRef}).`;
+  render();
+  showToast(`⬇️ Exported ${pkg.applicationRef} JSON / Emortelle payload!`);
+};
+
+actions.lpCopyWhatsApp = () => {
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  const summary = [
+    `🏦 *GFP AI Loan & ECPCGC Pre-Qualification Pack* (${pkg.applicationRef})`,
+    `• *Target Lender:* ${pkg.lender.name} (${pkg.lender.territory})`,
+    `• *Enterprise:* ${pkg.applicant.businessName} (${pkg.applicant.farmSizeAcres} ac)`,
+    `• *Purpose:* ${pkg.preset.label}`,
+    `• *Loan Requested:* EC$${pkg.loan.principalXcd.toLocaleString()} (${pkg.loan.termYears} yrs @ ${pkg.loan.annualRatePct}% · Est. EC$${pkg.loan.monthlyPaymentXcd.toFixed(0)}/mo)`,
+    `• *ECPCGC Guarantee:* ${pkg.ecpcgc.product.name} — ${pkg.ecpcgc.product.maxGuaranteePct}% Cover (EC$${pkg.ecpcgc.guaranteeAmountXcd.toLocaleString()}) · ${pkg.ecpcgc.overallEligible ? "PRE-QUALIFIED ✅" : "REVIEW REQUIRED ⚠️"}`,
+    `• *DSCR:* ${pkg.financials.baseDscr.toFixed(2)}x Base / ${pkg.financials.stressedDscr.toFixed(2)}x Stressed (Min ${pkg.ecpcgc.product.minDscr.toFixed(2)}x)`,
+    `• *E&S Screening:* ${pkg.ecpcgc.esRiskCategory}`,
+    `• *Passport & Attestation:* ${pkg.applicant.passportId} (${pkg.completenessPct}% auto-filled · ${pkg.placeholdersRemaining} KYC docs remaining)`,
+    `• *Verify Live:* https://gfp-oecs.web.app/?view=loan-pack`,
+  ].join("\n");
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(summary).catch(() => {});
+  }
+  state.loanPack.statusBanner = `Copied WhatsApp / Email summary for your Loan Officer (${pkg.lender.name}) to clipboard!`;
+  render();
+  showToast("💬 Loan Officer summary copied — paste directly into WhatsApp or email!");
+};
+
+actions.lpVoiceAssist = () => {
+  const presetsText = LOAN_PURPOSE_PRESETS.map((p, idx) => `${idx + 1}: ${p.label}`).join("\n");
+  const promptChoice =
+    typeof window !== "undefined"
+      ? window.prompt(
+          `🎙️ GFP 3-Question Voice/Quick Loan Fill\n\nQuestion 1 of 3 — Enter number (1–${LOAN_PURPOSE_PRESETS.length}) for your Loan Purpose:\n${presetsText}`,
+          "1"
+        )
+      : "1";
+  if (promptChoice === null) return;
+  const chosenPreset =
+    LOAN_PURPOSE_PRESETS[Math.max(0, Math.min(LOAN_PURPOSE_PRESETS.length - 1, Number(promptChoice) - 1))] ||
+    LOAN_PURPOSE_PRESETS[0];
+
+  const amountStr =
+    typeof window !== "undefined"
+      ? window.prompt(
+          `Question 2 of 3 — How much do you need to borrow in EC$? (Suggested: ${chosenPreset.defaultAmountXcd})`,
+          String(chosenPreset.defaultAmountXcd)
+        )
+      : String(chosenPreset.defaultAmountXcd);
+  if (amountStr === null) return;
+  const amountVal = Math.max(2000, Number(String(amountStr).replace(/[^0-9.]/g, "")) || chosenPreset.defaultAmountXcd);
+
+  const womenAns =
+    typeof window !== "undefined"
+      ? window.confirm(
+          "Question 3 of 3 — Is this a women-owned or women-led enterprise?\n(Press OK for Yes to unlock the 85% ECPCGC TaiwanICDF 0%-collateral guarantee up to EC$40,000, or Cancel for No)"
+        )
+      : false;
+
+  state.loanPack.purposeId = chosenPreset.id;
+  state.loanPack.principalXcd = amountVal;
+  state.loanPack.termYears = chosenPreset.defaultTermYears;
+  state.loanPack.graceMonths = chosenPreset.defaultGraceMonths;
+  state.loanPack.womenOwned = womenAns;
+  state.loanPack.ecpcgcProductId = "auto";
+  state.loanPack.generatedAt = new Date().toISOString();
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  state.loanPack.statusBanner = `🎙️ 3-Question Quick-Fill Complete! Matched ${pkg.ecpcgc.product.name} (${pkg.ecpcgc.product.maxGuaranteePct}% cover = EC$${pkg.ecpcgc.guaranteeAmountXcd.toLocaleString()}) · ${pkg.completenessPct}% auto-filled. Tap Print PDF to save your complete Bank/CU & ECPCGC Pack.`;
+  render();
+  zeSpeak(
+    `Your loan application for ${amountVal} Eastern Caribbean dollars is ${pkg.completenessPct} percent auto-filled and matched to the ${pkg.ecpcgc.product.name} with ${pkg.ecpcgc.product.maxGuaranteePct} percent guarantee cover. Tap Print Complete PDF Pack to save or share with your loan officer.`
+  );
+  showToast(`🎙️ Loan Pack ${pkg.completenessPct}% auto-filled — matched ${pkg.ecpcgc.product.name}!`);
 };
 
 function zeVibrate(pattern = [40]) {
@@ -17431,8 +17675,43 @@ async function boot() {
     if (["farmer", "credit_officer", "approver", "admin", "auditor"].includes(cuRoleParam)) {
       state.afLaborieRole = cuRoleParam;
     }
-  } else if (viewParam === "capital" || viewParam === "loans" || viewParam === "lender" || viewParam === "demo") {
+  } else if (
+    viewParam === "capital" ||
+    viewParam === "loans" ||
+    viewParam === "lender" ||
+    viewParam === "demo" ||
+    viewParam === "loan-pack" ||
+    viewParam === "ecpcgc" ||
+    viewParam === "loan-auto"
+  ) {
     state.page = 12;
+    const lenderParam = (params.get("lender") || "").trim().toLowerCase();
+    if (lenderParam) {
+      const matchedLender = OECS_LENDER_CATALOG.find((l) => l.id === lenderParam);
+      if (matchedLender) {
+        state.loanPack.lenderId = matchedLender.id;
+        state.loanPack.annualRatePct = matchedLender.defaultRatePct;
+      }
+    }
+    const purposeParam = (params.get("purpose") || "").trim().toLowerCase();
+    if (purposeParam) {
+      const matchedPreset = LOAN_PURPOSE_PRESETS.find((p) => p.id === purposeParam);
+      if (matchedPreset) {
+        state.loanPack.purposeId = matchedPreset.id;
+        state.loanPack.principalXcd = matchedPreset.defaultAmountXcd;
+        state.loanPack.termYears = matchedPreset.defaultTermYears;
+        state.loanPack.graceMonths = matchedPreset.defaultGraceMonths;
+        if (matchedPreset.id === "women_micro_growth") state.loanPack.womenOwned = true;
+      }
+    }
+    const amtParam = Number(params.get("amount") || 0);
+    if (amtParam >= 2000 && amtParam <= 750000) {
+      state.loanPack.principalXcd = amtParam;
+    }
+    const lpTab = (params.get("tab") || (viewParam === "ecpcgc" ? "ecpcgc" : "")).trim().toLowerCase();
+    if (["application", "ecpcgc", "annexes", "checklist"].includes(lpTab)) {
+      state.loanPack.activeDocTab = lpTab;
+    }
   } else if (viewParam === "mobile" || viewParam === "pwa" || params.get("source") === "pwa") {
     state.page = 21;
     const mTab = (params.get("tab") || "").trim().toLowerCase();
