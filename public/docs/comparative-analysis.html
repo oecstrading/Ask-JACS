@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GFP-Grow, Finance Prosper (v4.6.6) — Caribbean Agricultural, Blue Economy &amp; Rural Finance Comparative Benchmark &amp; Gap Report</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #162620;
+      background: #ffffff;
+      font-size: 9.2pt;
+      line-height: 1.4;
+    }
+    .page {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.44in 0.5in 0.52in 0.5in;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .cover-page {
+      padding: 0;
+      background: linear-gradient(155deg, #09182D 0%, #0E3A2D 52%, #0E4D64 100%);
+      color: #ffffff;
+    }
+    .cover-inner {
+      padding: 0.56in 0.56in 0.5in 0.56in;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .cover-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(225, 199, 125, 0.35);
+      padding-bottom: 12px;
+      gap: 10px;
+    }
+    .brand-pill {
+      display: inline-block;
+      padding: 4.5px 11px;
+      border-radius: 999px;
+      background: rgba(225, 199, 125, 0.18);
+      border: 1px solid rgba(225, 199, 125, 0.55);
+      color: #F4DFA2;
+      font-weight: 800;
+      font-size: 7.4pt;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .cover-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25.5pt;
+      line-height: 1.13;
+      margin: 15px 0 11px 0;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .cover-subtitle {
+      font-size: 10.6pt;
+      line-height: 1.46;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 7.1in;
+      margin: 0 0 18px 0;
+    }
+    .cover-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .cover-kpi {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(225, 199, 125, 0.34);
+      border-radius: 10px;
+      padding: 11px 10px;
+    }
+    .cover-kpi .val {
+      font-size: 17pt;
+      font-weight: 900;
+      color: #E8CC7E;
+      line-height: 1.1;
+    }
+    .cover-kpi .lbl {
+      font-size: 7.5pt;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
+      line-height: 1.28;
+    }
+    .cover-scope-box {
+      background: rgba(5, 22, 18, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-left: 4px solid #E1C77D;
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-top: 14px;
+    }
+    .cover-scope-box h4 {
+      margin: 0 0 5px 0;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: #F4DFA2;
+    }
+    .cover-scope-box p {
+      margin: 0;
+      font-size: 8.45pt;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.43;
+    }
+    .cover-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 11px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 0.95fr;
+      gap: 12px;
+      font-size: 7.8pt;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .cover-footer strong {
+      display: block;
+      color: #F4DFA2;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    /* Running Header & Footer */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #103D30;
+      padding-bottom: 5px;
+      margin-bottom: 9px;
+      gap: 8px;
+    }
+    .page-header .sec-kicker {
+      font-size: 6.75pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #13294B;
+      white-space: nowrap;
+    }
+    .page-header .doc-id {
+      font-size: 6.75pt;
+      color: #546A61;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .page-footer {
+      position: absolute;
+      bottom: 0.22in;
+      left: 0.5in;
+      right: 0.5in;
+      border-top: 1px solid #D3E1DA;
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      color: #546A61;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15pt;
+      color: #0B2D23;
+      margin: 0 0 5px 0;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: 10pt;
+      color: #13294B;
+      margin: 9px 0 5px 0;
+      font-weight: 800;
+    }
+    h3 {
+      font-size: 8.9pt;
+      color: #103D30;
+      margin: 0 0 3px 0;
+      font-weight: 800;
+    }
+    p {
+      margin: 0 0 6px 0;
+    }
+    .lead {
+      font-size: 8.65pt;
+      color: #2B4239;
+      margin-bottom: 8px;
+      line-height: 1.38;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 92%;
+      color: #0E4D64;
+    }
+
+    /* Callouts & Cards */
+    .callout {
+      background: #F2F8F5;
+      border: 1px solid #C6DFD4;
+      border-left: 4px solid #103D30;
+      border-radius: 7px;
+      padding: 7px 10px;
+      margin-bottom: 7px;
+      font-size: 8.1pt;
+      line-height: 1.36;
+    }
+    .callout.gold {
+      background: #FCF9EE;
+      border-color: #E7D59B;
+      border-left-color: #B78A22;
+    }
+    .callout.navy {
+      background: #F0F4FA;
+      border-color: #C4D4EB;
+      border-left-color: #13294B;
+    }
+    .callout.teal {
+      background: #EFF7FA;
+      border-color: #BDDCE7;
+      border-left-color: #0E4D64;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .card {
+      background: #F8FBFA;
+      border: 1px solid #D5E3DC;
+      border-radius: 8px;
+      padding: 8px 9.5px;
+    }
+    .card.dark-top { border-top: 3px solid #103D30; }
+    .card.navy-top { border-top: 3px solid #13294B; }
+    .card.teal-top { border-top: 3px solid #0E4D64; }
+    .card.gold-top { border-top: 3px solid #C9A23F; }
+    .card.red-top  { border-top: 3px solid #B91C1C; }
+    .card p {
+      font-size: 8pt;
+      margin: 0;
+      line-height: 1.35;
+      color: #263A32;
+    }
+    .card .meta {
+      font-size: 7.1pt;
+      font-weight: 800;
+      color: #13294B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 7px;
+      font-size: 7.2pt;
+    }
+    th {
+      background: #103D30;
+      color: #ffffff;
+      text-align: left;
+      padding: 4px 5px;
+      font-weight: 700;
+      font-size: 6.95pt;
+      border: 1px solid #0B2D23;
+      word-wrap: break-word;
+    }
+    td {
+      padding: 3.3px 5px;
+      border: 1px solid #D4E1DA;
+      vertical-align: top;
+      line-height: 1.22;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    tr:nth-child(even) td { background: #F7FBF9; }
+    .compact-table { font-size: 6.85pt; }
+    .compact-table th { padding: 3.5px 4.5px; font-size: 6.75pt; }
+    .compact-table td { padding: 2.8px 4.5px; line-height: 1.19; }
+
+    .matrix-table th {
+      text-align: center;
+      font-size: 6.4pt;
+      padding: 3.5px 2.5px;
+      line-height: 1.14;
+    }
+    .matrix-table th:first-child {
+      text-align: left;
+      width: 28%;
+      padding-left: 5px;
+    }
+    .matrix-table td {
+      text-align: center;
+      font-size: 6.35pt;
+      padding: 2.2px 2px;
+      vertical-align: middle;
+      line-height: 1.14;
+    }
+    .matrix-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: #103D30;
+      padding-left: 5px;
+    }
+    .matrix-table td.gfp-col, .matrix-table th.gfp-col {
+      background: #E8F5EE;
+      border-left: 2px solid #103D30;
+      border-right: 2px solid #103D30;
+    }
+    .matrix-table th.gfp-col {
+      background: #0B2D23;
+      color: #F4DFA2;
+    }
+
+    /* Status Badges */
+    .st {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 5.9pt;
+      white-space: nowrap;
+    }
+    .st-full { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .st-new  { background: #103D30; color: #F4DFA2; border: 1px solid #0B2D23; }
+    .st-part { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .st-mock { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
+    .st-gap  { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+    .sev {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 6.3pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sev-crit   { background: #B91C1C; color: #fff; }
+    .sev-high   { background: #D97706; color: #fff; }
+    .sev-med    { background: #0E4D64; color: #fff; }
+    .sev-closed { background: #065F46; color: #fff; }
+    .sev-prog   { background: #1D4ED8; color: #fff; }
+
+    .svg-box {
+      border: 1px solid #D5E3DC;
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: #FBFEFD;
+      margin-bottom: 8px;
+    }
+    .fig-cap {
+      font-size: 7.3pt;
+      color: #465E54;
+      margin-top: 3px;
+      font-style: italic;
+    }
+    .small-note {
+      font-size: 7.05pt;
+      color: #4D655B;
+      line-height: 1.3;
+    }
+    .ref-list {
+      font-size: 7pt;
+      line-height: 1.33;
+      color: #2B4239;
+      margin: 0;
+      padding-left: 14px;
+    }
+    .ref-list li { margin-bottom: 2.5px; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1: EXECUTIVE COVER ================= -->
+  <section class="page cover-page">
+    <div class="cover-inner">
+      <div>
+        <div class="cover-top-bar">
+          <span class="brand-pill">Institutional Banking, Central Bank &amp; Multilateral Benchmark · Dec 2026</span>
+          <span style="font-size:7.9pt;color:#E1C77D;font-weight:700;white-space:nowrap;">GFP v4.6.6 · https://gfp-oecs.web.app</span>
+        </div>
+
+        <div style="margin-top:22px;">
+          <div style="font-size:9.2pt;font-weight:800;letter-spacing:0.11em;color:#8ED2C5;text-transform:uppercase;">
+            GFP-Grow, Finance Prosper · Powered by The OECS AI Institute
+          </div>
+          <h1 class="cover-title">
+            Caribbean Agricultural, Blue Economy &amp;<br />
+            Rural Finance Platforms:<br />
+            Comparative Benchmark &amp; Gap Analysis
+          </h1>
+          <p class="cover-subtitle">
+            An evidence-based institutional assessment prepared for the <strong>ECCB ("The Big Push")</strong>, <strong>ECPCGC</strong>, <strong>Commercial Banks &amp; Credit Unions</strong>, <strong>IDB / IDB Lab</strong>, <strong>CDB</strong>, <strong>FAO</strong>, <strong>CARDI</strong>, <strong>IICA</strong>, <strong>CRFM</strong>, and <strong>OECS Ministries</strong> — benchmarking <strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> against existing regional platforms, quantifying <strong>12 structural credit &amp; producer gaps now closed by GFP</strong>, and transparently tracking <strong>GFP's 8 operational gaps</strong> (4 software-advanced in v4.5–v4.6.6; 4 external partner rails remaining).
+          </p>
+        </div>
+
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <div class="val">8</div>
+            <div class="lbl">Regional, Banking &amp; Multilateral Ecosystems Benchmarked</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="val">20</div>
+            <div class="lbl">Banking, Credit, AI, IoT, Traceability &amp; Governance Criteria</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="val">12</div>
+            <div class="lbl">Structural Credit &amp; Producer Gaps Closed by GFP v4.6.6</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="val">8 / 8</div>
+            <div class="lbl">ECCB/Bank/ECPCGC Bankability Gate + EC$0.00 Balance Sheet</div>
+          </div>
+        </div>
+
+        <div class="cover-scope-box">
+          <h4>Core Executive Finding for ECCB, ECPCGC, Banks, Credit Unions, IDB &amp; CDB</h4>
+          <p>
+            ECCU financial institutions hold <strong>EC$1.41 billion in excess liquidity</strong>, the <strong>ECPCGC</strong> offers up to <strong>85% partial credit guarantees (0% upfront collateral)</strong> across 21 Participating Lenders, and <strong>CDB, IDB, FAO, CARDI, IICA &amp; CRFM</strong> mobilize tens of millions in concessional capital and agricultural science. Yet agricultural lending remains constrained because <em>no existing regional platform</em> turns a smallholder's daily farm or boat activity into <strong>double-entry financial annexes (3-Year P&amp;L, EC$0.00 balanced Balance Sheet, 12-Month Seasonal Cash Flow), 8-Point Bankability &amp; −20% Climate Stress Tests with 1-Click Gap Remediation, SHA-256 digitally signed bank &amp; ECPCGC applications, and verified offtake</strong>. Conversely, GFP holds no sovereign balance sheet or live core-banking/payment licenses — making an <strong>"Originate, Standardize &amp; Partner"</strong> model the fastest, lowest-risk path to ECCB's <em>Big Push</em> and CARICOM Vision 25×2025+5.
+          </p>
+        </div>
+
+        <!-- Value Stack Diagram -->
+        <div style="margin-top:16px;">
+          <svg viewBox="0 0 700 112" width="100%" height="112" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="700" height="112" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(225,199,125,0.3)" />
+            <text x="16" y="21" fill="#F4DFA2" font-size="9.2" font-weight="800" letter-spacing="0.7">ECCU / CARICOM AGRI-FINANCE &amp; BLUE-GREEN DIGITAL VALUE STACK (v4.6.6)</text>
+
+            <rect x="16" y="33" width="136" height="64" rx="7" fill="rgba(19,41,75,0.78)" stroke="#93C5FD" />
+            <text x="84" y="51" fill="#fff" font-size="8.7" font-weight="800" text-anchor="middle">Capital &amp; Guarantees</text>
+            <text x="84" y="65" fill="#DBEAFE" font-size="7.2" text-anchor="middle">ECCB · ECPCGC (5 Plans)</text>
+            <text x="84" y="77" fill="#93C5FD" font-size="7" text-anchor="middle">CDB · IDB / IDB Lab</text>
+            <text x="84" y="89" fill="#BFDBFE" font-size="6.7" text-anchor="middle">EC$1.41B Liquidity &amp; RREIIF</text>
+            <polygon points="157,59 169,65 157,71" fill="#E1C77D" />
+
+            <rect x="174" y="33" width="132" height="64" rx="7" fill="rgba(16,61,48,0.78)" stroke="#6EE7B7" />
+            <text x="240" y="51" fill="#fff" font-size="8.7" font-weight="800" text-anchor="middle">Science &amp; Registries</text>
+            <text x="240" y="65" fill="#D1FAE5" font-size="7.2" text-anchor="middle">FAO · CARDI · IICA · CRFM</text>
+            <text x="240" y="77" fill="#A7F3D0" font-size="7" text-anchor="middle">ABIS · NAMIS · SLUMPA</text>
+            <text x="240" y="89" fill="#A7F3D0" font-size="6.7" text-anchor="middle">Seeds, GIS, Fab Labs, IDs</text>
+            <polygon points="311,59 323,65 311,71" fill="#E1C77D" />
+
+            <rect x="328" y="30" width="206" height="70" rx="7" fill="#C9A23F" stroke="#FFF3C4" stroke-width="1.6" />
+            <text x="431" y="48" fill="#09182D" font-size="9.1" font-weight="900" text-anchor="middle">GFP v4.6.6 BANKABILITY &amp; FIELD OS</text>
+            <text x="431" y="61" fill="#0B2D23" font-size="7.3" font-weight="700" text-anchor="middle">Auto-Loan &amp; ECPCGC (21 Lenders · 5 Plans)</text>
+            <text x="431" y="73" fill="#0B2D23" font-size="7.3" font-weight="700" text-anchor="middle">What-If P&amp;L/BS/CF · 8-Pt Bankability · Auto-Fix</text>
+            <text x="431" y="85" fill="#0B2D23" font-size="7.3" font-weight="700" text-anchor="middle">SHA-256 Sign/Email · Solar IoT · Sea Moss QR</text>
+            <polygon points="539,59 551,65 539,71" fill="#E1C77D" />
+
+            <rect x="556" y="33" width="128" height="64" rx="7" fill="rgba(255,255,255,0.12)" stroke="#F4DFA2" />
+            <text x="620" y="51" fill="#fff" font-size="8.7" font-weight="800" text-anchor="middle">Lenders &amp; Offtake</text>
+            <text x="620" y="65" fill="#FDE68A" font-size="7.2" text-anchor="middle">Banks · Credit Unions · DFIs</text>
+            <text x="620" y="77" fill="#FEF3C7" font-size="7" text-anchor="middle">Hotels · Supermarkets</text>
+            <text x="620" y="89" fill="#FEF3C7" font-size="6.7" text-anchor="middle">Export &amp; Big Push KPIs</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <div>
+          <strong>Prepared Specifically For</strong>
+          ECCB · ECPCGC · Commercial Banks &amp; Credit Unions · IDB / IDB Lab · CDB · FAO · CARDI · IICA · CRFM · OECS Ministries
+        </div>
+        <div>
+          <strong>Platform Developer</strong>
+          The OECS Trading &amp; Investment Company LLC<br />Powered by The OECS AI Institute
+        </div>
+        <div>
+          <strong>Release &amp; Live URL</strong>
+          December 30, 2026 · GFP v4.6.6<br />https://gfp-oecs.web.app/
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 2: EXECUTIVE SUMMARY & CAPABILITY CHART ================= -->
+  <section class="page">
+    <div class="page-header">
+      <span class="sec-kicker">Section 1 · Executive Synthesis for Central Banks, Lenders &amp; Multilaterals</span>
+      <span class="doc-id">GFP v4.6.6 · Comparative Benchmark</span>
+    </div>
+
+    <h1>Executive Summary: Closing the Caribbean Agri-Credit &amp; Execution Gap</h1>
+    <p class="lead">
+      In March 2026, the <strong>Eastern Caribbean Central Bank (ECCB)</strong> launched its 2026–2031 Strategic Plan, <em>"The Big Push,"</em> prioritizing food-import reduction toward <strong>EC$1.4 billion by 2030</strong> and mobilizing <strong>EC$1.41 billion in domestic excess liquidity</strong> into productive MSMEs, agriculture, fisheries, and renewable energy (RREIIF). Meanwhile, <strong>CDB, IDB/IDB Lab, FAO, CARDI, IICA, and CRFM</strong> expanded climate-smart knowledge portals, sensor workshops, and concessional credit lines. Yet commercial banks, development banks (SLDB, AID Bank, GDB), and credit unions still reject smallholder loan files for one persistent reason: <em>producers cannot deliver reconciled financial statements, seasonal cash flows, E&amp;S screenings, or stress-tested bankability dossiers</em>.
+    </p>
+
+    <div class="grid-3">
+      <div class="card navy-top">
+        <div class="meta">Strength of Incumbent Institutions</div>
+        <h3>Capital, Guarantees &amp; Policy Mandate</h3>
+        <p><strong>ECCB &amp; ECPCGC</strong> provide monetary stability, Credit Bureau rails, and up to 85% credit guarantees; <strong>CDB &amp; IDB</strong> supply US$5M–$12M+ concessional facilities; <strong>FAO/CARDI/IICA/CRFM</strong> lead geospatial science, germplasm, Fab Labs, and maritime policy.</p>
+      </div>
+      <div class="card dark-top">
+        <div class="meta">Distinctive Breakthrough of GFP v4.6.6</div>
+        <h3>Bankable Producer-to-Lender OS</h3>
+        <p>GFP is the <strong>only Caribbean platform</strong> generating completed loan packs across <strong>21 ECPCGC Lenders &amp; 5 Guarantees</strong> with <strong>5 auto-attached Financial Annexes (B1–B3, C1–C2)</strong>, What-If 8-Point Bankability + <strong>1-Click Auto-Optimize</strong>, SHA-256 e-signing/bank email, Solar IoT, Sea Moss QR, and Kwéyòl Voice OS.</p>
+      </div>
+      <div class="card red-top">
+        <div class="meta">Honest Progress Since v4.4.0</div>
+        <h3>4 Software Gaps Advanced; 4 Live Rails Left</h3>
+        <p>Between v4.4.0 and v4.6.6, GFP built its <strong>Market Price Normalizer (OG4)</strong>, <strong>SHA-256 Verifier Workbench (OG6)</strong>, <strong>100% Offline Vision Triage (OG8)</strong>, and <strong>Blaze Provisioning Scripts (OG3)</strong>. Live MOUs, Emortelle/WiPay API keys, and physical IoT pilot kits remain external gates.</p>
+      </div>
+    </div>
+
+    <!-- FIGURE 1: UPDATED MULTI-DIMENSION BAR CHART -->
+    <div class="svg-box">
+      <svg viewBox="0 0 710 258" width="100%" height="254" xmlns="http://www.w3.org/2000/svg">
+        <text x="10" y="15" fill="#0B2D23" font-size="10.2" font-weight="800">FIGURE 1 — Multi-Dimension Capability Coverage Score (0–5 Scale: GFP v4.6.6 vs. Regional &amp; Multilateral Peers)</text>
+        <text x="10" y="28" fill="#526B61" font-size="7.6">Verified Dec 30, 2026 capabilities (5 = Deep Native Production Capability; 3 = Pilot/Partial/Sandbox; 1 = Minimal/Indirect; 0 = Absent)</text>
+
+        <!-- Legend -->
+        <g transform="translate(10, 36)">
+          <rect x="0" y="0" width="9.5" height="9.5" rx="2" fill="#103D30" /><text x="13" y="8" font-size="7.4" font-weight="700" fill="#103D30">GFP (v4.6.6)</text>
+          <rect x="82" y="0" width="9.5" height="9.5" rx="2" fill="#13294B" /><text x="95" y="8" font-size="7.4" font-weight="700" fill="#13294B">ECCB/ECPCGC</text>
+          <rect x="172" y="0" width="9.5" height="9.5" rx="2" fill="#C9A23F" /><text x="185" y="8" font-size="7.4" font-weight="700" fill="#7A5A10">CDB / IDB</text>
+          <rect x="246" y="0" width="9.5" height="9.5" rx="2" fill="#0E7490" /><text x="259" y="8" font-size="7.4" font-weight="700" fill="#0E4D64">FAO Tools</text>
+          <rect x="322" y="0" width="9.5" height="9.5" rx="2" fill="#059669" /><text x="335" y="8" font-size="7.4" font-weight="700" fill="#065F46">CARDI / IICA</text>
+          <rect x="412" y="0" width="9.5" height="9.5" rx="2" fill="#2563EB" /><text x="425" y="8" font-size="7.4" font-weight="700" fill="#1E40AF">CRFM (Blue)</text>
+          <rect x="498" y="0" width="9.5" height="9.5" rx="2" fill="#64748B" /><text x="511" y="8" font-size="7.4" font-weight="700" fill="#334155">ABIS / NAMIS</text>
+        </g>
+
+        <!-- Y-Axis Gridlines -->
+        <g transform="translate(36, 58)">
+          <line x1="0" y1="0" x2="660" y2="0" stroke="#E2ECE7" stroke-dasharray="2,2" />
+          <line x1="0" y1="31" x2="660" y2="31" stroke="#E2ECE7" stroke-dasharray="2,2" />
+          <line x1="0" y1="62" x2="660" y2="62" stroke="#E2ECE7" stroke-dasharray="2,2" />
+          <line x1="0" y1="93" x2="660" y2="93" stroke="#E2ECE7" stroke-dasharray="2,2" />
+          <line x1="0" y1="124" x2="660" y2="124" stroke="#E2ECE7" stroke-dasharray="2,2" />
+          <line x1="0" y1="155" x2="660" y2="155" stroke="#94A89F" stroke-width="1.2" />
+
+          <text x="-8" y="4" font-size="7.3" fill="#4B6258" text-anchor="end">5</text>
+          <text x="-8" y="35" font-size="7.3" fill="#4B6258" text-anchor="end">4</text>
+          <text x="-8" y="66" font-size="7.3" fill="#4B6258" text-anchor="end">3</text>
+          <text x="-8" y="97" font-size="7.3" fill="#4B6258" text-anchor="end">2</text>
+          <text x="-8" y="128" font-size="7.3" fill="#4B6258" text-anchor="end">1</text>
+          <text x="-8" y="158" font-size="7.3" fill="#4B6258" text-anchor="end">0</text>
+
+          <!-- 8 Dimension Groups (each 82px wide) -->
+          <!-- Group 1: Bankable Loan & Financials [GFP:5.0, ECCB/ECPCGC:3.0, CDB/IDB:2.5, FAO:0.5, CARDI/IICA:0.8, CRFM:0.5, MIS:1.0] -->
+          <g transform="translate(8, 0)">
+            <rect x="0" y="0" width="8.5" height="155" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="62" width="8.5" height="93" rx="1.5" fill="#13294B" />
+            <rect x="19" y="77.5" width="8.5" height="77.5" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="139.5" width="8.5" height="15.5" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="130" width="8.5" height="25" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="139.5" width="8.5" height="15.5" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="124" width="8.5" height="31" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Bankable Loan</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">&amp; Financials</text>
+          </g>
+
+          <!-- Group 2: AI & Offline Diagnostics [GFP:4.8, ECCB:0.5, CDB/IDB:1.5, FAO:2.5, CARDI/IICA:4.0, CRFM:1.0, MIS:0.5] -->
+          <g transform="translate(90, 0)">
+            <rect x="0" y="6" width="8.5" height="149" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="139.5" width="8.5" height="15.5" rx="1.5" fill="#13294B" />
+            <rect x="19" y="108.5" width="8.5" height="46.5" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="77.5" width="8.5" height="77.5" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="31" width="8.5" height="124" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="124" width="8.5" height="31" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="139.5" width="8.5" height="15.5" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">AI &amp; Offline</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Diagnostics</text>
+          </g>
+
+          <!-- Group 3: Green + Blue Unified [GFP:5.0, ECCB:2.0, CDB/IDB:3.0, FAO:3.0, CARDI/IICA:1.5, CRFM:3.5, MIS:1.5] -->
+          <g transform="translate(172, 0)">
+            <rect x="0" y="0" width="8.5" height="155" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="93" width="8.5" height="62" rx="1.5" fill="#13294B" />
+            <rect x="19" y="62" width="8.5" height="93" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="62" width="8.5" height="93" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="108.5" width="8.5" height="46.5" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="46.5" width="8.5" height="108.5" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="108.5" width="8.5" height="46.5" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Green + Blue</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Integration</text>
+          </g>
+
+          <!-- Group 4: Solar IoT Automation [GFP:4.2, ECCB/RREIIF:1.5, CDB/IDB:1.5, FAO:2.5, CARDI/IICA:3.0, CRFM:0.5, MIS:0.5] -->
+          <g transform="translate(254, 0)">
+            <rect x="0" y="25" width="8.5" height="130" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="108.5" width="8.5" height="46.5" rx="1.5" fill="#13294B" />
+            <rect x="19" y="108.5" width="8.5" height="46.5" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="77.5" width="8.5" height="77.5" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="62" width="8.5" height="93" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="139.5" width="8.5" height="15.5" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="139.5" width="8.5" height="15.5" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Solar IoT</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Automation</text>
+          </g>
+
+          <!-- Group 5: Voice/Vision & Kwéyòl [GFP:5.0, ECCB:1.0, CDB/IDB:1.0, FAO:1.5, CARDI/IICA:1.5, CRFM:1.0, MIS:1.0] -->
+          <g transform="translate(336, 0)">
+            <rect x="0" y="0" width="8.5" height="155" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="124" width="8.5" height="31" rx="1.5" fill="#13294B" />
+            <rect x="19" y="124" width="8.5" height="31" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="108.5" width="8.5" height="46.5" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="108.5" width="8.5" height="46.5" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="124" width="8.5" height="31" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="124" width="8.5" height="31" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Voice/Vision</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">&amp; Kwéyòl</text>
+          </g>
+
+          <!-- Group 6: Traceability & Offtake [GFP:4.6, ECCB:1.0, CDB/IDB:2.0, FAO:2.0, CARDI/IICA:2.5, CRFM:3.0, MIS:3.5] -->
+          <g transform="translate(418, 0)">
+            <rect x="0" y="12.5" width="8.5" height="142.5" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="124" width="8.5" height="31" rx="1.5" fill="#13294B" />
+            <rect x="19" y="93" width="8.5" height="62" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="93" width="8.5" height="62" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="77.5" width="8.5" height="77.5" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="62" width="8.5" height="93" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="46.5" width="8.5" height="108.5" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">Traceability</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#162620" text-anchor="middle">&amp; Offtake</text>
+          </g>
+
+          <!-- Group 7: Live Natl. Data & Registries* [GFP:2.5, ECCB:4.5, CDB/IDB:3.5, FAO:4.5, CARDI/IICA:3.5, CRFM:4.0, MIS:4.8] -->
+          <g transform="translate(500, 0)">
+            <rect x="0" y="77.5" width="8.5" height="77.5" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="15.5" width="8.5" height="139.5" rx="1.5" fill="#13294B" />
+            <rect x="19" y="46.5" width="8.5" height="108.5" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="15.5" width="8.5" height="139.5" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="46.5" width="8.5" height="108.5" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="31" width="8.5" height="124" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="6" width="8.5" height="149" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#B91C1C" text-anchor="middle">Live Natl.</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#B91C1C" text-anchor="middle">Registries*</text>
+          </g>
+
+          <!-- Group 8: Sovereign Capital & Guarantees* [GFP:1.0, ECCB/ECPCGC:5.0, CDB/IDB:5.0, FAO:4.5, CARDI/IICA:4.5, CRFM:4.5, MIS:4.0] -->
+          <g transform="translate(582, 0)">
+            <rect x="0" y="124" width="8.5" height="31" rx="1.5" fill="#103D30" />
+            <rect x="9.5" y="0" width="8.5" height="155" rx="1.5" fill="#13294B" />
+            <rect x="19" y="0" width="8.5" height="155" rx="1.5" fill="#C9A23F" />
+            <rect x="28.5" y="15.5" width="8.5" height="139.5" rx="1.5" fill="#0E7490" />
+            <rect x="38" y="15.5" width="8.5" height="139.5" rx="1.5" fill="#059669" />
+            <rect x="47.5" y="15.5" width="8.5" height="139.5" rx="1.5" fill="#2563EB" />
+            <rect x="57" y="31" width="8.5" height="124" rx="1.5" fill="#64748B" />
+            <text x="33" y="169" font-size="6.9" font-weight="700" fill="#B91C1C" text-anchor="middle">Capital &amp;</text>
+            <text x="33" y="178" font-size="6.9" font-weight="700" fill="#B91C1C" text-anchor="middle">Guarantees*</text>
+          </g>
+        </g>
+      </svg>
+      <div class="fig-cap">
+        *Red labels mark the two structural dimensions dominated by ECCB/ECPCGC, CDB/IDB, and Ministries (legal registries &amp; capital/guarantee balance sheets) — confirming why GFP is engineered strictly as their <strong>non-competing last-mile origination, bankability &amp; compliance engine</strong>.
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <strong>Bottom-Line Takeaway for ECCB, ECPCGC, Commercial Banks, Credit Unions, IDB &amp; CDB:</strong> On <em>automated loan origination, What-If bankability modeling, double-entry financial annexes, digital signing, Green+Blue convergence, solar IoT, and Kwéyòl/blind accessibility</em>, <strong>GFP v4.6.6 leads every existing Caribbean platform by 2–4.5 points</strong>. Pairing GFP's pre-underwriting software with ECPCGC's 85% guarantees, Credit Union/Bank liquidity, and CDB/IDB blended financing unlocks CARICOM's missing bankable credit pipeline overnight.
+    </div>
+
+    <div class="page-footer">
+      <span>GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</span>
+      <span>Page 2 of 8</span>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 3: PROFILES OF BENCHMARKED PLATFORMS & FINANCIAL INSTITUTIONS ================= -->
+  <section class="page">
+    <div class="page-header">
+      <span class="sec-kicker">Section 2 · Regional, Banking &amp; Multilateral Ecosystem Profiles (2024–2026 Verified)</span>
+      <span class="doc-id">GFP v4.6.6 · Comparative Benchmark</span>
+    </div>
+
+    <h1>Profiles of Benchmarked Caribbean Financial, AgTech &amp; Fisheries Ecosystems</h1>
+    <p class="lead">
+      Every benchmarked institution below reflects verified 2024–2026 initiatives across the ECCU and CARICOM — clarifying how GFP complements central banks, guarantee funds, DFIs, commercial lenders, and technical agencies without duplicating mandates.
+    </p>
+
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">Platform / Institution</th>
+          <th style="width:22%;">Core Digital Assets &amp; Live Initiatives (2024–2026)</th>
+          <th style="width:30%;">Verified Institutional Strengths</th>
+          <th style="width:30%;">Last-Mile Bottleneck for Farmers &amp; Lenders</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GFP-Grow, Finance Prosper (v4.6.6)</strong><br /><span class="small-note">OECS Trading &amp; Investment Co. / OECS AI Institute</span></td>
+          <td>Live Green+Blue PWA (<code>gfp-oecs.web.app</code>); <strong>AI Loan &amp; ECPCGC Engine</strong> (21 lenders, 5 plans, Annexes B1–C2, What-If 8-Pt Bankability + Auto-Fix, SHA-256 Sign/Email); Double-Entry GL; Offline Vision; Market Prices; Solar IoT; Sea Moss QR.</td>
+          <td>Turns daily field/vessel activity into <strong>8/8 BANKABLE</strong> loan dossiers with <code>EC$0.00</code> reconciled Balance Sheets, 3-Yr P&amp;L, 12-Mo Cash Flow, Tier 1/2 E&amp;S Forms, AML/FATCA/Credit Bureau gate, Emortelle OpenAPI, and Kwéyòl/blind Voice UX.</td>
+          <td>Holds no lending balance sheet or sovereign mandate; Emortelle/WiPay/ECPCGC Portal APIs are sandboxed pending partner credentials; physical 90-day field IoT kits &amp; signed Ministry/CU MOUs remain Phase 1–2 gates.</td>
+        </tr>
+        <tr>
+          <td><strong>ECCB &amp; ECPCGC</strong><br /><span class="small-note">Central Bank &amp; Regional Partial Credit Guarantee</span></td>
+          <td><strong>"The Big Push" (2026–2031)</strong> (EC$1.4B food-import target, EC$1.41B excess liquidity); <strong>ECCU Credit Bureau</strong>; <strong>Food Import Bill Tracker</strong>; <strong>ECPCGC</strong> (300+ guarantees, EC$30M+, 5 products up to 85% / 0% collateral, 21 Participating Lenders, RREIIF).</td>
+          <td>Unmatched monetary authority across 8 ECCU states, credit guarantee firepower, regional Credit Bureau oversight, and renewable-energy guarantee infrastructure (RREIIF).</td>
+          <td>Cannot lend directly to borrowers or prepare farm-level books; Participating Banks &amp; Credit Unions struggle to originate compliant agri/fisheries files with cash flows, E&amp;S forms, and bankable DSCRs before portal upload.</td>
+        </tr>
+        <tr>
+          <td><strong>Commercial Banks, DFIs &amp; Credit Unions</strong><br /><span class="small-note">SLDB, AID Bank, GDB, BOSL, 1st Natl, ECCU CUs</span></td>
+          <td><strong>Emortelle / Microfin</strong> core banking, agricultural &amp; SME loan desks, development-bank concessionary windows, and ECPCGC Participating Lender portals across all 8 territories.</td>
+          <td>Trusted member/deposit relationships, branch networks, regulatory licences, and EC$1.41B in deployable liquidity ready for sound agricultural and climate-smart credit.</td>
+          <td>High manual underwriting cost for small loans (EC$5K–$75K); farmers walk in without P&amp;L, Balance Sheets, or seasonal cash flows, forcing high rejection rates or weeks of manual officer data-rebuilding.</td>
+        </tr>
+        <tr>
+          <td><strong>CDB &amp; IDB / IDB Lab</strong><br /><span class="small-note">Multilateral Development &amp; Innovation Banks</span></td>
+          <td><strong>CDB:</strong> CSAKIP (3-yr BMC rollout), SPAD Jamaica (US$12M, Apr 2026), Grenada CSA (US$5M), CDB–ECCB Digital Finance. <strong>IDB / IDB Lab:</strong> <em>Caribbean Development Dynamics 2026</em>, blended Agri-FinTech &amp; MSME resilience facilities.</td>
+          <td>Premier concessional capital, blended finance, climate-resilience grant windows, and direct policy access to 19+ Borrowing Member Countries and national DFIs.</td>
+          <td>CSAKIP and macro credit lines lack a standardized smallholder mobile ERP + automated loan/financial-annex engine that converts donor funds into verifiable borrower cash flows and auditable farm-level ROI.</td>
+        </tr>
+        <tr>
+          <td><strong>FAO</strong><br /><span class="small-note">Food &amp; Agriculture Org. (LAC / Caribbean)</span></td>
+          <td><strong>Hand-in-Hand Geospatial Platform</strong>; <strong>FAO TECA</strong>; <em>Digital Solutions for Horticultural Crop Mgmt</em> (Antigua &amp; Barbuda sensors, Barbados digitalization, Saint Lucia/Grenada/Bahamas drone programs).</td>
+          <td>Global geospatial/climate data layers, aerial drone &amp; soil-scanning technical assistance, and authoritative Codex/food-safety and livestock health standards.</td>
+          <td>Macro/policy-oriented portals; donor-funded sensor pilots often lack persistent farmer-facing bookkeeping, loan origination, or offline commercial sales workflows once project cycles close.</td>
+        </tr>
+        <tr>
+          <td><strong>CARDI + IICA</strong><br /><span class="small-note">Regional Ag Research &amp; IoT Innovation</span></td>
+          <td><strong>CARDI + AGROSAVIA:</strong> Dr. Agro® (7 crops) &amp; AlimenTro® (Jun 2026); virus-free planting material. <strong>IICA:</strong> Caribbean's First Agricultural IoT Fab Lab (Jamaica, Oct 2025), Digital Ag Week (Aug 2026), AgTech Radar, IICA–CDB Shelf Access.</td>
+          <td>Deep CARICOM scientific legitimacy, local forage nutrition, physical IoT Fab Lab prototyping, and active agri-MSME market-access convening across 14+ states.</td>
+          <td>Point diagnostic/forage tools and ecosystem acceleration only: no double-entry accounting, no bank/ECPCGC loan automation, no livestock clinical triage, no Blue Economy/fisheries ERP, and no Kwéyòl/blind voice OS.</td>
+        </tr>
+        <tr>
+          <td><strong>CRFM</strong><br /><span class="small-note">Caribbean Regional Fisheries Mechanism</span></td>
+          <td><strong>FEWER</strong> maritime early warning; <strong>FISMIS</strong>; <strong>BE-CLME+ Knowledge Platform</strong> (Jun 2026); Saint Lucia Sea Moss Traceability Demo TOR (Activity 1.1.2.3).</td>
+          <td>Authoritative regional mandate for fisheries, aquaculture, and Blue Economy; strong CDEMA maritime alerts and regional fisheries statistics.</td>
+          <td>Focused on policy, statistics, and safety alerts; lacks fisher trip accounting, crew-split journals, vessel/gear loan dossiers, terrestrial farm modules, and turnkey US$0/yr Sea Moss QR software.</td>
+        </tr>
+        <tr>
+          <td><strong>National MIS Portals</strong><br /><span class="small-note">Jamaica RADA ABIS/JAMIS · T&amp;T NAMIS · SLUMPA</span></td>
+          <td><strong>RADA ABIS</strong> (farmer registry); <strong>JAMIS</strong> (50+ crop prices); <strong>NAMIS</strong> (80+ retail/wholesale price points); Saint Lucia SLUMPA / Marketing Board bulletins.</td>
+          <td>Real verified enumerator price networks (50k+ monthly hits on NAMIS), official national farmer ID registries, and physical wholesale markets.</td>
+          <td>Country-locked silos (smaller OECS states underserved); retrospective price tables rather than forward harvest booking, double-entry accounting, or bankable loan origination; web-centric with poor offline PWA support.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout navy">
+      <strong>Direct Insight for ECCB, ECPCGC &amp; Lender Credit Committees:</strong> Both the <strong>July 2026 IICA–CDB Agri-MSME Forum</strong> and ECCB's <strong>March 2026 Big Push Launch</strong> converged on the same diagnosis: <em>small producers do not fail for lack of workshops — they fail because they cannot produce bankable financial statements, navigate bank/ECPCGC forms, or prove forward buyer offtake</em>. GFP v4.6.6 automates that exact bridge.
+    </div>
+
+    <div class="page-footer">
+      <span>GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</span>
+      <span>Page 3 of 8</span>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 4: 20-CRITERIA CAPABILITY MATRIX ================= -->
+  <section class="page">
+    <div class="page-header">
+      <span class="sec-kicker">Section 3 · 20-Criteria Banking, FinTech, AgTech &amp; Governance Matrix</span>
+      <span class="doc-id">GFP v4.6.6 · Comparative Benchmark</span>
+    </div>
+
+    <h1>Head-to-Head Capability Matrix (20 Mission-Critical Criteria)</h1>
+    <p class="lead">
+      Transparently scored across five states so ECCB supervisors, bank risk officers, and IDB/CDB evaluators immediately distinguish <strong>live verified software</strong> from <strong>pilots</strong>, <strong>sandbox adapters</strong>, and <strong>external partner dependencies</strong>.
+    </p>
+
+    <div style="display:flex;gap:10px;margin-bottom:6px;font-size:7.2pt;align-items:center;flex-wrap:wrap;">
+      <strong>Legend:</strong>
+      <span><span class="st st-new">★ NEW v4.6</span> Built &amp; Verified in v4.5–v4.6.6</span>
+      <span><span class="st st-full">● FULL</span> Live Production-Grade Software</span>
+      <span><span class="st st-part">◐ PARTIAL</span> Pilot / Narrow / Policy</span>
+      <span><span class="st st-mock">◆ SANDBOX</span> Built Adapter (Awaiting Live Keys)</span>
+      <span><span class="st st-gap">◯ GAP</span> Absent / Partner Role</span>
+    </div>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Capability / Value-Chain Dimension</th>
+          <th class="gfp-col">GFP (v4.6.6)</th>
+          <th>ECCB / ECPCGC</th>
+          <th>CDB / IDB Lab</th>
+          <th>FAO (HiH/TECA)</th>
+          <th>CARDI / IICA</th>
+          <th>CRFM (Blue)</th>
+          <th>Natl. MIS (ABIS/NAMIS)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Double-Entry Farm &amp; Fisheries GL + Auto-Attached Financial Annexes (3-Yr P&amp;L, EC$0.00 BS, 12-Mo CF)</td>
+          <td class="gfp-col"><span class="st st-new">★ FULL B1–C2</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>2. AI Automated Bank, CU &amp; ECPCGC Loan Dossier Engine (21 Lenders, 5 Guarantees, Tier 1/2 E&amp;S, Voice-Fill)</td>
+          <td class="gfp-col"><span class="st st-new">★ FULL (21/5)</span></td>
+          <td><span class="st st-part">◐ PORTAL</span></td>
+          <td><span class="st st-part">◐ DFI FORMS</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>3. Interactive What-If Modeler, 8-Point Bankability &amp; −20% Climate Stress Test + 1-Click Auto-Optimize</td>
+          <td class="gfp-col"><span class="st st-new">★ FULL (8/8)</span></td>
+          <td><span class="st st-part">◐ MACRO</span></td>
+          <td><span class="st st-part">◐ MACRO</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>4. Bank-Compliant SHA-256 Digital Signing, 8-Pt AML/FATCA/Credit Bureau Gate, Wet-Ink Print &amp; .eml Dispatch</td>
+          <td class="gfp-col"><span class="st st-new">★ FULL</span></td>
+          <td><span class="st st-part">◐ POLICY</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>5. Digital Enterprise Passport (SHA-256 Verifier Workbench) &amp; Explainable Credit Readiness (CRI / DSCR)</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-part">◐ BUREAU</span></td>
+          <td><span class="st st-part">◐ PARTIAL</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ PARTIAL</span></td>
+        </tr>
+        <tr>
+          <td>6. Credit Union Maker-Checker Underwriting, PAR Aging &amp; Core Banking Gateway (Emortelle OpenAPI 3.1)</td>
+          <td class="gfp-col"><span class="st st-mock">◆ SANDBOX*</span></td>
+          <td><span class="st st-part">◐ SUPERVISE</span></td>
+          <td><span class="st st-part">◐ PARTIAL</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>7. AI Crop, Livestock &amp; Poultry Photo Diagnostics + 100% On-Device Offline Vision Triage (Top 15 OECS)</td>
+          <td class="gfp-col"><span class="st st-new">★ FULL (36+)</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ PARTIAL</span></td>
+          <td><span class="st st-part">◐ 7 CROPS</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>8. Livestock Nutrition, Feed Ration &amp; Medication/Vaccine Withdrawal-Date Calculators</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ PARTIAL</span></td>
+          <td><span class="st st-full">● ALIMENTRO</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>9. Unified Green (Crops/Livestock/Greenhouse) + Blue (Fisheries/Aquaculture/Sea Moss) OS</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-part">◐ POLICY</span></td>
+          <td><span class="st st-part">◐ PARTIAL</span></td>
+          <td><span class="st st-part">◐ SILOED</span></td>
+          <td><span class="st st-gap">◯ GREEN</span></td>
+          <td><span class="st st-gap">◯ BLUE</span></td>
+          <td><span class="st st-part">◐ SILOED</span></td>
+        </tr>
+        <tr>
+          <td>10. Sea Moss &amp; Cold-Chain 10-CTE Batch Traceability + Zero-PII Public Buyer QR (US$0/yr)</td>
+          <td class="gfp-col"><span class="st st-full">● 10 CTEs</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ GUIDES</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ TOR DEMO</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>11. Closed-Loop Solar Farm &amp; Livestock IoT Automation (LoRaWAN/ESP32/Shelly/Tuya) + 1-Tap Loan Handoff</td>
+          <td class="gfp-col"><span class="st st-mock">◆ HUB+API*</span></td>
+          <td><span class="st st-part">◐ RREIIF</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ PILOTS</span></td>
+          <td><span class="st st-part">◐ FAB LAB</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>12. Forward-Harvest B2B Marketplace (Supermarkets, Hotels, Exporters) &amp; Bluetooth Scale POS</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-part">◐ TRACKER</span></td>
+          <td><span class="st st-part">◐ POLICY</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ BROKER</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ FORUM</span></td>
+        </tr>
+        <tr>
+          <td>13. Caribbean Market Price Intelligence (SLUMPA/NAMIS/JAMIS Normalizer + Enumerator Quick-Log)</td>
+          <td class="gfp-col"><span class="st st-mock">◆ HUB+API*</span></td>
+          <td><span class="st st-part">◐ IMPORTS</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ MACRO</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ LANDINGS</span></td>
+          <td><span class="st st-full">● NAMIS/JAMIS</span></td>
+        </tr>
+        <tr>
+          <td>14. Offline-First Full-Screen Mobile PWA (Rural Valleys &amp; Offshore) + IndexedDB Sync Queue</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-gap">◯ WEB</span></td>
+          <td><span class="st st-gap">◯ WEB</span></td>
+          <td><span class="st st-part">◐ PARTIAL</span></td>
+          <td><span class="st st-part">◐ MOBILE</span></td>
+          <td><span class="st st-part">◐ SMS</span></td>
+          <td><span class="st st-gap">◯ WEB</span></td>
+        </tr>
+        <tr>
+          <td>15. Blind / Low-Vision WCAG AAA Accessibility &amp; Zero-Typing Voice Field / Water Mode</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>16. Saint Lucian Kwéyòl + English / French / Spanish Full UI &amp; Spoken Voice Support</td>
+          <td class="gfp-col"><span class="st st-full">● 4 LANGS</span></td>
+          <td><span class="st st-gap">◯ EN ONLY</span></td>
+          <td><span class="st st-part">◐ EN/ES</span></td>
+          <td><span class="st st-part">◐ EN/ES/FR</span></td>
+          <td><span class="st st-part">◐ EN/ES/PT</span></td>
+          <td><span class="st st-gap">◯ EN ONLY</span></td>
+          <td><span class="st st-gap">◯ EN ONLY</span></td>
+        </tr>
+        <tr>
+          <td>17. Equipment Sharing Marketplace &amp; Multipurpose Cooperative Member Settlement ERP</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+        </tr>
+        <tr>
+          <td>18. Server-Enforced Governance (9-Role RBAC, Verified Token MFA, Staging Isolation, Audit Chain)</td>
+          <td class="gfp-col"><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-part">◐ INTERNAL</span></td>
+          <td><span class="st st-part">◐ INTERNAL</span></td>
+          <td><span class="st st-part">◐ INTERNAL</span></td>
+          <td><span class="st st-part">◐ INTERNAL</span></td>
+          <td><span class="st st-part">◐ GOV STAFF</span></td>
+        </tr>
+        <tr>
+          <td>19. Sovereign Balance Sheets, Guarantee Funds, Concessional Capital &amp; Wet Research Labs</td>
+          <td class="gfp-col"><span class="st st-gap">◯ PARTNER*</span></td>
+          <td><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-full">● FULL</span></td>
+          <td><span class="st st-part">◐ GRANTS</span></td>
+          <td><span class="st st-part">◐ SUBSIDY</span></td>
+        </tr>
+        <tr>
+          <td>20. Statutory Legal Farmer/Vessel Registries &amp; Live Accredited Payment / Credit Bureau Rails</td>
+          <td class="gfp-col"><span class="st st-mock">◆ SANDBOX*</span></td>
+          <td><span class="st st-full">● BUREAU</span></td>
+          <td><span class="st st-full">● DFIs</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-gap">◯ GAP</span></td>
+          <td><span class="st st-part">◐ VESSELS</span></td>
+          <td><span class="st st-full">● RADA ABIS</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="small-note">
+      *Transparency Note (Rows 6, 11, 13, 19, 20): GFP intentionally marks core banking (Emortelle), live payment settlement (WiPay/Stripe), physical IoT pilot deployments, and live national price API feeds as <strong>SANDBOX / HUB+API</strong> until authorized institutional credentials and pilot MOUs are executed. Row 19 (capital &amp; guarantees) belongs permanently to ECCB/ECPCGC, Banks, Credit Unions, CDB, and IDB.
+    </div>
+
+    <div class="page-footer">
+      <span>GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</span>
+      <span>Page 4 of 8</span>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 5: PART A — 12 REGIONAL & BANKING GAPS CLOSED BY GFP ================= -->
+  <section class="page">
+    <div class="page-header">
+      <span class="sec-kicker">Section 4 · Gap Analysis Part A — 12 Systemic Caribbean &amp; Rural Finance Gaps</span>
+      <span class="doc-id">GFP v4.6.6 · Comparative Benchmark</span>
+    </div>
+
+    <h1>12 Structural Regional &amp; Banking Gaps Closed by GFP v4.6.6</h1>
+    <p class="lead">
+      Despite EC$1.41B in ECCU liquidity and sustained multilateral investments, smallholders and lenders still face <strong>12 structural operational gaps</strong> — including two critical credit-origination gaps newly eliminated in <strong>GFP v4.6.0–v4.6.6</strong>.
+    </p>
+
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:4.5%;">#</th>
+          <th style="width:21.5%;">Regional / Banking Gap</th>
+          <th style="width:9.5%;">Severity</th>
+          <th style="width:31.5%;">What Existing Platforms &amp; Processes Miss</th>
+          <th style="width:33%;">How GFP-Grow, Finance Prosper (v4.6.6) Closes It</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>G1</strong></td>
+          <td><strong>The "Unbankable Smallholder" Accounting Gap</strong></td>
+          <td><span class="sev sev-crit">CRITICAL</span></td>
+          <td>Zero existing regional platforms convert daily farm or fishing boat transactions into double-entry financial statements, trial balances, or cash flows.</td>
+          <td>Single authoritative integer minor-unit double-entry GL automatically posts sales, expenses, trips, and harvests into Income Statements, Balance Sheets, and CRI scores.</td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td><strong>G11</strong></td>
+          <td><strong>NEW · Loan Paperwork, ECPCGC E&amp;S &amp; Digital Signing Wall</strong></td>
+          <td><span class="sev sev-crit">CRITICAL</span></td>
+          <td>Farmers abandon bank/ECPCGC loans because forms differ across 21 lenders and require Tier 1/2 E&amp;S screenings, AML/FATCA/Credit Bureau consents, and branch visits.</td>
+          <td><strong>v4.6.0–v4.6.4 AI Loan Dossier Engine:</strong> Auto-fills all <strong>21 ECPCGC Lenders &amp; 5 Guarantees</strong> (up to 85% / 0% collateral), Tier 1/2 E&amp;S forms, 8-pt AML/FATCA/Credit Bureau gate, <strong>SHA-256 E-Signing / Wet-Ink Print &amp; direct Bank Email (.eml)</strong>.</td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td><strong>G12</strong></td>
+          <td><strong>NEW · Unbankable Projections &amp; No What-If Remediation</strong></td>
+          <td><span class="sev sev-crit">CRITICAL</span></td>
+          <td>Borrowers submit unbalanced ad-hoc spreadsheets that fail bank DSCR, liquidity, leverage, or ECCB climate stress tests without knowing how to fix the shortfall.</td>
+          <td><strong>v4.6.6 What-If Financial Annex Engine:</strong> Auto-attaches <strong>Annexes B1–C2</strong> (3-Yr P&amp;L, <code>EC$0.00</code> Balance Sheet Y0–Y3, 12-Mo Cash Flow, Amortization), runs an <strong>8-Point Bankability Scorecard</strong>, diagnoses exact EC$ shortfalls, and provides <strong>1-Click Auto-Optimize to 8/8 BANKABLE</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>G2</strong></td>
+          <td><strong>Point-Tool &amp; Agency Fragmentation</strong></td>
+          <td><span class="sev sev-crit">CRITICAL</span></td>
+          <td>Farmers juggle CARDI Dr. Agro, AlimenTro, NAMIS, ABIS, FEWER, and paper ledgers — causing severe app fatigue and data silos.</td>
+          <td>Unifies AI advisory, 36-species encyclopedia, accounting, marketplace, loan engine, passport, traceability, and IoT inside one offline Mobile PWA with 9-Role RBAC.</td>
+        </tr>
+        <tr>
+          <td><strong>G3</strong></td>
+          <td><strong>Green vs. Blue Economy Institutional Silos</strong></td>
+          <td><span class="sev sev-high">HIGH</span></td>
+          <td>CARDI/IICA/NAMIS serve crops; CRFM serves fisheries. Mixed coastal households (farming + fishing + sea moss) cannot consolidate household repayment capacity.</td>
+          <td>Runs <strong>Green Economy</strong> (crops, livestock, greenhouses) and <strong>Blue Economy</strong> (fisheries crew splits, aquaculture, sea moss) on one shared GL, passport, and loan engine.</td>
+        </tr>
+        <tr>
+          <td><strong>G4</strong></td>
+          <td><strong>Aging-Farmer, Low-Vision &amp; Kwéyòl Exclusion</strong></td>
+          <td><span class="sev sev-crit">CRITICAL</span></td>
+          <td>Average OECS farmers are 50+, often low-vision or Kwéyòl-speaking. Zero benchmarked regional platforms offer blind-accessible or Kwéyòl voice loan/ledger workflows.</td>
+          <td>WCAG AAA Vision-First themes, Zero-Effort 3-Tap Water Mode, 3-Question Voice-Fill Loan Automation, and full <strong>EN / Saint Lucian Kwéyòl / FR / ES</strong> UI + spoken audio.</td>
+        </tr>
+        <tr>
+          <td><strong>G5</strong></td>
+          <td><strong>Closed-Loop Solar IoT &amp; RREIIF Equipment Finance</strong></td>
+          <td><span class="sev sev-high">HIGH</span></td>
+          <td>Sensor workshops &amp; Fab Labs lack an affordable fail-safe control app tied directly to fast-payback solar equipment loans for smallholders.</td>
+          <td>Farm Automation Hub (6 SIDS presets, E-STOP, dry-run &amp; Rain-Skip interlocks, LoRaWAN/ESP32/Shelly/Tuya firmware) + <strong>1-tap handoff to RREIIF/ECPCGC Loan Pack</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>G6</strong></td>
+          <td><strong>Zero-Fee End-to-End Sea Moss &amp; Cold-Chain Traceability</strong></td>
+          <td><span class="sev sev-high">HIGH</span></td>
+          <td>Commercial SaaS charges recurring QR fees micro-co-ops cannot afford after donor closeout; BE-CLME+ Saint Lucia demo is still being procured.</td>
+          <td>10-CTE lineage (Praslin/Savannes Bay → Gel/Powder), 0.2 ms mock recall, Zero-PII public buyer scan, waterproof paper fallback, and <strong>US$0/yr</strong> ISO QR printing.</td>
+        </tr>
+        <tr>
+          <td><strong>G7</strong></td>
+          <td><strong>Retrospective Prices vs. Forward Harvest Offtake</strong></td>
+          <td><span class="sev sev-high">HIGH</span></td>
+          <td>NAMIS/JAMIS publish prices after gluts; hotels and supermarkets keep importing food because they lack 30–60 day forward visibility of local supply.</td>
+          <td>Forward-Supply Marketplace + Market Price Hub (SLUMPA/NAMIS/JAMIS) links projected harvest dates to hotel/supermarket reservation orders &amp; Bluetooth Scale POS.</td>
+        </tr>
+        <tr>
+          <td><strong>G8</strong></td>
+          <td><strong>OECS Small-Island Exclusion &amp; Offline Breakdown</strong></td>
+          <td><span class="sev sev-high">HIGH</span></td>
+          <td>Mature MIS portals exist mainly in Jamaica &amp; T&amp;T; OECS islands face valley/offshore signal dead zones that break web-only portals.</td>
+          <td>Built OECS/SIDS-first (all 8 ECCU + 12 CARICOM jurisdictions) with IndexedDB offline persistence, offline journal queuing, and 100% zero-signal on-device pest triage.</td>
+        </tr>
+        <tr>
+          <td><strong>G9</strong></td>
+          <td><strong>Limited Multi-Species &amp; Livestock Clinical Triage</strong></td>
+          <td><span class="sev sev-med">MEDIUM</span></td>
+          <td>CARDI Dr. Agro® covers 7 initial crops only; no integrated livestock clinical triage, biosecurity containment, or meat/egg/milk withdrawal calculators.</td>
+          <td>36+ crop &amp; livestock profiles, multi-angle photo Tele-Vet/Agronomy Exam Room, reportable disease alerts (ASF/Newcastle/Moko), and automated withdrawal dates.</td>
+        </tr>
+        <tr>
+          <td><strong>G10</strong></td>
+          <td><strong>Climate-Shock Underwriting &amp; Insurance Evidence</strong></td>
+          <td><span class="sev sev-high">HIGH</span></td>
+          <td>After Hurricanes Beryl (2024) and Melissa (2025), lenders &amp; insurers lack pre-disaster asset registers and farm-level climate-stressed DSCR verification.</td>
+          <td>Masked-GPS pre-disaster asset register paired with automated <strong>ECCB −20% hurricane/drought DSCR stress testing</strong> (Annex B3) &amp; parametric insurance referral packs.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-footer">
+      <span>GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</span>
+      <span>Page 5 of 8</span>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 6: PART B — CANDID PROGRESS TRACKER OF GFP'S 8 OPERATIONAL GAPS ================= -->
+  <section class="page">
+    <div class="page-header">
+      <span class="sec-kicker">Section 5 · Gap Analysis Part B — Candid Audit of GFP's Own Operational Gaps (v4.4 → v4.6.6)</span>
+      <span class="doc-id">GFP v4.6.6 · Comparative Benchmark</span>
+    </div>
+
+    <h1>Transparent Tracker: GFP's 8 Operational Gaps &amp; Closure Progress</h1>
+    <p class="lead">
+      Bank Chief Risk Officers, ECCB supervisors, and IDB/CDB due-diligence teams require unvarnished honesty. Below is the exact status of all <strong>8 GFP operational gaps</strong> disclosed in v4.4.0 — showing <strong>4 gaps materially advanced in software (v4.5–v4.6.6)</strong> and <strong>4 external partner/pilot gates</strong> requiring institutional authorization.
+    </p>
+
+    <!-- FIGURE 2: DUAL GAP BALANCE -->
+    <div class="svg-box">
+      <svg viewBox="0 0 710 124" width="100%" height="122" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="14" fill="#0B2D23" font-size="9.5" font-weight="800">FIGURE 2 — Due-Diligence Balance: Verified Software Capabilities vs. External Institutional Partner Gates (Dec 30, 2026)</text>
+        <rect x="8" y="22" width="338" height="95" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" />
+        <text x="19" y="38" fill="#065F46" font-size="8.4" font-weight="800">VERIFIED LIVE IN GFP v4.6.6 (12 REGIONAL GAPS CLOSED)</text>
+        <text x="19" y="52" fill="#143328" font-size="7.4">• Auto-Loan &amp; ECPCGC Engine (21 Lenders, 5 Plans, Tier 1/2 E&amp;S)</text>
+        <text x="19" y="64" fill="#143328" font-size="7.4">• Auto-Attached Annexes B1–C2 (EC$0.00 BS) + 8-Pt Bankability Auto-Fix</text>
+        <text x="19" y="76" fill="#143328" font-size="7.4">• SHA-256 E-Signing, 8-Pt AML/FATCA/Bureau Gate, Print &amp; .eml Dispatch</text>
+        <text x="19" y="88" fill="#143328" font-size="7.4">• 100% Offline Vision Triage + SLUMPA/NAMIS Hub + Verifier Workbench</text>
+        <text x="19" y="100" fill="#143328" font-size="7.4">• Solar IoT Hub + 10-CTE Sea Moss QR + WCAG AAA Kwéyòl Voice PWA</text>
+
+        <rect x="352" y="48" width="6" height="42" rx="3" fill="#C9A23F" />
+
+        <rect x="364" y="22" width="338" height="95" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" />
+        <text x="375" y="38" fill="#991B1B" font-size="8.4" font-weight="800">EXTERNAL INSTITUTIONAL GATES STILL REQUIRED (PILOT PHASE)</text>
+        <text x="375" y="52" fill="#451A1A" font-size="7.4">• Signed Pilot MOUs (ECCB/ECPCGC, SLDB/CU, Saint Lucia Ministry)</text>
+        <text x="375" y="64" fill="#451A1A" font-size="7.4">• Live Emortelle, WiPay/Stripe &amp; ECPCGC Electronic Portal API Keys</text>
+        <text x="375" y="76" fill="#451A1A" font-size="7.4">• Blaze Production Functions Deploy + Dedicated Production Cutover</text>
+        <text x="375" y="88" fill="#451A1A" font-size="7.4">• Physical 90-Day Salt-Air Field Trials for 20 Solar IoT Hardware Kits</text>
+        <text x="375" y="100" fill="#451A1A" font-size="7.4">• Live Agency Price Feeds (SLUMPA/NAMIS) &amp; SLBS/CAHFSA Endorsement</text>
+      </svg>
+    </div>
+
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:5%;">ID</th>
+          <th style="width:20%;">GFP Gap Category</th>
+          <th style="width:12%;">v4.6.6 Status</th>
+          <th style="width:32%;">Current Verified State (Honest Disclosure)</th>
+          <th style="width:31%;">Partner Action Needed to Close 100%</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>OG1</strong></td>
+          <td><strong>Institutional Mandate &amp; Production Cutover</strong></td>
+          <td><span class="sev sev-crit">EXTERNAL GATE</span></td>
+          <td>Live on single canonical URL (<code>gfp-oecs.web.app</code>) in Open Executive Review Mode with fictional 50-farm/Laborie datasets; Saint Lucia Pilot MOU kit drafted, awaiting formal signatures.</td>
+          <td>Sign Saint Lucia Ministry of Agriculture/Fisheries, Laborie CU / SLDB, and ECPCGC pilot MOUs; execute governed production cutover.</td>
+        </tr>
+        <tr>
+          <td><strong>OG2</strong></td>
+          <td><strong>Live Core Banking, ECPCGC Portal &amp; Payment Rails</strong></td>
+          <td><span class="sev sev-crit">EXTERNAL GATE</span></td>
+          <td>Completed PDFs, RFC 822 <code>.eml</code> bank dispatch &amp; OpenAPI 3.1 Emortelle JSON are live today; direct API settlement (Emortelle, WiPay, Stripe, ECPCGC portal) remains sandboxed.</td>
+          <td>Issue authorized Credit Union Emortelle API credentials, WiPay merchant KYB, and ECPCGC Participating Lender portal API mapping.</td>
+        </tr>
+        <tr>
+          <td><strong>OG3</strong></td>
+          <td><strong>Production Cloud Functions &amp; Firebase QA</strong></td>
+          <td><span class="sev sev-prog">SW READY</span></td>
+          <td><strong>Advanced in v4.5–v4.6.6:</strong> All 42/42 Cloud Functions &amp; security tests pass; <code>provision-gfp-backend.sh</code> &amp; <code>set-admin-claims.mjs</code> shipped. Awaiting Blaze billing activation for live prod functions.</td>
+          <td>Execute 1-command Blaze production/QA deploy with <code>GEMINI_API_KEY</code> secret and activate scheduled Firestore disaster backups.</td>
+        </tr>
+        <tr>
+          <td><strong>OG4</strong></td>
+          <td><strong>Live National Market Price Enumerator Feeds</strong></td>
+          <td><span class="sev sev-prog">SW READY</span></td>
+          <td><strong>Advanced in v4.5.0:</strong> Built <code>ingestMarketPriceFeed</code> normalizer, Market Price Intelligence Hub (<code>/?view=prices</code>), and offline Extension Enumerator Quick-Log; seeded with curated SLUMPA/NAMIS/JAMIS baselines.</td>
+          <td>Connect live weekly CSV/API feeds from Saint Lucia Marketing Board / SLUMPA, NAMDEVCO NAMIS, JAMIS, and Massy/RAMS/Foodland.</td>
+        </tr>
+        <tr>
+          <td><strong>OG5</strong></td>
+          <td><strong>Physical Field IoT Trials &amp; Hardware Distribution</strong></td>
+          <td><span class="sev sev-high">PILOT GATE</span></td>
+          <td>Automation Hub rules, fail-safe interlocks, firmware templates (ESP32/LoRaWAN/Shelly/Tuya), and 1-tap equipment loan handoff are live; physical kits await 90-day salt-air field trials.</td>
+          <td>Co-fund 20 Saint Lucia solar IoT pilot kits (Black Bay drip, Laborie poultry, Praslin sea moss dryer) with CDB/IDB/IICA Fab Lab.</td>
+        </tr>
+        <tr>
+          <td><strong>OG6</strong></td>
+          <td><strong>Official Farmer/Vessel Registries &amp; Verifiers</strong></td>
+          <td><span class="sev sev-prog">SW READY</span></td>
+          <td><strong>Advanced in v4.5.0:</strong> Accredited Verifier Workbench (<code>/?view=verifier</code>) with bulk Ministry ID import &amp; SHA-256 tamper-evident attestations is live; requires accredited officers to sign real files.</td>
+          <td>Onboard 25 Saint Lucia Ministry Extension &amp; DoF Officers under GFP's 9-Role MFA RBAC; sync official Farmer/Vessel Registry IDs.</td>
+        </tr>
+        <tr>
+          <td><strong>OG7</strong></td>
+          <td><strong>Physical Germplasm, Wet Labs &amp; Extension Vans</strong></td>
+          <td><span class="sev sev-med">PARTNER ROLE</span></td>
+          <td>GFP is intentionally pure software + open-hardware orchestration — never competing with CARDI seed stations, FAO soil/drone teams, or Ministry veterinary clinics.</td>
+          <td>Pair GFP digitally alongside CARDI planting-material rollouts, FAO soil/drone surveys, and Ministry veterinary extension services.</td>
+        </tr>
+        <tr>
+          <td><strong>OG8</strong></td>
+          <td><strong>Offline AI Vision &amp; Formal Regulatory Certification</strong></td>
+          <td><span class="sev sev-closed">VISION LIVE</span></td>
+          <td><strong>Advanced in v4.5.0:</strong> 100% zero-signal browser Canvas Offline Vision Triage (<code>/?view=offline-triage</code>, Top 15 OECS conditions) is LIVE. Formal SLBS/CAHFSA &amp; Verra MRV endorsements remain external.</td>
+          <td>Co-validate offline triage with CARDI scientists; pursue formal SLBS / CAHFSA sea moss traceability endorsement during Year 1 pilot.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-footer">
+      <span>GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</span>
+      <span>Page 6 of 8</span>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 7: INTEROPERABILITY ARCHITECTURE & 12-MONTH PILOT ROADMAP ================= -->
+  <section class="page">
+    <div class="page-header">
+      <span class="sec-kicker">Section 6 · "Originate, Standardize &amp; Partner" Architecture for ECCB, Banks &amp; DFIs</span>
+      <span class="doc-id">GFP v4.6.6 · Comparative Benchmark</span>
+    </div>
+
+    <h1>Strategic Blueprint: How GFP Powers ECCB, ECPCGC, Banks, IDB &amp; CDB</h1>
+    <p class="lead">
+      Rather than competing against central banks, guarantee funds, commercial lenders, or treaty agencies, <strong>GFP v4.6.6</strong> serves as the shared <strong>last-mile origination, bankability, and M&amp;E layer</strong> — turning excess liquidity and donor grants into verifiable farm/vessel cash flows and <code>8/8 BANKABLE</code> credit dossiers.
+    </p>
+
+    <!-- FIGURE 3: INTEROPERABILITY ARCHITECTURE -->
+    <div class="svg-box">
+      <svg viewBox="0 0 710 174" width="100%" height="172" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="14" fill="#0B2D23" font-size="9.5" font-weight="800">FIGURE 3 — ECCU &amp; CARICOM Institutional Interoperability Architecture (GFP v4.6.6 as Shared Execution Bus)</text>
+
+        <g transform="translate(8, 24)">
+          <rect x="0" y="0" width="130" height="46" rx="6" fill="#EFF4FA" stroke="#13294B" stroke-width="1.2" />
+          <text x="65" y="15" fill="#13294B" font-size="8" font-weight="800" text-anchor="middle">ECCB &amp; ECPCGC</text>
+          <text x="65" y="27" fill="#1E3A5F" font-size="6.8" text-anchor="middle">Big Push · 5 Guarantees (85%)</text>
+          <text x="65" y="38" fill="#1E3A5F" font-size="6.8" text-anchor="middle">Credit Bureau · RREIIF</text>
+
+          <rect x="141" y="0" width="130" height="46" rx="6" fill="#FCF9EE" stroke="#C9A23F" stroke-width="1.2" />
+          <text x="206" y="15" fill="#7A5A10" font-size="8" font-weight="800" text-anchor="middle">CDB &amp; IDB / IDB Lab</text>
+          <text x="206" y="27" fill="#3D3110" font-size="6.8" text-anchor="middle">Concessional DFI Lines &amp;</text>
+          <text x="206" y="38" fill="#3D3110" font-size="6.8" text-anchor="middle">CSAKIP / Blended FinTech</text>
+
+          <rect x="282" y="0" width="130" height="46" rx="6" fill="#ECFDF5" stroke="#103D30" stroke-width="1.2" />
+          <text x="347" y="15" fill="#065F46" font-size="8" font-weight="800" text-anchor="middle">Banks &amp; Credit Unions</text>
+          <text x="347" y="27" fill="#124031" font-size="6.8" text-anchor="middle">21 ECPCGC Lenders · SLDB</text>
+          <text x="347" y="38" fill="#124031" font-size="6.8" text-anchor="middle">Emortelle CUs · EC$1.41B Liq.</text>
+
+          <rect x="423" y="0" width="130" height="46" rx="6" fill="#EFF7FA" stroke="#0E7490" stroke-width="1.2" />
+          <text x="488" y="15" fill="#0E4D64" font-size="8" font-weight="800" text-anchor="middle">FAO · CARDI · IICA</text>
+          <text x="488" y="27" fill="#163E4D" font-size="6.8" text-anchor="middle">HiH GIS · Dr. Agro · AlimenTro</text>
+          <text x="488" y="38" fill="#163E4D" font-size="6.8" text-anchor="middle">Seeds &amp; IoT Fab Labs</text>
+
+          <rect x="564" y="0" width="130" height="46" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+          <text x="629" y="15" fill="#1E40AF" font-size="8" font-weight="800" text-anchor="middle">CRFM &amp; Ministries</text>
+          <text x="629" y="27" fill="#1E3A8A" font-size="6.8" text-anchor="middle">BE-CLME+ · FEWER · SLBS</text>
+          <text x="629" y="38" fill="#1E3A8A" font-size="6.8" text-anchor="middle">ABIS / NAMIS / SLUMPA IDs</text>
+        </g>
+
+        <g stroke="#103D30" stroke-width="1.4" fill="none">
+          <line x1="73" y1="70" x2="73" y2="91" /><polygon points="69,88 77,88 73,94" fill="#103D30" stroke="none" />
+          <line x1="214" y1="70" x2="214" y2="91" /><polygon points="210,88 218,88 214,94" fill="#103D30" stroke="none" />
+          <line x1="355" y1="70" x2="355" y2="91" /><polygon points="351,88 359,88 355,94" fill="#103D30" stroke="none" />
+          <line x1="496" y1="70" x2="496" y2="91" /><polygon points="492,88 500,88 496,94" fill="#103D30" stroke="none" />
+          <line x1="637" y1="70" x2="637" y2="91" /><polygon points="633,88 641,88 637,94" fill="#103D30" stroke="none" />
+        </g>
+
+        <rect x="8" y="94" width="694" height="72" rx="9" fill="#0B2D23" stroke="#C9A23F" stroke-width="1.6" />
+        <text x="355" y="112" fill="#F4DFA2" font-size="9" font-weight="900" text-anchor="middle">GFP-GROW, FINANCE PROSPER — UNIFIED BANKABILITY &amp; GREEN/BLUE EXECUTION OS (v4.6.6)</text>
+
+        <rect x="20" y="120" width="158" height="36" rx="5" fill="rgba(255,255,255,0.12)" />
+        <text x="99" y="135" fill="#fff" font-size="7.4" font-weight="800" text-anchor="middle">1. Field, Sea &amp; IoT Capture</text>
+        <text x="99" y="147" fill="#D1FAE5" font-size="6.7" text-anchor="middle">Offline PWA · Kwéyòl · Vision · Solar IoT</text>
+
+        <rect x="188" y="120" width="158" height="36" rx="5" fill="rgba(255,255,255,0.12)" />
+        <text x="267" y="135" fill="#fff" font-size="7.4" font-weight="800" text-anchor="middle">2. GL &amp; What-If Financials</text>
+        <text x="267" y="147" fill="#D1FAE5" font-size="6.7" text-anchor="middle">3-Yr P&amp;L · EC$0.00 BS · 12-Mo Cash Flow</text>
+
+        <rect x="356" y="120" width="162" height="36" rx="5" fill="rgba(201,162,63,0.28)" stroke="#E1C77D" />
+        <text x="437" y="135" fill="#F4DFA2" font-size="7.4" font-weight="800" text-anchor="middle">3. AI Loan &amp; 8-Pt Bankability</text>
+        <text x="437" y="147" fill="#fff" font-size="6.7" text-anchor="middle">ECPCGC · Auto-Fix · SHA-256 Sign &amp; .eml</text>
+
+        <rect x="528" y="120" width="162" height="36" rx="5" fill="rgba(255,255,255,0.12)" />
+        <text x="609" y="135" fill="#fff" font-size="7.4" font-weight="800" text-anchor="middle">4. Offtake &amp; Big Push M&amp;E</text>
+        <text x="609" y="147" fill="#D1FAE5" font-size="6.7" text-anchor="middle">Hotels · Supermarkets · Donor/ECCB KPIs</text>
+      </svg>
+    </div>
+
+    <h2>12-Month Saint Lucia Flagship Pilot (US$385K) → 8-Territory ECCU Scale-Up (US$1.85M)</h2>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:14%;">Phase &amp; Horizon</th>
+          <th style="width:18%;">Gaps Closed</th>
+          <th style="width:38%;">Concrete Banking, Technical &amp; Institutional Deliverables</th>
+          <th style="width:30%;">Auditable Success Gate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 1</strong><br />Months 1–3<br /><span class="small-note">Pilot &amp; Cloud Cutover</span></td>
+          <td><strong>OG1, OG3, OG6</strong><br />(MOUs, Blaze Prod, Verifiers)</td>
+          <td>Activate dedicated Firebase Blaze QA/Prod cloud via <code>provision-gfp-backend.sh</code>; execute pilot MOUs with Saint Lucia Ministry of Agriculture/Fisheries, Laborie CU, SLDB &amp; ECPCGC; onboard 25 accredited Extension/DoF SHA-256 verifiers.</td>
+          <td>500 producers &amp; 25 accredited verifiers live; 100% isolated prod/QA; first 25 <code>8/8 BANKABLE</code> loan dossiers submitted.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2</strong><br />Months 4–6<br /><span class="small-note">Live Rails &amp; Solar IoT</span></td>
+          <td><strong>OG2, OG5</strong><br />(Emortelle/WiPay, 20 IoT Kits)</td>
+          <td>Connect certified Emortelle OpenAPI &amp; WiPay Caribbean merchant credentials; align ECPCGC Participating Lender workflow for 100 agri/fisheries/women loans; deploy 20 physical solar IoT kits (drip, poultry THI, sea moss drying) with 90-day telemetry.</td>
+          <td>100 ECPCGC/CU/SLDB dossiers processed; ≥25% water savings &amp; ≤18% MC Sea Moss verified; fast-payback solar loans live.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3</strong><br />Months 7–9<br /><span class="small-note">Price &amp; Science Sync</span></td>
+          <td><strong>OG4, OG7</strong><br />(Price Feeds, CARDI/FAO Link)</td>
+          <td>Connect automated SLUMPA/Marketing Board, NAMIS, and JAMIS price streams into <code>ingestMarketPriceFeed</code>; pair GFP ledgers with CARDI Dr. Agro®/AlimenTro® &amp; FAO Hand-in-Hand GIS layers; link 15 hotels &amp; supermarkets to forward harvests.</td>
+          <td>Live ECCU local-production companion feed alongside ECCB Food Import Tracker; weekly verified wholesale/farmgate spreads.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 4</strong><br />Months 10–12<br /><span class="small-note">8-State ECCU Scale</span></td>
+          <td><strong>OG8</strong><br />(SLBS/CAHFSA, 8-State Rollout)</td>
+          <td>Co-validate 15-pest offline triage with CARDI; secure SLBS/CAHFSA traceability endorsement; deliver independent M&amp;E audit to ECCB Monetary Council, CDB, and IDB Lab to trigger Phase 2 (US$1.85M) across all 8 ECCU &amp; CARICOM states.</td>
+          <td>3+ ECCU Ministries &amp; Credit Unions scaling; auditable CARICOM 25×2025+5 &amp; ECCB Big Push EC$1.4B impact dashboard.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>High-Value Pitch to ECCB, ECPCGC, Banks, Credit Unions, IDB &amp; CDB:</strong> Co-funding the US$385K Saint Lucia Flagship Pilot costs a fraction of building disconnected single-agency portals — and immediately turns non-bankable rural borrowers into <strong>digitally signed, double-entry-reconciled, 8/8 Bankable credit applications</strong> while giving donors real-time farm-level ROI evidence.
+    </div>
+
+    <div class="page-footer">
+      <span>GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</span>
+      <span>Page 7 of 8</span>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 8: RECOMMENDATIONS FOR TARGET AUDIENCE + VERIFICATION + SOURCES ================= -->
+  <section class="page">
+    <div class="page-header">
+      <span class="sec-kicker">Section 7 · Institutional Recommendations, v4.6.6 Test Evidence &amp; Reference Sources</span>
+      <span class="doc-id">GFP v4.6.6 · Comparative Benchmark</span>
+    </div>
+
+    <h1>Tailored Recommendations &amp; Verified v4.6.6 Engineering Evidence</h1>
+
+    <div class="grid-2">
+      <div class="card navy-top">
+        <div class="meta">For ECCB &amp; ECPCGC Leadership</div>
+        <h3>Operationalize "The Big Push" &amp; Scale Guarantees</h3>
+        <p>Adopt GFP's <strong>AI Loan &amp; ECPCGC Pre-Submission Engine</strong> as a non-exclusive Participating Lender origination aid — expanding uptake of 0%-collateral MSME Growth (80%), TaiwanICDF Women's (85%), and RREIIF solar loans while feeding anonymized local production data alongside the ECCB Food Import Bill Tracker.</p>
+      </div>
+      <div class="card dark-top">
+        <div class="meta">For Commercial Banks, DFIs &amp; Credit Unions</div>
+        <h3>Slash Agri-Underwriting Costs with 8/8 Bankable Files</h3>
+        <p>Require or incentivize agri/fisheries borrowers to submit GFP's <strong>SHA-256 signed dossiers</strong> complete with Annexes B1–C2 (3-Yr P&amp;L, <code>EC$0.00</code> Balance Sheet, 12-Mo Cash Flow, −20% Climate Stress Test) and 8-Point AML/FATCA/Credit Bureau Gate — cutting branch preparation time from weeks to minutes while keeping 100% credit authority with your Credit Committee.</p>
+      </div>
+      <div class="card gold-top">
+        <div class="meta">For IDB / IDB Lab &amp; CDB (Multilateral Financiers)</div>
+        <h3>Co-Fund the Shared Last-Mile FinTech Backbone</h3>
+        <p>Blend US$385K Saint Lucia Pilot co-financing (leading to US$1.85M across 8 territories) to activate live Emortelle/WiPay rails, 20 solar IoT pilot farms, and auditable farm-level M&amp;E — turning CSAKIP and concessional DFI credit lines into measurable private-sector SaaS sustainability by Month 36.</p>
+      </div>
+      <div class="card teal-top">
+        <div class="meta">For FAO, CARDI, IICA, CRFM &amp; OECS Ministries</div>
+        <h3>Anchor Science, Prices &amp; Traceability in One OS</h3>
+        <p>Plug FAO sensor pilots, IICA Fab Lab designs, CARDI Dr. Agro®/AlimenTro® science, CRFM BE-CLME+ Sea Moss traceability, and SLUMPA/NAMIS price enumerators into GFP's sovereign 9-role platform so donor gains survive permanently on smallholder phones.</p>
+      </div>
+    </div>
+
+    <h2>GFP v4.6.6 Automated Verification &amp; Audit Summary (December 30, 2026)</h2>
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:27%;">Verification Suite</th>
+          <th style="width:20%;">Observed Result</th>
+          <th style="width:53%;">Audited Banking, Accounting, Security &amp; UX Scope Confirmed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Loan Pack, Financial Annex &amp; Bankability Suite</strong> (<code>test-loan-pack.mjs</code>)</td>
+          <td><span class="st st-full">PASS (100%)</span></td>
+          <td>21 Participating Lenders + 5 ECPCGC Products; 3-Yr P&amp;L; Opening + 3-Yr Double-Entry Balance Sheet (<code>EC$0.00</code> imbalance Y0–Y3); 12-Mo Cash Flow; Full Amortization to <code>EC$0.00</code>; What-If Stress Testing; Gap Detection → 1-Click Auto-Optimize (<strong>1/8 → 8/8 BANKABLE</strong>); 8/8 Bank Compliance Gate; SHA-256 Sealing &amp; <code>.eml</code> Dispatch.</td>
+        </tr>
+        <tr>
+          <td><strong>Cloud Functions &amp; Security Suite</strong> (<code>functions test</code>)</td>
+          <td><span class="st st-full">42 / 42 PASS</span></td>
+          <td>TypeScript build + server MFA/RBAC (<code>AF-SEC-001</code>), staging isolation (<code>AF-SEC-002</code>), Credit Union Maker-Checker, IoT protocol normalizer (TTN/ChirpStack/ESP32/Shelly/Tuya), fail-safe interlocks, and SLUMPA/NAMIS/JAMIS Market Price Feed normalizer.</td>
+        </tr>
+        <tr>
+          <td><strong>Live Hosting, E2E &amp; Visual Overflow Audit</strong></td>
+          <td><span class="st st-full">61/61 &amp; 86/86 PASS</span></td>
+          <td>Single default URL locked (<code>https://gfp-oecs.web.app/</code>); 179/179 static links + 61/61 live HTTP 200 endpoints; 86/86 headless Chrome E2E checks (0 exceptions, 0 hangs); <strong>0px horizontal overflow</strong> verified across Tab 3 What-If tables and all 10 tables in the Sample Completed Loan Dossier PDF.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Authoritative Institutional Reference Sources Consulted</h2>
+    <ol class="ref-list">
+      <li><strong>Eastern Caribbean Central Bank (ECCB) &amp; ECPCGC</strong> — <em>ECCB Strategic Plan 2026–2031: "The Big Push"</em> (Mar 2026); <em>ECCB Monetary Council 112th–114th Communiqués</em> (2026); <em>ECCU Food Import Bill Tracker &amp; Excess Liquidity Reports</em>; <em>ECPCGC Guarantee Programme Guidelines (5 Products, 21 Participating Lenders, Annex 1/2 E&amp;S Screening, RREIIF)</em>, <code>eccb-centralbank.org</code> &amp; <code>ecpcgc.org</code>.</li>
+      <li><strong>Caribbean Development Bank (CDB) &amp; IDB / IDB Lab</strong> — <em>CSAKIP Rollout</em> (2023–2026); <em>SPAD Jamaica US$12M Financing</em> (Apr 2026); <em>IICA–CDB Agri-MSME Forum: "Moving Products to Markets, Literally!"</em> (Jul 2026); <em>OECD/IDB/CDB Caribbean Development Dynamics 2026</em>, <code>caribank.org</code> &amp; <code>iadb.org</code>.</li>
+      <li><strong>CARDI, IICA &amp; FAO</strong> — <em>CARDI/AGROSAVIA Dr. Agro® &amp; AlimenTro® Rollout</em> (Jun 2026); <em>IICA Caribbean Agricultural IoT Fab Lab (Jamaica) &amp; Digital Agriculture Week</em> (2025–2026); <em>FAO Hand-in-Hand Geospatial, TECA &amp; Caribbean Digital Sensors/Drone Programs</em> (2024–2026).</li>
+      <li><strong>CRFM &amp; National MIS Portals</strong> — <em>CRFM FEWER, BE-CLME+ Knowledge Platform &amp; Saint Lucia Sea Moss Traceability Demo TOR (Activity 1.1.2.3)</em>; Jamaica RADA <em>ABIS/JAMIS</em>; T&amp;T NAMDEVCO <em>NAMIS</em>; Saint Lucia Marketing Board / SLUMPA price bulletins.</li>
+    </ol>
+
+    <div style="margin-top:8px;padding:8px 12px;border-radius:8px;background:#09182D;color:#ffffff;display:flex;justify-content:space-between;align-items:center;font-size:7.8pt;">
+      <div>
+        <strong style="color:#F4DFA2;">Inspect Live Platform, AI Loan &amp; What-If Bankability Studio &amp; Sample Completed PDF:</strong><br />
+        Live OS: <code style="color:#8ED2C5;">https://gfp-oecs.web.app/</code> · AI Loan Studio: <code style="color:#8ED2C5;">https://gfp-oecs.web.app/?view=loan-pack</code> · Sample Loan PDF: <code style="color:#8ED2C5;">/docs/GFP_Sample_Completed_Loan_and_ECPCGC_Pack.pdf</code>
+      </div>
+      <div style="text-align:right;color:#F4DFA2;font-weight:700;">
+        GFP-Grow, Finance Prosper<br /><span style="color:#8ED2C5;font-weight:600;">Powered by The OECS AI Institute</span>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</span>
+      <span>Page 8 of 8</span>
+    </div>
+  </section>
+</body>
+</html>

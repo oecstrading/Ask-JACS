@@ -41,7 +41,8 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <a href="/launch/index.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[#F7FAF8] text-[#103D30]">← Launch Center</a>
-        <a href="/?view=loan-pack" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#B8D7E4] bg-[#EEF7FB] text-[#0E4D64]">✨ AI Loan &amp; ECPCGC Engine</a>
+        <a href="/?view=loan-pack" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#B8D7E4] bg-[#EEF7FB] text-[#0E4D64]">✨ AI Loan &amp; What-If Studio</a>
+        <a href="/docs/GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#C7D2FE] bg-[#EEF2FF] text-[#13294B]">📊 Gap Report PDF</a>
         <a href="/docs/GFP_Ministerial_CreditUnion_and_Corporate_Letters_v4.6.pdf" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#C9A23F] text-[#0D3429]">⬇️ Letters PDF</a>
         <a href="/docs/GFP_Ministerial_CreditUnion_and_Corporate_Letters_v4.6.docx" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#C9A23F] text-[#0D3429]">📝 Letters Word (.docx)</a>
         <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#103D30] text-white cursor-pointer">🖨️ Print / Save PDF</button>
@@ -54,7 +55,7 @@
     <section class="no-print rounded-2xl bg-white border border-[var(--border)] p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#103D30]">Instant Letter Personalizer · v4.6.0</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#103D30]">Instant Letter Personalizer · v4.6.6</span>
           <h1 class="font-editorial text-xl font-semibold">Customize Territory, Recipient &amp; Launch Date Across All Templates</h1>
         </div>
         <span id="copyStatus" class="text-xs font-bold text-[#103D30]"></span>
@@ -80,7 +81,7 @@
       <!-- Tabs -->
       <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)]">
         <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#103D30] text-white" data-tab="minister">🏛️ Letter to Ministers</button>
-        <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F3F7F4] text-[#103D30] border border-[var(--border)]" data-tab="credit">🏦 Credit Union &amp; Lenders</button>
+        <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F3F7F4] text-[#103D30] border border-[var(--border)]" data-tab="credit">🏦 Banks, DFIs &amp; Credit Unions</button>
         <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F3F7F4] text-[#103D30] border border-[var(--border)]" data-tab="corporate">🛒 Supermarkets &amp; Hotels</button>
         <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F3F7F4] text-[#103D30] border border-[var(--border)]" data-tab="press">📰 Press Release &amp; VIP Invite</button>
         <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F3F7F4] text-[#103D30] border border-[var(--border)]" data-tab="social">📲 WhatsApp (EN/Kwéyòl) &amp; Radio</button>
@@ -94,7 +95,7 @@
           <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl font-extrabold text-sm text-[#0D3429]" style="background:linear-gradient(145deg,#E1C77D,#B8933F)">GFP</span>
           <div>
             <div class="font-editorial text-lg font-bold text-[#103D30]">The OECS AI Institute · OECS Trading &amp; Investment Company LLC</div>
-            <div class="text-xs text-[var(--muted-foreground)]">GFP-Grow, Finance Prosper (v4.6.0) · Powered by The OECS AI Institute</div>
+            <div class="text-xs text-[var(--muted-foreground)]">GFP-Grow, Finance Prosper (v4.6.6) · Powered by The OECS AI Institute</div>
           </div>
         </div>
         <button type="button" class="no-print px-3 py-1.5 rounded-lg text-xs font-bold bg-[#EEF6F1] text-[#103D30] border border-[#C3D8CB]" onclick="copyLetter('tab-minister')">📋 Copy Letter</button>
@@ -104,36 +105,36 @@
         <div><strong>Date:</strong> <span class="tok-date">Q1 2027</span></div>
         <div><strong>To:</strong> <span class="tok-recipient">Honourable Minister of Agriculture, Fisheries &amp; Food Security</span></div>
         <div><strong>Institution:</strong> <span class="tok-org">Ministry of Agriculture, Fisheries, Food Security &amp; Rural Development</span>, <span class="tok-island">Saint Lucia</span></div>
-        <div><strong>Subject:</strong> Formal Introduction &amp; Executive Demonstration — <strong>GFP-Grow, Finance Prosper (v4.6.0)</strong> (Featuring Automated AI Bank/ECPCGC Loan Engine, Solar Farm IoT &amp; Sea Moss Traceability)</div>
+        <div><strong>Subject:</strong> Formal Introduction &amp; Executive Demonstration — <strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> (Bankable AI Loan/ECPCGC &amp; What-If Financial Engine, Solar Farm IoT &amp; Sea Moss Traceability)</div>
       </div>
 
       <div class="space-y-3.5 text-sm leading-relaxed">
         <p>Dear <span class="tok-recipient">Honourable Minister</span>,</p>
-        <p>On behalf of <strong>The OECS AI Institute</strong> and <strong>OECS Trading &amp; Investment Company LLC</strong>, I have the honour to formally introduce <strong>GFP-Grow, Finance Prosper (v4.6.0)</strong> — powered by <strong>The OECS AI Institute</strong> and featuring <strong>AskJACS AI</strong> — a sovereign, offline-capable Green &amp; Blue Economy digital enterprise platform designed to advance food security, cut the regional food import bill toward the ECCB “Big Push” EC$1.4B (2030) target, and unlock formal agricultural credit across <span class="tok-island">Saint Lucia</span> and the wider OECS/CARICOM.</p>
-        <p><strong>GFP-Grow, Finance Prosper (v4.6.0)</strong> equips every stakeholder in your agricultural and fisheries ecosystem with a clean, role-governed interface (9-Role RBAC) on both full-screen smartphones and laptops:</p>
+        <p>On behalf of <strong>The OECS AI Institute</strong> and <strong>OECS Trading &amp; Investment Company LLC</strong>, I have the honour to formally introduce <strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> — powered by <strong>The OECS AI Institute</strong> and featuring <strong>AskJACS AI</strong> — a sovereign, offline-capable Green &amp; Blue Economy digital enterprise platform designed to advance food security, cut the regional food import bill toward the ECCB “Big Push” EC$1.4B (2030) target, and turn smallholders into bankable borrowers across <span class="tok-island">Saint Lucia</span> and the wider OECS/CARICOM.</p>
+        <p><strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> equips every stakeholder in your agricultural and fisheries ecosystem with a clean, role-governed interface (9-Role RBAC) on both full-screen smartphones and laptops:</p>
         <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
-          <li><strong>NEW — Zero-Effort AI Loan &amp; ECPCGC Application Dossier Engine (<code>/?view=loan-pack</code>):</strong> Allows any farmer, fisher, or women-led cooperative—in 3 taps or 3 spoken questions—to auto-fill completed Development Bank (SLDB / AID Bank / GDB), Credit Union (<em>Emortelle</em>), and Commercial Bank loan applications across all <strong>21 official ECPCGC Participating Lenders</strong>, automatically matched to all <strong>5 ECPCGC Guarantees</strong> (including 0%-collateral MSME Growth 80% &amp; TaiwanICDF Women’s 85%), complete with official <strong>Tier 1 &amp; Tier 2 E&amp;S Screening Forms</strong>, 12-month cash flow, and Ministry permit checklists (MoA Engineer, DoF, MoH, DCA).</li>
+          <li><strong>NEW — Zero-Effort AI Loan, What-If Financial Annex &amp; ECPCGC Engine (<code>/?view=loan-pack</code>):</strong> Allows any farmer, fisher, or women-led cooperative—in 3 taps or 3 spoken questions—to auto-fill completed Development Bank (SLDB / AID Bank / GDB), Credit Union (<em>Emortelle</em>), and Commercial Bank loan applications across all <strong>21 official ECPCGC Participating Lenders</strong> and all <strong>5 ECPCGC Guarantees</strong> (including 0%-collateral MSME Growth 80% &amp; TaiwanICDF Women’s 85%), complete with official <strong>Tier 1 &amp; Tier 2 E&amp;S Screening Forms</strong>, <strong>5 Auto-Attached Financial Annexes (3-Yr P&amp;L, EC$0.00 Reconciled Balance Sheet, 8-Point Bankability &amp; −20% Climate Stress Scorecard with 1-Click Auto-Optimize, 12-Mo Seasonal Cash Flow, Amortization)</strong>, <strong>SHA-256 Digital Signing / Wet-Ink Print / Bank Email</strong>, and Ministry permit checklists.</li>
           <li><strong>Saint Lucia Sea Moss Traceability &amp; Blue Economy Hub (BE-CLME+ Activity 1.1.2.3):</strong> Complete 10-stage CTE/KDE traceability from marine plots (Praslin, Savannes Bay PSEPA, Eau Piquant, Vieux Fort) to export cartons, with internal US$0/yr ISO QR labels, Zero-PII public buyer verification, 0.2 ms mock recall, waterproof paper backup, and a 6-module Sea Moss Academy linked to 15 global organizations (FAO, CRFM, CANARI, UWI CERMES, Codex, SLBS).</li>
           <li><strong>24/7 AI Extension, Offline Vision Pest Triage &amp; Solar Farm IoT:</strong> Farmers, fishers, extension officers, scientists, and students ask questions by voice or text in <strong>English, Saint Lucian Kwéyòl, French, and Spanish</strong>, run 100% zero-signal on-device pest triage, and deploy low-cost solar drip/greenhouse/poultry automation kits.</li>
           <li><strong>Accredited Verifier Workbench, Mobile Phone PWA &amp; Ministry Sponsorship:</strong> Ministry Extension &amp; Fisheries Officers issue SHA-256 Digital Enterprise Passports (<code>/?view=verifier</code>), log live SLUMPA/NAMIS market prices, and distribute Ministry voucher sponsorship codes for priority parishes and cooperatives—all backed by WCAG AAA Vision-First &amp; Kwéyòl Voice accessibility.</li>
         </ul>
-        <p>We have enclosed a Sample Completed SLDB + ECPCGC Loan Dossier PDF (https://gfp-oecs.web.app/docs/GFP_Sample_Completed_Loan_and_ECPCGC_Pack.pdf) and would be honoured to schedule a concise <strong>20-minute Executive Demonstration</strong> for you, your Permanent Secretary, and your Chief Agricultural &amp; Fisheries Extension Officers during <span class="tok-date">Q1 2027</span> to explore a <span class="tok-island">Saint Lucia</span> pilot rollout.</p>
+        <p>We have enclosed our Sample Completed SLDB + ECPCGC Loan Dossier PDF with Full Financial Annexes B1–C2 (https://gfp-oecs.web.app/docs/GFP_Sample_Completed_Loan_and_ECPCGC_Pack.pdf) and our updated 8-Page Caribbean Comparative Benchmark &amp; Gap Report (https://gfp-oecs.web.app/docs/GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf), and would be honoured to schedule a concise <strong>20-minute Executive Demonstration</strong> for you, your Permanent Secretary, and your Chief Agricultural &amp; Fisheries Extension Officers during <span class="tok-date">Q1 2027</span>.</p>
         <p>Respectfully yours,</p>
         <div class="pt-2">
           <div class="font-bold text-[#103D30]">Executive Leadership Team</div>
           <div class="text-xs text-[var(--muted-foreground)]">The OECS AI Institute · OECS Trading &amp; Investment Company LLC</div>
-          <div class="text-xs font-mono text-[#103D30] mt-1">Platform Preview: <span class="tok-origin"></span> | AI Loan Engine: <span class="tok-origin"></span>/?view=loan-pack</div>
+          <div class="text-xs font-mono text-[#103D30] mt-1">Platform Preview: <span class="tok-origin"></span> | AI Loan &amp; What-If Engine: <span class="tok-origin"></span>/?view=loan-pack</div>
         </div>
       </div>
     </article>
 
-    <!-- TAB 2: CREDIT UNION & LENDERS LETTER -->
+    <!-- TAB 2: COMMERCIAL BANKS, DFIs & CREDIT UNIONS LETTER -->
     <article id="tab-credit" class="tab-pane rounded-2xl bg-white border border-[var(--border)] p-6 sm:p-10 space-y-5 shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#173B56] pb-4">
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl font-extrabold text-sm text-[#0D3429]" style="background:linear-gradient(145deg,#E1C77D,#B8933F)">GFP</span>
           <div>
-            <div class="font-editorial text-lg font-bold text-[#173B56]">GFP-Grow, Finance Prosper (v4.6.0) · Credit Union, Bank &amp; ECPCGC Lending Edition</div>
+            <div class="font-editorial text-lg font-bold text-[#173B56]">GFP-Grow, Finance Prosper (v4.6.6) · Commercial Bank, DFI, Credit Union &amp; ECPCGC Edition</div>
             <div class="text-xs text-[var(--muted-foreground)]">The OECS AI Institute · OECS Trading &amp; Investment Company LLC</div>
           </div>
         </div>
@@ -142,24 +143,24 @@
 
       <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
         <div><strong>Date:</strong> <span class="tok-date">Q1 2027</span></div>
-        <div><strong>To:</strong> General Manager / Head of Credit — Agricultural, Fisheries &amp; MSME Lending</div>
-        <div><strong>Subject:</strong> Automating Complete Bank, Credit Union (Emortelle) &amp; ECPCGC Loan Applications for Agricultural &amp; Blue Economy Borrowers</div>
+        <div><strong>To:</strong> General Manager / Chief Risk Officer / Head of Credit — Commercial Bank, Development Bank (SLDB/AID/GDB) or Credit Union</div>
+        <div><strong>Subject:</strong> Receiving Digitally Signed, 8/8 Bankable Agricultural &amp; Fisheries Loan Dossiers — Auto-Attached 3-Yr P&amp;L, EC$0.00 Balance Sheet, 12-Mo Cash Flow &amp; ECPCGC Forms (GFP v4.6.6)</div>
       </div>
 
       <div class="space-y-3.5 text-sm leading-relaxed">
-        <p>Dear General Manager and Credit Committee Leadership,</p>
-        <p>Expanding profitable lending to smallholder farmers, livestock producers, and fisherfolk in <span class="tok-island">Saint Lucia</span> and the OECS has historically been slowed by incomplete loan files, missing financial statements, unverified cash flows, and borrower collateral shortfalls.</p>
-        <p><strong>GFP-Grow, Finance Prosper (v4.6.0)</strong> resolves this entire front-office underwriting bottleneck through our newly launched <strong>AI Automated Loan &amp; ECPCGC Dossier Engine (<code>/?view=loan-pack</code>)</strong> paired with our institutional Credit Union &amp; Lender Workspace:</p>
+        <p>Dear General Manager, Chief Risk Officer, and Credit Committee Leadership,</p>
+        <p>Deploying domestic liquidity profitably into smallholder farmers, livestock producers, and fisherfolk in <span class="tok-island">Saint Lucia</span> and the OECS has historically been stalled by one front-office bottleneck: borrowers arrive without reconciled financial statements, 12-month seasonal cash flows, E&amp;S forms, or bankable repayment ratios—forcing weeks of manual officer work or outright rejection.</p>
+        <p><strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> eliminates that underwriting bottleneck through our live <strong>AI Loan, What-If Financial Annex &amp; Bankability Studio (<code>/?view=loan-pack</code>)</strong> paired with our institutional Lender &amp; Credit Union Workspace:</p>
         <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
-          <li><strong>Completed Application + ECPCGC Pre-Submission Pack in 3 Taps:</strong> Borrowers arrive at your branch (or send digitally) with a completed SLDB, Credit Union (<em>Emortelle</em>), or Commercial Bank application form, 12-month post-financing seasonal cash-flow schedule, itemized project costing, 5 C’s scorecard, and official <strong>ECPCGC Annex 1 (Tier 1) &amp; Annex 2 (Tier 2) E&amp;S Screening Forms</strong>—auto-matched to all <strong>5 official ECPCGC Guarantee products</strong> (including 80% MSME Growth and 85% TaiwanICDF Women’s 0%-collateral guarantees) across all <strong>21 official Participating Lenders</strong>.</li>
-          <li><strong>Consent-Gated SHA-256 Digital Enterprise Passports:</strong> Members grant revocable access to reconciled double-entry financials, land leases, vessel licences, crop budgets, and independent Ministry Extension Officer verifications (strictly blocking self-verification).</li>
-          <li><strong>Explainable Credit Readiness, Climate-Stressed DSCR &amp; Maker-Checker Controls:</strong> Transparent 0–100 scoring, 20% climate/price-shock DSCR stress testing, PAR 30/90 portfolio aging, and documented OpenAPI 3.1 <em>Emortelle</em> JSON exports—keeping 100% of credit decisions strictly under your human Credit Committee.</li>
+          <li><strong>Auto-Attached Bank-Compliant Financial Annexes (B1–C2):</strong> Every completed loan pack automatically attaches a <strong>3-Year Projected Profit &amp; Loss Statement (Annex B1)</strong>, an <strong>Opening + 3-Year Double-Entry Balance Sheet verified to <code>EC$0.00</code> imbalance across Years 0–3 (Annex B2)</strong>, a <strong>12-Month Seasonal Cash-Flow Projection with deficit-month detection (Annex C1)</strong>, and a <strong>Full Annual Amortization &amp; ECPCGC 1.5% Fee Schedule (Annex C2)</strong>.</li>
+          <li><strong>Interactive What-If Modeler &amp; 8-Point Bankability Pre-Screening (Annex B3):</strong> Tests Net DSCR after Owner Drawings, <strong>ECCB −20% Climate/Hurricane Stress DSCR</strong>, 12-Month Cash Liquidity, Debt-to-Equity Leverage, Current Ratio, Net Profit Margin, Collateral + ECPCGC Cover, and Credit Union Share/Cap rules—diagnosing exact EC$ gaps and providing <strong>1-Click Auto-Optimize to 8/8 Bankable</strong> before the borrower ever walks into your branch.</li>
+          <li><strong>All 21 ECPCGC Participating Lenders, 5 Guarantee Products &amp; Statutory Bank Signing:</strong> Auto-matches 0%-collateral MSME Growth (80%) &amp; TaiwanICDF Women’s (85%) guarantees + Tier 1/2 E&amp;S Forms, enforces an <strong>8-Point Bank Statutory Compliance Gate</strong> (AML/PEP/FATCA/Beneficial Ownership + ECCU Credit Bureau consent), captures OECS Electronic Transactions Act <strong>64-char SHA-256 Digital Signatures</strong> (or Wet-Ink Branch Print with Official Bank Use Only stamp box), and dispatches directly via Email/<code>.eml</code> or OpenAPI 3.1 <em>Emortelle</em> JSON—keeping <strong>100% of credit decisions strictly under your human Credit Committee</strong>.</li>
         </ul>
-        <p>We invite your leadership team to inspect our live <strong>AI Loan &amp; ECPCGC Engine</strong>, download our Sample Completed Loan Dossier PDF (https://gfp-oecs.web.app/docs/GFP_Sample_Completed_Loan_and_ECPCGC_Pack.pdf), and test our isolated <strong>50-member Credit Union Demonstration</strong> (built strictly with fictional data for evaluation) during a 20-minute Executive Briefing.</p>
+        <p>We invite your leadership team to test our live <strong>AI Loan &amp; What-If Studio</strong>, inspect our Sample Completed Loan Dossier PDF (https://gfp-oecs.web.app/docs/GFP_Sample_Completed_Loan_and_ECPCGC_Pack.pdf), and review our updated <strong>8-Page Caribbean Comparative Benchmark &amp; Gap Report (v4.6.6)</strong> (https://gfp-oecs.web.app/docs/GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf) during a 20-minute Executive Briefing.</p>
         <div class="pt-2">
           <div class="font-bold text-[#173B56]">Institutional Partnerships Team</div>
           <div class="text-xs text-[var(--muted-foreground)]">The OECS AI Institute · OECS Trading &amp; Investment Company LLC</div>
-          <div class="text-xs font-mono text-[#173B56] mt-1">AI Loan Engine: <span class="tok-origin"></span>/?view=loan-pack | Lender Demo: <span class="tok-origin"></span>/?role=lender</div>
+          <div class="text-xs font-mono text-[#173B56] mt-1">AI Loan &amp; What-If Studio: <span class="tok-origin"></span>/?view=loan-pack | Lender Demo: <span class="tok-origin"></span>/?role=lender</div>
         </div>
       </div>
     </article>
@@ -170,7 +171,7 @@
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl font-extrabold text-sm text-[#0D3429]" style="background:linear-gradient(145deg,#E1C77D,#B8933F)">GFP</span>
           <div>
-            <div class="font-editorial text-lg font-bold text-[#103D30]">GFP-Grow, Finance Prosper · Farm-to-Hotel &amp; Retail Supply Network</div>
+            <div class="font-editorial text-lg font-bold text-[#103D30]">GFP-Grow, Finance Prosper (v4.6.6) · Farm-to-Hotel &amp; Retail Supply Network</div>
             <div class="text-xs text-[var(--muted-foreground)]">The OECS AI Institute · OECS Trading &amp; Investment Company LLC</div>
           </div>
         </div>
@@ -180,16 +181,16 @@
       <div class="text-xs text-[var(--muted-foreground)] space-y-0.5">
         <div><strong>Date:</strong> <span class="tok-date">Q1 2027</span></div>
         <div><strong>To:</strong> Managing Director / Fresh Produce &amp; Culinary Procurement Manager</div>
-        <div><strong>Subject:</strong> Forward Harvest Visibility, Boat-to-Hotel Seafood &amp; Cold-Chain Traceability in <span class="tok-island">Saint Lucia</span></div>
+        <div><strong>Subject:</strong> Forward Harvest Visibility, Financially Stronger Local Suppliers &amp; Cold-Chain Traceability in <span class="tok-island">Saint Lucia</span></div>
       </div>
 
       <div class="space-y-3.5 text-sm leading-relaxed">
         <p>Dear Procurement &amp; Operations Leadership,</p>
-        <p>Consistent local sourcing is one of the highest-impact opportunities for Caribbean supermarkets, resorts, restaurants, and exporters — yet buyers rarely have advance visibility into what island farms and fishing vessels will harvest next week.</p>
-        <p><strong>GFP-Grow, Finance Prosper</strong> provides a dedicated <strong>Commercial Buyer &amp; Procurement Workspace</strong> that bridges local producers directly to your receiving dock:</p>
+        <p>Consistent local sourcing is one of the highest-impact opportunities for Caribbean supermarkets, resorts, restaurants, and exporters — yet buyers rarely have advance visibility into what island farms and fishing vessels will harvest next week, and local suppliers often lack working capital to maintain year-round supply.</p>
+        <p><strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> solves both halves of the supply chain through a dedicated <strong>Commercial Buyer &amp; Procurement Workspace</strong> backed by bankable producer financing:</p>
         <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
-          <li><strong>“Ready Now” &amp; “Upcoming Harvest” Directory:</strong> Reserve verified local root crops, greenhouse vegetables, eggs, poultry, seamoss, and fresh seafood before harvest day — reducing emergency import freight.</li>
-          <li><strong>Structured Purchase Orders, Grading &amp; Receiving:</strong> Set Grade A quality specs, minimum order quantities, recurring weekly hotel/supermarket standing orders, and clean partial-delivery or quality-rejection settlement.</li>
+          <li><strong>“Ready Now” &amp; “Upcoming Harvest” Directory + Market Price Feeds:</strong> Reserve verified local root crops, greenhouse vegetables, eggs, poultry, seamoss, and fresh seafood 30–60 days before harvest — benchmarked against SLUMPA/NAMIS market spreads to reduce emergency import freight.</li>
+          <li><strong>Working-Capital Backed Suppliers:</strong> Your committed weekly purchase orders feed directly into GFP’s <strong>AI Loan &amp; What-If Financial Annex Engine</strong>, helping your trusted local farms qualify for working-capital and solar greenhouse loans so your shelves never run dry.</li>
           <li><strong>Public Batch Traceability QR Labels:</strong> Scan farm-to-shelf and boat-to-kitchen QR labels showing harvest/landing origin and cold-chain temperature records without exposing confidential producer personal data.</li>
         </ul>
         <p>We would welcome 15 minutes to demonstrate the live Buyer Workspace and explore how your procurement team can publish weekly produce and seafood demand forecasts directly to verified growers in <span class="tok-island">Saint Lucia</span>.</p>
@@ -206,19 +207,19 @@
       <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#103D30] pb-4">
         <div>
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-[#103D30] text-[#E1C77D]">FOR IMMEDIATE RELEASE</span>
-          <h2 class="font-editorial text-2xl font-bold text-[#103D30] mt-2">The OECS AI Institute Unveils “GFP-Grow, Finance Prosper” — Powered by The OECS AI Institute — for Caribbean Agriculture &amp; Blue Economy Enterprises</h2>
+          <h2 class="font-editorial text-2xl font-bold text-[#103D30] mt-2">The OECS AI Institute Unveils “GFP-Grow, Finance Prosper v4.6.6” — First Caribbean Platform with Automated Bank Financial Annexes, 8-Point Bankability &amp; ECPCGC Loan Dossiers</h2>
         </div>
         <button type="button" class="no-print px-3 py-1.5 rounded-lg text-xs font-bold bg-[#EEF6F1] text-[#103D30] border border-[#C3D8CB]" onclick="copyLetter('tab-press')">📋 Copy Press Release</button>
       </div>
 
       <div class="space-y-3.5 text-sm leading-relaxed">
-        <p><strong>CASTRIES, <span class="tok-island uppercase">SAINT LUCIA</span> (<span class="tok-date">Q1 2027</span>)</strong> — <strong>The OECS AI Institute</strong> and <strong>OECS Trading &amp; Investment Company LLC</strong> today introduced <strong>GFP-Grow, Finance Prosper (v4.3.2)</strong>, powered by <strong>The OECS AI Institute</strong> — an offline-first, full-screen Mobile Phone PWA and laptop digital enterprise platform built to transform smallholder farming, coastal fisheries, Saint Lucia’s sea moss value chain, cooperative management, and agricultural finance across the OECS and wider CARICOM.</p>
-        <p>Unlike single-purpose chatbots or imported software built for North American mega-farms, <strong>GFP-Grow, Finance Prosper</strong> delivers server-enforced <strong>9-Role Access Control (RBAC)</strong> tailored to the daily realities of <strong>Farmers, Sea Moss Growers, Agricultural Scientists, Extension &amp; DoF Officers, Fishers, Credit Union Loan Officers, Supermarket &amp; Hotel Buyers, Agricultural Students, and Ministry Administrators</strong>.</p>
-        <p>Flagship capabilities include the <strong>Saint Lucia Sea Moss Traceability System (BE-CLME+ Activity 1.1.2.3)</strong> with 10 CTE/KDE stages, US$0/yr internal ISO QR labels, Zero-PII public buyer verification, 0.2 ms mock recall, and a 15-org Sea Moss Academy; AskJACS AI voice and multi-photo triage in <strong>English, Saint Lucian Kwéyòl, French, and Spanish</strong>; an immutable double-entry general ledger; Digital Enterprise Passports; and <strong>Zero-Effort Water Mode</strong> with WCAG AAA Vision-First Accessibility.</p>
+        <p><strong>CASTRIES, <span class="tok-island uppercase">SAINT LUCIA</span> (<span class="tok-date">Q1 2027</span>)</strong> — <strong>The OECS AI Institute</strong> and <strong>OECS Trading &amp; Investment Company LLC</strong> today unveiled <strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> — an offline-first, full-screen Mobile Phone PWA and enterprise platform engineered to operationalize the ECCB’s <em>“Big Push”</em> and CARICOM Vision 25×2025+5 by turning Caribbean farmers, sea moss growers, and fishers into <strong>8/8 Bankable borrowers</strong>.</p>
+        <p>Unlike single-purpose advisory apps, <strong>GFP-Grow, Finance Prosper (v4.6.6)</strong> unites server-enforced <strong>9-Role Access Control (RBAC)</strong> with a groundbreaking <strong>AI Automated OECS Bank, Credit Union &amp; ECPCGC Loan Engine</strong> across all 21 official ECPCGC Participating Lenders and 5 Guarantee Products. The platform automatically generates and attaches <strong>5 Bank-Compliant Financial Annexes</strong> (3-Year P&amp;L, Opening + 3-Year Double-Entry Balance Sheet verified to <code>EC$0.00</code>, 8-Point ECCB/Bank Bankability &amp; −20% Climate Stress Scorecard, 12-Month Seasonal Cash Flow, and Full Amortization), an <strong>Interactive What-If Modeler with 1-Click Auto-Optimize to Bankable</strong>, and OECS-compliant <strong>SHA-256 Digital E-Signing, Wet-Ink Branch Print &amp; Direct Bank Email dispatch</strong>.</p>
+        <p>Companion modules include the <strong>Saint Lucia Sea Moss Traceability System (BE-CLME+ Activity 1.1.2.3)</strong> with 10 CTE stages and US$0/yr ISO QR printing; <strong>Solar Farm &amp; Livestock IoT Automation</strong>; <strong>100% On-Device Offline Vision Pest Triage</strong>; SLUMPA/NAMIS Market Price Feeds; and <strong>WCAG AAA Vision-First &amp; Saint Lucian Kwéyòl Voice OS</strong>.</p>
         <div class="rounded-xl bg-[#F4F8F5] border border-[#CBE0D2] p-4 space-y-1.5">
-          <div class="text-xs font-extrabold uppercase text-[#103D30]">VIP Executive Launch &amp; Sea Moss Evaluation Package</div>
-          <p class="text-xs text-[var(--muted-foreground)]">Ministries of Agriculture &amp; Fisheries, CRFM/BE-CLME+ Evaluators, Credit Unions, Cooperatives, Supermarkets, and Hospitality Leaders are invited to inspect our live staging environment, Illustrated Sea Moss Manual, and 12-Slide Evaluation Presentation.</p>
-          <div class="text-xs font-mono font-bold text-[#103D30]">Launch Kit &amp; Sea Moss Docs: <span class="tok-origin"></span>/launch/index.html</div>
+          <div class="text-xs font-extrabold uppercase text-[#103D30]">VIP Executive Evaluation Package (ECCB · ECPCGC · Banks · Credit Unions · IDB · CDB)</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Central bank leaders, commercial lenders, credit unions, multilateral partners, and Ministries are invited to inspect the live AI Loan &amp; What-If Bankability Studio, Sample Completed Loan PDF, and Updated 8-Page Comparative Benchmark &amp; Gap Report.</p>
+          <div class="text-xs font-mono font-bold text-[#103D30]">Live Platform: <span class="tok-origin"></span> | AI Loan Studio: <span class="tok-origin"></span>/?view=loan-pack | Gap Report: <span class="tok-origin"></span>/docs/GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf</div>
         </div>
       </div>
     </article>
@@ -227,7 +228,7 @@
     <article id="tab-social" class="tab-pane rounded-2xl bg-white border border-[var(--border)] p-6 sm:p-10 space-y-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#103D30]">Ready-to-Broadcast Promotional Copy</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#103D30]">Ready-to-Broadcast Promotional Copy · v4.6.6</span>
           <h2 class="font-editorial text-xl font-bold text-[#103D30]">WhatsApp (English &amp; Kwéyòl), LinkedIn &amp; 30-Second Radio Spot</h2>
         </div>
       </div>
@@ -238,15 +239,14 @@
             <strong class="text-[#103D30]">📲 WhatsApp Broadcast (English)</strong>
             <button type="button" class="no-print px-2 py-1 rounded bg-white border border-[var(--border)] font-bold" onclick="copyText('wa-en')">Copy</button>
           </div>
-          <pre id="wa-en" class="whitespace-pre-wrap font-sans text-[#243B32] leading-relaxed">🌱🪸 *Meet GFP-Grow, Finance Prosper v4.3.2 — Powered by The OECS AI Institute!*
+          <pre id="wa-en" class="whitespace-pre-wrap font-sans text-[#243B32] leading-relaxed">🌱🏦 *Meet GFP-Grow, Finance Prosper v4.6.6 — Powered by The OECS AI Institute!*
 
-Built for Caribbean farmers, sea moss growers, fishers, scientists, buyers &amp; credit unions:
+Built for Caribbean farmers, sea moss growers, fishers, banks, credit unions &amp; buyers:
 
-✅ *Full-Screen Mobile Phone PWA &amp; Water Mode:* Works offline with wet hands in English, Kwéyòl, French &amp; Spanish
-✅ *Saint Lucia Sea Moss Traceability:* 10 CTEs, US$0/yr ISO QR labels, Zero-PII buyer scan &amp; 15-org Sea Moss Academy
-✅ *Say “Hey JACS”:* Free voice &amp; camera crop/livestock advisor + 36-species Encyclopedia
-✅ *Weigh, Sell &amp; Track Profit:* Digital Scale POS + bankable double-entry ledger
-✅ *9-Role Access &amp; Passports:* Verified Digital Enterprise Passport for Credit Unions &amp; Hotels
+✅ *NEW AI Loan &amp; What-If Bankability Studio:* Auto-fills 21 OECS Banks/Credit Unions + 5 ECPCGC Guarantees with 3-Yr P&amp;L, EC$0.00 Balance Sheet, 12-Mo Cash Flow, 1-Click Fix to Bankable &amp; Digital Signing!
+✅ *Full-Screen Mobile Phone PWA &amp; Water Mode:* Works offline in English, Kwéyòl, French &amp; Spanish
+✅ *Saint Lucia Sea Moss Traceability:* 10 CTEs, US$0/yr ISO QR labels &amp; Zero-PII buyer scan
+✅ *Say “Hey JACS”:* Offline pest vision triage + 36-species Encyclopedia + Solar Farm IoT
 
 👉 Open on your phone today: <span class="tok-origin"></span></pre>
         </div>
@@ -256,12 +256,12 @@ Built for Caribbean farmers, sea moss growers, fishers, scientists, buyers &amp;
             <strong class="text-[#103D30]">🇱🇨 WhatsApp Broadcast (Kwéyòl Sent Lisi)</strong>
             <button type="button" class="no-print px-2 py-1 rounded bg-white border border-[var(--border)] font-bold" onclick="copyText('wa-lc')">Copy</button>
           </div>
-          <pre id="wa-lc" class="whitespace-pre-wrap font-sans text-[#243B32] leading-relaxed">🌱🪸 *GFP-Grow, Finance Prosper — Épi AskJACS AI rivé pou tout plantè, péchè èk moun seamoss!*
+          <pre id="wa-lc" class="whitespace-pre-wrap font-sans text-[#243B32] leading-relaxed">🌱🏦 *GFP-Grow, Finance Prosper v4.6.6 — Épi AskJACS AI rivé pou tout plantè, péchè èk moun seamoss!*
 
+✅ *Aplikasyon Lòn Labank èk Credit Union An 3 Kout Dwèt:* AI ka fè liv pwofi (P&amp;L), Balance Sheet èk Cash Flow pou labank èk ECPCGC, epi ou pé sinyen asou téléfòn-ou!
 ✅ *Seamoss Sent Lisi (QR Gratis):* Swiv seamoss-ou dépi lanmè (Praslin, Savannes) jik lotèl èk ekspòtasyon san pèyé QR
-✅ *Mandé AskJACS an Kwéyòl:* Palé épi vwa-ou oben pwan pòtwé fèy malad pou jwenn konsèy vit
-✅ *Pézé épi Vann:* Kalkilé pwofi-ou, dépans-ou èk liv lajan-ou menm san entènèt anlè téléfòn-ou
-✅ *Vann Dwèt bay Magazen èk Lotèl:* Montré sa ou ni paré pou vann
+✅ *Mandé AskJACS an Kwéyòl:* Palé épi vwa-ou oben pwan pòtwé fèy malad menm san entènèt
+✅ *Pézé épi Vann Dwèt:* Kalkilé pwofi-ou èk vann dwèt bay magazen èk lotèl
 
 👉 Ouvè aplikasyon-an asou téléfòn-ou jòdi-a: <span class="tok-origin"></span></pre>
         </div>
@@ -271,20 +271,19 @@ Built for Caribbean farmers, sea moss growers, fishers, scientists, buyers &amp;
             <strong class="text-[#173B56]">💼 LinkedIn Executive Launch Post</strong>
             <button type="button" class="no-print px-2 py-1 rounded bg-white border border-[var(--border)] font-bold" onclick="copyText('li-post')">Copy</button>
           </div>
-          <pre id="li-post" class="whitespace-pre-wrap font-sans text-[#243B32] leading-relaxed">Caribbean agriculture and fisheries don’t lack hard work — they lack connected digital infrastructure.
+          <pre id="li-post" class="whitespace-pre-wrap font-sans text-[#243B32] leading-relaxed">ECCU financial institutions hold EC$1.41B in excess liquidity — yet Caribbean farmers and fishers still struggle to get loans approved. Why? Paperwork, missing financial statements, and unbankable projections.
 
-Today, The OECS AI Institute (OECS Trading &amp; Investment Company LLC) is proud to showcase GFP-Grow, Finance Prosper, powered by The OECS AI Institute (featuring AskJACS AI).
+Today, The OECS AI Institute (OECS Trading &amp; Investment Company LLC) is proud to unveil GFP-Grow, Finance Prosper v4.6.6:
 
-One offline-ready platform. Seven role-tailored mobile &amp; laptop experiences for Farmers, Scientists, Extension Officers, Fishers, Credit Union Officers, Supermarket/Hotel Buyers, and Agricultural Students.
+• AI Automated Bank, Credit Union &amp; ECPCGC Loan Engine (21 Participating Lenders · 5 Guarantees up to 85% / 0% collateral)
+• Auto-Attached Bank Financial Annexes: 3-Yr P&amp;L, EC$0.00 Reconciled Balance Sheet (Y0–Y3), 12-Mo Seasonal Cash Flow &amp; Amortization
+• Interactive What-If Modeler, 8-Point ECCB Climate-Stressed Bankability Scorecard &amp; 1-Click Auto-Optimize to Bankable
+• SHA-256 Digital E-Signing, 8-Point AML/FATCA/Credit Bureau Gate, Wet-Ink Branch Print &amp; Direct Bank Email (.eml)
+• Plus Solar Farm IoT, 10-CTE Sea Moss QR Traceability, 100% Offline Vision Triage &amp; WCAG AAA Kwéyòl Voice OS
 
-• Multimodal AI extension &amp; live camera field diagnostics (EN / Kwéyòl / FR / ES)
-• Immutable double-entry accounting &amp; consent-gated Digital Enterprise Passports
-• Farm-to-Hotel &amp; Boat-to-Hotel marketplace with cold-chain QR traceability
-• Vision-First WCAG AAA accessibility &amp; hands-free “Hey JACS” voice OS
+Explore the live platform &amp; Gap Report: <span class="tok-origin"></span>/?view=loan-pack
 
-Explore the live platform &amp; launch kit: <span class="tok-origin"></span>/launch/index.html
-
-#CaribbeanAgriculture #BlueEconomy #OECS #FoodSecurity #AgriTech #AskJACS #GFP</pre>
+#ECCB #TheBigPush #ECPCGC #CaribbeanAgriculture #BlueEconomy #OECS #AgriFinTech #GFP</pre>
         </div>
 
         <div class="rounded-xl border border-[var(--border)] bg-[#F8FBF9] p-4 space-y-2">

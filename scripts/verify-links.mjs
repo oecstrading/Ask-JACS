@@ -134,15 +134,16 @@ if (liveArg) {
     ["/firmware/gfp-shelly-gen2-script.js", "Shelly.call"],
     ["/firmware/gfp-tuya-webhook-adapter.json", "gfp-tuya-webhook-adapter"],
     ["/docs/saint-lucia-pilot-kit.html", "90-Day Saint Lucia Field IoT"],
+    ["/docs/comparative-analysis.html", "v4.6.6"],
     ["/docs/GFP_Caribbean_Comparative_Analysis_and_Gaps.pdf", "%PDF-"],
     ["/docs/multilateral-partnership-proposal.html", "US$1,850,000"],
     ["/docs/GFP_Multilateral_Partnership_and_Funding_Proposal.pdf", "%PDF-"],
-    ["/launch/multilateral-outreach-emails.html", "Executive Leaders Zoom Briefing"],
+    ["/launch/multilateral-outreach-emails.html", "v4.6.6"],
     ["/docs/crfm-rfp-submission-kit.html", "ST-03"],
     ["/docs/GFP_CRFM_Sea_Moss_RFP_Submission_Kit.pdf", "%PDF-"],
     ["/launch/commercial-sales-kit.html", "mgp.unit@oecs.int"],
     ["/docs/GFP_2027_Commercial_Rate_Cards_and_Outreach_Kit.pdf", "%PDF-"],
-    ["/docs/eccb-big-push-concept-note.html", "v4.6.0"],
+    ["/docs/eccb-big-push-concept-note.html", "v4.6.6"],
     ["/docs/GFP_ECCB_Big_Push_Concept_Note_and_Letters.pdf", "%PDF-"],
     ["/docs/GFP_ECCB_Big_Push_Concept_Note_and_Letters.docx", "PK"],
     ["/docs/GFP_Multilateral_Outreach_Letters_v4.6.pdf", "%PDF-"],
@@ -162,7 +163,7 @@ if (liveArg) {
     ["/launch/index.html", "v4.6.3"],
     ["/launch/brochure.html", "v4.6.3"],
     ["/launch/user-manual.html", "Chapter 13"],
-    ["/launch/launch-letters.html", "gfp-oecs.web.app"],
+    ["/launch/launch-letters.html", "v4.6.6"],
   ];
 
   for (const [route, expected] of endpoints) {
