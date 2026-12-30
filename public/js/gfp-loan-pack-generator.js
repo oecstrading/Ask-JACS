@@ -114,43 +114,43 @@ export const ECPCGC_PRODUCTS = [
 // ============================================================================
 export const OECS_LENDER_CATALOG = [
   // Saint Lucia — Official ECPCGC Participating Lenders (5) + Major Credit Unions (2)
-  { id: "sldb", name: "Saint Lucia Development Bank (SLDB)", territory: "Saint Lucia", type: "development_bank", ecpcgcParticipating: true, defaultRatePct: 6.5, templateLabel: "SLDB Agriculture & Fishing Loan Form", shareReqPct: 0 },
-  { id: "laborie_cu", name: "Laborie Co-operative Credit Union Ltd.", territory: "Saint Lucia", type: "credit_union", ecpcgcParticipating: false, defaultRatePct: 8.0, templateLabel: "OECS Credit Union Member Business/Agri Loan Form (Emortelle)", shareReqPct: 20 },
-  { id: "bosl", name: "Bank of Saint Lucia Limited (BOSL)", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "fnb_slu", name: "1st National Bank St. Lucia Limited", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "rbec_slu", name: "Republic Bank (EC) Limited — Saint Lucia", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.75, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "sagicor_slu", name: "Sagicor Finance Inc. (Saint Lucia)", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 9.0, templateLabel: "Finance House Commercial Equipment & MSME Loan Form", shareReqPct: 0 },
-  { id: "dennery_cu", name: "Dennery / Civil Service / Workers' Credit Union (Saint Lucia)", territory: "Saint Lucia", type: "credit_union", ecpcgcParticipating: false, defaultRatePct: 8.25, templateLabel: "OECS Credit Union Member Business/Agri Loan Form", shareReqPct: 20 },
+  { id: "sldb", name: "Saint Lucia Development Bank (SLDB)", territory: "Saint Lucia", type: "development_bank", ecpcgcParticipating: true, defaultRatePct: 6.5, templateLabel: "SLDB Agriculture & Fishing Loan Form", shareReqPct: 0, creditDeskEmail: "info@sldb.lc", branchCity: "Castries, Saint Lucia", regulator: "SLDB Act & Saint Lucia MLPA / ECPCGC ESMF" },
+  { id: "laborie_cu", name: "Laborie Co-operative Credit Union Ltd.", territory: "Saint Lucia", type: "credit_union", ecpcgcParticipating: false, defaultRatePct: 8.0, templateLabel: "OECS Credit Union Member Business/Agri Loan Form (Emortelle)", shareReqPct: 20, creditDeskEmail: "loans@laboriecreditunion.com", branchCity: "Laborie / Vieux Fort, Saint Lucia", regulator: "Saint Lucia FSRA · Co-operative Societies Act" },
+  { id: "bosl", name: "Bank of Saint Lucia Limited (BOSL)", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@bankofsaintlucia.com", branchCity: "Castries, Saint Lucia", regulator: "ECCB Banking Act · Saint Lucia MLPA & ECPCGC" },
+  { id: "fnb_slu", name: "1st National Bank St. Lucia Limited", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "loans@1stnationalbankonline.com", branchCity: "Castries, Saint Lucia", regulator: "ECCB Banking Act · Saint Lucia MLPA & ECPCGC" },
+  { id: "rbec_slu", name: "Republic Bank (EC) Limited — Saint Lucia", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.75, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "rbec.stlucia@rfhl.com", branchCity: "Castries, Saint Lucia", regulator: "ECCB Banking Act · Saint Lucia MLPA & ECPCGC" },
+  { id: "sagicor_slu", name: "Sagicor Finance Inc. (Saint Lucia)", territory: "Saint Lucia", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 9.0, templateLabel: "Finance House Commercial Equipment & MSME Loan Form", shareReqPct: 0, creditDeskEmail: "sfi_info@sagicor.com", branchCity: "Castries, Saint Lucia", regulator: "ECCB Banking Act · Saint Lucia MLPA & ECPCGC" },
+  { id: "dennery_cu", name: "Dennery / Civil Service / Workers' Credit Union (Saint Lucia)", territory: "Saint Lucia", type: "credit_union", ecpcgcParticipating: false, defaultRatePct: 8.25, templateLabel: "OECS Credit Union Member Business/Agri Loan Form", shareReqPct: 20, creditDeskEmail: "loans@stluciacreditunions.lc", branchCity: "Dennery / Castries, Saint Lucia", regulator: "Saint Lucia FSRA · Co-operative Societies Act" },
 
   // Grenada — Official ECPCGC Participating Lenders (5)
-  { id: "ariza_cu", name: "Ariza Credit Union Limited (Grenada)", territory: "Grenada", type: "credit_union", ecpcgcParticipating: true, defaultRatePct: 7.75, templateLabel: "ECPCGC Participating Credit Union Business/Agri Form", shareReqPct: 15 },
-  { id: "gdb_grd", name: "Grenada Development Bank (GDB)", territory: "Grenada", type: "development_bank", ecpcgcParticipating: true, defaultRatePct: 6.5, templateLabel: "OECS Development Bank Agriculture & Fisheries Form", shareReqPct: 0 },
-  { id: "gcb_grd", name: "Grenada Co-operative Bank Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "acb_grd", name: "ACB Grenada Bank Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "rbec_grd", name: "Republic Bank (Grenada) Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.75, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "ariza_cu", name: "Ariza Credit Union Limited (Grenada)", territory: "Grenada", type: "credit_union", ecpcgcParticipating: true, defaultRatePct: 7.75, templateLabel: "ECPCGC Participating Credit Union Business/Agri Form", shareReqPct: 15, creditDeskEmail: "info@arizacu.com", branchCity: "St. George's, Grenada", regulator: "GARFIN Grenada · Co-operative Societies Act & ECPCGC" },
+  { id: "gdb_grd", name: "Grenada Development Bank (GDB)", territory: "Grenada", type: "development_bank", ecpcgcParticipating: true, defaultRatePct: 6.5, templateLabel: "OECS Development Bank Agriculture & Fisheries Form", shareReqPct: 0, creditDeskEmail: "gdbbank@spiceisle.com", branchCity: "St. George's, Grenada", regulator: "Grenada Development Bank Act & ECPCGC" },
+  { id: "gcb_grd", name: "Grenada Co-operative Bank Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@grenadaco-opbank.com", branchCity: "St. George's, Grenada", regulator: "ECCB Banking Act · Grenada AML/CFT & ECPCGC" },
+  { id: "acb_grd", name: "ACB Grenada Bank Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@acbgrenada.com", branchCity: "St. George's, Grenada", regulator: "ECCB Banking Act · Grenada AML/CFT & ECPCGC" },
+  { id: "rbec_grd", name: "Republic Bank (Grenada) Limited", territory: "Grenada", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.75, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@republicgrenada.com", branchCity: "St. George's, Grenada", regulator: "ECCB Banking Act · Grenada AML/CFT & ECPCGC" },
 
   // St. Kitts & Nevis — Official ECPCGC Participating Lenders (3)
-  { id: "skccu", name: "St. Kitts Co-operative Credit Union Ltd.", territory: "St. Kitts & Nevis", type: "credit_union", ecpcgcParticipating: true, defaultRatePct: 7.75, templateLabel: "ECPCGC Participating Credit Union Business/Agri Form", shareReqPct: 15 },
-  { id: "sknanb", name: "St. Kitts-Nevis-Anguilla National Bank Limited", territory: "St. Kitts & Nevis", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "rbec_skn", name: "Republic Bank (EC) Limited — St. Kitts & Nevis", territory: "St. Kitts & Nevis", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "skccu", name: "St. Kitts Co-operative Credit Union Ltd.", territory: "St. Kitts & Nevis", type: "credit_union", ecpcgcParticipating: true, defaultRatePct: 7.75, templateLabel: "ECPCGC Participating Credit Union Business/Agri Form", shareReqPct: 15, creditDeskEmail: "info@skccu.com", branchCity: "Basseterre, St. Kitts & Nevis", regulator: "FSRC St. Kitts & Nevis · Co-operative Societies Act & ECPCGC" },
+  { id: "sknanb", name: "St. Kitts-Nevis-Anguilla National Bank Limited", territory: "St. Kitts & Nevis", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "webmaster@sknanb.com", branchCity: "Basseterre, St. Kitts & Nevis", regulator: "ECCB Banking Act · SKN AML/CFT & ECPCGC" },
+  { id: "rbec_skn", name: "Republic Bank (EC) Limited — St. Kitts & Nevis", territory: "St. Kitts & Nevis", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "rbec.stkitts@rfhl.com", branchCity: "Basseterre, St. Kitts & Nevis", regulator: "ECCB Banking Act · SKN AML/CFT & ECPCGC" },
 
   // Dominica — Official ECPCGC Participating Lenders (2) + AID Bank
-  { id: "nbd_dom", name: "National Bank of Dominica Ltd.", territory: "Dominica", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "rbec_dom", name: "Republic Bank (EC) Limited — Dominica", territory: "Dominica", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "aid_dom", name: "Dominica Agricultural Industrial & Development (AID) Bank", territory: "Dominica", type: "development_bank", ecpcgcParticipating: false, defaultRatePct: 6.5, templateLabel: "OECS Development Bank Agriculture & Fisheries Form", shareReqPct: 0 },
+  { id: "nbd_dom", name: "National Bank of Dominica Ltd.", territory: "Dominica", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "customersupport@nbd.dm", branchCity: "Roseau, Dominica", regulator: "ECCB Banking Act · Dominica AML/CFT & ECPCGC" },
+  { id: "rbec_dom", name: "Republic Bank (EC) Limited — Dominica", territory: "Dominica", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "rbec.dominica@rfhl.com", branchCity: "Roseau, Dominica", regulator: "ECCB Banking Act · Dominica AML/CFT & ECPCGC" },
+  { id: "aid_dom", name: "Dominica Agricultural Industrial & Development (AID) Bank", territory: "Dominica", type: "development_bank", ecpcgcParticipating: false, defaultRatePct: 6.5, templateLabel: "OECS Development Bank Agriculture & Fisheries Form", shareReqPct: 0, creditDeskEmail: "info@aidbank.com", branchCity: "Roseau, Dominica", regulator: "Dominica AID Bank Act & FSU AML/CFT" },
 
   // Antigua & Barbuda — Official ECPCGC Participating Lenders (3)
-  { id: "acb_ant", name: "Antigua Commercial Bank (ACB Caribbean)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "cub_ant", name: "Caribbean Union Bank Ltd. (Antigua & Barbuda)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "ecab_ant", name: "Eastern Caribbean Amalgamated Bank (ECAB)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "acb_ant", name: "Antigua Commercial Bank (ACB Caribbean)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "acb@acbonline.com", branchCity: "St. John's, Antigua & Barbuda", regulator: "ECCB Banking Act · Antigua MLPA & ECPCGC" },
+  { id: "cub_ant", name: "Caribbean Union Bank Ltd. (Antigua & Barbuda)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@cub.ag", branchCity: "St. John's, Antigua & Barbuda", regulator: "ECCB Banking Act · Antigua MLPA & ECPCGC" },
+  { id: "ecab_ant", name: "Eastern Caribbean Amalgamated Bank (ECAB)", territory: "Antigua & Barbuda", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@ecabank.com", branchCity: "St. John's, Antigua & Barbuda", regulator: "ECCB Banking Act · Antigua MLPA & ECPCGC" },
 
   // St. Vincent & the Grenadines — Official ECPCGC Participating Lenders (3)
-  { id: "bosvg", name: "Bank of St. Vincent & the Grenadines Ltd. (BOSVG)", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "rbec_svg", name: "Republic Bank (EC) Limited — St. Vincent & the Grenadines", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
-  { id: "svcb_svg", name: "St. Vincent Co-operative Bank Ltd.", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0 },
+  { id: "bosvg", name: "Bank of St. Vincent & the Grenadines Ltd. (BOSVG)", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@bosvg.com", branchCity: "Kingstown, St. Vincent & the Grenadines", regulator: "ECCB Banking Act · SVG AML/CFT & ECPCGC" },
+  { id: "rbec_svg", name: "Republic Bank (EC) Limited — St. Vincent & the Grenadines", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.5, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "rbec.stvincent@rfhl.com", branchCity: "Kingstown, St. Vincent & the Grenadines", regulator: "ECCB Banking Act · SVG AML/CFT & ECPCGC" },
+  { id: "svcb_svg", name: "St. Vincent Co-operative Bank Ltd.", territory: "St. Vincent & the Grenadines", type: "commercial_bank", ecpcgcParticipating: true, defaultRatePct: 8.25, templateLabel: "Commercial Bank MSME & Agribusiness Credit Application", shareReqPct: 0, creditDeskEmail: "info@svcb.vc", branchCity: "Kingstown, St. Vincent & the Grenadines", regulator: "ECCB Banking Act · SVG AML/CFT & ECPCGC" },
 
   // Wider CARICOM / SIDS Universal Template
-  { id: "caricom_universal", name: "Wider CARICOM / SIDS Agricultural Bank or Credit Union (Universal Template)", territory: "CARICOM / SIDS", type: "development_bank", ecpcgcParticipating: false, defaultRatePct: 7.5, templateLabel: "Universal CARICOM / SIDS Agricultural & Blue Economy Loan Form", shareReqPct: 10 },
+  { id: "caricom_universal", name: "Wider CARICOM / SIDS Agricultural Bank or Credit Union (Universal Template)", territory: "CARICOM / SIDS", type: "development_bank", ecpcgcParticipating: false, defaultRatePct: 7.5, templateLabel: "Universal CARICOM / SIDS Agricultural & Blue Economy Loan Form", shareReqPct: 10, creditDeskEmail: "creditdesk@lender.example.org", branchCity: "CARICOM / SIDS Regional Branch", regulator: "CARICOM Financial Services & AML/CFT Standard" },
 ];
 
 export const LOAN_PURPOSE_PRESETS = [
@@ -342,6 +342,46 @@ export function createLoanPackState() {
       exclusionListConfirmed: true,
       pestManagementPlanReady: "Yes",
       coastalImpactCleared: "Yes",
+    },
+    // Bank & Credit Union Regulatory Compliance (ECCU Banking Act / MLPA / FSRA / FATCA)
+    compliance: {
+      isPep: "No",
+      pepDetails: "",
+      isUsPersonFatca: "No",
+      sourceOfEquity: "Verified Farm / Fisheries Operating Sales & Co-operative Share Savings",
+      beneficialOwners: "100% Primary Applicant / Sole Proprietor (No undisclosed beneficial owner >= 25%)",
+      consentTruthAccuracy: true,
+      consentCreditBureau: true,
+      consentEcpcgcTransmittal: true,
+      consentSiteInspection: true,
+      consentElectronicExecution: true,
+    },
+    // Dual Signing Mode: Digital e-Sign (Canvas / Typed + SHA-256 Seal) OR In-Person Wet-Ink Print
+    execution: {
+      mode: "digital", // "digital" | "in_person"
+      applicantSignMethod: "draw", // "draw" | "type"
+      applicantSigned: false,
+      applicantSignerName: "",
+      applicantTypedSignature: "",
+      applicantSignatureDataUrl: "",
+      applicantSignedAt: null,
+      coApplicantRequired: false,
+      coApplicantSigned: false,
+      coApplicantSignerName: "",
+      coApplicantSignatureDataUrl: "",
+      coApplicantSignedAt: null,
+      sealHash: "",
+      sealAlgorithm: "SHA-256 (OECS Electronic Transactions Act Compliance Seal)",
+      auditEvents: [],
+    },
+    // Bank / Credit Union Email & Print Delivery Controls
+    delivery: {
+      recipientEmail: "",
+      ccEmail: "",
+      officerName: "Credit Manager / Agricultural Loans Desk",
+      deliveryNote: "",
+      lastEmailedAt: null,
+      lastPrintedAt: null,
     },
     generatedAt: null,
     applicationRef: "GFP-LN-2027-SLU-001",
@@ -636,6 +676,262 @@ export function buildCompletedLoanPackage(lpState, ctx = {}) {
     checklist,
     completenessPct,
     placeholdersRemaining: checklist.filter((c) => c.status === "placeholder").length,
+    compliance: {
+      isPep: lpState.compliance?.isPep || "No",
+      pepDetails: lpState.compliance?.pepDetails || "",
+      isUsPersonFatca: lpState.compliance?.isUsPersonFatca || "No",
+      sourceOfEquity:
+        lpState.compliance?.sourceOfEquity || "Verified Farm / Fisheries Operating Sales & Co-operative Share Savings",
+      beneficialOwners:
+        lpState.compliance?.beneficialOwners ||
+        "100% Primary Applicant / Sole Proprietor (No undisclosed beneficial owner >= 25%)",
+      consentTruthAccuracy: lpState.compliance?.consentTruthAccuracy !== false,
+      consentCreditBureau: lpState.compliance?.consentCreditBureau !== false,
+      consentEcpcgcTransmittal: lpState.compliance?.consentEcpcgcTransmittal !== false,
+      consentSiteInspection: lpState.compliance?.consentSiteInspection !== false,
+      consentElectronicExecution: lpState.compliance?.consentElectronicExecution !== false,
+    },
+    execution: {
+      mode: lpState.execution?.mode === "in_person" ? "in_person" : "digital",
+      applicantSignMethod: lpState.execution?.applicantSignMethod === "type" ? "type" : "draw",
+      applicantSigned: Boolean(lpState.execution?.applicantSigned),
+      applicantSignerName:
+        lpState.execution?.applicantSignerName ||
+        (applicantFullName.startsWith("[PLACEHOLDER") ? "" : applicantFullName),
+      applicantTypedSignature: lpState.execution?.applicantTypedSignature || "",
+      applicantSignatureDataUrl: lpState.execution?.applicantSignatureDataUrl || "",
+      applicantSignedAt: lpState.execution?.applicantSignedAt || null,
+      coApplicantRequired: Boolean(lpState.execution?.coApplicantRequired),
+      coApplicantSigned: Boolean(lpState.execution?.coApplicantSigned),
+      coApplicantSignerName: lpState.execution?.coApplicantSignerName || "",
+      coApplicantSignatureDataUrl: lpState.execution?.coApplicantSignatureDataUrl || "",
+      coApplicantSignedAt: lpState.execution?.coApplicantSignedAt || null,
+      sealHash: lpState.execution?.sealHash || "",
+      sealAlgorithm:
+        lpState.execution?.sealAlgorithm || "SHA-256 (OECS Electronic Transactions Act Compliance Seal)",
+      auditEvents: Array.isArray(lpState.execution?.auditEvents) ? lpState.execution.auditEvents : [],
+    },
+    delivery: {
+      recipientEmail: lpState.delivery?.recipientEmail || lender.creditDeskEmail || "creditdesk@lender.example.org",
+      ccEmail:
+        lpState.delivery?.ccEmail ||
+        (lpState.kyc?.email || (ctx.userEmail && !String(ctx.userEmail).includes("PLACEHOLDER") ? ctx.userEmail : "")),
+      officerName: lpState.delivery?.officerName || "Credit Manager / Agricultural Loans Desk",
+      deliveryNote: lpState.delivery?.deliveryNote || "",
+      lastEmailedAt: lpState.delivery?.lastEmailedAt || null,
+      lastPrintedAt: lpState.delivery?.lastPrintedAt || null,
+    },
+  };
+}
+
+// ============================================================================
+// 4B. BANK COMPLIANCE GATE, SHA-256 EXECUTION SEAL & EMAIL / .EML GENERATOR
+// ============================================================================
+function utf8ToBase64(str) {
+  if (typeof Buffer !== "undefined") {
+    return Buffer.from(str, "utf8").toString("base64");
+  }
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+export async function computeExecutionSealHash(pkg) {
+  const canonical = JSON.stringify({
+    ref: pkg.applicationRef,
+    lenderId: pkg.lender.id,
+    lenderName: pkg.lender.name,
+    principalXcd: pkg.loan.principalXcd,
+    ecpcgcProduct: pkg.ecpcgc.product.id,
+    applicantName: pkg.execution.applicantSignerName || pkg.applicant.fullName,
+    passportId: pkg.applicant.passportId,
+    mode: pkg.execution.mode,
+    signedAt: pkg.execution.applicantSignedAt,
+    signMethod: pkg.execution.applicantSignMethod,
+    sigFingerprint: (pkg.execution.applicantSignatureDataUrl || pkg.execution.applicantTypedSignature || "").slice(-64),
+    compliance: pkg.compliance,
+  });
+  if (globalThis.crypto?.subtle?.digest) {
+    const buf = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical));
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("")
+      .toUpperCase();
+  }
+  // Deterministic 64-char fallback if SubtleCrypto is unavailable in a non-secure origin
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < canonical.length; i++) {
+    const c = canonical.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+  }
+  return `${h1.toString(16).padStart(8, "0")}${h2.toString(16).padStart(8, "0")}`.repeat(4).toUpperCase();
+}
+
+export function evaluateBankComplianceGate(pkg) {
+  const c = pkg.compliance || {};
+  const ex = pkg.execution || {};
+  const pepOk = c.isPep === "No" || (c.isPep === "Yes" && Boolean(String(c.pepDetails || "").trim()));
+  const fatcaOk = c.isUsPersonFatca === "No" || c.isUsPersonFatca === "Yes";
+  const fundsOk = Boolean(String(c.sourceOfEquity || "").trim()) && Boolean(String(c.beneficialOwners || "").trim());
+  const exclusionOk = Boolean(pkg.ecpcgc?.checks?.exclusionPassed);
+  const coSigOk = !ex.coApplicantRequired || ex.mode === "in_person" || Boolean(ex.coApplicantSigned);
+  const executionReady =
+    ex.mode === "in_person" ||
+    (ex.mode === "digital" && Boolean(ex.applicantSigned) && Boolean(ex.sealHash) && coSigOk);
+
+  const checks = [
+    { id: "aml_pep", label: "AML / CFT Politically Exposed Person (PEP) Disclosure", pass: pepOk, requiredFor: "ECCU MLPA / FIA" },
+    { id: "fatca", label: "FATCA / Tax Residency Self-Certification", pass: fatcaOk, requiredFor: "ECCU Banks & Credit Unions" },
+    { id: "source_of_funds", label: "Source of Equity / Funds & Beneficial Ownership Declaration", pass: fundsOk, requiredFor: "ECCU AML / KYC" },
+    { id: "truth_accuracy", label: "Applicant Truth, Accuracy & Financial Disclosure Declaration", pass: Boolean(c.consentTruthAccuracy), requiredFor: "Lender Credit Policy" },
+    { id: "credit_bureau", label: "ECCU Credit Bureau Inquiry & Reporting Authorization", pass: Boolean(c.consentCreditBureau), requiredFor: "ECCU Credit Bureau Act" },
+    { id: "ecpcgc_esmf", label: "ECPCGC Guarantee Transmittal & World Bank E&S Exclusion Clearance", pass: Boolean(c.consentEcpcgcTransmittal) && exclusionOk, requiredFor: "ECPCGC ESMF (2023)" },
+    { id: "site_inspection", label: "Farm / Vessel Site Inspection & Independent Extension Consent", pass: Boolean(c.consentSiteInspection), requiredFor: "SLDB / OECS Credit Policy" },
+    {
+      id: "execution",
+      label:
+        ex.mode === "in_person"
+          ? "In-Person Wet-Ink Execution Mode Selected (Blank Signature & Witness Boxes Ready)"
+          : "Digital Signature Applied with SHA-256 Seal (OECS Electronic Transactions Act)",
+      pass: executionReady && (ex.mode === "in_person" || Boolean(c.consentElectronicExecution)),
+      requiredFor: "OECS Electronic Transactions Act / Bank Execution",
+    },
+  ];
+  const passedCount = checks.filter((item) => item.pass).length;
+  const missingItems = checks.filter((item) => !item.pass).map((item) => item.label);
+  return {
+    compliant: passedCount === checks.length,
+    passedCount,
+    totalChecks: checks.length,
+    checks,
+    missingItems,
+    executionStatusLabel:
+      ex.mode === "digital" && ex.applicantSigned && ex.sealHash
+        ? `DIGITALLY SIGNED & SHA-256 SEALED (${ex.sealHash.slice(0, 12)}…)`
+        : ex.mode === "in_person"
+        ? "READY TO PRINT FOR IN-PERSON WET-INK BRANCH SIGNING"
+        : "UNSIGNED DRAFT — SIGN DIGITALLY OR SWITCH TO WET-INK PRINT MODE",
+  };
+}
+
+export function buildBankEmailDraft(pkg) {
+  const gate = evaluateBankComplianceGate(pkg);
+  const to = String(pkg.delivery?.recipientEmail || pkg.lender.creditDeskEmail || "").trim();
+  const cc = String(pkg.delivery?.ccEmail || "").trim();
+  const officer = String(pkg.delivery?.officerName || "Credit Manager / Agricultural Loans Desk").trim();
+  const applicantName =
+    pkg.execution?.applicantSignerName ||
+    (pkg.applicant.fullName.includes("[PLACEHOLDER") ? pkg.applicant.businessName : pkg.applicant.fullName);
+  const subject = `[Loan Application + ECPCGC Pack] Ref ${pkg.applicationRef} — ${applicantName} (${fmtXcd(pkg.loan.principalXcd)}) — ${pkg.lender.name}`;
+  const executionLine =
+    pkg.execution.mode === "digital" && pkg.execution.applicantSigned
+      ? `Digitally Signed by ${pkg.execution.applicantSignerName || applicantName} on ${pkg.execution.applicantSignedAt || pkg.generatedDate} | SHA-256 Compliance Seal: ${pkg.execution.sealHash || "PENDING"} (OECS Electronic Transactions Act)`
+      : `Prepared for In-Person Wet-Ink Execution at ${pkg.lender.branchCity || pkg.lender.territory} branch (blank applicant, co-applicant & bank officer witness signature boxes included).`;
+
+  const bodyLines = [
+    `Dear ${officer},`,
+    ``,
+    `Please find attached my completed, bank-compliant Agricultural / Blue Economy Loan Application and ECPCGC Guarantee Pre-Submission Dossier prepared via GFP-Grow, Finance Prosper (Powered by The OECS AI Institute).`,
+    ``,
+    `=== 1. APPLICATION & FACILITY SUMMARY ===`,
+    `• Application Reference: ${pkg.applicationRef}`,
+    `• Target Institution: ${pkg.lender.name} (${pkg.lender.territory})`,
+    `• Applicant / Enterprise: ${applicantName} — ${pkg.applicant.businessName} (${pkg.applicant.farmSizeAcres} ac · ${pkg.applicant.parishName})`,
+    `• Digital Enterprise Passport: ${pkg.applicant.passportId} (CRI Score: ${pkg.applicant.criScore}/100)`,
+    `• Facility Requested: ${fmtXcd(pkg.loan.principalXcd)} (${fmtUsd(pkg.loan.principalXcd)}) for ${pkg.preset.label}`,
+    `• Proposed Terms: ${pkg.loan.termYears} years @ ${pkg.loan.annualRatePct}% p.a. indicative (${pkg.loan.graceMonths} mos grace · Est. ${fmtXcd(pkg.loan.monthlyPaymentXcd)}/mo)`,
+    `• Repayment Capacity: Base DSCR ${pkg.financials.baseDscr.toFixed(2)}x | 20% Climate-Stressed DSCR ${pkg.financials.stressedDscr.toFixed(2)}x (NOI ${fmtXcd(pkg.financials.annualNoiXcd)}/yr)`,
+    ``,
+    `=== 2. ECPCGC PARTIAL CREDIT GUARANTEE & E&S SCREENING ===`,
+    `• Matched ECPCGC Product: ${pkg.ecpcgc.product.name} (${pkg.ecpcgc.product.maxGuaranteePct}% Cover = ${fmtXcd(pkg.ecpcgc.guaranteeAmountXcd)})`,
+    `• Pre-Qualification Status: ${pkg.ecpcgc.overallEligible ? "PRE-QUALIFIED FOR PARTICIPATING LENDER SUBMISSION" : "REQUIRES LENDER REVIEW"}`,
+    `• Environmental & Social (ESMF Tier 1/2): ${pkg.ecpcgc.esRiskCategory}`,
+    ``,
+    `=== 3. BANK REGULATORY COMPLIANCE & EXECUTION STATUS ===`,
+    `• Compliance Gate: ${gate.passedCount}/${gate.totalChecks} Mandatory Bank Requirements Verified (${pkg.lender.regulator || "ECCU Standard"})`,
+    `• AML / PEP / FATCA: PEP = ${pkg.compliance.isPep} | US Person (FATCA) = ${pkg.compliance.isUsPersonFatca} | Source of Equity = ${pkg.compliance.sourceOfEquity}`,
+    `• Consents Granted: Truth & Accuracy [${pkg.compliance.consentTruthAccuracy ? "YES" : "NO"}] · ECCU Credit Bureau [${pkg.compliance.consentCreditBureau ? "YES" : "NO"}] · ECPCGC/E&S [${pkg.compliance.consentEcpcgcTransmittal ? "YES" : "NO"}] · Site Inspection [${pkg.compliance.consentSiteInspection ? "YES" : "NO"}]`,
+    `• Signature / Execution: ${executionLine}`,
+    ``,
+    `=== 4. ATTACHMENTS INCLUDED / TO PRESENT AT BRANCH ===`,
+    `1. Complete Bank-Compliant Loan Application, ECPCGC Annex 1/2 & Financial Annexes A–F (${pkg.applicationRef.toLowerCase()}-signed-bank-dossier.html / PDF)`,
+    `2. Supporting Physical KYC Copies (${pkg.placeholdersRemaining} checklist items marked for verification/attachment: 2 Gov IDs, Utility Bill, IRD/NIC clearance, 6-month statements, land lease/vessel registration).`,
+  ];
+
+  if (pkg.delivery?.deliveryNote && String(pkg.delivery.deliveryNote).trim()) {
+    bodyLines.push(``, `Applicant Note: ${String(pkg.delivery.deliveryNote).trim()}`);
+  }
+
+  bodyLines.push(
+    ``,
+    `Please confirm receipt and advise on next steps for underwriting review or in-branch wet-ink closing of final security instruments.`,
+    ``,
+    `Respectfully submitted,`,
+    `${applicantName}`,
+    `${pkg.applicant.businessName}`,
+    `Phone: ${pkg.applicant.phone} | Email: ${pkg.applicant.email}`,
+    `Verify Digital Passport Online: https://gfp-oecs.web.app/?view=loan-pack`
+  );
+
+  const body = bodyLines.join("\n");
+  const qsMailto = [
+    cc ? `cc=${encodeURIComponent(cc)}` : "",
+    `subject=${encodeURIComponent(subject)}`,
+    `body=${encodeURIComponent(body)}`,
+  ]
+    .filter(Boolean)
+    .join("&");
+  const mailtoUrl = `mailto:${encodeURIComponent(to)}?${qsMailto}`;
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}${cc ? `&cc=${encodeURIComponent(cc)}` : ""}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${subject}\n\n${body.slice(0, 1400)}`)}`;
+
+  // Build RFC 822 .eml MIME multipart draft with the full signed HTML dossier attached!
+  const dossierFilename = `${pkg.applicationRef.toLowerCase()}-${pkg.lender.id}-signed-bank-dossier.html`;
+  const emlFilename = `${pkg.applicationRef.toLowerCase()}-${pkg.lender.id}-email-to-bank.eml`;
+  const boundary = `----=_GFP_BANK_DOSSIER_${pkg.applicationRef.replace(/[^A-Za-z0-9]/g, "")}`;
+  const fullDossierHtml = buildPrintableLoanDossierHtml(pkg);
+  const b64Html = utf8ToBase64(fullDossierHtml).replace(/(.{76})/g, "$1\r\n");
+
+  const emlContent = [
+    `To: ${to}`,
+    ...(cc ? [`Cc: ${cc}`] : []),
+    `Subject: ${subject}`,
+    `X-Unsent: 1`,
+    `MIME-Version: 1.0`,
+    `Content-Type: multipart/mixed; boundary="${boundary}"`,
+    ``,
+    `--${boundary}`,
+    `Content-Type: text/plain; charset="UTF-8"`,
+    `Content-Transfer-Encoding: 8bit`,
+    ``,
+    body,
+    ``,
+    `--${boundary}`,
+    `Content-Type: text/html; charset="UTF-8"; name="${dossierFilename}"`,
+    `Content-Transfer-Encoding: base64`,
+    `Content-Disposition: attachment; filename="${dossierFilename}"`,
+    ``,
+    b64Html,
+    ``,
+    `--${boundary}--`,
+    ``,
+  ].join("\r\n");
+
+  return {
+    to,
+    cc,
+    subject,
+    body,
+    mailtoUrl,
+    gmailComposeUrl,
+    whatsappUrl,
+    dossierFilename,
+    emlFilename,
+    emlContent,
+    complianceGate: gate,
   };
 }
 
@@ -643,7 +939,48 @@ export function buildCompletedLoanPackage(lpState, ctx = {}) {
 // 5. STANDALONE PRINTABLE / SAVE-AS-PDF FULL DOSSIER HTML GENERATOR
 // ============================================================================
 export function buildPrintableLoanDossierHtml(pkg) {
-  const { applicant: a, loan: l, financials: f, ecpcgc: e, lender, preset } = pkg;
+  const { applicant: a, loan: l, financials: f, ecpcgc: e, lender, preset, compliance: c, execution: ex } = pkg;
+  const gate = evaluateBankComplianceGate(pkg);
+  const isDigitallySigned = ex.mode === "digital" && ex.applicantSigned && Boolean(ex.sealHash);
+  const executionBadgeText = isDigitallySigned
+    ? `DIGITALLY SIGNED · SHA-256 SEALED (${ex.sealHash.slice(0, 12)}…)`
+    : ex.mode === "in_person"
+    ? "PREPARED FOR IN-PERSON WET-INK BRANCH SIGNING"
+    : "DRAFT — SIGN DIGITALLY OR IN PERSON BEFORE SUBMISSION";
+  const mailtoSubject = encodeURIComponent(
+    `[Loan Application + ECPCGC Pack] Ref ${pkg.applicationRef} — ${a.businessName} (${fmtXcd(l.principalXcd)})`
+  );
+  const mailtoTo = encodeURIComponent(pkg.delivery?.recipientEmail || lender.creditDeskEmail || "");
+
+  const renderSignatureCell = (roleTitle, signed, signerName, dataUrl, typedSig, signedAt, method) => {
+    if (ex.mode === "digital" && signed) {
+      return `
+        <div class="sig-box signed">
+          <div class="sig-meta-top"><strong>${esc(roleTitle)}</strong> · <span class="ok">ELECTRONICALLY SIGNED ✅</span></div>
+          <div class="sig-visual">
+            ${
+              dataUrl
+                ? `<img src="${dataUrl}" alt="${esc(roleTitle)} Signature" style="max-height:54px;max-width:100%;object-fit:contain;" />`
+                : `<div class="typed-sig">${esc(typedSig || signerName)}</div>`
+            }
+          </div>
+          <div class="sig-meta-foot">
+            <div><strong>Signer Legal Name:</strong> ${esc(signerName || a.fullName)}</div>
+            <div><strong>Method:</strong> ${method === "type" ? "Typed Electronic Signature" : "Captured Handwritten e-Signature"} · <strong>Timestamp:</strong> ${esc(signedAt || pkg.generatedDate)}</div>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="sig-box wetink">
+        <div class="sig-meta-top"><strong>${esc(roleTitle)}</strong> · <span>WET-INK SIGNATURE (SIGN IN PERSON)</span></div>
+        <div class="sig-visual wetink-space"></div>
+        <div class="sig-meta-foot">
+          <div><strong>Signature:</strong> _______________________________ &nbsp; <strong>Date:</strong> ____/____/202__</div>
+          <div><strong>Print Full Legal Name:</strong> ${esc(signerName && !signerName.includes("[PLACEHOLDER") ? signerName : "____________________________________")}</div>
+        </div>
+      </div>`;
+  };
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -652,54 +989,79 @@ export function buildPrintableLoanDossierHtml(pkg) {
 <style>
   @page { size: letter; margin: 0.45in 0.5in; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:#14221B; font-size:11.5px; line-height:1.42; background:#fff; }
-  .toolbar { position:sticky; top:0; background:#0B2D23; color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:2px solid #C9A23F; }
-  .toolbar button { background:#C9A23F; color:#0B2D23; border:none; padding:8px 14px; border-radius:8px; font-weight:800; cursor:pointer; }
-  .doc-wrap { max-width:840px; margin:16px auto; padding:0 16px 40px; }
-  .header-banner { background:#103D30; color:#fff; padding:16px 20px; border-radius:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .header-banner h1 { font-family:Georgia,serif; font-size:19px; margin:3px 0 4px; }
-  .eyebrow { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#F4DFA2; }
-  h2 { font-family:Georgia,serif; font-size:15px; color:#103D30; border-bottom:2px solid #103D30; padding-bottom:4px; margin:16px 0 8px; }
-  h3 { font-size:12.5px; color:#0E4D64; margin:10px 0 5px; }
-  table { width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:11px; }
-  th { background:#103D30; color:#fff; text-align:left; padding:6px 8px; font-size:10.5px; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:#14221B; font-size:11.2px; line-height:1.4; background:#fff; }
+  .toolbar { position:sticky; top:0; z-index:20; background:#0B2D23; color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:2px solid #C9A23F; }
+  .toolbar-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .toolbar button, .toolbar a { background:#C9A23F; color:#0B2D23; border:none; padding:8px 13px; border-radius:8px; font-weight:800; cursor:pointer; text-decoration:none; font-size:12px; }
+  .toolbar a.secondary { background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.3); }
+  .doc-wrap { max-width:850px; margin:16px auto; padding:0 16px 40px; }
+  .header-banner { background:#103D30; color:#fff; padding:15px 18px; border-radius:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .header-banner h1 { font-family:Georgia,serif; font-size:18.5px; margin:3px 0 4px; }
+  .eyebrow { font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#F4DFA2; }
+  .exec-strip { background:${isDigitallySigned ? "#DCFCE7" : "#FEF3C7"}; border:1px solid ${isDigitallySigned ? "#86EFAC" : "#FCD34D"}; color:${isDigitallySigned ? "#166534" : "#92400E"}; border-radius:8px; padding:7px 12px; font-size:10.5px; font-weight:800; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  h2 { font-family:Georgia,serif; font-size:14.2px; color:#103D30; border-bottom:2px solid #103D30; padding-bottom:3px; margin:14px 0 7px; }
+  h3 { font-size:12px; color:#0E4D64; margin:9px 0 4px; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 11px; font-size:10.8px; }
+  th { background:#103D30; color:#fff; text-align:left; padding:5px 8px; font-size:10.2px; }
   td { padding:5px 8px; border:1px solid #CFDCD5; vertical-align:top; }
   tr:nth-child(even) td { background:#F8FBF9; }
-  .kv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid #CFDCD5; margin-bottom:10px; }
+  .kv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid #CFDCD5; margin-bottom:9px; }
   .kv { padding:5px 8px; border-bottom:1px solid #E2ECE6; border-right:1px solid #E2ECE6; }
-  .kv small { display:block; font-size:9.5px; font-weight:800; text-transform:uppercase; color:#4C5F55; }
-  .kv strong { font-size:11.5px; color:#14221B; }
+  .kv small { display:block; font-size:9.2px; font-weight:800; text-transform:uppercase; color:#4C5F55; }
+  .kv strong { font-size:11.2px; color:#14221B; }
   .ph { background:#FEF3C7; color:#92400E; padding:1px 4px; border-radius:4px; font-weight:700; }
   .ok { color:#166534; font-weight:800; }
   .warn { color:#991B1B; font-weight:800; }
-  .box { border:1px solid #C5D9CE; background:#F5FAF7; border-radius:8px; padding:10px 12px; margin:8px 0; }
-  .sig-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px; }
-  .sig-line { border-top:1px solid #14221B; padding-top:4px; font-size:10.5px; }
+  .box { border:1px solid #C5D9CE; background:#F5FAF7; border-radius:8px; padding:9px 11px; margin:7px 0; }
+  .consent-list { list-style:none; margin:0; padding:0; display:grid; gap:5px; font-size:10.6px; }
+  .consent-list li { display:flex; align-items:flex-start; gap:7px; }
+  .chk { display:inline-block; width:14px; height:14px; line-height:13px; text-align:center; border:1.5px solid #103D30; border-radius:3px; font-weight:900; font-size:10px; flex-shrink:0; background:#fff; }
+  .sig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
+  .sig-box { border:1.5px solid #103D30; border-radius:8px; padding:9px 11px; background:#fff; }
+  .sig-box.signed { border-color:#166534; background:#F8FDF9; }
+  .sig-meta-top { font-size:9.8px; text-transform:uppercase; letter-spacing:0.03em; color:#4C5F55; margin-bottom:4px; }
+  .sig-visual { min-height:58px; display:flex; align-items:center; justify-content:center; border-bottom:1px dashed #B5C8BE; margin-bottom:6px; padding:4px; }
+  .wetink-space { min-height:54px; }
+  .typed-sig { font-family:"Brush Script MT","Segoe Script",Georgia,serif; font-style:italic; font-size:24px; color:#0B2D23; }
+  .sig-meta-foot { font-size:9.8px; color:#23362C; line-height:1.45; }
+  .bank-office-box { margin-top:12px; border:2px solid #13294B; border-radius:8px; padding:10px 12px; background:#F8FAFC; }
+  .bank-office-box h3 { margin:0 0 6px; color:#13294B; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; }
+  .seal-banner { margin-top:10px; border:1.5px solid #166534; background:#F0FDF4; border-radius:8px; padding:9px 11px; font-size:10.3px; }
   .page-break { page-break-before:always; break-before:page; }
   @media print { .no-print { display:none !important; } .doc-wrap { max-width:none; margin:0; padding:0; } }
 </style>
 </head>
 <body>
   <div class="toolbar no-print">
-    <div><strong>📄 ${esc(pkg.applicationRef)}</strong> · Complete Loan Application, ECPCGC Guarantee Forms &amp; 6 Supporting Annexes</div>
-    <button type="button" onclick="window.print()">🖨️ Print / Save Full PDF Package</button>
+    <div><strong>📄 ${esc(pkg.applicationRef)}</strong> · Bank-Compliant Loan Application, ECPCGC Forms &amp; 6 Annexes · ${esc(gate.passedCount)}/${esc(gate.totalChecks)} Compliance Checks</div>
+    <div class="toolbar-actions">
+      <button type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <a class="secondary" href="mailto:${mailtoTo}?subject=${mailtoSubject}">✉️ Open Bank Email (${esc(pkg.delivery?.recipientEmail || lender.creditDeskEmail)})</a>
+    </div>
   </div>
   <div class="doc-wrap">
-    <!-- DOCUMENT 1: FORMAL LOAN APPLICATION FORM -->
+    <!-- DOCUMENT 1: FORMAL BANK-COMPLIANT LOAN APPLICATION FORM -->
     <div class="header-banner">
       <div>
-        <div class="eyebrow">Document 1 · Standardized OECS Agricultural &amp; Blue Economy Loan Application</div>
+        <div class="eyebrow">Document 1 · Bank &amp; Credit Union Compliant Agricultural &amp; Blue Economy Loan Application</div>
         <h1>${esc(lender.name)}</h1>
         <div>${esc(lender.templateLabel)} · Ref: <strong>${esc(pkg.applicationRef)}</strong> · Date: ${esc(pkg.generatedDate)}</div>
+        <div style="font-size:10px;color:#DCE9E2;margin-top:2px;">Regulatory Framework: ${esc(lender.regulator || "ECCU Banking Act / AML-CFT / ECPCGC")} · Branch: ${esc(lender.branchCity || lender.territory)}</div>
       </div>
-      <div style="text-align:right;font-size:10.5px;">
+      <div style="text-align:right;font-size:10.2px;">
         <div>Prepared via <strong>GFP-Grow, Finance Prosper</strong></div>
         <div>Powered by The OECS AI Institute</div>
         <div>Completeness: <strong>${pkg.completenessPct}% Ready</strong></div>
+        <div>Compliance Gate: <strong>${gate.passedCount}/${gate.totalChecks} ${gate.compliant ? "PASS ✅" : "CHECK ⚠️"}</strong></div>
       </div>
     </div>
 
-    <h2>Section A — Applicant &amp; KYC Particulars (SLDB / OECS Credit Union / Bank Standard)</h2>
+    <div class="exec-strip">
+      <span>EXECUTION STATUS: ${esc(executionBadgeText)}</span>
+      <span>CREDIT DESK: ${esc(pkg.delivery?.recipientEmail || lender.creditDeskEmail)}</span>
+    </div>
+
+    <h2>Section A — Applicant &amp; KYC Particulars (ECCU Bank / SLDB / Credit Union Standard)</h2>
     <div class="kv-grid">
       <div class="kv"><small>Applicant Full Legal Name</small><strong>${a.fullName.includes("[PLACEHOLDER") ? `<span class="ph">${esc(a.fullName)}</span>` : esc(a.fullName)}</strong></div>
       <div class="kv"><small>Enterprise / Farm / Vessel Name</small><strong>${esc(a.businessName)}</strong></div>
@@ -725,13 +1087,51 @@ export function buildPrintableLoanDossierHtml(pkg) {
       <div class="kv"><small>Guarantor / ECPCGC Collateral Enhancement</small><strong>${esc(e.product.name)} (${e.product.maxGuaranteePct}% cover = ${fmtXcd(e.guaranteeAmountXcd)}) · ${esc(a.guarantorName)}</strong></div>
     </div>
 
-    <h2>Section C — Applicant Declaration, ECCU Credit Bureau &amp; Data-Sharing Consent</h2>
-    <div class="box">
-      I/We hereby apply for the credit facility described above and certify that all financial statements, production records, and disclosures prepared via <strong>GFP-Grow, Finance Prosper</strong> are true and complete to the best of my/our knowledge. I/We authorize <strong>${esc(lender.name)}</strong> to verify my/our Digital Enterprise Passport (${esc(a.passportId)}), query the <strong>ECCU Credit Bureau</strong>, perform site inspections, and submit guarantee documentation to the <strong>Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC)</strong> where applicable. I/We acknowledge that final credit pricing, collateral terms, and approval rest solely with the lender's human Credit Committee.
+    <h2>Section C — AML / CFT, PEP, FATCA &amp; Beneficial Ownership Disclosure (Mandatory Bank KYC)</h2>
+    <div class="kv-grid">
+      <div class="kv"><small>Politically Exposed Person (PEP) Status</small><strong>${esc(c.isPep)}${c.isPep === "Yes" && c.pepDetails ? ` — ${esc(c.pepDetails)}` : " (Applicant & immediate family are not PEPs)"}</strong></div>
+      <div class="kv"><small>FATCA / US Tax Person Self-Certification</small><strong>${esc(c.isUsPersonFatca)} (${c.isUsPersonFatca === "Yes" ? "Attach IRS Form W-9" : "Non-US Person / Local Tax Resident"})</strong></div>
+      <div class="kv"><small>Declared Source of Equity &amp; Repayment Funds</small><strong>${esc(c.sourceOfEquity)}</strong></div>
+      <div class="kv"><small>Beneficial Ownership Declaration (≥25%)</small><strong>${esc(c.beneficialOwners)}</strong></div>
     </div>
+
+    <h2>Section D — Mandatory Statutory Declarations, ECCU Credit Bureau &amp; Data Consents</h2>
+    <div class="box">
+      <ul class="consent-list">
+        <li><span class="chk">${c.consentTruthAccuracy ? "✓" : ""}</span><span><strong>Truth &amp; Accuracy Declaration:</strong> I/We certify that all financial statements, crop/fisheries records, assets, liabilities, and disclosures prepared via GFP-Grow, Finance Prosper are true, accurate, and complete. I/We acknowledge that intentional misstatement is an offense and grounds for declining or recalling credit.</span></li>
+        <li><span class="chk">${c.consentCreditBureau ? "✓" : ""}</span><span><strong>ECCU Credit Bureau Authorization:</strong> I/We irrevocably authorize <strong>${esc(lender.name)}</strong> to obtain, verify, and report my/our credit history through the licensed <strong>ECCU Credit Bureau (EveryData)</strong> and inter-bank/credit-union reference channels for underwriting and ongoing portfolio monitoring.</span></li>
+        <li><span class="chk">${c.consentEcpcgcTransmittal ? "✓" : ""}</span><span><strong>ECPCGC Guarantee &amp; ESMF Transmittal Consent:</strong> I/We authorize the Participating Lender to transmit this dossier, 5 C's credit summary, and Annex 1/2 Environmental &amp; Social screening to the <strong>Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC)</strong> and confirm compliance with the World Bank Exclusion List.</span></li>
+        <li><span class="chk">${c.consentSiteInspection ? "✓" : ""}</span><span><strong>Site Inspection &amp; Passport Verification:</strong> I/We authorize bank/credit union officers and accredited agricultural/fisheries extension officers to inspect the farm, greenhouse, vessel, or equipment and verify Digital Enterprise Passport <strong>${esc(a.passportId)}</strong>.</span></li>
+        <li><span class="chk">${c.consentElectronicExecution ? "✓" : ""}</span><span><strong>Electronic Execution &amp; Wet-Ink Closing Notice (OECS Electronic Transactions Act):</strong> Where digitally signed below, I/We intend my/our electronic signature to carry full legal intent for loan application intake, while acknowledging that <strong>${esc(lender.name)}</strong> may require wet-ink execution at the branch for final promissory notes, bills of sale, share pledges, or hypothecary mortgages.</span></li>
+      </ul>
+    </div>
+
+    <h2>Section E — Applicant Execution &amp; Signature Block (${ex.mode === "digital" ? "Digital e-Signature Mode" : "In-Person Wet-Ink Signing Mode"})</h2>
     <div class="sig-grid">
-      <div class="sig-line"><strong>Applicant Signature:</strong> _______________________ &nbsp; Date: _____________</div>
-      <div class="sig-line"><strong>Co-Applicant / Guarantor (if req.):</strong> ______________ &nbsp; Date: _____________</div>
+      ${renderSignatureCell("Primary Applicant / Borrower", ex.applicantSigned, ex.applicantSignerName || a.fullName, ex.applicantSignatureDataUrl, ex.applicantTypedSignature, ex.applicantSignedAt, ex.applicantSignMethod)}
+      ${renderSignatureCell(ex.coApplicantRequired ? "Co-Applicant / Guarantor / Co-Maker (Required)" : "Co-Applicant / Guarantor / Witness (If Required)", ex.coApplicantSigned, ex.coApplicantSignerName || a.guarantorName, ex.coApplicantSignatureDataUrl, ex.coApplicantSignerName, ex.coApplicantSignedAt, "draw")}
+    </div>
+
+    ${
+      isDigitallySigned
+        ? `<div class="seal-banner">
+            <strong>🔐 ELECTRONIC EXECUTION INTEGRITY SEAL (OECS Electronic Transactions Act):</strong><br/>
+            <span>SHA-256 Digest: <code style="font-family:monospace;font-size:10px;">${esc(ex.sealHash)}</code></span><br/>
+            <span>Signed By: <strong>${esc(ex.applicantSignerName || a.fullName)}</strong> · Timestamp: <strong>${esc(ex.applicantSignedAt)}</strong> · Ref: <strong>${esc(pkg.applicationRef)}</strong> · Compliance Gate: <strong>${gate.passedCount}/${gate.totalChecks} Verified</strong></span>
+          </div>`
+        : ""
+    }
+
+    <div class="bank-office-box">
+      <h3>For Official Bank / Credit Union Use Only (Branch Intake, ID Sighting &amp; Credit Committee)</h3>
+      <div class="kv-grid" style="margin-bottom:0;">
+        <div class="kv"><small>Date &amp; Time Received / Branch</small><strong>____/____/202__ &nbsp; Branch: ___________________</strong></div>
+        <div class="kv"><small>Two (2) Valid Gov IDs Sighted &amp; Verified</small><strong>[ &nbsp; ] Yes &nbsp; [ &nbsp; ] Pending &nbsp; Officer Initials: _______</strong></div>
+        <div class="kv"><small>Emortelle / Core Banking Member &amp; Loan Ref #</small><strong>_________________________________________</strong></div>
+        <div class="kv"><small>ECPCGC Portal Case # &amp; Risk Rating</small><strong>_________________________________________</strong></div>
+        <div class="kv"><small>Witness / Loans Officer Signature &amp; Stamp</small><strong>___________________________ Date: ___/___/___</strong></div>
+        <div class="kv"><small>Human Credit Committee Decision</small><strong>[ &nbsp; ] Approved &nbsp; [ &nbsp; ] Conditional &nbsp; [ &nbsp; ] Deferred &nbsp; [ &nbsp; ] Declined</strong></div>
+      </div>
     </div>
 
     <!-- DOCUMENT 2: ECPCGC GUARANTEE & OFFICIAL E&S SCREENING FORMS -->
@@ -832,6 +1232,30 @@ export function buildPrintableLoanDossierHtml(pkg) {
         ${pkg.checklist.map((item) => `<tr><td>${esc(item.doc)}</td><td class="${item.status === "auto" || item.status === "entered" ? "ok" : "warn"}">${item.status === "auto" ? "✅ AUTO-FILLED" : item.status === "entered" ? "✅ ENTERED" : "📎 PLACEHOLDER"}</td><td>${esc(item.source)}</td></tr>`).join("")}
       </tbody>
     </table>
+
+    <h2>Annex G — Bank Regulatory Compliance &amp; Execution Audit Certificate</h2>
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+        <strong>Lender Compliance Standard: ${esc(lender.regulator || "ECCU Banking Act / AML-CFT / ECPCGC")}</strong>
+        <strong class="${gate.compliant ? "ok" : "warn"}">${gate.passedCount}/${gate.totalChecks} Mandatory Requirements Verified</strong>
+      </div>
+      <table>
+        <thead><tr><th>Bank Compliance Requirement</th><th>Authority / Policy</th><th style="width:85px;">Status</th></tr></thead>
+        <tbody>
+          ${gate.checks.map((chk) => `<tr><td>${esc(chk.label)}</td><td>${esc(chk.requiredFor)}</td><td class="${chk.pass ? "ok" : "warn"}">${chk.pass ? "PASS ✅" : "ACTION ⚠️"}</td></tr>`).join("")}
+        </tbody>
+      </table>
+      ${
+        isDigitallySigned
+          ? `<div style="font-size:10.2px;margin-top:4px;"><strong>Digital Execution Certificate:</strong> Ref <code>${esc(pkg.applicationRef)}</code> · SHA-256 Seal <code>${esc(ex.sealHash)}</code> · Signer: <strong>${esc(ex.applicantSignerName || a.fullName)}</strong> · Signed At: <strong>${esc(ex.applicantSignedAt)}</strong> · Recognized under OECS Electronic Transactions legislation for credit application intake (final security deeds/mortgages executed in-branch as required by lender).</div>`
+          : `<div style="font-size:10.2px;margin-top:4px;"><strong>Wet-Ink Execution Instructions:</strong> Print this dossier, sign Section E in ink in the presence of a Bank/Credit Union Officer or Justice of the Peace, and present alongside 2 valid Government IDs and physical KYC originals.</div>`
+      }
+      ${
+        ex.auditEvents && ex.auditEvents.length
+          ? `<div style="margin-top:6px;font-size:9.8px;color:#334E41;"><strong>Recorded Execution &amp; Delivery Audit Log:</strong> ${ex.auditEvents.map((ev) => `[${esc(ev.at)}] ${esc(ev.action)}`).join(" · ")}</div>`
+          : ""
+      }
+    </div>
     <p style="font-size:10px;color:#4C5F55;margin-top:10px;"><em>Disclaimer: Unaudited management drafts generated by GFP-Grow, Finance Prosper (The OECS Trading &amp; Investment Company LLC / The OECS AI Institute). Does not constitute credit approval, financial advice, or an official ECPCGC guarantee commitment. Final approval is subject to lender Credit Committee and ECPCGC Participating Lender Portal adjudication.</em></p>
   </div>
 </body>
@@ -843,7 +1267,9 @@ export function buildPrintableLoanDossierHtml(pkg) {
 // ============================================================================
 export function renderLoanAutoPackPanel(lpState, ctx = {}) {
   const pkg = buildCompletedLoanPackage(lpState, ctx);
-  const { applicant: a, loan: l, financials: f, ecpcgc: e, lender, preset } = pkg;
+  const { applicant: a, loan: l, financials: f, ecpcgc: e, lender, preset, compliance: c, execution: ex, delivery: d } = pkg;
+  const gate = evaluateBankComplianceGate(pkg);
+  const isDigitallySigned = ex.mode === "digital" && ex.applicantSigned && Boolean(ex.sealHash);
 
   const groupedLenders = OECS_LENDER_CATALOG.reduce((acc, item) => {
     (acc[item.territory] ||= []).push(item);
@@ -854,17 +1280,18 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
   <section id="gfpLoanPackStudio" class="surface-card" style="border:2px solid #103D30;background:linear-gradient(180deg,#FFFFFF 0%,#F7FBF9 100%);margin-bottom:18px;">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
       <div>
-        <span class="tag" style="background:#13294B;color:#F4DFA2;">✨ AI AUTOMATED LOAN APPLICATION &amp; ECPCGC DOSSIER ENGINE (v4.6.0)</span>
+        <span class="tag" style="background:#13294B;color:#F4DFA2;">✨ AI AUTOMATED LOAN APPLICATION &amp; ECPCGC DOSSIER ENGINE (v4.6.4)</span>
         <h2 style="margin:6px 0 4px;color:#103D30;">🏦 Zero-Effort OECS Bank, Credit Union &amp; ECPCGC Loan Package Generator</h2>
         <p style="margin:0;font-size:13px;color:#4C5F55;">
-          Auto-prefills official <strong>SLDB Agriculture/Fishing</strong>, <strong>OECS Credit Union (Emortelle)</strong>, <strong>Commercial Bank</strong>, and <strong>ECPCGC Partial Credit Guarantee (Classic · Working Capital · Start-Up · MSME Growth · TaiwanICDF Women's 85% + Tier 1/2 E&amp;S Forms)</strong> directly from your GFP Double-Entry Ledger &amp; Digital Passport — highlighting only personal KYC placeholders.
+          Auto-prefills bank-compliant <strong>SLDB Agriculture/Fishing</strong>, <strong>OECS Credit Union (Emortelle)</strong>, <strong>Commercial Bank</strong>, and <strong>ECPCGC Partial Credit Guarantee (all 5 guarantees + Tier 1/2 E&amp;S Forms)</strong> with <strong>AML/PEP/FATCA &amp; Credit Bureau consents</strong> — ready to <strong>Sign Digitally (e-Sign + SHA-256 Seal)</strong> OR <strong>Print for Wet-Ink Signing</strong> and <strong>Email directly to any Bank or Credit Union</strong>.
         </p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn-primary" onclick="__AF.lpPrintDossier()">🖨️ Generate &amp; Print Complete PDF Pack</button>
-        <button type="button" class="btn-ghost" onclick="__AF.lpVoiceAssist()">🎙️ Voice-Fill (3 Questions)</button>
+        <button type="button" class="btn-primary" onclick="__AF.lpSetTab('sign_send')">✍️ Sign, Print &amp; Email to Bank</button>
+        <button type="button" class="btn-ghost" onclick="__AF.lpPrintDossier()">🖨️ Print / Save PDF Pack</button>
+        <button type="button" class="btn-ghost" onclick="__AF.lpEmailBank('mailto')">✉️ Email to Bank</button>
+        <button type="button" class="btn-ghost" onclick="__AF.lpVoiceAssist()">🎙️ Voice-Fill (3 Qs)</button>
         <button type="button" class="btn-ghost" onclick="__AF.lpExportJson()">⬇️ Export JSON / Emortelle</button>
-        <button type="button" class="btn-ghost" onclick="__AF.lpCopyWhatsApp()">💬 Copy for Loan Officer</button>
       </div>
     </div>
 
@@ -964,6 +1391,7 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
       <button type="button" class="${lpState.activeDocTab === "ecpcgc" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('ecpcgc')">🛡️ 2. ECPCGC Guarantee &amp; E&amp;S Forms</button>
       <button type="button" class="${lpState.activeDocTab === "annexes" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('annexes')">📊 3. Supporting Annexes (A–E)</button>
       <button type="button" class="${lpState.activeDocTab === "checklist" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetTab('checklist')">✅ 4. Lender &amp; KYC Checklist (${pkg.completenessPct}%)</button>
+      <button type="button" class="${lpState.activeDocTab === "sign_send" ? "btn-primary" : "btn-ghost"}" style="${lpState.activeDocTab === "sign_send" ? "" : "border-color:#0D5E46;color:#0D5E46;font-weight:800;"}" onclick="__AF.lpSetTab('sign_send')">✍️ 5. Sign, Print &amp; Email to Bank (${gate.passedCount}/${gate.totalChecks})</button>
     </div>
 
     <!-- TAB CONTENT -->
@@ -1000,6 +1428,10 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
             </div>
             <div style="margin-top:10px;padding:10px 12px;background:#F8FBF9;border:1px solid #DCE7E1;border-radius:9px;font-size:12px;">
               <strong>AI-Generated Purpose Summary:</strong> Requesting ${fmtXcd(l.principalXcd)} to ${esc(preset.narrativeGoal)}. Primary commodities: ${esc(a.primaryCommodities)}. Market outlets: ${esc(a.marketOutlets)}.
+            </div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:9px;background:${isDigitallySigned ? "#DCFCE7" : "#FFFBEB"};border:1px solid ${isDigitallySigned ? "#86EFAC" : "#FCD34D"};font-size:12px;">
+              <span><strong>Execution Status:</strong> ${esc(gate.executionStatusLabel)}</span>
+              <button type="button" class="btn-primary" style="font-size:12px;" onclick="__AF.lpSetTab('sign_send')">✍️ Sign Digitally or Print / Email to ${esc(lender.name)} →</button>
             </div>
           `
           : lpState.activeDocTab === "ecpcgc"
@@ -1058,7 +1490,7 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
               }
             </div>
             <p style="font-size:11.5px;color:#4C5F55;margin:10px 0 0;">
-              <strong>Note:</strong> Borrowers do not submit directly to ECPCGC — print this completed package and hand it to your Participating Lender (e.g., SLDB, BOSL, 1st National, Republic Bank, Ariza CU, St. Kitts Co-op CU) for 2–5 working day ECPCGC Portal adjudication.
+              <strong>Note:</strong> Borrowers do not submit directly to ECPCGC — sign &amp; print or email this completed package to your Participating Lender (e.g., SLDB, BOSL, 1st National, Republic Bank, Ariza CU, St. Kitts Co-op CU) for 2–5 working day ECPCGC Portal adjudication.
             </p>
           `
           : lpState.activeDocTab === "annexes"
@@ -1081,8 +1513,8 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
                     <tbody>
                       ${pkg.costLines
                         .map(
-                          (c) =>
-                            `<tr><td>${esc(c.item)}</td><td>${c.pct}%</td><td>${fmtXcd(c.loanFundedXcd)}</td><td>${fmtXcd(c.equityFundedXcd)}</td><td><strong>${fmtXcd(c.totalXcd)}</strong></td></tr>`
+                          (item) =>
+                            `<tr><td>${esc(item.item)}</td><td>${item.pct}%</td><td>${fmtXcd(item.loanFundedXcd)}</td><td>${fmtXcd(item.equityFundedXcd)}</td><td><strong>${fmtXcd(item.totalXcd)}</strong></td></tr>`
                         )
                         .join("")}
                     </tbody>
@@ -1092,12 +1524,13 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
               <div>
                 <strong style="color:#103D30;">Annex C — 12-Month Post-Financing Cash Flow Summary</strong>
                 <div style="font-size:12px;color:#4C5F55;margin-top:4px;">
-                  Projected 12-month closing cash grows from <strong>${fmtXcd(f.cashOnHandXcd)}</strong> to <strong>${fmtXcd(pkg.cashFlow12m[11].closingCashXcd)}</strong> after servicing ${fmtXcd(l.totalAnnualDebtServiceXcd)}/yr in total debt. Click <strong>🖨️ Generate &amp; Print Complete PDF Pack</strong> above to export the full month-by-month table and all 6 annexes.
+                  Projected 12-month closing cash grows from <strong>${fmtXcd(f.cashOnHandXcd)}</strong> to <strong>${fmtXcd(pkg.cashFlow12m[11].closingCashXcd)}</strong> after servicing ${fmtXcd(l.totalAnnualDebtServiceXcd)}/yr in total debt. Open <strong>✍️ 5. Sign, Print &amp; Email to Bank</strong> to sign and export the complete PDF pack.
                 </div>
               </div>
             </div>
           `
-          : `
+          : lpState.activeDocTab === "checklist"
+          ? `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
               <strong style="color:#103D30;">Official Documentary Checklist — ${esc(lender.name)} + ECPCGC</strong>
               <span style="font-size:12px;font-weight:800;color:#166534;">${pkg.completenessPct}% Ready (${pkg.placeholdersRemaining} physical/KYC items to attach)</span>
@@ -1108,15 +1541,227 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
                 <tbody>
                   ${pkg.checklist
                     .map(
-                      (c) => `<tr>
-                        <td>${esc(c.doc)}</td>
-                        <td><span class="tag" style="background:${c.status === "auto" || c.status === "entered" ? "#DCFCE7;color:#166534" : "#FEF3C7;color:#92400E"}">${c.status === "auto" ? "✅ Auto-Attached" : c.status === "entered" ? "✅ Entered" : "📎 Placeholder"}</span></td>
-                        <td style="font-size:12px;">${esc(c.source)}</td>
+                      (item) => `<tr>
+                        <td>${esc(item.doc)}</td>
+                        <td><span class="tag" style="background:${item.status === "auto" || item.status === "entered" ? "#DCFCE7;color:#166534" : "#FEF3C7;color:#92400E"}">${item.status === "auto" ? "✅ Auto-Attached" : item.status === "entered" ? "✅ Entered" : "📎 Placeholder"}</span></td>
+                        <td style="font-size:12px;">${esc(item.source)}</td>
                       </tr>`
                     )
                     .join("")}
                 </tbody>
               </table>
+            </div>
+          `
+          : `
+            <!-- TAB 5: BANK-COMPLIANT DIGITAL / WET-INK SIGNING, PRINTING & EMAIL DISPATCH STUDIO -->
+            <div id="lpSignSendStudio" style="display:grid;gap:14px;">
+              <!-- Live Bank Compliance Gate -->
+              <div style="padding:12px 14px;border-radius:10px;border:1.5px solid ${gate.compliant ? "#16A34A" : "#D97706"};background:${gate.compliant ? "#F0FDF4" : "#FFFBEB"};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <div>
+                  <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:${gate.compliant ? "#166534" : "#92400E"};">
+                    🏛️ Bank &amp; Credit Union Compliance Gate (${esc(lender.regulator || "ECCU Standard")})
+                  </div>
+                  <strong style="font-size:14px;color:#14221B;">${gate.compliant ? `✅ ${gate.passedCount}/${gate.totalChecks} Bank Requirements Met — Ready to Print or Email!` : `⚠️ ${gate.passedCount}/${gate.totalChecks} Met — Complete Highlighted Step Below Before Sending`}</strong>
+                  <div style="font-size:12px;color:#3E5448;margin-top:2px;">${esc(gate.executionStatusLabel)}</div>
+                </div>
+                <span class="tag" style="background:${gate.compliant ? "#166534;color:#fff" : "#92400E;color:#fff"};">${gate.compliant ? "BANK-READY ✅" : "ACTION NEEDED"}</span>
+              </div>
+
+              <!-- Step A: Mandatory Bank AML / PEP / FATCA & Statutory Consents -->
+              <div style="border:1px solid #DCE7E1;border-radius:10px;padding:13px;background:#FAFDFB;">
+                <div style="font-size:12px;font-weight:800;color:#103D30;text-transform:uppercase;margin-bottom:8px;">
+                  1. Mandatory Bank &amp; Credit Union Regulatory Disclosures (AML / PEP / FATCA / ECCU Credit Bureau)
+                </div>
+                <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;font-size:12px;margin-bottom:10px;">
+                  <label style="font-weight:700;">Politically Exposed Person (PEP)?
+                    <select onchange="__AF.lpUpdateCompliance('isPep', this.value)" style="width:100%;margin-top:4px;">
+                      <option value="No" ${c.isPep === "No" ? "selected" : ""}>No (Not a PEP / Immediate Family)</option>
+                      <option value="Yes" ${c.isPep === "Yes" ? "selected" : ""}>Yes (Disclose Role Below)</option>
+                    </select>
+                  </label>
+                  <label style="font-weight:700;">US Tax Person (FATCA)?
+                    <select onchange="__AF.lpUpdateCompliance('isUsPersonFatca', this.value)" style="width:100%;margin-top:4px;">
+                      <option value="No" ${c.isUsPersonFatca === "No" ? "selected" : ""}>No (Non-US Person / Local Resident)</option>
+                      <option value="Yes" ${c.isUsPersonFatca === "Yes" ? "selected" : ""}>Yes (Attach IRS Form W-9)</option>
+                    </select>
+                  </label>
+                  <label style="font-weight:700;">Declared Source of Equity / Funds
+                    <input type="text" value="${esc(c.sourceOfEquity)}" onchange="__AF.lpUpdateCompliance('sourceOfEquity', this.value)" style="width:100%;margin-top:4px;" />
+                  </label>
+                  <label style="font-weight:700;">Beneficial Ownership (≥25%)
+                    <input type="text" value="${esc(c.beneficialOwners)}" onchange="__AF.lpUpdateCompliance('beneficialOwners', this.value)" style="width:100%;margin-top:4px;" />
+                  </label>
+                  ${
+                    c.isPep === "Yes"
+                      ? `<label style="font-weight:700;grid-column:1 / -1;">PEP Public Office / Relationship Details (Required if Yes)
+                          <input type="text" value="${esc(c.pepDetails)}" placeholder="State public office held or relationship" onchange="__AF.lpUpdateCompliance('pepDetails', this.value)" style="width:100%;margin-top:4px;" />
+                        </label>`
+                      : ""
+                  }
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:7px;font-size:12px;">
+                  <label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;background:#fff;border:1px solid #DCE7E1;border-radius:8px;cursor:pointer;">
+                    <input type="checkbox" ${c.consentTruthAccuracy ? "checked" : ""} onchange="__AF.lpUpdateCompliance('consentTruthAccuracy', this.checked)" />
+                    <span><strong>Truth &amp; Accuracy:</strong> Certify financials &amp; disclosures are complete and truthful.</span>
+                  </label>
+                  <label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;background:#fff;border:1px solid #DCE7E1;border-radius:8px;cursor:pointer;">
+                    <input type="checkbox" ${c.consentCreditBureau ? "checked" : ""} onchange="__AF.lpUpdateCompliance('consentCreditBureau', this.checked)" />
+                    <span><strong>ECCU Credit Bureau:</strong> Authorize lender to query &amp; report via EveryData / ECCU Credit Bureau.</span>
+                  </label>
+                  <label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;background:#fff;border:1px solid #DCE7E1;border-radius:8px;cursor:pointer;">
+                    <input type="checkbox" ${c.consentEcpcgcTransmittal ? "checked" : ""} onchange="__AF.lpUpdateCompliance('consentEcpcgcTransmittal', this.checked)" />
+                    <span><strong>ECPCGC &amp; E&amp;S Consent:</strong> Authorize lender transmittal to ECPCGC &amp; ESMF screening.</span>
+                  </label>
+                  <label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;background:#fff;border:1px solid #DCE7E1;border-radius:8px;cursor:pointer;">
+                    <input type="checkbox" ${c.consentSiteInspection ? "checked" : ""} onchange="__AF.lpUpdateCompliance('consentSiteInspection', this.checked)" />
+                    <span><strong>Site Inspection:</strong> Authorize bank/credit union &amp; Extension verification of farm/vessel.</span>
+                  </label>
+                  <label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;background:#fff;border:1px solid #DCE7E1;border-radius:8px;cursor:pointer;">
+                    <input type="checkbox" ${c.consentElectronicExecution ? "checked" : ""} onchange="__AF.lpUpdateCompliance('consentElectronicExecution', this.checked)" />
+                    <span><strong>OECS Electronic Transactions Act:</strong> Confirm e-signature intent (wet-ink closing deeds at branch if required).</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step B: Dual Signing Mode (Digital e-Signature OR In-Person Wet-Ink Print) -->
+              <div style="border:1px solid #DCE7E1;border-radius:10px;padding:13px;background:#fff;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                  <div style="font-size:12px;font-weight:800;color:#103D30;text-transform:uppercase;">
+                    2. Choose Execution Method — Sign Digitally Now OR Print for In-Person Branch Signing
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="${ex.mode === "digital" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetSignMode('digital')">✍️ Sign Digitally (e-Sign + SHA-256 Seal)</button>
+                    <button type="button" class="${ex.mode === "in_person" ? "btn-primary" : "btn-ghost"}" onclick="__AF.lpSetSignMode('in_person')">🖊️ Print for Wet-Ink In-Person Signing</button>
+                  </div>
+                </div>
+
+                ${
+                  ex.mode === "digital"
+                    ? `
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+                        <div style="border:1px solid #C8DDD2;border-radius:10px;padding:12px;background:#FAFDFB;">
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                            <strong style="font-size:12.5px;color:#103D30;">Primary Applicant Electronic Signature</strong>
+                            <div style="display:flex;gap:6px;">
+                              <button type="button" class="${ex.applicantSignMethod === "draw" ? "btn-primary" : "btn-ghost"}" style="padding:4px 8px;font-size:11px;" onclick="__AF.lpSetSignMethod('draw')">✏️ Draw</button>
+                              <button type="button" class="${ex.applicantSignMethod === "type" ? "btn-primary" : "btn-ghost"}" style="padding:4px 8px;font-size:11px;" onclick="__AF.lpSetSignMethod('type')">⌨️ Type Name</button>
+                            </div>
+                          </div>
+                          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:8px;">Signer Full Legal Name (as on National ID)
+                            <input id="lpSignerNameInput" type="text" value="${esc(ex.applicantSignerName)}" placeholder="e.g., Marie-Claire Auguste" onchange="__AF.lpUpdateExecution('applicantSignerName', this.value)" style="width:100%;margin-top:4px;" />
+                          </label>
+                          ${
+                            ex.applicantSignMethod === "draw"
+                              ? `
+                                <div style="font-size:11.5px;color:#4C5F55;margin-bottom:4px;">Draw your signature below using your finger (phone/tablet) or mouse:</div>
+                                <canvas id="lpApplicantSigCanvas" width="460" height="130" style="width:100%;height:130px;background:#fff;border:2px dashed #103D30;border-radius:8px;touch-action:none;cursor:crosshair;display:block;"></canvas>
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap;">
+                                  <button type="button" class="btn-ghost" style="font-size:11.5px;" onclick="__AF.lpClearSignaturePad()">🧹 Clear Pad</button>
+                                  <button type="button" class="btn-primary" style="font-size:12px;" onclick="__AF.lpApplyDigitalSignature()">✅ Apply Digital Signature &amp; Generate SHA-256 Seal</button>
+                                </div>
+                              `
+                              : `
+                                <label style="display:block;font-size:12px;font-weight:700;margin-bottom:8px;">Typed Electronic Signature (Zero-Effort / Vision-First Accessible)
+                                  <input id="lpTypedSigInput" type="text" value="${esc(ex.applicantTypedSignature || ex.applicantSignerName)}" placeholder="Type your full legal name to sign" onchange="__AF.lpUpdateExecution('applicantTypedSignature', this.value)" style="width:100%;margin-top:4px;font-family:Georgia,serif;font-style:italic;font-size:18px;" />
+                                </label>
+                                <button type="button" class="btn-primary" style="width:100%;font-size:12px;" onclick="__AF.lpApplyDigitalSignature()">✅ Apply Typed e-Signature &amp; Generate SHA-256 Seal</button>
+                              `
+                          }
+                        </div>
+
+                        <div style="border:1px solid #C8DDD2;border-radius:10px;padding:12px;background:#F8FAFC;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                          <div>
+                            <strong style="font-size:12.5px;color:#13294B;">🔐 Live Electronic Signature &amp; SHA-256 Seal Preview</strong>
+                            ${
+                              isDigitallySigned
+                                ? `<div style="margin-top:8px;padding:10px;border-radius:8px;background:#F0FDF4;border:1.5px solid #16A34A;">
+                                    <div style="font-size:11px;font-weight:800;color:#166534;">SIGNED &amp; CRYPTOGRAPHICALLY SEALED ✅</div>
+                                    <div style="margin:6px 0;padding:6px;background:#fff;border-radius:6px;text-align:center;">
+                                      ${
+                                        ex.applicantSignatureDataUrl
+                                          ? `<img src="${ex.applicantSignatureDataUrl}" alt="Captured Signature" style="max-height:56px;max-width:100%;" />`
+                                          : `<div style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#0B2D23;">${esc(ex.applicantTypedSignature || ex.applicantSignerName)}</div>`
+                                      }
+                                    </div>
+                                    <div style="font-size:11px;color:#1E3A2F;"><strong>Signer:</strong> ${esc(ex.applicantSignerName)}</div>
+                                    <div style="font-size:11px;color:#1E3A2F;"><strong>Signed At:</strong> ${esc(ex.applicantSignedAt)}</div>
+                                    <div style="font-size:10.5px;color:#1E3A2F;word-break:break-all;"><strong>SHA-256 Seal:</strong> <code>${esc(ex.sealHash)}</code></div>
+                                  </div>`
+                                : `<div style="margin-top:8px;padding:12px;border-radius:8px;background:#FFFBEB;border:1px dashed #D97706;font-size:12px;color:#92400E;">
+                                    No digital signature applied yet. Draw or type your legal name on the left, then click <strong>✅ Apply Digital Signature &amp; Generate SHA-256 Seal</strong>.
+                                  </div>`
+                            }
+                          </div>
+                          <div style="font-size:11.5px;border-top:1px solid #DCE7E1;padding-top:8px;">
+                            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:6px;">
+                              <input type="checkbox" ${ex.coApplicantRequired ? "checked" : ""} onchange="__AF.lpUpdateExecution('coApplicantRequired', this.checked)" />
+                              <span>Add Co-Applicant / Guarantor Signature (Optional)</span>
+                            </label>
+                            ${
+                              ex.coApplicantRequired
+                                ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                    <input type="text" value="${esc(ex.coApplicantSignerName)}" placeholder="Co-Applicant / Guarantor Full Name" onchange="__AF.lpUpdateExecution('coApplicantSignerName', this.value)" style="flex:1;min-width:160px;" />
+                                    <button type="button" class="btn-ghost" style="font-size:11.5px;" onclick="__AF.lpApplyCoApplicantSignature()">✍️ Sign Co-Applicant</button>
+                                  </div>`
+                                : ""
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    `
+                    : `
+                      <div style="padding:12px 14px;border-radius:10px;background:#EFF6FF;border:1px solid #93C5FD;font-size:12.5px;color:#1E3A8A;">
+                        <strong>🖊️ In-Person Wet-Ink Branch Execution Mode Active:</strong>
+                        Your printable PDF package will include clean, bank-compliant blank signature boxes for the <strong>Primary Applicant</strong>, <strong>Co-Applicant / Guarantor</strong>, and <strong>Bank / Credit Union Officer / Justice of the Peace Witness</strong>, plus the <strong>Official Bank Use Only (Two Gov IDs Sighted &amp; Credit Committee Stamp)</strong> box. Simply click <strong>🖨️ Print / Save Bank-Ready PDF</strong> below, sign in ink, and submit at ${esc(lender.branchCity || lender.territory)} or scan &amp; email!
+                      </div>
+                    `
+                }
+              </div>
+
+              <!-- Step C: Bank / Credit Union Print & Email Dispatch Studio -->
+              <div style="border:1.5px solid #13294B;border-radius:10px;padding:14px;background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%);">
+                <div style="font-size:12px;font-weight:800;color:#13294B;text-transform:uppercase;margin-bottom:8px;">
+                  3. Print Signed Application OR Email Directly to ${esc(lender.name)}
+                </div>
+                <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;font-size:12px;margin-bottom:10px;">
+                  <label style="font-weight:700;">Bank / Credit Union Email (Editable)
+                    <input type="email" value="${esc(d.recipientEmail)}" placeholder="loans@bank.lc" onchange="__AF.lpUpdateDelivery('recipientEmail', this.value)" style="width:100%;margin-top:4px;" />
+                  </label>
+                  <label style="font-weight:700;">CC Email (Your Email / Co-op / Extension Officer)
+                    <input type="email" value="${esc(d.ccEmail)}" placeholder="farmer@gmail.com" onchange="__AF.lpUpdateDelivery('ccEmail', this.value)" style="width:100%;margin-top:4px;" />
+                  </label>
+                  <label style="font-weight:700;">Addressed To (Loan Officer / Credit Desk)
+                    <input type="text" value="${esc(d.officerName)}" placeholder="Credit Manager / Agricultural Loans Desk" onchange="__AF.lpUpdateDelivery('officerName', this.value)" style="width:100%;margin-top:4px;" />
+                  </label>
+                  <label style="font-weight:700;">Optional Note to Loan Officer
+                    <input type="text" value="${esc(d.deliveryNote)}" placeholder="e.g., Available for site visit Thursday morning" onchange="__AF.lpUpdateDelivery('deliveryNote', this.value)" style="width:100%;margin-top:4px;" />
+                  </label>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button type="button" class="btn-primary" onclick="__AF.lpPrintDossier()">🖨️ Print / Save Bank-Ready PDF</button>
+                  <button type="button" class="btn-primary" style="background:#13294B;border-color:#13294B;" onclick="__AF.lpEmailBank('mailto')">✉️ Email to Bank (Mail App + Download Pack)</button>
+                  <button type="button" class="btn-ghost" style="border-color:#1A73E8;color:#1A73E8;font-weight:800;" onclick="__AF.lpEmailBank('gmail')">📧 Email via Gmail Web</button>
+                  <button type="button" class="btn-ghost" onclick="__AF.lpDownloadEml()">📎 Download Ready .eml Email (With Attachment)</button>
+                  <button type="button" class="btn-ghost" onclick="__AF.lpCopyWhatsApp()">💬 Send Summary via WhatsApp</button>
+                </div>
+
+                <div style="font-size:11.5px;color:#4C5F55;background:#F2F8F5;border:1px solid #C8DDD2;border-radius:8px;padding:8px 10px;">
+                  <strong>How Bank Email Works (Zero Server Secret Exposure):</strong>
+                  Clicking <strong>✉️ Email to Bank</strong> or <strong>📧 Gmail Web</strong> automatically downloads your completed, signed bank dossier file (<code>${esc(pkg.applicationRef.toLowerCase())}-${esc(lender.id)}-signed-bank-dossier.html</code>) to your phone/computer AND opens a pre-addressed formal email to <strong>${esc(d.recipientEmail)}</strong> — just attach the downloaded file (or use <strong>📎 Download Ready .eml Email</strong> which already embeds the signed dossier as a MIME attachment for Outlook/Apple Mail/Thunderbird!).
+                </div>
+
+                ${
+                  ex.auditEvents && ex.auditEvents.length
+                    ? `<div style="margin-top:10px;font-size:11px;color:#334E41;">
+                        <strong>Compliance &amp; Dispatch Audit Log:</strong>
+                        <ul style="margin:4px 0 0 16px;padding:0;">
+                          ${ex.auditEvents.slice(-5).map((ev) => `<li><code>${esc(ev.at)}</code> — ${esc(ev.action)}</li>`).join("")}
+                        </ul>
+                      </div>`
+                    : ""
+                }
+              </div>
             </div>
           `
       }

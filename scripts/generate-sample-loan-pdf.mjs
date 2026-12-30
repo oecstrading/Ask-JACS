@@ -9,6 +9,7 @@ import { spawn } from "node:child_process";
 import {
   createLoanPackState,
   buildCompletedLoanPackage,
+  computeExecutionSealHash,
   buildPrintableLoanDossierHtml,
 } from "../public/js/gfp-loan-pack-generator.js";
 
@@ -30,8 +31,18 @@ lpState.ecpcgcProductId = "auto";
 lpState.applicationRef = "GFP-LN-2027-SLU-SAMPLE-01";
 lpState.kyc.coopName = "Laborie & Southeast Saint Lucia Climate-Smart Producers Co-operative";
 lpState.kyc.landTenureType = "Notarized Agricultural Lease Agreement (10 Years)";
+lpState.execution.mode = "digital";
+lpState.execution.applicantSignMethod = "type";
+lpState.execution.applicantSignerName = "Marie-Claire Auguste";
+lpState.execution.applicantTypedSignature = "Marie-Claire Auguste";
+lpState.execution.applicantSigned = true;
+lpState.execution.applicantSignedAt = "2026-12-30 03:10:00 UTC";
+lpState.execution.auditEvents = [
+  { at: "2026-12-30 03:10:00 UTC", action: "Digitally signed by Marie-Claire Auguste (Demo) under OECS Electronic Transactions Act" },
+  { at: "2026-12-30 03:10:01 UTC", action: "8/8 Bank Compliance Gate verified (AML/PEP/FATCA, ECCU Credit Bureau, ECPCGC ESMF)" },
+];
 
-const pkg = buildCompletedLoanPackage(lpState, {
+const demoCtx = {
   userName: "Marie-Claire Auguste (Fictional Demo Farmer)",
   farmName: "Green Valley Climate-Smart Farm (Saint Lucia Demo)",
   territoryName: "Saint Lucia",
@@ -48,7 +59,11 @@ const pkg = buildCompletedLoanPackage(lpState, {
   criScore: 78,
   primaryCommodities: "Sweet Potato, Dasheen (Taro), Roma Tomatoes, Sweet Peppers, Sea Moss",
   marketOutlets: "Massy Stores Saint Lucia, Rodney Bay Resorts (HoReCa), SLUMPA & Castries Wholesale",
-});
+};
+
+const pkgTemp = buildCompletedLoanPackage(lpState, demoCtx);
+lpState.execution.sealHash = await computeExecutionSealHash(pkgTemp);
+const pkg = buildCompletedLoanPackage(lpState, demoCtx);
 
 const html = buildPrintableLoanDossierHtml(pkg);
 fs.writeFileSync(OUT_HTML, html, "utf8");

@@ -4,19 +4,19 @@
 export const CLIENT_RELEASE = {
   app: "GFP-Grow, Finance Prosper",
   poweredBy: "The OECS AI Institute",
-  version: "4.6.3",
-  buildId: "20261230-gfp463",
-  cacheName: "gfp-shell-v57",
-  releasedAt: "2026-12-30T03:00:00Z",
+  version: "4.6.4",
+  buildId: "20261230-gfp464",
+  cacheName: "gfp-shell-v58",
+  releasedAt: "2026-12-30T03:10:00Z",
   branch: "agriforte-dev",
   defaultUrl: "https://gfp-oecs.web.app/",
   canonicalUrl: "https://gfp-oecs.web.app/",
   repoUrl: "https://github.com/oecstrading/Ask-JACS",
   publishWorkflowUrl: "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml",
   highlights: [
-    "📚 Updated Documentation, Brochure, Deck & Training Suite (v4.6.3) — Refreshed Marketing Brochure (PDF), 13-Chapter User Manual (PDF), 20-Slide Executive Presentation (PDF), Launch Center, and 15-Module Academy (53 hrs) with new Module 15: Automated Bank, Credit Union & ECPCGC Loan Packaging.",
-    "🔓 Open Public Executive Review Mode (v4.6.2) — Unlocked all 22 workspaces (AI Loan & ECPCGC Studio, Laborie Credit Union Emortelle Pilot, Double-Entry Accounting, Digital Farm Passport, Accredited Verifier & Commercial V4) for frictionless ECCB, Bank, Credit Union & Ministry inspection using fictional demo data.",
-    "🏦 AI Automated OECS Loan Application & ECPCGC Dossier Engine (v4.6.0–v4.6.1) — Zero-effort auto-prefill for SLDB, OECS Credit Unions (Emortelle), and all 21 ECPCGC Participating Lenders, all 5 ECPCGC Guarantees (up to 85% / 0% collateral), Tier 1/2 E&S Forms & single default URL https://gfp-oecs.web.app/.",
+    "✍️ Bank-Compliant Digital Signing, Wet-Ink Printing & Direct Bank Email Dispatch (v4.6.4) — Sign any OECS Bank or Credit Union loan application digitally (touch/mouse canvas or typed e-signature with SHA-256 Seal) OR print blank wet-ink branch boxes with Official Bank Use Only stamp, full AML/PEP/FATCA & ECCU Credit Bureau consents, and 1-click Mail App / Gmail Web / RFC 822 .eml delivery.",
+    "📚 Updated Documentation, Brochure, Deck & Training Suite (v4.6.3) — Refreshed Marketing Brochure (PDF), 13-Chapter User Manual (PDF), 20-Slide Executive Presentation (PDF), and 15-Module Academy (53 hrs).",
+    "🔓 Open Public Executive Review Mode & Single Default URL (v4.6.1–v4.6.2) — All 22 workspaces unlocked with fictional demo data exclusively at https://gfp-oecs.web.app/.",
   ],
 };
 

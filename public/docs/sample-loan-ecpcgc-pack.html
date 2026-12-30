@@ -6,54 +6,79 @@
 <style>
   @page { size: letter; margin: 0.45in 0.5in; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:#14221B; font-size:11.5px; line-height:1.42; background:#fff; }
-  .toolbar { position:sticky; top:0; background:#0B2D23; color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:2px solid #C9A23F; }
-  .toolbar button { background:#C9A23F; color:#0B2D23; border:none; padding:8px 14px; border-radius:8px; font-weight:800; cursor:pointer; }
-  .doc-wrap { max-width:840px; margin:16px auto; padding:0 16px 40px; }
-  .header-banner { background:#103D30; color:#fff; padding:16px 20px; border-radius:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .header-banner h1 { font-family:Georgia,serif; font-size:19px; margin:3px 0 4px; }
-  .eyebrow { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#F4DFA2; }
-  h2 { font-family:Georgia,serif; font-size:15px; color:#103D30; border-bottom:2px solid #103D30; padding-bottom:4px; margin:16px 0 8px; }
-  h3 { font-size:12.5px; color:#0E4D64; margin:10px 0 5px; }
-  table { width:100%; border-collapse:collapse; margin:6px 0 12px; font-size:11px; }
-  th { background:#103D30; color:#fff; text-align:left; padding:6px 8px; font-size:10.5px; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:#14221B; font-size:11.2px; line-height:1.4; background:#fff; }
+  .toolbar { position:sticky; top:0; z-index:20; background:#0B2D23; color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-bottom:2px solid #C9A23F; }
+  .toolbar-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .toolbar button, .toolbar a { background:#C9A23F; color:#0B2D23; border:none; padding:8px 13px; border-radius:8px; font-weight:800; cursor:pointer; text-decoration:none; font-size:12px; }
+  .toolbar a.secondary { background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.3); }
+  .doc-wrap { max-width:850px; margin:16px auto; padding:0 16px 40px; }
+  .header-banner { background:#103D30; color:#fff; padding:15px 18px; border-radius:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .header-banner h1 { font-family:Georgia,serif; font-size:18.5px; margin:3px 0 4px; }
+  .eyebrow { font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#F4DFA2; }
+  .exec-strip { background:#DCFCE7; border:1px solid #86EFAC; color:#166534; border-radius:8px; padding:7px 12px; font-size:10.5px; font-weight:800; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  h2 { font-family:Georgia,serif; font-size:14.2px; color:#103D30; border-bottom:2px solid #103D30; padding-bottom:3px; margin:14px 0 7px; }
+  h3 { font-size:12px; color:#0E4D64; margin:9px 0 4px; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 11px; font-size:10.8px; }
+  th { background:#103D30; color:#fff; text-align:left; padding:5px 8px; font-size:10.2px; }
   td { padding:5px 8px; border:1px solid #CFDCD5; vertical-align:top; }
   tr:nth-child(even) td { background:#F8FBF9; }
-  .kv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid #CFDCD5; margin-bottom:10px; }
+  .kv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid #CFDCD5; margin-bottom:9px; }
   .kv { padding:5px 8px; border-bottom:1px solid #E2ECE6; border-right:1px solid #E2ECE6; }
-  .kv small { display:block; font-size:9.5px; font-weight:800; text-transform:uppercase; color:#4C5F55; }
-  .kv strong { font-size:11.5px; color:#14221B; }
+  .kv small { display:block; font-size:9.2px; font-weight:800; text-transform:uppercase; color:#4C5F55; }
+  .kv strong { font-size:11.2px; color:#14221B; }
   .ph { background:#FEF3C7; color:#92400E; padding:1px 4px; border-radius:4px; font-weight:700; }
   .ok { color:#166534; font-weight:800; }
   .warn { color:#991B1B; font-weight:800; }
-  .box { border:1px solid #C5D9CE; background:#F5FAF7; border-radius:8px; padding:10px 12px; margin:8px 0; }
-  .sig-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px; }
-  .sig-line { border-top:1px solid #14221B; padding-top:4px; font-size:10.5px; }
+  .box { border:1px solid #C5D9CE; background:#F5FAF7; border-radius:8px; padding:9px 11px; margin:7px 0; }
+  .consent-list { list-style:none; margin:0; padding:0; display:grid; gap:5px; font-size:10.6px; }
+  .consent-list li { display:flex; align-items:flex-start; gap:7px; }
+  .chk { display:inline-block; width:14px; height:14px; line-height:13px; text-align:center; border:1.5px solid #103D30; border-radius:3px; font-weight:900; font-size:10px; flex-shrink:0; background:#fff; }
+  .sig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
+  .sig-box { border:1.5px solid #103D30; border-radius:8px; padding:9px 11px; background:#fff; }
+  .sig-box.signed { border-color:#166534; background:#F8FDF9; }
+  .sig-meta-top { font-size:9.8px; text-transform:uppercase; letter-spacing:0.03em; color:#4C5F55; margin-bottom:4px; }
+  .sig-visual { min-height:58px; display:flex; align-items:center; justify-content:center; border-bottom:1px dashed #B5C8BE; margin-bottom:6px; padding:4px; }
+  .wetink-space { min-height:54px; }
+  .typed-sig { font-family:"Brush Script MT","Segoe Script",Georgia,serif; font-style:italic; font-size:24px; color:#0B2D23; }
+  .sig-meta-foot { font-size:9.8px; color:#23362C; line-height:1.45; }
+  .bank-office-box { margin-top:12px; border:2px solid #13294B; border-radius:8px; padding:10px 12px; background:#F8FAFC; }
+  .bank-office-box h3 { margin:0 0 6px; color:#13294B; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; }
+  .seal-banner { margin-top:10px; border:1.5px solid #166534; background:#F0FDF4; border-radius:8px; padding:9px 11px; font-size:10.3px; }
   .page-break { page-break-before:always; break-before:page; }
   @media print { .no-print { display:none !important; } .doc-wrap { max-width:none; margin:0; padding:0; } }
 </style>
 </head>
 <body>
   <div class="toolbar no-print">
-    <div><strong>📄 GFP-LN-2027-SLU-SAMPLE-01</strong> · Complete Loan Application, ECPCGC Guarantee Forms &amp; 6 Supporting Annexes</div>
-    <button type="button" onclick="window.print()">🖨️ Print / Save Full PDF Package</button>
+    <div><strong>📄 GFP-LN-2027-SLU-SAMPLE-01</strong> · Bank-Compliant Loan Application, ECPCGC Forms &amp; 6 Annexes · 8/8 Compliance Checks</div>
+    <div class="toolbar-actions">
+      <button type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <a class="secondary" href="mailto:info%40sldb.lc?subject=%5BLoan%20Application%20%2B%20ECPCGC%20Pack%5D%20Ref%20GFP-LN-2027-SLU-SAMPLE-01%20%E2%80%94%20Green%20Valley%20Climate-Smart%20Farm%20(Saint%20Lucia%20Demo)%20(EC%2438%2C000.00)">✉️ Open Bank Email (info@sldb.lc)</a>
+    </div>
   </div>
   <div class="doc-wrap">
-    <!-- DOCUMENT 1: FORMAL LOAN APPLICATION FORM -->
+    <!-- DOCUMENT 1: FORMAL BANK-COMPLIANT LOAN APPLICATION FORM -->
     <div class="header-banner">
       <div>
-        <div class="eyebrow">Document 1 · Standardized OECS Agricultural &amp; Blue Economy Loan Application</div>
+        <div class="eyebrow">Document 1 · Bank &amp; Credit Union Compliant Agricultural &amp; Blue Economy Loan Application</div>
         <h1>Saint Lucia Development Bank (SLDB)</h1>
         <div>SLDB Agriculture &amp; Fishing Loan Form · Ref: <strong>GFP-LN-2027-SLU-SAMPLE-01</strong> · Date: 30 December 2026</div>
+        <div style="font-size:10px;color:#DCE9E2;margin-top:2px;">Regulatory Framework: SLDB Act &amp; Saint Lucia MLPA / ECPCGC ESMF · Branch: Castries, Saint Lucia</div>
       </div>
-      <div style="text-align:right;font-size:10.5px;">
+      <div style="text-align:right;font-size:10.2px;">
         <div>Prepared via <strong>GFP-Grow, Finance Prosper</strong></div>
         <div>Powered by The OECS AI Institute</div>
         <div>Completeness: <strong>47% Ready</strong></div>
+        <div>Compliance Gate: <strong>8/8 PASS ✅</strong></div>
       </div>
     </div>
 
-    <h2>Section A — Applicant &amp; KYC Particulars (SLDB / OECS Credit Union / Bank Standard)</h2>
+    <div class="exec-strip">
+      <span>EXECUTION STATUS: DIGITALLY SIGNED · SHA-256 SEALED (36C8D05E0463…)</span>
+      <span>CREDIT DESK: info@sldb.lc</span>
+    </div>
+
+    <h2>Section A — Applicant &amp; KYC Particulars (ECCU Bank / SLDB / Credit Union Standard)</h2>
     <div class="kv-grid">
       <div class="kv"><small>Applicant Full Legal Name</small><strong>Marie-Claire Auguste (Fictional Demo Farmer)</strong></div>
       <div class="kv"><small>Enterprise / Farm / Vessel Name</small><strong>Green Valley Climate-Smart Farm (Saint Lucia Demo)</strong></div>
@@ -79,13 +104,65 @@
       <div class="kv"><small>Guarantor / ECPCGC Collateral Enhancement</small><strong>ECPCGC TaiwanICDF Women&#39;s Guarantee (85% cover = EC$32,300.00) · Covered via ECPCGC Partial Credit Guarantee</strong></div>
     </div>
 
-    <h2>Section C — Applicant Declaration, ECCU Credit Bureau &amp; Data-Sharing Consent</h2>
-    <div class="box">
-      I/We hereby apply for the credit facility described above and certify that all financial statements, production records, and disclosures prepared via <strong>GFP-Grow, Finance Prosper</strong> are true and complete to the best of my/our knowledge. I/We authorize <strong>Saint Lucia Development Bank (SLDB)</strong> to verify my/our Digital Enterprise Passport (DFP-SLU-2026-GVF01), query the <strong>ECCU Credit Bureau</strong>, perform site inspections, and submit guarantee documentation to the <strong>Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC)</strong> where applicable. I/We acknowledge that final credit pricing, collateral terms, and approval rest solely with the lender's human Credit Committee.
+    <h2>Section C — AML / CFT, PEP, FATCA &amp; Beneficial Ownership Disclosure (Mandatory Bank KYC)</h2>
+    <div class="kv-grid">
+      <div class="kv"><small>Politically Exposed Person (PEP) Status</small><strong>No (Applicant & immediate family are not PEPs)</strong></div>
+      <div class="kv"><small>FATCA / US Tax Person Self-Certification</small><strong>No (Non-US Person / Local Tax Resident)</strong></div>
+      <div class="kv"><small>Declared Source of Equity &amp; Repayment Funds</small><strong>Verified Farm / Fisheries Operating Sales &amp; Co-operative Share Savings</strong></div>
+      <div class="kv"><small>Beneficial Ownership Declaration (≥25%)</small><strong>100% Primary Applicant / Sole Proprietor (No undisclosed beneficial owner &gt;= 25%)</strong></div>
     </div>
+
+    <h2>Section D — Mandatory Statutory Declarations, ECCU Credit Bureau &amp; Data Consents</h2>
+    <div class="box">
+      <ul class="consent-list">
+        <li><span class="chk">✓</span><span><strong>Truth &amp; Accuracy Declaration:</strong> I/We certify that all financial statements, crop/fisheries records, assets, liabilities, and disclosures prepared via GFP-Grow, Finance Prosper are true, accurate, and complete. I/We acknowledge that intentional misstatement is an offense and grounds for declining or recalling credit.</span></li>
+        <li><span class="chk">✓</span><span><strong>ECCU Credit Bureau Authorization:</strong> I/We irrevocably authorize <strong>Saint Lucia Development Bank (SLDB)</strong> to obtain, verify, and report my/our credit history through the licensed <strong>ECCU Credit Bureau (EveryData)</strong> and inter-bank/credit-union reference channels for underwriting and ongoing portfolio monitoring.</span></li>
+        <li><span class="chk">✓</span><span><strong>ECPCGC Guarantee &amp; ESMF Transmittal Consent:</strong> I/We authorize the Participating Lender to transmit this dossier, 5 C's credit summary, and Annex 1/2 Environmental &amp; Social screening to the <strong>Eastern Caribbean Partial Credit Guarantee Corporation (ECPCGC)</strong> and confirm compliance with the World Bank Exclusion List.</span></li>
+        <li><span class="chk">✓</span><span><strong>Site Inspection &amp; Passport Verification:</strong> I/We authorize bank/credit union officers and accredited agricultural/fisheries extension officers to inspect the farm, greenhouse, vessel, or equipment and verify Digital Enterprise Passport <strong>DFP-SLU-2026-GVF01</strong>.</span></li>
+        <li><span class="chk">✓</span><span><strong>Electronic Execution &amp; Wet-Ink Closing Notice (OECS Electronic Transactions Act):</strong> Where digitally signed below, I/We intend my/our electronic signature to carry full legal intent for loan application intake, while acknowledging that <strong>Saint Lucia Development Bank (SLDB)</strong> may require wet-ink execution at the branch for final promissory notes, bills of sale, share pledges, or hypothecary mortgages.</span></li>
+      </ul>
+    </div>
+
+    <h2>Section E — Applicant Execution &amp; Signature Block (Digital e-Signature Mode)</h2>
     <div class="sig-grid">
-      <div class="sig-line"><strong>Applicant Signature:</strong> _______________________ &nbsp; Date: _____________</div>
-      <div class="sig-line"><strong>Co-Applicant / Guarantor (if req.):</strong> ______________ &nbsp; Date: _____________</div>
+      
+        <div class="sig-box signed">
+          <div class="sig-meta-top"><strong>Primary Applicant / Borrower</strong> · <span class="ok">ELECTRONICALLY SIGNED ✅</span></div>
+          <div class="sig-visual">
+            <div class="typed-sig">Marie-Claire Auguste</div>
+          </div>
+          <div class="sig-meta-foot">
+            <div><strong>Signer Legal Name:</strong> Marie-Claire Auguste</div>
+            <div><strong>Method:</strong> Typed Electronic Signature · <strong>Timestamp:</strong> 2026-12-30 03:10:00 UTC</div>
+          </div>
+        </div>
+      
+      <div class="sig-box wetink">
+        <div class="sig-meta-top"><strong>Co-Applicant / Guarantor / Witness (If Required)</strong> · <span>WET-INK SIGNATURE (SIGN IN PERSON)</span></div>
+        <div class="sig-visual wetink-space"></div>
+        <div class="sig-meta-foot">
+          <div><strong>Signature:</strong> _______________________________ &nbsp; <strong>Date:</strong> ____/____/202__</div>
+          <div><strong>Print Full Legal Name:</strong> Covered via ECPCGC Partial Credit Guarantee</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-banner">
+            <strong>🔐 ELECTRONIC EXECUTION INTEGRITY SEAL (OECS Electronic Transactions Act):</strong><br/>
+            <span>SHA-256 Digest: <code style="font-family:monospace;font-size:10px;">36C8D05E046331E32409BBCB3920603B376C17D925392D994CA7AFD9018F90FA</code></span><br/>
+            <span>Signed By: <strong>Marie-Claire Auguste</strong> · Timestamp: <strong>2026-12-30 03:10:00 UTC</strong> · Ref: <strong>GFP-LN-2027-SLU-SAMPLE-01</strong> · Compliance Gate: <strong>8/8 Verified</strong></span>
+          </div>
+
+    <div class="bank-office-box">
+      <h3>For Official Bank / Credit Union Use Only (Branch Intake, ID Sighting &amp; Credit Committee)</h3>
+      <div class="kv-grid" style="margin-bottom:0;">
+        <div class="kv"><small>Date &amp; Time Received / Branch</small><strong>____/____/202__ &nbsp; Branch: ___________________</strong></div>
+        <div class="kv"><small>Two (2) Valid Gov IDs Sighted &amp; Verified</small><strong>[ &nbsp; ] Yes &nbsp; [ &nbsp; ] Pending &nbsp; Officer Initials: _______</strong></div>
+        <div class="kv"><small>Emortelle / Core Banking Member &amp; Loan Ref #</small><strong>_________________________________________</strong></div>
+        <div class="kv"><small>ECPCGC Portal Case # &amp; Risk Rating</small><strong>_________________________________________</strong></div>
+        <div class="kv"><small>Witness / Loans Officer Signature &amp; Stamp</small><strong>___________________________ Date: ___/___/___</strong></div>
+        <div class="kv"><small>Human Credit Committee Decision</small><strong>[ &nbsp; ] Approved &nbsp; [ &nbsp; ] Conditional &nbsp; [ &nbsp; ] Deferred &nbsp; [ &nbsp; ] Declined</strong></div>
+      </div>
     </div>
 
     <!-- DOCUMENT 2: ECPCGC GUARANTEE & OFFICIAL E&S SCREENING FORMS -->
@@ -186,6 +263,22 @@
         <tr><td>Completed Loan Application Form (Personal, Enterprise &amp; Security Schedule)</td><td class="ok">✅ AUTO-FILLED</td><td>Auto-filled by GFP (Document 1)</td></tr><tr><td>Written Commercial Project Proposal &amp; Market Outlets Plan</td><td class="ok">✅ AUTO-FILLED</td><td>Auto-drafted by GFP AI (Annex A)</td></tr><tr><td>Financial Statements (Income Statement, Balance Sheet &amp; Trial Balance — Management Draft)</td><td class="ok">✅ AUTO-FILLED</td><td>Auto-generated from GFP Double-Entry GL (Annex B)</td></tr><tr><td>12-Month Cash-Flow Forecast, Amortization &amp; Climate-Stressed DSCR Schedule</td><td class="ok">✅ AUTO-FILLED</td><td>Auto-computed by GFP (Annex C)</td></tr><tr><td>Digital Enterprise Passport &amp; Independent Extension Verification Summary</td><td class="ok">✅ AUTO-FILLED</td><td>GFP Passport DFP-SLU-2026-GVF01 (Annex D)</td></tr><tr><td>Itemized Project Costing &amp; Supplier Equipment Budget Breakdown</td><td class="ok">✅ AUTO-FILLED</td><td>Auto-generated by GFP (Annex E)</td></tr><tr><td>ECPCGC Guarantee Eligibility, 5 C&#39;s Summary &amp; Tier 1/2 E&amp;S Screening Form (ECPCGC TaiwanICDF Women&#39;s Guarantee)</td><td class="ok">✅ AUTO-FILLED</td><td>Auto-filled by GFP (Document 2 — Lender Submits via ECPCGC Portal)</td></tr><tr><td>Two (2) Pieces of Valid Government-Issued National ID (National ID / Passport / Driver&#39;s License)</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Enter ID # &amp; Attach 2 Copies]</td></tr><tr><td>Recent Utility Bill (WASCO / LUCELEC / Telecom) as Proof of Residential Address</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Attach Utility Bill &lt;= 3 Months Old]</td></tr><tr><td>Inland Revenue Department (IRD) Tax Compliance / Clearance Letter</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Attach IRD Tax Compliance Letter]</td></tr><tr><td>National Insurance Corporation (NIC / Social Security) Compliance Letter</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Attach NIC Compliance Letter]</td></tr><tr><td>6-Month Commercial Bank or Credit Union Account Statements</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Attach Last 6 Months Bank/CU Statements]</td></tr><tr><td>Land Register (Absolute Title) OR Notarized Lease Agreement (≥ Loan Term)</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Attach Land Register or Notarized Lease]</td></tr><tr><td>Development Control Authority (DCA) Approval for Greenhouse / Major Farm Structures</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Attach DCA Approval / Waiver Letter]</td></tr><tr><td>Ministry of Agriculture Engineer Technical Report (Irrigation / Soil Drainage)</td><td class="warn">📎 PLACEHOLDER</td><td>[PLACEHOLDER: Attach MoA Engineering Sign-Off]</td></tr>
       </tbody>
     </table>
+
+    <h2>Annex G — Bank Regulatory Compliance &amp; Execution Audit Certificate</h2>
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+        <strong>Lender Compliance Standard: SLDB Act &amp; Saint Lucia MLPA / ECPCGC ESMF</strong>
+        <strong class="ok">8/8 Mandatory Requirements Verified</strong>
+      </div>
+      <table>
+        <thead><tr><th>Bank Compliance Requirement</th><th>Authority / Policy</th><th style="width:85px;">Status</th></tr></thead>
+        <tbody>
+          <tr><td>AML / CFT Politically Exposed Person (PEP) Disclosure</td><td>ECCU MLPA / FIA</td><td class="ok">PASS ✅</td></tr><tr><td>FATCA / Tax Residency Self-Certification</td><td>ECCU Banks &amp; Credit Unions</td><td class="ok">PASS ✅</td></tr><tr><td>Source of Equity / Funds &amp; Beneficial Ownership Declaration</td><td>ECCU AML / KYC</td><td class="ok">PASS ✅</td></tr><tr><td>Applicant Truth, Accuracy &amp; Financial Disclosure Declaration</td><td>Lender Credit Policy</td><td class="ok">PASS ✅</td></tr><tr><td>ECCU Credit Bureau Inquiry &amp; Reporting Authorization</td><td>ECCU Credit Bureau Act</td><td class="ok">PASS ✅</td></tr><tr><td>ECPCGC Guarantee Transmittal &amp; World Bank E&amp;S Exclusion Clearance</td><td>ECPCGC ESMF (2023)</td><td class="ok">PASS ✅</td></tr><tr><td>Farm / Vessel Site Inspection &amp; Independent Extension Consent</td><td>SLDB / OECS Credit Policy</td><td class="ok">PASS ✅</td></tr><tr><td>Digital Signature Applied with SHA-256 Seal (OECS Electronic Transactions Act)</td><td>OECS Electronic Transactions Act / Bank Execution</td><td class="ok">PASS ✅</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:10.2px;margin-top:4px;"><strong>Digital Execution Certificate:</strong> Ref <code>GFP-LN-2027-SLU-SAMPLE-01</code> · SHA-256 Seal <code>36C8D05E046331E32409BBCB3920603B376C17D925392D994CA7AFD9018F90FA</code> · Signer: <strong>Marie-Claire Auguste</strong> · Signed At: <strong>2026-12-30 03:10:00 UTC</strong> · Recognized under OECS Electronic Transactions legislation for credit application intake (final security deeds/mortgages executed in-branch as required by lender).</div>
+      <div style="margin-top:6px;font-size:9.8px;color:#334E41;"><strong>Recorded Execution &amp; Delivery Audit Log:</strong> [2026-12-30 03:10:00 UTC] Digitally signed by Marie-Claire Auguste (Demo) under OECS Electronic Transactions Act · [2026-12-30 03:10:01 UTC] 8/8 Bank Compliance Gate verified (AML/PEP/FATCA, ECCU Credit Bureau, ECPCGC ESMF)</div>
+    </div>
     <p style="font-size:10px;color:#4C5F55;margin-top:10px;"><em>Disclaimer: Unaudited management drafts generated by GFP-Grow, Finance Prosper (The OECS Trading &amp; Investment Company LLC / The OECS AI Institute). Does not constitute credit approval, financial advice, or an official ECPCGC guarantee commitment. Final approval is subject to lender Credit Committee and ECPCGC Participating Lender Portal adjudication.</em></p>
   </div>
 </body>

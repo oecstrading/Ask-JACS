@@ -132,9 +132,12 @@ import {
   signVerifierAttestation,
 } from "./gfp-verifier-workbench.js";
 import {
+  buildBankEmailDraft,
   buildCompletedLoanPackage,
   buildPrintableLoanDossierHtml,
+  computeExecutionSealHash,
   createLoanPackState,
+  evaluateBankComplianceGate,
   LOAN_PURPOSE_PRESETS,
   OECS_LENDER_CATALOG,
   renderLoanAutoPackPanel,
@@ -9459,6 +9462,9 @@ function render() {
     try { actions.forecast(); } catch (err) { console.error("[GFP Render Guard] forecast error:", err); }
   }
   try {
+    bindLoanPackSignatureCanvas();
+  } catch (_) {}
+  try {
     renderModal();
   } catch (err) {
     console.error("[GFP Render Guard] renderModal error:", err);
@@ -10282,12 +10288,100 @@ actions.openLoanPack = (lenderId) => {
   }
 };
 
+function lpRecordAudit(actionText) {
+  if (!state.loanPack.execution) return;
+  if (!Array.isArray(state.loanPack.execution.auditEvents)) state.loanPack.execution.auditEvents = [];
+  const at = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+  state.loanPack.execution.auditEvents.push({ at, action: actionText });
+}
+
+function lpInvalidateSignatureSeal(reason) {
+  if (!state.loanPack.execution) return;
+  if (state.loanPack.execution.applicantSigned || state.loanPack.execution.sealHash) {
+    state.loanPack.execution.applicantSigned = false;
+    state.loanPack.execution.sealHash = "";
+    state.loanPack.execution.applicantSignedAt = null;
+    lpRecordAudit(`Electronic seal cleared for re-signing (${reason})`);
+  }
+}
+
+function bindLoanPackSignatureCanvas() {
+  if (typeof document === "undefined") return;
+  const canvas = document.getElementById("lpApplicantSigCanvas");
+  if (!canvas || canvas.dataset.lpBound === "1") return;
+  canvas.dataset.lpBound = "1";
+  const ctx2d = canvas.getContext("2d");
+  if (!ctx2d) return;
+
+  ctx2d.strokeStyle = "#0B2D23";
+  ctx2d.lineWidth = 2.4;
+  ctx2d.lineCap = "round";
+  ctx2d.lineJoin = "round";
+
+  // Restore previously drawn signature if present
+  if (state.loanPack.execution?.applicantSignatureDataUrl) {
+    const img = new Image();
+    img.onload = () => {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      ctx2d.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.dataset.hasStroke = "1";
+    };
+    img.src = state.loanPack.execution.applicantSignatureDataUrl;
+  }
+
+  let drawing = false;
+  const getPt = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / Math.max(1, rect.width);
+    const scaleY = canvas.height / Math.max(1, rect.height);
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
+    };
+  };
+
+  canvas.addEventListener("pointerdown", (e) => {
+    drawing = true;
+    canvas.setPointerCapture?.(e.pointerId);
+    const pt = getPt(e);
+    ctx2d.beginPath();
+    ctx2d.moveTo(pt.x, pt.y);
+    canvas.dataset.hasStroke = "1";
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const pt = getPt(e);
+    ctx2d.lineTo(pt.x, pt.y);
+    ctx2d.stroke();
+  });
+  const endDraw = () => {
+    if (!drawing) return;
+    drawing = false;
+    ctx2d.closePath();
+  };
+  canvas.addEventListener("pointerup", endDraw);
+  canvas.addEventListener("pointercancel", endDraw);
+  canvas.addEventListener("pointerleave", endDraw);
+}
+
 actions.lpUpdate = (field, value) => {
   if (!field) return;
+  const prevLender = OECS_LENDER_CATALOG.find((l) => l.id === state.loanPack.lenderId);
   state.loanPack[field] = value;
   if (field === "lenderId") {
     const lender = OECS_LENDER_CATALOG.find((l) => l.id === value);
-    if (lender) state.loanPack.annualRatePct = lender.defaultRatePct;
+    if (lender) {
+      state.loanPack.annualRatePct = lender.defaultRatePct;
+      if (
+        !state.loanPack.delivery.recipientEmail ||
+        state.loanPack.delivery.recipientEmail === prevLender?.creditDeskEmail
+      ) {
+        state.loanPack.delivery.recipientEmail = lender.creditDeskEmail;
+      }
+    }
+    lpInvalidateSignatureSeal("target lender changed");
+  } else if (["principalXcd", "termYears", "ecpcgcProductId", "womenOwned"].includes(field)) {
+    lpInvalidateSignatureSeal(`${field} updated`);
   }
   state.loanPack.generatedAt = new Date().toISOString();
   render();
@@ -10303,6 +10397,7 @@ actions.lpSelectPurpose = (purposeId) => {
   if (preset.id === "women_micro_growth") {
     state.loanPack.womenOwned = true;
   }
+  lpInvalidateSignatureSeal("loan purpose changed");
   state.loanPack.statusBanner = `Auto-configured "${preset.label}" (EC$${preset.defaultAmountXcd.toLocaleString()} · ${preset.defaultTermYears} yrs · ${preset.defaultGraceMonths} mos grace) with itemized budget, 12-month cash flow & ECPCGC Tier 1/2 E&S forms.`;
   state.loanPack.generatedAt = new Date().toISOString();
   render();
@@ -10311,13 +10406,153 @@ actions.lpSelectPurpose = (purposeId) => {
 actions.lpUpdateKyc = (field, value) => {
   if (!field) return;
   state.loanPack.kyc[field] = value;
+  if ((field === "firstName" || field === "surname") && !state.loanPack.execution.applicantSignerName) {
+    const full = `${state.loanPack.kyc.firstName || ""} ${state.loanPack.kyc.surname || ""}`.trim();
+    if (full) state.loanPack.execution.applicantSignerName = full;
+  }
   render();
 };
 
 actions.lpUpdateEs = (field, value) => {
   if (!field) return;
   state.loanPack.esAnswers[field] = value;
+  lpInvalidateSignatureSeal("E&S screening updated");
   render();
+};
+
+actions.lpUpdateCompliance = (field, value) => {
+  if (!field || !state.loanPack.compliance) return;
+  state.loanPack.compliance[field] = value;
+  lpInvalidateSignatureSeal(`compliance field ${field} updated`);
+  render();
+};
+
+actions.lpSetSignMode = (mode) => {
+  state.loanPack.execution.mode = mode === "in_person" ? "in_person" : "digital";
+  state.loanPack.statusBanner =
+    mode === "in_person"
+      ? "🖊️ In-Person Wet-Ink Execution Mode selected — print your PDF with clean Applicant, Co-Applicant, Witness & Official Bank Use Only boxes!"
+      : "✍️ Digital e-Signature Mode selected — draw or type your signature below to apply a cryptographic SHA-256 Bank Compliance Seal.";
+  render();
+};
+
+actions.lpSetSignMethod = (method) => {
+  state.loanPack.execution.applicantSignMethod = method === "type" ? "type" : "draw";
+  render();
+};
+
+actions.lpUpdateExecution = (field, value) => {
+  if (!field || !state.loanPack.execution) return;
+  state.loanPack.execution[field] = value;
+  render();
+};
+
+actions.lpUpdateDelivery = (field, value) => {
+  if (!field || !state.loanPack.delivery) return;
+  state.loanPack.delivery[field] = value;
+  render();
+};
+
+actions.lpClearSignaturePad = () => {
+  const canvas = typeof document !== "undefined" ? document.getElementById("lpApplicantSigCanvas") : null;
+  if (canvas) {
+    const ctx2d = canvas.getContext("2d");
+    ctx2d?.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.dataset.hasStroke = "";
+  }
+  state.loanPack.execution.applicantSignatureDataUrl = "";
+  state.loanPack.execution.applicantSigned = false;
+  state.loanPack.execution.sealHash = "";
+  state.loanPack.execution.applicantSignedAt = null;
+  render();
+  showToast("🧹 Signature pad cleared.");
+};
+
+actions.lpApplyDigitalSignature = async () => {
+  const ex = state.loanPack.execution;
+  const c = state.loanPack.compliance;
+  if (
+    !c.consentTruthAccuracy ||
+    !c.consentCreditBureau ||
+    !c.consentEcpcgcTransmittal ||
+    !c.consentSiteInspection ||
+    !c.consentElectronicExecution
+  ) {
+    showToast("⚠️ Please check all 5 mandatory Bank & Credit Union statutory consent boxes before signing.");
+    return;
+  }
+  if (c.isPep === "Yes" && !String(c.pepDetails || "").trim()) {
+    showToast("⚠️ Please enter PEP public office / relationship details before signing.");
+    return;
+  }
+  const nameInput = typeof document !== "undefined" ? document.getElementById("lpSignerNameInput") : null;
+  const typedInput = typeof document !== "undefined" ? document.getElementById("lpTypedSigInput") : null;
+  const ctx = getLoanPackContext();
+  const signerName = String(
+    nameInput?.value || ex.applicantSignerName || ctx.userName || `${state.loanPack.kyc.firstName} ${state.loanPack.kyc.surname}`
+  ).trim();
+  if (!signerName || signerName.length < 2) {
+    showToast("⚠️ Enter your Full Legal Name (as on your National ID) before signing.");
+    return;
+  }
+
+  let dataUrl = "";
+  let typedSig = "";
+  if (ex.applicantSignMethod === "draw") {
+    const canvas = typeof document !== "undefined" ? document.getElementById("lpApplicantSigCanvas") : null;
+    if (canvas && canvas.dataset.hasStroke === "1") {
+      dataUrl = canvas.toDataURL("image/png");
+    } else if (ex.applicantSignatureDataUrl) {
+      dataUrl = ex.applicantSignatureDataUrl;
+    } else {
+      showToast("✏️ Please draw your signature inside the pad first (or switch to ⌨️ Type Name).");
+      return;
+    }
+  } else {
+    typedSig = String(typedInput?.value || ex.applicantTypedSignature || signerName).trim();
+    if (!typedSig) {
+      showToast("⌨️ Please type your legal signature name first.");
+      return;
+    }
+  }
+
+  const signedAt = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+  ex.mode = "digital";
+  ex.applicantSignerName = signerName;
+  ex.applicantSignatureDataUrl = dataUrl;
+  ex.applicantTypedSignature = typedSig;
+  ex.applicantSigned = true;
+  ex.applicantSignedAt = signedAt;
+
+  const pkg = buildCompletedLoanPackage(state.loanPack, ctx);
+  const sealHash = await computeExecutionSealHash(pkg);
+  ex.sealHash = sealHash;
+  lpRecordAudit(`Digitally signed by ${signerName} (${ex.applicantSignMethod}) · SHA-256 ${sealHash.slice(0, 16)}…`);
+  state.loanPack.statusBanner = `✅ Digitally Signed & SHA-256 Sealed (${sealHash.slice(0, 16)}…) for ${pkg.lender.name}! Ready to Print PDF or Email directly to ${pkg.delivery.recipientEmail}.`;
+  render();
+  showToast(`🔐 Digital Signature & SHA-256 Bank Seal applied!`);
+  try {
+    zeSpeak(`Your loan application for ${pkg.lender.name} is now digitally signed and sealed. You can print the PDF or email it directly to the bank.`);
+  } catch (_) {}
+};
+
+actions.lpApplyCoApplicantSignature = async () => {
+  const ex = state.loanPack.execution;
+  const coName = String(ex.coApplicantSignerName || "").trim();
+  if (!coName) {
+    showToast("⚠️ Enter the Co-Applicant / Guarantor full legal name first.");
+    return;
+  }
+  ex.coApplicantSigned = true;
+  ex.coApplicantSignedAt = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  if (ex.applicantSigned) {
+    ex.sealHash = await computeExecutionSealHash(pkg);
+  }
+  lpRecordAudit(`Co-Applicant / Guarantor e-signature applied (${coName})`);
+  state.loanPack.statusBanner = `✅ Co-Applicant / Guarantor (${coName}) signed and attached to dossier.`;
+  render();
+  showToast(`✍️ Co-Applicant signature recorded (${coName}).`);
 };
 
 actions.lpSetTab = (tab) => {
@@ -10330,11 +10565,31 @@ actions.lpToggleKycEditor = () => {
   render();
 };
 
+function lpTriggerFileDownload(filename, content, mimeType) {
+  if (typeof document === "undefined") return;
+  const blob = new Blob([content], { type: mimeType });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
 actions.lpPrintDossier = () => {
   const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
-  const html = buildPrintableLoanDossierHtml(pkg);
-  state.loanPack.generatedAt = pkg.generatedAt;
-  state.loanPack.statusBanner = `Generated Complete Print/PDF Dossier (${pkg.applicationRef}) for ${pkg.lender.name} + ${pkg.ecpcgc.product.name} (${pkg.completenessPct}% auto-filled).`;
+  const gate = evaluateBankComplianceGate(pkg);
+  const modeLabel =
+    pkg.execution.mode === "digital" && pkg.execution.applicantSigned
+      ? "Digitally Signed & SHA-256 Sealed"
+      : "In-Person Wet-Ink Branch Signing";
+  state.loanPack.delivery.lastPrintedAt = new Date().toISOString();
+  lpRecordAudit(`Opened Bank-Ready Print/PDF Dossier (${modeLabel}) for ${pkg.lender.name}`);
+  const updatedPkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  const html = buildPrintableLoanDossierHtml(updatedPkg);
+  state.loanPack.generatedAt = updatedPkg.generatedDate;
+  state.loanPack.statusBanner = `🖨️ Bank-Ready Print/PDF Dossier generated (${updatedPkg.applicationRef} · ${modeLabel} · ${gate.passedCount}/${gate.totalChecks} Bank Compliance Checks) for ${updatedPkg.lender.name}.`;
   render();
   if (typeof window !== "undefined") {
     const win = window.open("", "_blank", "noopener,noreferrer");
@@ -10342,24 +10597,88 @@ actions.lpPrintDossier = () => {
       win.document.open();
       win.document.write(html);
       win.document.close();
-      showToast(`🖨️ Opened printable Loan & ECPCGC Dossier (${pkg.applicationRef})`);
+      try {
+        win.focus();
+      } catch (_) {}
+      showToast(`🖨️ Opened Bank-Ready PDF Dossier (${updatedPkg.applicationRef}) — click Print / Save PDF!`);
       return;
     }
-    const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${pkg.applicationRef.toLowerCase()}-loan-ecpcgc-dossier.html`;
-    a.click();
-    showToast(`⬇️ Downloaded printable Loan & ECPCGC Dossier (.html — open & Save as PDF)`);
+    lpTriggerFileDownload(
+      `${updatedPkg.applicationRef.toLowerCase()}-${updatedPkg.lender.id}-signed-bank-dossier.html`,
+      html,
+      "text/html;charset=utf-8;"
+    );
+    showToast(`⬇️ Downloaded Bank-Ready Dossier (.html — open & Print / Save as PDF)`);
   }
+};
+
+actions.lpEmailBank = (channel = "mailto") => {
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  const gate = evaluateBankComplianceGate(pkg);
+  if (!gate.compliant) {
+    state.loanPack.activeDocTab = "sign_send";
+    state.loanPack.statusBanner = `⚠️ Before emailing ${pkg.lender.name}, please complete: ${gate.missingItems.join("; ")}. (You can either Sign Digitally OR switch to Wet-Ink Print Mode.)`;
+    render();
+    showToast("⚠️ Complete Bank Compliance & Signature step before emailing the bank.");
+    return;
+  }
+  const draft = buildBankEmailDraft(pkg);
+  if (!draft.to || !draft.to.includes("@")) {
+    state.loanPack.activeDocTab = "sign_send";
+    render();
+    showToast("⚠️ Please enter a valid Bank or Credit Union email address first.");
+    return;
+  }
+
+  // Auto-download the signed bank-compliant dossier file so user can attach it immediately!
+  const dossierHtml = buildPrintableLoanDossierHtml(pkg);
+  lpTriggerFileDownload(draft.dossierFilename, dossierHtml, "text/html;charset=utf-8;");
+
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(`Subject: ${draft.subject}\nTo: ${draft.to}\n\n${draft.body}`).catch(() => {});
+  }
+
+  state.loanPack.delivery.lastEmailedAt = new Date().toISOString();
+  lpRecordAudit(`Prepared & dispatched ${channel === "gmail" ? "Gmail Web" : "Mail App"} email to ${draft.to} (+ downloaded ${draft.dossierFilename})`);
+  state.loanPack.statusBanner = `✉️ Downloaded signed dossier (${draft.dossierFilename}) and opened ${channel === "gmail" ? "Gmail Web" : "your Email App"} addressed to ${draft.to}. Attach the downloaded file (plus 2 Gov IDs) and hit Send!`;
+  render();
+
+  if (typeof window !== "undefined") {
+    if (channel === "gmail") {
+      window.open(draft.gmailComposeUrl, "_blank", "noopener,noreferrer");
+    } else {
+      window.location.href = draft.mailtoUrl;
+    }
+  }
+  showToast(`✉️ Email opened to ${draft.to} + signed dossier downloaded for attachment!`);
+};
+
+actions.lpDownloadEml = () => {
+  const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  const gate = evaluateBankComplianceGate(pkg);
+  if (!gate.compliant) {
+    state.loanPack.activeDocTab = "sign_send";
+    state.loanPack.statusBanner = `⚠️ Complete Bank Compliance & Signature step before exporting .eml: ${gate.missingItems.join("; ")}.`;
+    render();
+    showToast("⚠️ Complete Bank Compliance & Signature step first.");
+    return;
+  }
+  const draft = buildBankEmailDraft(pkg);
+  lpTriggerFileDownload(draft.emlFilename, draft.emlContent, "message/rfc822;charset=utf-8;");
+  state.loanPack.delivery.lastEmailedAt = new Date().toISOString();
+  lpRecordAudit(`Downloaded ready-to-send RFC 822 .eml email with embedded attachment to ${draft.to}`);
+  state.loanPack.statusBanner = `📎 Downloaded ${draft.emlFilename} with the signed bank dossier already attached! Double-click to open in Outlook, Apple Mail, or Thunderbird and press Send.`;
+  render();
+  showToast(`📎 Downloaded ready-to-send .eml email with attached signed dossier!`);
 };
 
 actions.lpExportJson = () => {
   const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
+  const gate = evaluateBankComplianceGate(pkg);
   const payload = {
-    schema: "gfp-oecs-loan-ecpcgc-pack-v4.6.0",
+    schema: "gfp-oecs-loan-ecpcgc-pack-v4.6.4",
     emortelleCompatible: true,
-    generatedAt: pkg.generatedAt,
+    generatedAt: pkg.generatedDate,
     applicationRef: pkg.applicationRef,
     lender: pkg.lender,
     applicant: pkg.applicant,
@@ -10369,39 +10688,39 @@ actions.lpExportJson = () => {
     costLines: pkg.costLines,
     cashFlow12m: pkg.cashFlow12m,
     checklist: pkg.checklist,
+    compliance: pkg.compliance,
+    complianceGate: gate,
+    execution: {
+      ...pkg.execution,
+      applicantSignatureDataUrl: pkg.execution.applicantSignatureDataUrl ? "[EMBEDDED_PNG_SIGNATURE]" : "",
+    },
+    delivery: pkg.delivery,
     completenessPct: pkg.completenessPct,
     placeholdersRemaining: pkg.placeholdersRemaining,
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${pkg.applicationRef.toLowerCase()}-emortelle-ecpcgc.json`;
-  a.click();
-  state.loanPack.statusBanner = `Exported structured JSON / Emortelle & ECPCGC payload (${pkg.applicationRef}).`;
+  lpTriggerFileDownload(
+    `${pkg.applicationRef.toLowerCase()}-emortelle-ecpcgc.json`,
+    JSON.stringify(payload, null, 2),
+    "application/json;charset=utf-8;"
+  );
+  state.loanPack.statusBanner = `Exported structured JSON / Emortelle & ECPCGC payload with Bank Compliance & SHA-256 Execution Seal (${pkg.applicationRef}).`;
   render();
   showToast(`⬇️ Exported ${pkg.applicationRef} JSON / Emortelle payload!`);
 };
 
 actions.lpCopyWhatsApp = () => {
   const pkg = buildCompletedLoanPackage(state.loanPack, getLoanPackContext());
-  const summary = [
-    `🏦 *GFP AI Loan & ECPCGC Pre-Qualification Pack* (${pkg.applicationRef})`,
-    `• *Target Lender:* ${pkg.lender.name} (${pkg.lender.territory})`,
-    `• *Enterprise:* ${pkg.applicant.businessName} (${pkg.applicant.farmSizeAcres} ac)`,
-    `• *Purpose:* ${pkg.preset.label}`,
-    `• *Loan Requested:* EC$${pkg.loan.principalXcd.toLocaleString()} (${pkg.loan.termYears} yrs @ ${pkg.loan.annualRatePct}% · Est. EC$${pkg.loan.monthlyPaymentXcd.toFixed(0)}/mo)`,
-    `• *ECPCGC Guarantee:* ${pkg.ecpcgc.product.name} — ${pkg.ecpcgc.product.maxGuaranteePct}% Cover (EC$${pkg.ecpcgc.guaranteeAmountXcd.toLocaleString()}) · ${pkg.ecpcgc.overallEligible ? "PRE-QUALIFIED ✅" : "REVIEW REQUIRED ⚠️"}`,
-    `• *DSCR:* ${pkg.financials.baseDscr.toFixed(2)}x Base / ${pkg.financials.stressedDscr.toFixed(2)}x Stressed (Min ${pkg.ecpcgc.product.minDscr.toFixed(2)}x)`,
-    `• *E&S Screening:* ${pkg.ecpcgc.esRiskCategory}`,
-    `• *Passport & Attestation:* ${pkg.applicant.passportId} (${pkg.completenessPct}% auto-filled · ${pkg.placeholdersRemaining} KYC docs remaining)`,
-    `• *Verify Live:* https://gfp-oecs.web.app/?view=loan-pack`,
-  ].join("\n");
+  const draft = buildBankEmailDraft(pkg);
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(summary).catch(() => {});
+    navigator.clipboard.writeText(`${draft.subject}\n\n${draft.body}`).catch(() => {});
   }
-  state.loanPack.statusBanner = `Copied WhatsApp / Email summary for your Loan Officer (${pkg.lender.name}) to clipboard!`;
+  lpRecordAudit(`Copied / shared signed summary via WhatsApp for ${pkg.lender.name}`);
+  state.loanPack.statusBanner = `💬 Copied bank-compliant summary for ${pkg.lender.name} (${draft.complianceGate.executionStatusLabel}) and opened WhatsApp share!`;
   render();
-  showToast("💬 Loan Officer summary copied — paste directly into WhatsApp or email!");
+  if (typeof window !== "undefined") {
+    window.open(draft.whatsappUrl, "_blank", "noopener,noreferrer");
+  }
+  showToast("💬 Loan Officer summary copied & WhatsApp share ready!");
 };
 
 actions.lpVoiceAssist = () => {
