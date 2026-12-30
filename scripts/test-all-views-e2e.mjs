@@ -130,6 +130,10 @@ async function run() {
     "/?view=verifier",
     "/?view=loan-pack",
     "/?view=ecpcgc",
+    "/?view=laborie",
+    "/?view=ledger",
+    "/?view=passport",
+    "/?view=commercial",
     "/?view=mobile",
     "/?view=users",
     "/?view=academy&tab=seamoss",
@@ -156,11 +160,22 @@ async function run() {
           htmlLen: (main?.innerHTML || "").length,
           stuckLoading: txt.includes("Loading GFP-Grow, Finance Prosper"),
           renderGuardHit: txt.includes("Section temporarily unavailable") || txt.includes("encountered a startup issue"),
+          accessRestricted: txt.includes("Access Restricted for Current Role"),
+          hasLoanStudio: Boolean(document.getElementById("gfpLoanPackStudio")),
         };
       })()`);
       if (snap?.hasAF && !snap.stuckLoading && snap.htmlLen >= 200) break;
     }
-    if (!snap?.hasAF || snap.stuckLoading || snap.renderGuardHit || snap.htmlLen < 200 || errors.length) {
+    const needsLoanStudio = rel === "/?view=loan-pack" || rel === "/?view=ecpcgc";
+    if (
+      !snap?.hasAF ||
+      snap.stuckLoading ||
+      snap.renderGuardHit ||
+      snap.accessRestricted ||
+      (needsLoanStudio && !snap.hasLoanStudio) ||
+      snap.htmlLen < 200 ||
+      errors.length
+    ) {
       failures.push({ test: `URL ${rel}`, snap, errors: [...errors] });
     }
   }
@@ -181,9 +196,10 @@ async function run() {
         htmlLen: (main?.innerHTML || "").length,
         stuckLoading: txt.includes("Loading GFP-Grow, Finance Prosper"),
         renderGuardHit: txt.includes("Section temporarily unavailable"),
+        accessRestricted: txt.includes("Access Restricted for Current Role"),
       };
     })()`);
-    if (snap.stuckLoading || snap.renderGuardHit || snap.htmlLen < 200 || errors.length) {
+    if (snap.stuckLoading || snap.renderGuardHit || snap.accessRestricted || snap.htmlLen < 200 || errors.length) {
       failures.push({ test: `Page #${p}`, snap, errors: [...errors] });
     }
   }

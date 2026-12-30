@@ -1741,6 +1741,27 @@ function renderTopBanners() {
     );
   }
 
+  // Open Public Executive Review Quick-Jump Bar (ECCB, ECPCGC, Banks, Credit Unions & Ministries — Fictional Demo Data)
+  if (!state.user && state.userMgmt?.enforceRoleAccess === false) {
+    banners.push(
+      `<div class="af-demo-strip" role="note" aria-label="Open Public Executive Review Mode" style="background:linear-gradient(135deg,#0E233F 0%,#103D30 100%);color:#fff;border:1px solid #C9A23F;">
+        <div class="af-demo-strip-text" style="color:#fff;">
+          <span class="af-demo-pill" style="background:#C9A23F;color:#0D241C;font-weight:900;">🔓 OPEN PUBLIC REVIEW · FICTIONAL DEMO DATA</span>
+          <span style="color:rgba(255,255,255,0.93);">All Banking, Credit Union, ECPCGC Loan, Accounting &amp; ERP features are unlocked for ECCB, Bank &amp; Partner inspection (zero login required; zero real customer data).</span>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <button type="button" style="padding:5px 10px;font-size:11.5px;border-radius:8px;border:none;font-weight:800;background:#E1C77D;color:#0D241C;cursor:pointer;" onclick="__AF.openLoanPack('sldb')">✨ AI Loan &amp; ECPCGC Pack</button>
+          <button type="button" style="padding:5px 10px;font-size:11.5px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;font-weight:700;cursor:pointer;" onclick="__AF.go(16)">🏦 Laborie CU (Emortelle)</button>
+          <button type="button" style="padding:5px 10px;font-size:11.5px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;font-weight:700;cursor:pointer;" onclick="__AF.go(4)">📒 Double-Entry Ledger</button>
+          <button type="button" style="padding:5px 10px;font-size:11.5px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;font-weight:700;cursor:pointer;" onclick="__AF.go(11)">🪪 Farm Passport</button>
+          <button type="button" style="padding:5px 10px;font-size:11.5px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;font-weight:700;cursor:pointer;" onclick="__AF.openBlueGreenTab('verifier_hub')">🛡️ Verifier</button>
+          <button type="button" style="padding:5px 10px;font-size:11.5px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;font-weight:700;cursor:pointer;" onclick="__AF.go(18)">🏢 Commercial V4</button>
+          <button type="button" style="padding:5px 10px;font-size:11.5px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;font-weight:700;cursor:pointer;" onclick="__AF.openUserManagement()">👥 RBAC</button>
+        </div>
+      </div>`
+    );
+  }
+
   // Page 14 (GFP-Grow, Finance Prosper Dashboard) and Page 16 (Laborie Credit Union Demo) render their own dedicated disclaimer banners
   if (state.page === 14) {
     return banners.join("");
@@ -1750,7 +1771,7 @@ function renderTopBanners() {
   if (state.page === 12 || state.page === 16) {
     banners.push(
       `<nav class="af-submod-bar" aria-label="Loans and Credit Union sections">
-        <button type="button" class="${state.page === 12 ? "go" : "ghost"}" onclick="__AF.go(12)">🏛️ Standard Lender &amp; 50-Farm Portfolio</button>
+        <button type="button" class="${state.page === 12 ? "go" : "ghost"}" onclick="__AF.go(12)">✨ AI Loan/ECPCGC &amp; 50-Farm Portfolio</button>
         <button type="button" class="${state.page === 16 ? "go" : "ghost"}" onclick="__AF.go(16)">🏦 Credit Union Edition · Laborie Pilot Demo (EC$1.25M)</button>
         <button type="button" class="ghost" onclick="__AF.go(11)">🪪 Digital Farm Passport →</button>
       </nav>`
@@ -1776,8 +1797,8 @@ function renderTopBanners() {
     }
   }
 
-  // Clean Demo vs. Live separation strip on sub-modules
-  if (!state.user || state.afDemoMode) {
+  // Clean Demo vs. Live separation strip on sub-modules when enforcement is ON
+  if ((!state.user || state.afDemoMode) && state.userMgmt?.enforceRoleAccess !== false) {
     banners.push(
       `<div class="af-demo-strip" role="note" aria-label="Isolated demonstration dataset notice">
         <div class="af-demo-strip-text">

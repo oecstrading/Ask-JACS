@@ -23,7 +23,7 @@ export const GFP_RBAC_ROLES = [
     mfaRequired: false,
     dataScope: "Own Farm & Plots Only",
     summary: "Daily farm ERP, Digital Scale POS, double-entry own ledger, Digital Farm Passport, Marketplace, Climate GIS, Academy & Mobile PWA.",
-    allowedPages: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 17, 19, 20, 21],
+    allowedPages: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 19, 20, 21],
     allowedMobileTabs: ["home", "ask", "cash", "bluegreen", "menu"],
     permissions: {
       askjacs: "full",
@@ -31,7 +31,7 @@ export const GFP_RBAC_ROLES = [
       blue_green: "full",
       finance: "full",
       passport: "full",
-      loans_cu: "none",
+      loans_cu: "scoped",
       marketplace: "full",
       climate: "full",
       academy: "full",
@@ -49,7 +49,7 @@ export const GFP_RBAC_ROLES = [
     mfaRequired: false,
     dataScope: "Own Vessels, Bays & Sea Moss Lots",
     summary: "Blue & Green Economy, Saint Lucia Sea Moss Traceability (10 CTEs & QR), Fisheries trips & crew splits, Water Easy Mode, Marketplace & Cash Book.",
-    allowedPages: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 17, 19, 20, 21],
+    allowedPages: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 17, 19, 20, 21],
     allowedMobileTabs: ["home", "ask", "cash", "bluegreen", "menu"],
     permissions: {
       askjacs: "full",
@@ -57,7 +57,7 @@ export const GFP_RBAC_ROLES = [
       blue_green: "full",
       finance: "full",
       passport: "full",
-      loans_cu: "none",
+      loans_cu: "scoped",
       marketplace: "full",
       climate: "full",
       academy: "full",
@@ -316,11 +316,11 @@ export function createUserManagementState() {
   }
 
   return {
-    enforceRoleAccess: true,
+    enforceRoleAccess: false, // Open Public Executive Review Mode (ECCB / Banks / Credit Unions / Partners) until owner instructs to lock down
     activeTestUserId: null,
     searchQuery: "",
     roleFilter: "all",
-    statusBanner: "",
+    statusBanner: "Open Public Executive Review Mode is active — all 22 banking, ECPCGC loan, Credit Union, accounting & ERP workspaces are unlocked for ECCB, Bank & Partner inspection (fictional demo data only).",
     errorBanner: "",
     policyMatrix,
     users: [
