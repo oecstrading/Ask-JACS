@@ -4,19 +4,19 @@
 export const CLIENT_RELEASE = {
   app: "GFP-Grow, Finance Prosper",
   poweredBy: "The OECS AI Institute",
-  version: "4.6.4",
-  buildId: "20261230-gfp464",
-  cacheName: "gfp-shell-v58",
-  releasedAt: "2026-12-30T03:10:00Z",
+  version: "4.6.5",
+  buildId: "20261230-gfp465",
+  cacheName: "gfp-shell-v59",
+  releasedAt: "2026-12-30T03:18:00Z",
   branch: "agriforte-dev",
   defaultUrl: "https://gfp-oecs.web.app/",
   canonicalUrl: "https://gfp-oecs.web.app/",
   repoUrl: "https://github.com/oecstrading/Ask-JACS",
   publishWorkflowUrl: "https://github.com/oecstrading/Ask-JACS/actions/workflows/publish-platform.yml",
   highlights: [
-    "✍️ Bank-Compliant Digital Signing, Wet-Ink Printing & Direct Bank Email Dispatch (v4.6.4) — Sign any OECS Bank or Credit Union loan application digitally (touch/mouse canvas or typed e-signature with SHA-256 Seal) OR print blank wet-ink branch boxes with Official Bank Use Only stamp, full AML/PEP/FATCA & ECCU Credit Bureau consents, and 1-click Mail App / Gmail Web / RFC 822 .eml delivery.",
-    "📚 Updated Documentation, Brochure, Deck & Training Suite (v4.6.3) — Refreshed Marketing Brochure (PDF), 13-Chapter User Manual (PDF), 20-Slide Executive Presentation (PDF), and 15-Module Academy (53 hrs).",
-    "🔓 Open Public Executive Review Mode & Single Default URL (v4.6.1–v4.6.2) — All 22 workspaces unlocked with fictional demo data exclusively at https://gfp-oecs.web.app/.",
+    "📐 Document, Table & Print Layout Overhaul (v4.6.5) — Eliminated crushed status columns, letter-by-letter text breaks, and card overflows across the Loan & ECPCGC Studio, Checklist, Annex tables, Printable PDFs, User Manual, 20-Slide Deck, and Sea Moss Manual so every document fits cleanly inside the viewing area.",
+    "✍️ Bank-Compliant Digital Signing, Wet-Ink Printing & Direct Bank Email Dispatch (v4.6.4) — Sign any OECS Bank or Credit Union loan application digitally (SHA-256 Seal) OR print wet-ink branch boxes with full AML/PEP/FATCA & ECCU Credit Bureau consents and 1-click Mail/Gmail/.eml delivery.",
+    "📚 Updated v4.6 Documentation, 15-Module Academy & Open Public Executive Review exclusively at https://gfp-oecs.web.app/.",
   ],
 };
 

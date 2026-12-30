@@ -1001,33 +1001,35 @@ export function buildPrintableLoanDossierHtml(pkg) {
   .exec-strip { background:${isDigitallySigned ? "#DCFCE7" : "#FEF3C7"}; border:1px solid ${isDigitallySigned ? "#86EFAC" : "#FCD34D"}; color:${isDigitallySigned ? "#166534" : "#92400E"}; border-radius:8px; padding:7px 12px; font-size:10.5px; font-weight:800; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
   h2 { font-family:Georgia,serif; font-size:14.2px; color:#103D30; border-bottom:2px solid #103D30; padding-bottom:3px; margin:14px 0 7px; }
   h3 { font-size:12px; color:#0E4D64; margin:9px 0 4px; }
-  table { width:100%; border-collapse:collapse; margin:6px 0 11px; font-size:10.8px; }
-  th { background:#103D30; color:#fff; text-align:left; padding:5px 8px; font-size:10.2px; }
-  td { padding:5px 8px; border:1px solid #CFDCD5; vertical-align:top; }
+  table { width:100%; max-width:100%; border-collapse:collapse; table-layout:fixed; margin:6px 0 11px; font-size:10.3px; }
+  th { background:#103D30; color:#fff; text-align:left; padding:5px 7px; font-size:9.8px; white-space:normal; word-break:normal; overflow-wrap:normal; }
+  td { padding:5px 7px; border:1px solid #CFDCD5; vertical-align:top; white-space:normal; word-break:normal; overflow-wrap:break-word; }
   tr:nth-child(even) td { background:#F8FBF9; }
+  tr, .box, .sig-box, .bank-office-box, .seal-banner { break-inside:avoid; page-break-inside:avoid; }
   .kv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid #CFDCD5; margin-bottom:9px; }
-  .kv { padding:5px 8px; border-bottom:1px solid #E2ECE6; border-right:1px solid #E2ECE6; }
+  .kv { padding:5px 8px; border-bottom:1px solid #E2ECE6; border-right:1px solid #E2ECE6; min-width:0; overflow-wrap:break-word; }
   .kv small { display:block; font-size:9.2px; font-weight:800; text-transform:uppercase; color:#4C5F55; }
-  .kv strong { font-size:11.2px; color:#14221B; }
-  .ph { background:#FEF3C7; color:#92400E; padding:1px 4px; border-radius:4px; font-weight:700; }
-  .ok { color:#166534; font-weight:800; }
-  .warn { color:#991B1B; font-weight:800; }
+  .kv strong { font-size:10.8px; color:#14221B; }
+  .ph { background:#FEF3C7; color:#92400E; padding:1px 4px; border-radius:4px; font-weight:700; display:inline-block; }
+  .ok { color:#166534; font-weight:800; white-space:nowrap; }
+  .warn { color:#991B1B; font-weight:800; white-space:nowrap; }
   .box { border:1px solid #C5D9CE; background:#F5FAF7; border-radius:8px; padding:9px 11px; margin:7px 0; }
-  .consent-list { list-style:none; margin:0; padding:0; display:grid; gap:5px; font-size:10.6px; }
+  .consent-list { list-style:none; margin:0; padding:0; display:grid; gap:5px; font-size:10.4px; }
   .consent-list li { display:flex; align-items:flex-start; gap:7px; }
   .chk { display:inline-block; width:14px; height:14px; line-height:13px; text-align:center; border:1.5px solid #103D30; border-radius:3px; font-weight:900; font-size:10px; flex-shrink:0; background:#fff; }
   .sig-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
   .sig-box { border:1.5px solid #103D30; border-radius:8px; padding:9px 11px; background:#fff; }
   .sig-box.signed { border-color:#166534; background:#F8FDF9; }
-  .sig-meta-top { font-size:9.8px; text-transform:uppercase; letter-spacing:0.03em; color:#4C5F55; margin-bottom:4px; }
+  .sig-meta-top { font-size:9.6px; text-transform:uppercase; letter-spacing:0.03em; color:#4C5F55; margin-bottom:4px; }
   .sig-visual { min-height:58px; display:flex; align-items:center; justify-content:center; border-bottom:1px dashed #B5C8BE; margin-bottom:6px; padding:4px; }
   .wetink-space { min-height:54px; }
   .typed-sig { font-family:"Brush Script MT","Segoe Script",Georgia,serif; font-style:italic; font-size:24px; color:#0B2D23; }
-  .sig-meta-foot { font-size:9.8px; color:#23362C; line-height:1.45; }
+  .sig-meta-foot { font-size:9.6px; color:#23362C; line-height:1.45; }
   .bank-office-box { margin-top:12px; border:2px solid #13294B; border-radius:8px; padding:10px 12px; background:#F8FAFC; }
-  .bank-office-box h3 { margin:0 0 6px; color:#13294B; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; }
-  .seal-banner { margin-top:10px; border:1.5px solid #166534; background:#F0FDF4; border-radius:8px; padding:9px 11px; font-size:10.3px; }
+  .bank-office-box h3 { margin:0 0 6px; color:#13294B; font-size:10.8px; text-transform:uppercase; letter-spacing:0.05em; }
+  .seal-banner { margin-top:10px; border:1.5px solid #166534; background:#F0FDF4; border-radius:8px; padding:9px 11px; font-size:10px; overflow-wrap:anywhere; }
   .page-break { page-break-before:always; break-before:page; }
+  @media (max-width: 680px) { .kv-grid, .sig-grid { grid-template-columns:1fr; } }
   @media print { .no-print { display:none !important; } .doc-wrap { max-width:none; margin:0; padding:0; } }
 </style>
 </head>
@@ -1150,6 +1152,7 @@ export function buildPrintableLoanDossierHtml(pkg) {
 
     <h2>ECPCGC Eligibility &amp; 5 C's Underwriting Matrix (ecpcgc.org Standard)</h2>
     <table>
+      <colgroup><col style="width:20%;"><col style="width:32%;"><col style="width:34%;"><col style="width:14%;"></colgroup>
       <thead><tr><th>ECPCGC Criterion (5 C's)</th><th>Official ECPCGC Standard</th><th>Applicant / GFP Verified Value</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td><strong>1. Character &amp; Legal Eligibility</strong></td><td>Commenced operations; Annual revenue &lt; EC$2,000,000; &lt; 50 permanent staff; Not on World Bank Exclusion List</td><td>Revenue: ${fmtXcd(f.annualRevenueXcd)} · Staff: ${a.employeesCount} · Operating: ${a.yearsOperating} yrs · Exclusion Screened</td><td class="${e.checks.revenueEligible && e.checks.staffEligible && e.checks.exclusionPassed ? "ok" : "warn"}">${e.checks.revenueEligible && e.checks.staffEligible && e.checks.exclusionPassed ? "PASS ✅" : "CHECK ⚠️"}</td></tr>
@@ -1162,7 +1165,8 @@ export function buildPrintableLoanDossierHtml(pkg) {
 
     <h2>ECPCGC Annex 1 — Tier 1 Environmental &amp; Social (E&amp;S) Information Form (ESMF Revised 2023)</h2>
     <table>
-      <thead><tr><th>#</th><th>Official ECPCGC Tier 1 Screening Question</th><th style="width:95px;">Response</th></tr></thead>
+      <colgroup><col style="width:6%;"><col style="width:76%;"><col style="width:18%;"></colgroup>
+      <thead><tr><th>#</th><th>Official ECPCGC Tier 1 Screening Question</th><th>Response</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>Does the MSME activity appear on the <strong>World Bank / ECPCGC Exclusion List</strong> (illegal/CITES, banned pesticides, &gt;2.5km drift nets, primary forest logging, forced/child labor)?</td><td><strong>${e.esAnswers.exclusionListConfirmed ? "NO (Cleared)" : "YES (Ineligible)"}</strong></td></tr>
         <tr><td>2</td><td>Does the MSME require a national License or Permit that is currently expired, out-of-date, in bad standing, or revoked?</td><td><strong>${esc(e.esAnswers.permitsExpiredOrRevoked)}</strong></td></tr>
@@ -1190,20 +1194,22 @@ export function buildPrintableLoanDossierHtml(pkg) {
 
     <h2>Annex B — Financial Summary (GFP Chartered Double-Entry Management Draft)</h2>
     <table>
+      <colgroup><col style="width:31%;"><col style="width:19%;"><col style="width:31%;"><col style="width:19%;"></colgroup>
       <thead><tr><th>Annual Operating Metrics</th><th style="text-align:right;">Amount (XCD)</th><th>Balance Sheet Position</th><th style="text-align:right;">Amount (XCD)</th></tr></thead>
       <tbody>
-        <tr><td>Annual Gross Revenue</td><td style="text-align:right;">${fmtXcd(f.annualRevenueXcd)}</td><td>Cash &amp; Bank / CU Balances</td><td style="text-align:right;">${fmtXcd(f.cashOnHandXcd)}</td></tr>
-        <tr><td>Operating Costs &amp; Inputs</td><td style="text-align:right;">${fmtXcd(f.annualExpensesXcd)}</td><td>Total Farm / Enterprise Assets</td><td style="text-align:right;">${fmtXcd(f.totalAssetsXcd)}</td></tr>
-        <tr><td><strong>Net Operating Income (NOI)</strong></td><td style="text-align:right;"><strong>${fmtXcd(f.annualNoiXcd)}</strong></td><td>Total Existing Liabilities</td><td style="text-align:right;">${fmtXcd(f.totalLiabilitiesXcd)}</td></tr>
-        <tr><td>20% Climate-Stressed NOI</td><td style="text-align:right;">${fmtXcd(f.stressedNoiXcd)}</td><td><strong>Owner Equity / Net Worth</strong></td><td style="text-align:right;"><strong>${fmtXcd(f.netWorthXcd)}</strong></td></tr>
+        <tr><td>Annual Gross Revenue</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.annualRevenueXcd)}</td><td>Cash &amp; Bank / CU Balances</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.cashOnHandXcd)}</td></tr>
+        <tr><td>Operating Costs &amp; Inputs</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.annualExpensesXcd)}</td><td>Total Farm / Enterprise Assets</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.totalAssetsXcd)}</td></tr>
+        <tr><td><strong>Net Operating Income (NOI)</strong></td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(f.annualNoiXcd)}</strong></td><td>Total Existing Liabilities</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.totalLiabilitiesXcd)}</td></tr>
+        <tr><td>20% Climate-Stressed NOI</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(f.stressedNoiXcd)}</td><td><strong>Owner Equity / Net Worth</strong></td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(f.netWorthXcd)}</strong></td></tr>
       </tbody>
     </table>
 
     <h2>Annex C — 12-Month Seasonal Cash-Flow Projection (Post-Financing)</h2>
     <table>
+      <colgroup><col style="width:10%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"></colgroup>
       <thead><tr><th>Month</th><th style="text-align:right;">Proj. Revenue</th><th style="text-align:right;">Operating Costs</th><th style="text-align:right;">Total Debt Service</th><th style="text-align:right;">Net Cash Flow</th><th style="text-align:right;">Closing Cash</th></tr></thead>
       <tbody>
-        ${pkg.cashFlow12m.map((r) => `<tr><td>${r.month}</td><td style="text-align:right;">${fmtXcd(r.revenueXcd)}</td><td style="text-align:right;">${fmtXcd(r.opexXcd)}</td><td style="text-align:right;">${fmtXcd(r.debtServiceXcd)}</td><td style="text-align:right;">${fmtXcd(r.netXcd)}</td><td style="text-align:right;"><strong>${fmtXcd(r.closingCashXcd)}</strong></td></tr>`).join("")}
+        ${pkg.cashFlow12m.map((r) => `<tr><td>${r.month}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.revenueXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.opexXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.debtServiceXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(r.netXcd)}</td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(r.closingCashXcd)}</strong></td></tr>`).join("")}
       </tbody>
     </table>
 
@@ -1218,16 +1224,18 @@ export function buildPrintableLoanDossierHtml(pkg) {
 
     <h2>Annex E — Itemized Project Costing &amp; Financing Sources</h2>
     <table>
+      <colgroup><col style="width:44%;"><col style="width:9%;"><col style="width:15%;"><col style="width:16%;"><col style="width:16%;"></colgroup>
       <thead><tr><th>Budget Line Item</th><th style="text-align:right;">Share</th><th style="text-align:right;">Loan Funded</th><th style="text-align:right;">Borrower Equity</th><th style="text-align:right;">Total Cost (XCD)</th></tr></thead>
       <tbody>
-        ${pkg.costLines.map((c) => `<tr><td>${esc(c.item)}</td><td style="text-align:right;">${c.pct}%</td><td style="text-align:right;">${fmtXcd(c.loanFundedXcd)}</td><td style="text-align:right;">${fmtXcd(c.equityFundedXcd)}</td><td style="text-align:right;"><strong>${fmtXcd(c.totalXcd)}</strong></td></tr>`).join("")}
-        <tr style="background:#EFF5F9;font-weight:800;"><td>TOTAL PROJECT BUDGET</td><td style="text-align:right;">100%</td><td style="text-align:right;">${fmtXcd(l.principalXcd)}</td><td style="text-align:right;">${fmtXcd(l.borrowerEquityReqXcd)}</td><td style="text-align:right;">${fmtXcd(l.projectTotalCostXcd)}</td></tr>
+        ${pkg.costLines.map((c) => `<tr><td>${esc(c.item)}</td><td style="text-align:right;white-space:nowrap;">${c.pct}%</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(c.loanFundedXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(c.equityFundedXcd)}</td><td style="text-align:right;white-space:nowrap;"><strong>${fmtXcd(c.totalXcd)}</strong></td></tr>`).join("")}
+        <tr style="background:#EFF5F9;font-weight:800;"><td>TOTAL PROJECT BUDGET</td><td style="text-align:right;white-space:nowrap;">100%</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(l.principalXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(l.borrowerEquityReqXcd)}</td><td style="text-align:right;white-space:nowrap;">${fmtXcd(l.projectTotalCostXcd)}</td></tr>
       </tbody>
     </table>
 
     <h2>Annex F — Official Documentary Checklist (${esc(lender.name)} &amp; ECPCGC)</h2>
     <table>
-      <thead><tr><th>Required Document</th><th style="width:105px;">Status</th><th>Source / Action Required</th></tr></thead>
+      <colgroup><col style="width:44%;"><col style="width:18%;"><col style="width:38%;"></colgroup>
+      <thead><tr><th>Required Document</th><th>Status</th><th>Source / Action Required</th></tr></thead>
       <tbody>
         ${pkg.checklist.map((item) => `<tr><td>${esc(item.doc)}</td><td class="${item.status === "auto" || item.status === "entered" ? "ok" : "warn"}">${item.status === "auto" ? "✅ AUTO-FILLED" : item.status === "entered" ? "✅ ENTERED" : "📎 PLACEHOLDER"}</td><td>${esc(item.source)}</td></tr>`).join("")}
       </tbody>
@@ -1240,7 +1248,8 @@ export function buildPrintableLoanDossierHtml(pkg) {
         <strong class="${gate.compliant ? "ok" : "warn"}">${gate.passedCount}/${gate.totalChecks} Mandatory Requirements Verified</strong>
       </div>
       <table>
-        <thead><tr><th>Bank Compliance Requirement</th><th>Authority / Policy</th><th style="width:85px;">Status</th></tr></thead>
+        <colgroup><col style="width:56%;"><col style="width:28%;"><col style="width:16%;"></colgroup>
+        <thead><tr><th>Bank Compliance Requirement</th><th>Authority / Policy</th><th>Status</th></tr></thead>
         <tbody>
           ${gate.checks.map((chk) => `<tr><td>${esc(chk.label)}</td><td>${esc(chk.requiredFor)}</td><td class="${chk.pass ? "ok" : "warn"}">${chk.pass ? "PASS ✅" : "ACTION ⚠️"}</td></tr>`).join("")}
         </tbody>
@@ -1508,13 +1517,20 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
               <div>
                 <strong style="color:#103D30;">Annex E — Itemized Project Costing (${fmtXcd(l.projectTotalCostXcd)} Total)</strong>
                 <div class="table-wrap" style="margin-top:6px;">
-                  <table class="data-table">
-                    <thead><tr><th>Budget Line</th><th>Share</th><th>Loan Funded</th><th>Equity</th><th>Total (XCD)</th></tr></thead>
+                  <table class="data-table" style="table-layout:fixed;width:100%;">
+                    <colgroup>
+                      <col style="width:44%;">
+                      <col style="width:10%;">
+                      <col style="width:15%;">
+                      <col style="width:15%;">
+                      <col style="width:16%;">
+                    </colgroup>
+                    <thead><tr><th>Budget Line</th><th style="text-align:right;">Share</th><th style="text-align:right;">Loan Funded</th><th style="text-align:right;">Equity</th><th style="text-align:right;">Total (XCD)</th></tr></thead>
                     <tbody>
                       ${pkg.costLines
                         .map(
                           (item) =>
-                            `<tr><td>${esc(item.item)}</td><td>${item.pct}%</td><td>${fmtXcd(item.loanFundedXcd)}</td><td>${fmtXcd(item.equityFundedXcd)}</td><td><strong>${fmtXcd(item.totalXcd)}</strong></td></tr>`
+                            `<tr><td>${esc(item.item)}</td><td class="col-num">${item.pct}%</td><td class="col-num">${fmtXcd(item.loanFundedXcd)}</td><td class="col-num">${fmtXcd(item.equityFundedXcd)}</td><td class="col-num"><strong>${fmtXcd(item.totalXcd)}</strong></td></tr>`
                         )
                         .join("")}
                     </tbody>
@@ -1531,20 +1547,25 @@ export function renderLoanAutoPackPanel(lpState, ctx = {}) {
           `
           : lpState.activeDocTab === "checklist"
           ? `
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <strong style="color:#103D30;">Official Documentary Checklist — ${esc(lender.name)} + ECPCGC</strong>
               <span style="font-size:12px;font-weight:800;color:#166534;">${pkg.completenessPct}% Ready (${pkg.placeholdersRemaining} physical/KYC items to attach)</span>
             </div>
             <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Document Requirement</th><th>Status</th><th>GFP Auto-Fill / Farmer Action</th></tr></thead>
+              <table class="data-table" style="table-layout:fixed;width:100%;">
+                <colgroup>
+                  <col style="width:45%;">
+                  <col style="width:19%;">
+                  <col style="width:36%;">
+                </colgroup>
+                <thead><tr><th>Document Requirement</th><th class="col-nowrap">Status</th><th>GFP Auto-Fill / Farmer Action</th></tr></thead>
                 <tbody>
                   ${pkg.checklist
                     .map(
                       (item) => `<tr>
-                        <td>${esc(item.doc)}</td>
-                        <td><span class="tag" style="background:${item.status === "auto" || item.status === "entered" ? "#DCFCE7;color:#166534" : "#FEF3C7;color:#92400E"}">${item.status === "auto" ? "✅ Auto-Attached" : item.status === "entered" ? "✅ Entered" : "📎 Placeholder"}</span></td>
-                        <td style="font-size:12px;">${esc(item.source)}</td>
+                        <td style="font-size:12.5px;">${esc(item.doc)}</td>
+                        <td class="col-nowrap"><span class="tag" style="background:${item.status === "auto" || item.status === "entered" ? "#DCFCE7;color:#166534" : "#FEF3C7;color:#92400E"}">${item.status === "auto" ? "✅ Auto-Attached" : item.status === "entered" ? "✅ Entered" : "📎 Placeholder"}</span></td>
+                        <td style="font-size:12px;color:#3E5448;">${esc(item.source)}</td>
                       </tr>`
                     )
                     .join("")}
