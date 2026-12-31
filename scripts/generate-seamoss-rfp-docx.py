@@ -448,21 +448,164 @@ def add_cv_certification_box(doc, expert_sig_label, note_text=None):
 # POPULATE ALL 3 KEY EXPERT CV ANNEXES (EXACT FORDY_CV.PDF STRUCTURE)
 # =============================================================================
 
-def append_annex_a1_rufus(doc, page_break=True):
+def append_annex_a1_boland(doc, page_break=True):
     if page_break:
         doc.add_page_break()
     add_cv_banner(
         doc,
-        "ANNEX A1 • CURRICULUM VITAE (KEY EXPERT 1) • CRFM RFP SUBMISSION",
-        'Leandre "Fordy" Rufus',
-        "Rufus Leandre, MBE • Agricultural & Rural Development Specialist • Team Leader (TOR §9.2 & §9.4)",
+        "ANNEX A1 • CURRICULUM VITAE (KEY EXPERT 1 — PROJECT LEAD / TEAM LEADER) • CRFM RFP SUBMISSION",
+        "Tessa Marie Boland",
+        "MSc International Marketing • BSc Chemistry • BRCGS Lead Auditor • Project Lead / Team Leader — Sea Moss Value Chain & Food Safety (TOR §9.2, §9.3 & §9.4)",
     )
     add_cv_meta_table(
         doc,
         [
             [
                 "Proposed Position",
-                "Team Leader — Agricultural Value Chains, Traceability Operations & Extension Lead",
+                "Project Lead / Team Leader — Sea Moss Value Chain, Food Safety (GMP/HACCP) & Traceability Operations",
+                "Firm / Consortium",
+                "OECS Trading & Investment Co. LLC / OECS AI Institute",
+            ],
+            [
+                "Name of Expert",
+                "Tessa Marie Boland",
+                "Email Address",
+                "bolandtm@hotmail.com",
+            ],
+            [
+                "Years of Experience",
+                "25+ Years (Saint Lucia, Windward Islands & UK)",
+                "Telephone / WhatsApp",
+                "+1 (758) 726-5252",
+            ],
+            [
+                "Address / Base",
+                "PO Box GM606, Gablewoods, Vigie, Castries, Saint Lucia",
+                "Nationality",
+                "Saint Lucian (Resident in Saint Lucia)",
+            ],
+        ],
+    )
+    add_cv_section_bar(doc, "1. Professional Profile, Standards Authority & Professional Affiliations")
+    add_cv_bullets(
+        doc,
+        [
+            (
+                "Project Lead & Senior Value-Chain / Food Safety Consultant (25+ Years): ",
+                "Extensive hands-on leadership across manufacturing and primary agricultural/marine value chains throughout Saint Lucia and the Windward Islands—from field production to demanding UK/EU supermarket retail compliance.",
+            ),
+            (
+                "Direct Saint Lucia Sea Moss Leadership: ",
+                "Served as Export Marketing Positioning Specialist on the FAO Sea Moss Value Chain project and directly coached a Saint Lucian sea moss enterprise on Voluntary Sustainability Standards under the ITC Geneva / Caribbean Export Green to Compete programme.",
+            ),
+            (
+                "Accredited Food Safety Auditor & Pedagogical Coach: ",
+                "BRCGS Lead Auditor – Food Safety Issue 9 (2023); ITC Trained Coach in Voluntary Sustainability Standards; COLEAD Sustainability Self-Assessment System (SAS) Coach & Moodle Online Trainer; GlobalG.A.P. Internal QMS Auditor (Saint Lucia National Fair Trade Organisation — 10+ years of annual audits); former GMP Internal Auditor (Sunfresh Ltd).",
+            ),
+        ],
+    )
+    add_cv_section_bar(doc, "2. Education")
+    add_styled_table(
+        doc,
+        ["Period", "Institution", "Degree / Diploma Obtained"],
+        [
+            ["1995–1996", "London South Bank University, London, United Kingdom", "MSc, International Marketing"],
+            ["1986–1989", "University of the West Indies (UWI), St. Augustine Campus, Trinidad & Tobago", "Bachelor of Science (BSc), Natural Sciences (Chemistry Major)"],
+        ],
+        [1.2, 3.0, 3.1],
+    )
+    add_cv_section_bar(doc, "3. Other Relevant Training & Certifications (Directly Mapped to TOR §9.2, §9.3 & §9.4)")
+    add_cv_bullets(
+        doc,
+        [
+            ("BRCGS Lead Auditor — Food Safety Issue 9 (February 2023): ", "International benchmark for traceability, lot coding, allergen/contaminant control, and formal mock-recall verification."),
+            ("Quality Management Systems (ISO 9001) & HACCP Training — ", "Saint Lucia Bureau of Standards (SLBS); Internal Auditor Training — Trinidad & Tobago Bureau of Standards (TTBS)."),
+            ("COLEAD Field Training & Pedagogical Training ", "(Trinidad, June 2025; Guyana, February 2026) & Training in Online Training using Moodle (COLEAD, November 2024)."),
+            ("ITC Trained Coach in Voluntary Sustainability Standards (VSS) & ", "COLEAD Sustainability Self-Assessment System (SAS) Coach (present)."),
+            ("Post-Harvest Fruit, Vegetable & Root Crop Technology Course ", "(Natural Resources Institute, UK); OSH in Manufacturing (SLEF); Resource Management (Caribbean Export); HR Management (SMA); Computer Applications (SALCC)."),
+        ],
+    )
+    add_cv_section_bar(doc, "4. Employment Record (Reverse Chronological Order)")
+    add_styled_table(
+        doc,
+        ["Period", "Employing Organization & Location", "Position Held"],
+        [
+            [
+                "Oct 2020–Present",
+                "Independent Lead Consultant (Castries, Saint Lucia & CARIFORUM — FAO, UNIDO/CROSQ, ITC, CDB/SLBS, GIZ, COLEAD)",
+                "Lead Consultant — Quality Management, Voluntary Standards, Food Safety, Market Compliance & Supply Chain",
+            ],
+            [
+                "Jul 2012–Aug 2020",
+                "Sunfresh Ltd (Saint Lucia)",
+                "General Manager (Directed Production, Quality/GMP Internal Audits, Maintenance, Supply Chain, Purchasing & Sales; 20 staff)",
+            ],
+            [
+                "Apr 2004–Jul 2012",
+                "Winfresh (formerly WIBDECO) (Saint Lucia & Windward Islands)",
+                "Product Manager (Procurement, Supply Contracts, Technical Standards & Traceability Compliance for UK Supermarkets: Waitrose, Sainsbury's, M&S, Tesco)",
+            ],
+            [
+                "Jan 2001–Dec 2003",
+                "Windwards Bananas (Fareham, United Kingdom)",
+                "Key Account & Product Planning Manager (Sainsbury's account, Caribbean supply forecasting, packaging specs & Fair Trade UK launch)",
+            ],
+            [
+                "Oct 1996–Dec 2000",
+                "WIBDECO (UK) (London, United Kingdom)",
+                "Market & Product Development Officer (Pricing negotiations, market intelligence & product development)",
+            ],
+        ],
+        [1.3, 2.7, 3.3],
+    )
+    add_cv_section_bar(doc, "5. Detailed Tasks Assigned & Work Undertaken Mapped to Activity 1.1.2.3")
+    add_cv_project_card(
+        doc,
+        "Project 1: Export Marketing Positioning Specialist — FAO Sea Moss Value Chain",
+        "Year / Location: 2020–2026 | Saint Lucia / Regional  •  Client: Food and Agriculture Organization of the United Nations (FAO)  •  Role: Export Marketing Positioning Specialist",
+        "Conducted specialized value-chain, quality-positioning, and export market compliance advisory for the Caribbean/Saint Lucia sea moss sector, identifying buyer quality specifications, traceability requirements, and value-added product positioning gaps required to enter premium regional and international markets.",
+        "TOR Alignment (§9.2 Team Leader, §9.3 & Products 1, 2, 3, 6): Direct institutional continuity with FAO (BE-CLME+ Co-Implementing Agency) and Saint Lucia's 2026 Sea Moss Value Chain Development Plan.",
+    )
+    add_cv_project_card(
+        doc,
+        "Project 2: Coaching Saint Lucian Sea Moss & CARIFORUM MSMEs on Voluntary Sustainability Standards (Green to Compete)",
+        "Year / Location: 2021–2026 | Saint Lucia & CARIFORUM  •  Client: International Trade Centre (ITC Geneva), Caribbean Export, GIZ, CROSQ, CEDA & UNFSS  •  Role: Lead VSS Coach & Regional Expert",
+        "Coached four CARIFORUM enterprises — specifically including a Saint Lucian sea moss company — on implementing Voluntary Sustainability Standards, chain-of-custody documentation, and export readiness; concurrently served as Regional Expert for CROSQ/UNIDO (2024–2026) developing two regional Voluntary Sustainability Standards (Cocoa & Coconuts) and assessed 24 CARIFORUM MSMEs for UK/EU food-safety & certification compliance (UKTP/ITC).",
+        "TOR Alignment (§9.2, §9.3, §9.4 & Products 2, 3, 6, 7): Direct operational understanding of Saint Lucian sea moss processors, smallholder realities, and international buyer audit requirements.",
+    )
+    add_cv_project_card(
+        doc,
+        "Project 3: Saint Lucia MSME Packaging, Labelling, QMS & UK Supermarket Chain-of-Custody Compliance",
+        "Year / Location: 2004–2024 | Saint Lucia & Windward Islands  •  Client: Saint Lucia Bureau of Standards (SLBS) & CDB; Tolyn Manufacturers Ltd (Vieux Fort); Winfresh/WIBDECO  •  Role: Lead Consultant / Product Manager / GlobalG.A.P. Auditor",
+        "Enhanced packaging and labelling compliance for Saint Lucian MSMEs with SLBS and CDB; built and documented a complete QMS and staff training program in Vieux Fort (Southeast Coast pilot hub); managed multi-island farm-to-UK-supermarket chain-of-custody standards (GlobalG.A.P., M&S Field to Fork, Tesco Nurture, LEAF Marque, Waitrose, Fair Trade); and executed 10+ consecutive years of annual GlobalG.A.P. internal QMS audits in Saint Lucia.",
+        "TOR Alignment (§9.2, §9.3 & Products 3, 5, 6, 8): Directly anchors SLBS sea moss standard alignment, Vieux Fort/Southeast Coast processor coaching, CTE/KDE lot labelling, and BRCGS-grade Mock Recall verification.",
+    )
+    add_cv_section_bar(doc, "6. Languages")
+    add_styled_table(
+        doc,
+        ["Language", "Speaking", "Reading", "Writing"],
+        [["English", "Fluent", "Fluent", "Fluent"]],
+        [3.1, 1.4, 1.4, 1.4],
+    )
+    add_cv_section_bar(doc, "7. Certification & Signatures")
+    add_cv_certification_box(doc, "Tessa Marie Boland, MSc, BSc (Chemistry) — Project Lead")
+
+
+def append_annex_a2_rufus(doc, page_break=True):
+    if page_break:
+        doc.add_page_break()
+    add_cv_banner(
+        doc,
+        "ANNEX A2 • CURRICULUM VITAE (KEY EXPERT 2) • CRFM RFP SUBMISSION",
+        'Leandre "Fordy" Rufus',
+        "Rufus Leandre, MBE • Agricultural & Rural Development Specialist • Extension, Community Mobilization & Participatory ToT Lead (TOR §9.2 & §9.4)",
+    )
+    add_cv_meta_table(
+        doc,
+        [
+            [
+                "Proposed Position",
+                "Agricultural Extension, Community Mobilization, Participatory ToT & Gender/Youth Inclusion Specialist",
                 "Firm / Consortium",
                 "OECS Trading & Investment Co. LLC / OECS AI Institute",
             ],
@@ -500,7 +643,7 @@ def append_annex_a1_rufus(doc, page_break=True):
             ),
             (
                 "RFP Alignment (TOR §9.2 & §9.4): ",
-                "Over 30 years leading national agricultural extension networks (120+ technical staff), rural value-chain modernization, Farmer Field Schools, and participatory community mobilization across Saint Lucia and the OECS — uniquely positioned to lead Department of Fisheries/agency coordination, Southeast Coast producer mobilization (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort), Kwéyòl/inclusive outreach, and national scale-up alignment with NOP-IPFA.",
+                "Over 30 years leading national agricultural extension networks (120+ technical staff), rural value-chain modernization, Farmer Field Schools, and participatory community mobilization across Saint Lucia and the OECS — uniquely positioned to anchor Southeast Coast producer mobilization (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort), Department of Fisheries/agency alignment, Kwéyòl/inclusive ToT workshops, and national scale-up adoption with NOP-IPFA.",
             ),
         ],
     )
@@ -584,149 +727,6 @@ def append_annex_a1_rufus(doc, page_break=True):
         'Leandre "Fordy" Rufus (Rufus Leandre, MBE)',
         "Verify bracketed dates/DOB and exact MSc degree title from Mr. Leandre's official certificate, attach degree copy, and sign prior to CRFM submission.",
     )
-
-
-def append_annex_a2_boland(doc, page_break=True):
-    if page_break:
-        doc.add_page_break()
-    add_cv_banner(
-        doc,
-        "ANNEX A2 • CURRICULUM VITAE (KEY EXPERT 2) • CRFM RFP SUBMISSION",
-        "Tessa Marie Boland",
-        "MSc International Marketing • BSc Chemistry • BRCGS Lead Auditor • FAO Sea Moss Value Chain & Food Safety Specialist (TOR §9.2, §9.3 & §9.4)",
-    )
-    add_cv_meta_table(
-        doc,
-        [
-            [
-                "Proposed Position",
-                "Food Safety (GMP/HACCP), Standards, Sea Moss Value Chain & Participatory ToT Specialist",
-                "Firm / Consortium",
-                "OECS Trading & Investment Co. LLC / OECS AI Institute",
-            ],
-            [
-                "Name of Expert",
-                "Tessa Marie Boland",
-                "Email Address",
-                "bolandtm@hotmail.com",
-            ],
-            [
-                "Years of Experience",
-                "25+ Years (Saint Lucia, Windward Islands & UK)",
-                "Telephone / WhatsApp",
-                "+1 (758) 726-5252",
-            ],
-            [
-                "Address / Base",
-                "PO Box GM606, Gablewoods, Vigie, Castries, Saint Lucia",
-                "Nationality",
-                "Saint Lucian (Resident in Saint Lucia)",
-            ],
-        ],
-    )
-    add_cv_section_bar(doc, "1. Professional Profile, Standards Authority & Professional Affiliations")
-    add_cv_bullets(
-        doc,
-        [
-            (
-                "Lead Value-Chain, Food Safety & Standards Consultant (25+ Years): ",
-                "Extensive hands-on career across manufacturing and primary agricultural/marine value chains throughout Saint Lucia and the Windward Islands—from field production to demanding UK/EU supermarket retail compliance.",
-            ),
-            (
-                "Direct Saint Lucia Sea Moss Experience: ",
-                "Served as Export Marketing Positioning Specialist on the FAO Sea Moss Value Chain project and directly coached a Saint Lucian sea moss enterprise on Voluntary Sustainability Standards under the ITC Geneva / Caribbean Export Green to Compete programme.",
-            ),
-            (
-                "Accredited Food Safety Auditor & Pedagogical Coach: ",
-                "BRCGS Lead Auditor – Food Safety Issue 9 (2023); ITC Trained Coach in Voluntary Sustainability Standards; COLEAD Sustainability Self-Assessment System (SAS) Coach & Moodle Online Trainer; GlobalG.A.P. Internal QMS Auditor (Saint Lucia National Fair Trade Organisation — 10+ years of annual audits); former GMP Internal Auditor (Sunfresh Ltd).",
-            ),
-        ],
-    )
-    add_cv_section_bar(doc, "2. Education")
-    add_styled_table(
-        doc,
-        ["Period", "Institution", "Degree / Diploma Obtained"],
-        [
-            ["1995–1996", "London South Bank University, London, United Kingdom", "MSc, International Marketing"],
-            ["1986–1989", "University of the West Indies (UWI), St. Augustine Campus, Trinidad & Tobago", "Bachelor of Science (BSc), Natural Sciences (Chemistry Major)"],
-        ],
-        [1.2, 3.0, 3.1],
-    )
-    add_cv_section_bar(doc, "3. Other Relevant Training & Certifications (Directly Mapped to TOR §9.3 & §9.4)")
-    add_cv_bullets(
-        doc,
-        [
-            ("BRCGS Lead Auditor — Food Safety Issue 9 (February 2023): ", "International benchmark for traceability, lot coding, allergen/contaminant control, and formal mock-recall verification."),
-            ("Quality Management Systems (ISO 9001) & HACCP Training — ", "Saint Lucia Bureau of Standards (SLBS); Internal Auditor Training — Trinidad & Tobago Bureau of Standards (TTBS)."),
-            ("COLEAD Field Training & Pedagogical Training ", "(Trinidad, June 2025; Guyana, February 2026) & Training in Online Training using Moodle (COLEAD, November 2024)."),
-            ("ITC Trained Coach in Voluntary Sustainability Standards (VSS) & ", "COLEAD Sustainability Self-Assessment System (SAS) Coach (present)."),
-            ("Post-Harvest Fruit, Vegetable & Root Crop Technology Course ", "(Natural Resources Institute, UK); OSH in Manufacturing (SLEF); Resource Management (Caribbean Export); HR Management (SMA); Computer Applications (SALCC)."),
-        ],
-    )
-    add_cv_section_bar(doc, "4. Employment Record (Reverse Chronological Order)")
-    add_styled_table(
-        doc,
-        ["Period", "Employing Organization & Location", "Position Held"],
-        [
-            [
-                "Oct 2020–Present",
-                "Independent Lead Consultant (Castries, Saint Lucia & CARIFORUM — FAO, UNIDO/CROSQ, ITC, CDB/SLBS, GIZ, COLEAD)",
-                "Lead Consultant — Quality Management, Voluntary Standards, Food Safety, Market Compliance & Supply Chain",
-            ],
-            [
-                "Jul 2012–Aug 2020",
-                "Sunfresh Ltd (Saint Lucia)",
-                "General Manager (Directed Production, Quality/GMP Internal Audits, Maintenance, Supply Chain, Purchasing & Sales; 20 staff)",
-            ],
-            [
-                "Apr 2004–Jul 2012",
-                "Winfresh (formerly WIBDECO) (Saint Lucia & Windward Islands)",
-                "Product Manager (Procurement, Supply Contracts, Technical Standards & Traceability Compliance for UK Supermarkets: Waitrose, Sainsbury's, M&S, Tesco)",
-            ],
-            [
-                "Jan 2001–Dec 2003",
-                "Windwards Bananas (Fareham, United Kingdom)",
-                "Key Account & Product Planning Manager (Sainsbury's account, Caribbean supply forecasting, packaging specs & Fair Trade UK launch)",
-            ],
-            [
-                "Oct 1996–Dec 2000",
-                "WIBDECO (UK) (London, United Kingdom)",
-                "Market & Product Development Officer (Pricing negotiations, market intelligence & product development)",
-            ],
-        ],
-        [1.3, 2.7, 3.3],
-    )
-    add_cv_section_bar(doc, "5. Detailed Tasks Assigned & Work Undertaken Mapped to Activity 1.1.2.3")
-    add_cv_project_card(
-        doc,
-        "Project 1: Export Marketing Positioning Specialist — FAO Sea Moss Value Chain",
-        "Year / Location: 2020–2026 | Saint Lucia / Regional  •  Client: Food and Agriculture Organization of the United Nations (FAO)  •  Role: Export Marketing Positioning Specialist",
-        "Conducted specialized value-chain, quality-positioning, and export market compliance advisory for the Caribbean/Saint Lucia sea moss sector, identifying buyer quality specifications, traceability requirements, and value-added product positioning gaps required to enter premium regional and international markets.",
-        "TOR Alignment (§9.2, §9.3 & Products 2, 3, 6): Direct institutional continuity with FAO (BE-CLME+ Co-Implementing Agency) and Saint Lucia's 2026 Sea Moss Value Chain Development Plan.",
-    )
-    add_cv_project_card(
-        doc,
-        "Project 2: Coaching Saint Lucian Sea Moss & CARIFORUM MSMEs on Voluntary Sustainability Standards (Green to Compete)",
-        "Year / Location: 2021–2026 | Saint Lucia & CARIFORUM  •  Client: International Trade Centre (ITC Geneva), Caribbean Export, GIZ, CROSQ, CEDA & UNFSS  •  Role: Lead VSS Coach & Regional Expert",
-        "Coached four CARIFORUM enterprises — specifically including a Saint Lucian sea moss company — on implementing Voluntary Sustainability Standards, chain-of-custody documentation, and export readiness; concurrently served as Regional Expert for CROSQ/UNIDO (2024–2026) developing two regional Voluntary Sustainability Standards (Cocoa & Coconuts) and assessed 24 CARIFORUM MSMEs for UK/EU food-safety & certification compliance (UKTP/ITC).",
-        "TOR Alignment (§9.3, §9.4 & Products 2, 3, 6, 7): Direct operational understanding of Saint Lucian sea moss processors, smallholder realities, and international buyer audit requirements.",
-    )
-    add_cv_project_card(
-        doc,
-        "Project 3: Saint Lucia MSME Packaging, Labelling, QMS & UK Supermarket Chain-of-Custody Compliance",
-        "Year / Location: 2004–2024 | Saint Lucia & Windward Islands  •  Client: Saint Lucia Bureau of Standards (SLBS) & CDB; Tolyn Manufacturers Ltd (Vieux Fort); Winfresh/WIBDECO  •  Role: Lead Consultant / Product Manager / GlobalG.A.P. Auditor",
-        "Enhanced packaging and labelling compliance for Saint Lucian MSMEs with SLBS and CDB; built and documented a complete QMS and staff training program in Vieux Fort (Southeast Coast pilot hub); managed multi-island farm-to-UK-supermarket chain-of-custody standards (GlobalG.A.P., M&S Field to Fork, Tesco Nurture, LEAF Marque, Waitrose, Fair Trade); and executed 10+ consecutive years of annual GlobalG.A.P. internal QMS audits in Saint Lucia.",
-        "TOR Alignment (§9.2, §9.3 & Products 3, 5, 6): Directly anchors SLBS sea moss standard alignment, Vieux Fort/Southeast Coast processor coaching, CTE/KDE lot labelling, and BRCGS-grade Mock Recall verification.",
-    )
-    add_cv_section_bar(doc, "6. Languages")
-    add_styled_table(
-        doc,
-        ["Language", "Speaking", "Reading", "Writing"],
-        [["English", "Fluent", "Fluent", "Fluent"]],
-        [3.1, 1.4, 1.4, 1.4],
-    )
-    add_cv_section_bar(doc, "7. Certification & Signatures")
-    add_cv_certification_box(doc, "Tessa Marie Boland, MSc, BSc (Chemistry)")
 
 
 def append_annex_a3_john(doc, page_break=True):
@@ -912,6 +912,7 @@ def build_full_proposal_docx():
         "Submitted to: Caribbean Regional Fisheries Mechanism (CRFM) Secretariat / BE-CLME+ PMU (Executing Agency), "
         "in partnership with CAF, FAO, and the Department of Fisheries of Saint Lucia.\n"
         "Submitted by: The OECS Trading & Investment Company LLC in Technical Partnership with The OECS AI Institute.\n"
+        "Key Experts (Annexes A1–A3): Tessa Marie Boland, MSc (Project Lead / Team Leader)  •  Leandre \"Fordy\" Rufus, MBE  •  B. Cuthbert John, PMP\n"
         "Live Evaluation Proof-of-Concept (ST-02): https://gfp-oecs.web.app/?view=seamoss"
     )
     r2.font.size = Pt(9.4)
@@ -938,25 +939,25 @@ def build_full_proposal_docx():
     p.paragraph_format.line_spacing = 1.16
     p.add_run(
         "We have thoroughly reviewed the BE-CLME+ Terms of Reference for Activity 1.1.2.3 and all seven CRFM "
-        "Clarification Responses (ST-01 through ST-07). Our Saint Lucia- and OECS-rooted consortium brings an "
-        "extraordinary, directly relevant combination of live software readiness, 30+ years of Saint Lucia "
-        "agricultural extension leadership, direct FAO Saint Lucia Sea Moss Value Chain & BRCGS/HACCP/SLBS "
-        "standards mastery, and 35+ years of PMP digital systems architecture:"
+        "Clarification Responses (ST-01 through ST-07). Led by Saint Lucia-based Project Lead Ms. Tessa Marie Boland, "
+        "MSc, BSc (Chemistry), our consortium combines direct FAO Saint Lucia Sea Moss Value Chain & BRCGS/HACCP/SLBS "
+        "standards mastery, 30+ years of Saint Lucia agricultural extension leadership, and 35+ years of PMP digital "
+        "systems architecture:"
     )
     add_cv_bullets(
         doc,
         [
             (
-                "1. Direct FAO Sea Moss Value Chain & BRCGS/SLBS Standards Mastery (Tessa Marie Boland, MSc, BSc Chemistry — Annex A2): ",
-                "Served directly as Export Marketing Positioning Specialist on the FAO Sea Moss Value Chain, coached a Saint Lucian sea moss company under the ITC/Caribbean Export Green-to-Compete Voluntary Sustainability Standards programme, led SLBS/CDB packaging & labelling upgrades in Saint Lucia, and holds BRCGS Lead Auditor (Food Safety Issue 9), SLBS QMS ISO 9001 & HACCP, 10+ years GlobalG.A.P. Internal Auditing, and COLEAD Pedagogical ToT credentials.",
+                "1. Project Lead with Direct FAO Sea Moss Value Chain & BRCGS Mastery (Tessa Marie Boland, MSc, BSc Chemistry — Annex A1): ",
+                "Project Lead / Team Leader who served directly as Export Marketing Positioning Specialist on the FAO Sea Moss Value Chain, coached a Saint Lucian sea moss company under the ITC/Caribbean Export Green-to-Compete Voluntary Sustainability Standards programme, led SLBS/CDB packaging & labelling upgrades in Saint Lucia, and holds BRCGS Lead Auditor (Food Safety Issue 9), SLBS QMS ISO 9001 & HACCP, 10+ years GlobalG.A.P. Internal Auditing, and COLEAD Pedagogical ToT credentials.",
             ),
             (
                 "2. Live Working Sea Moss PoC + Zero-Fee Internal ISO QR (B. Cuthbert John, PMP — Annex A3): ",
                 "Working Saint Lucia Sea Moss Traceability Proof-of-Concept is already live (https://gfp-oecs.web.app/?view=seamoss) covering Praslin, Savannes Bay (PSEPA), Eau Piquant, and Vieux Fort across all 10 CTE stages, with an internal pure-JS ISO/IEC 18004 QR generator (US$0/yr recurring fee), sub-second mock recall, Zero-PII buyer verification, and 100% unencumbered open handover to CRFM & Department of Fisheries (ST-02 & ST-03).",
             ),
             (
-                '3. Deep Saint Lucia Coastal Mobilization & Kwéyòl/Offline Inclusion (Leandre "Fordy" Rufus, MBE — Annex A1): ',
-                "Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia), FAO Consultant, and 30+ yr veteran leading a hybrid system combining true offline-first PWA mobile capture (exceeding ST-07) with matched waterproof paper CTE field pads, Saint Lucian Kwéyòl voice/visual guides, and zero-typing Water Mode for women-led collectives, youth, and older coastal growers.",
+                '3. Deep Saint Lucia Coastal Mobilization & Kwéyòl/Offline Inclusion (Leandre "Fordy" Rufus, MBE — Annex A2): ',
+                "Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia), FAO Consultant, and 30+ yr veteran anchoring our hybrid system combining true offline-first PWA mobile capture (exceeding ST-07) with matched waterproof paper CTE field pads, Saint Lucian Kwéyòl voice/visual guides, and zero-typing Water Mode for women-led collectives, youth, and older coastal growers.",
             ),
         ],
     )
@@ -978,11 +979,11 @@ def build_full_proposal_docx():
     cr1.font.size = Pt(9.0)
     cr1.font.color.rgb = CV_DARK
     cr2 = cp.add_run(
-        "During Inception (Month 0.5), Mr. Rufus and Ms. Boland—leveraging existing working relationships across "
-        "Saint Lucia's public and private sectors—will coordinate directly with the Department of Fisheries, FISHAdapt, "
-        "GCAF Project, Export Saint Lucia, Saint Lucia Bureau of Standards (SLBS), and PSEPA management authorities "
-        "to harmonize operator IDs, SLBS packaging/labelling & GMP/HACCP checklists, and stakeholder consultations so "
-        "zero consultation fatigue occurs."
+        "During Inception (Month 0.5), Project Lead Ms. Boland and Senior Extension Specialist Mr. Rufus—leveraging "
+        "existing working relationships across Saint Lucia's public and private sectors—will coordinate directly with "
+        "the Department of Fisheries, FISHAdapt, GCAF Project, Export Saint Lucia, Saint Lucia Bureau of Standards "
+        "(SLBS), and PSEPA management authorities to harmonize operator IDs, SLBS packaging/labelling & GMP/HACCP "
+        "checklists, and stakeholder consultations so zero consultation fatigue occurs."
     )
     cr2.font.size = Pt(9.0)
     cr2.font.color.rgb = INK
@@ -1000,14 +1001,14 @@ def build_full_proposal_docx():
         [
             [
                 "Product 1\nInception Report & Work Plan",
-                "Convene joint inception meeting with CRFM/PMU & Saint Lucia Department of Fisheries; align scope with NOP-IPFA (2025), 2026 Value Chain Roadmap, FISHAdapt & GCAF; confirm Southeast Coast pilot sites (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort), stakeholder consultation protocol, and PMP risk/contingency matrix.",
-                "Lead: L. Rufus, MBE\nCo: B. C. John & T. M. Boland",
+                "Convene joint inception meeting with CRFM/PMU & Saint Lucia Department of Fisheries under Project Lead Ms. Boland; align scope with NOP-IPFA (2025), 2026 Value Chain Roadmap, FISHAdapt & GCAF; confirm Southeast Coast pilot sites (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort), stakeholder consultation protocol, and PMP risk/contingency matrix.",
+                "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
                 "M 0.5",
                 "15%",
             ],
             [
                 "Product 2\nBaseline / Gap Assessment & Value Chain Map",
-                "Field Mission #1 across Saint Lucia's Southeast Coast: map all 10 stages (site → cultivation → harvest → aggregation → washing → drying → storage → processing → packaging → market) for Eucheuma cottonii & native Gracilaria across dried moss, gel, powder, drinks, capsules & cosmetics. Ms. Boland leads the food-safety (GMP/HACCP), SLBS labelling, UK/EU/US export compliance & market-pathway gap audit, building directly on her FAO Sea Moss Value Chain & ITC Green-to-Compete work.",
+                "Field Mission #1 across Saint Lucia's Southeast Coast: map all 10 stages (site → cultivation → harvest → aggregation → washing → drying → storage → processing → packaging → market) for Eucheuma cottonii & native Gracilaria across dried moss, gel, powder, drinks, capsules & cosmetics. Ms. Boland leads the value-chain, food-safety (GMP/HACCP), SLBS labelling, and UK/EU/US export compliance gap audit, building directly on her FAO Sea Moss Value Chain & ITC Green-to-Compete work.",
                 "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
                 "M 2.5",
                 "20% (P2+P3)",
@@ -1015,7 +1016,7 @@ def build_full_proposal_docx():
             [
                 "Product 3\nTraceability Protocol & SOPs",
                 "Deliver standardized CTE/KDE Matrix, Data Dictionary, deterministic coding rules (SLU-OP-*, SLU-RAW-*, SLU-AGG-*, SLU-VA-*), chain-of-custody transfer SOPs, BRCGS/GMP/HACCP drying-moisture & sanitation checkpoints, SLBS packaging/labelling integration, Zero-PII public QR confidentiality rules, and matched waterproof paper backup pads.",
-                "Lead: T. M. Boland & L. Rufus\nCo: B. C. John",
+                "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
                 "M 2.5",
                 "(incl. above)",
             ],
@@ -1029,28 +1030,28 @@ def build_full_proposal_docx():
             [
                 "Product 5\nEquipment Specs (3+ Suppliers) & Field Pilot",
                 "Submit finalized minor-equipment specs + 3-supplier quotes (thermal QR printers, waterproof synthetic labels, IP65 scales, rugged tablets, moisture/pH kits, waterproof CTE pads) for CRFM/PMU RFQ procurement. Deploy across real Praslin, Savannes Bay, Eau Piquant & Vieux Fort cultivation, drying, value-added processing, hospitality & export batches; hand over inventoried equipment to Department of Fisheries.",
-                "Lead: L. Rufus & B. C. John\nCo: T. M. Boland",
+                "Lead: T. M. Boland & B. C. John\nCo: L. Rufus",
                 "M 6.5",
                 "15% (P5+P7)",
             ],
             [
                 "Product 7\nCapacity Building & Training-of-Trainers (ToT)",
-                "Deliver hands-on practical ToT workshops for DoF officers, SLBS/Export SLU staff, cooperative leaders, women & youth producers using actual pilot tablets, scales, QR printers, and Kwéyòl/visual SOP guides. Ms. Boland brings certified COLEAD Pedagogical Field Training & Moodle e-learning design paired with Mr. Rufus's 30+ years of Saint Lucia Farmer Field School facilitation—producing gender-disaggregated attendance logs, competency assessments, and refresher SOPs.",
-                "Lead: T. M. Boland & L. Rufus\nCo: B. C. John",
+                "Deliver hands-on practical ToT workshops for DoF officers, SLBS/Export SLU staff, cooperative leaders, women & youth producers using actual pilot tablets, scales, QR printers, and Kwéyòl/visual SOP guides. Mr. Rufus leads Saint Lucia Farmer Field School mobilization & inclusive rural outreach alongside Ms. Boland's certified COLEAD Pedagogical Field Training & Moodle e-learning design—producing gender-disaggregated attendance logs, competency assessments, and refresher SOPs.",
+                "Lead: L. Rufus & T. M. Boland\nCo: B. C. John",
                 "M 6.5",
                 "(incl. above)",
             ],
             [
                 "Product 6\nFinal Evaluation, Mock Recall & Scale-Up Roadmap",
-                "Coordinate formal Mock Recall Drill (TOR §3.6) with DoF, SLBS & producers—audited by Ms. Boland (BRCGS Issue 9 Lead Auditor) to verify trace-back/trace-forward speed, KDE completeness, lot-split integrity, simulated product withdrawal, and CAPA corrective actions. Convene participatory stakeholder evaluation (Field Mission #2) and deliver Costed National Scale-Up Roadmap linking DoF registration, SLBS national sea moss standard, GMP/HACCP certification, UK/EU/US market access, and sustainable financing.",
-                "Lead: L. Rufus & T. M. Boland\nCo: B. C. John",
+                "Coordinate formal Mock Recall Drill (TOR §3.6) with DoF, SLBS & producers—led and audited by Ms. Boland (BRCGS Issue 9 Lead Auditor) to verify trace-back/trace-forward speed, KDE completeness, lot-split integrity, simulated product withdrawal, and CAPA corrective actions. Convene participatory stakeholder evaluation (Field Mission #2) with Mr. Rufus and deliver Costed National Scale-Up Roadmap linking DoF registration, SLBS national sea moss standard, GMP/HACCP certification, UK/EU/US market access, and sustainable financing.",
+                "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
                 "M 7.5",
                 "25%",
             ],
             [
                 "Product 8\nComms Products & Final Handover Report",
                 "Deliver CRFM-formatted Final Technical Report (editable Word), Executive Policy Brief, PowerPoint deck, producer visual/Kwéyòl quick-reference infographics, and complete unencumbered open-format handover package (datasets, CSV/JSON schemas, source/config files, QR coding specs & user manuals) to CRFM & Department of Fisheries.",
-                "Lead: B. C. John & L. Rufus\nCo: T. M. Boland",
+                "Lead: T. M. Boland & B. C. John\nCo: L. Rufus",
                 "M 8.0",
                 "10%",
             ],
@@ -1075,7 +1076,7 @@ def build_full_proposal_docx():
             ["P3: Standardized CTE/KDE Traceability Protocol, Coding & SOPs", "", "●", "◐", "", "", "", "", ""],
             ["P4: Offline PWA Digital/Hybrid Prototype, Internal ISO QR & Manuals", "", "", "●", "◐", "", "", "", ""],
             ["P5: 3-Supplier Equipment Specs & Southeast Coast Field Pilot", "", "", "◐", "●", "●", "●", "◐", ""],
-            ["P7: Practical ToT Workshops (COLEAD/FFS), Kwéyòl Guides & Assessments", "", "", "", "●", "●", "●", "", ""],
+            ["P7: Practical ToT Workshops (FFS/COLEAD), Kwéyòl Guides & Assessments", "", "", "", "●", "●", "●", "", ""],
             ["P6: Formal Mock Recall Audit (BRCGS), Mission #2 & Scale-Up Roadmap", "", "", "", "", "", "◐", "●", "◐"],
             ["P8: Final Technical Report, Comms Products & Open CRFM/DoF Handover", "", "", "", "", "", "", "◐", "●"],
         ],
@@ -1093,10 +1094,10 @@ def build_full_proposal_docx():
         ["TOR §9 Requirement", "Assigned Key Expert(s)", "Verified Qualifications & Direct Saint Lucia / Sea Moss Evidence", "TOR Match"],
         [
             [
-                "§9.2 Team Leader / Value Chain & Traceability\nMSc+, 7+ yrs Caribbean agri-food/aquaculture value chains, CTE/KDE & SOPs",
-                'Leandre "Fordy" Rufus, MBE (Annex A1)\nCo-Lead: Tessa Marie Boland, MSc (Annex A2)',
-                "Rufus: MSc (University of Reading), 30+ yrs experience; MBE (2020) for services to agriculture; Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia); FAO Consultant; ESIA/ESMP specialist.\nBoland: MSc International Marketing (UK) + BSc Chemistry (UWI); 25+ yrs Windward Islands field-to-UK retail value chains; FAO Sea Moss Value Chain Export Marketing Positioning Specialist; coached a Saint Lucian sea moss company (ITC/Caribbean Export).",
-                "EXCEEDS\n(30+/25+ yrs)",
+                "§9.2 Project Lead / Team Leader — Value Chain & Traceability\nMSc+, 7+ yrs Caribbean agri-food/aquaculture value chains, CTE/KDE & SOPs",
+                'Tessa Marie Boland, MSc, BSc (Chem) (Project Lead — Annex A1)\nSupported by: Leandre "Fordy" Rufus, MBE (Annex A2)',
+                "Boland: MSc International Marketing (UK) + BSc Chemistry (UWI); 25+ yrs Windward Islands field-to-UK retail value chains; FAO Sea Moss Value Chain Export Marketing Positioning Specialist; coached a Saint Lucian sea moss company (ITC/Caribbean Export); BRCGS Issue 9 Lead Auditor; 10+ yrs GlobalG.A.P. Internal Auditor.\nRufus: MSc (University of Reading), 30+ yrs experience; MBE (2020); Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia); FAO Consultant; ESIA/ESMP specialist.",
+                "EXCEEDS\n(25+/30+ yrs)",
             ],
             [
                 "§9.2 Information Systems / Digital Traceability Specialist\nIS/CS or equivalent, 5+ yrs offline mobile, QR/batch DB & handover",
@@ -1106,14 +1107,14 @@ def build_full_proposal_docx():
             ],
             [
                 "§9.3 Food Safety & Quality Assurance (GMP/HACCP)\nGMP/HACCP, standards, certification & lab/testing alignment",
-                "Tessa Marie Boland, MSc, BSc (Chem)\n(Food Safety, Standards & Sea Moss Specialist — Annex A2)",
+                "Tessa Marie Boland, MSc, BSc (Chem)\n(Project Lead & Food Safety / Standards Lead — Annex A1)",
                 "BRCGS Lead Auditor – Food Safety Issue 9 (Feb 2023); QMS ISO 9001 (SLBS); HACCP Training (SLBS); Internal Auditor (TTBS); former GMP Internal Auditor (Sunfresh Ltd, GM 2012–2020); 10+ yrs Annual GlobalG.A.P. Internal QMS Auditor (St. Lucia National Fair Trade Org.); CROSQ/UNIDO Regional Expert on Voluntary Sustainability Standards (2024–2026); SLBS/CDB Saint Lucia MSME Packaging & Labelling trainer; UK/EU market compliance auditor (24 CARIFORUM MSMEs for ITC/UKTP).",
                 "100% EXACT\nMATCH",
             ],
             [
                 "§9.4 Participatory Stakeholder Engagement, ToT & Gender/Youth Inclusion\nAccessible to women, youth, co-ops & smallholders",
-                'Leandre "Fordy" Rufus, MBE & Tessa Marie Boland, MSc\n(+ Local SLU Field Support)',
-                "Rufus: 15+ yrs leading national Saint Lucia agricultural extension networks (120+ staff), Farmer Field Schools, and Kwéyòl/inclusive rural outreach (including Vision-First accessibility design).\nBoland: Certified COLEAD Pedagogical Field Trainer (Trinidad Jun 2025, Guyana Feb 2026), COLEAD Sustainability Self-Assessment System (SAS) Coach, COLEAD Moodle Online Training Specialist (Nov 2024), and ITC Voluntary Sustainability Standards Coach working directly with Saint Lucian women- and youth-led sea moss MSMEs.",
+                'Leandre "Fordy" Rufus, MBE (Lead — Annex A2) & Tessa Marie Boland, MSc (Co-Lead — Annex A1)\n(+ Local SLU Field Support)',
+                "Rufus: 30+ yrs leading national Saint Lucia agricultural extension networks (120+ staff), Farmer Field Schools, ESIA/ESMP rural consultations, and Kwéyòl/inclusive rural outreach (including Vision-First accessibility design).\nBoland: Certified COLEAD Pedagogical Field Trainer (Trinidad Jun 2025, Guyana Feb 2026), COLEAD Sustainability Self-Assessment System (SAS) Coach, COLEAD Moodle Online Training Specialist (Nov 2024), and ITC Voluntary Sustainability Standards Coach working directly with Saint Lucian women- and youth-led sea moss MSMEs.",
                 "100%\nCERTIFIED",
             ],
         ],
@@ -1134,13 +1135,13 @@ def build_full_proposal_docx():
         [
             {"style": "subhead_a", "cells": ["A. Professional Fees (Tax-Inclusive — Exact TOR Allocation)", "", "US$90,400.00"]},
             [
-                'Key Expert 1: Leandre "Fordy" Rufus, MBE — Team Leader, Value Chains & Stakeholder Extension (Annex A1)',
-                "52 person-days @ US$550/day (Inception, Mission #1/#2, Co-ops, ToT, Evaluation)",
+                "Key Expert 1 (Project Lead / Team Leader): Tessa Marie Boland, MSc — Project Lead, Sea Moss Value Chain, Food Safety (GMP/HACCP) & Standards Lead (Annex A1)",
+                "52 person-days @ US$550/day (Inception, Baseline, SOPs/SLBS, BRCGS Mock Recall, Roadmap)",
                 "28,600.00",
             ],
             [
-                "Key Expert 2: Tessa Marie Boland, MSc — Food Safety (GMP/HACCP), Standards, Sea Moss Value Chain & ToT (Annex A2)",
-                "52 person-days @ US$550/day (Baseline, SOPs/SLBS, BRCGS Mock Recall, COLEAD ToT, Roadmap)",
+                'Key Expert 2: Leandre "Fordy" Rufus, MBE — Agricultural Extension, Community Engagement, Participatory ToT & Gender/Youth Specialist (Annex A2)',
+                "52 person-days @ US$550/day (Mission #1/#2, Co-op Mobilization, FFS/Kwéyòl ToT, Evaluation)",
                 "28,600.00",
             ],
             [
@@ -1197,7 +1198,7 @@ def build_full_proposal_docx():
         [
             (
                 "Declaration of Availability & No Conflict of Interest: ",
-                'OECS Trading & Investment Company LLC and The OECS AI Institute formally declare that all three named Key Experts (Leandre "Fordy" Rufus, MBE; Tessa Marie Boland, MSc; and B. Cuthbert John, PMP) are fully available for the 8-month consultancy window, hold no conflict of interest with CRFM, CAF, FAO, GEF, or Saint Lucia sea moss commercial buyers/equipment vendors, and accept CRFM\'s 3-week review and 2-week revision acceptance schedule (TOR §8.1).',
+                'OECS Trading & Investment Company LLC and The OECS AI Institute formally declare that all three named Key Experts (Project Lead Tessa Marie Boland, MSc; Leandre "Fordy" Rufus, MBE; and B. Cuthbert John, PMP) are fully available for the 8-month consultancy window, hold no conflict of interest with CRFM, CAF, FAO, GEF, or Saint Lucia sea moss commercial buyers/equipment vendors, and accept CRFM\'s 3-week review and 2-week revision acceptance schedule (TOR §8.1).',
             ),
             (
                 "Open Handover & CRFM / DoF Ownership Commitment (ST-03): ",
@@ -1216,8 +1217,8 @@ def build_full_proposal_docx():
     rs2.font.color.rgb = INK
 
     # Append All 3 Standardized Key Expert CV Annexes (Exact Fordy_CV.pdf Format)
-    append_annex_a1_rufus(doc, page_break=True)
-    append_annex_a2_boland(doc, page_break=True)
+    append_annex_a1_boland(doc, page_break=True)
+    append_annex_a2_rufus(doc, page_break=True)
     append_annex_a3_john(doc, page_break=True)
 
     out_path = os.path.join(PUBLIC_DOCS, "GFP_CRFM_Sea_Moss_RFP_Proposal_and_Key_Expert_CVs.docx")
@@ -1231,8 +1232,8 @@ def build_cvs_only_docx():
     doc = create_doc(
         "CRFM BE-CLME+ Activity 1.1.2.3 (Saint Lucia Sea Moss Traceability)  |  Key Expert CV Annexes A1–A3  |  OECS Trading & Investment Co. LLC"
     )
-    append_annex_a1_rufus(doc, page_break=False)
-    append_annex_a2_boland(doc, page_break=True)
+    append_annex_a1_boland(doc, page_break=False)
+    append_annex_a2_rufus(doc, page_break=True)
     append_annex_a3_john(doc, page_break=True)
 
     out_path = os.path.join(PUBLIC_DOCS, "GFP_CRFM_Key_Expert_CV_Annexes_A1_A3.docx")
