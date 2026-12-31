@@ -3,49 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AskJACS · Chief Architect Mobile Phone UI Blueprint</title>
+  <title>GFP-Grow, Finance Prosper v4.6.6 · Interactive 16-Screen Mobile Phone Blueprint</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --background: #f8f9f5;
-      --card: #ffffff;
-      --foreground: #14221b;
-      --muted-foreground: #4c5f55;
-      --border: #d9e2da;
-      --primary: #124838;
+      --bg: #F4F5EF;
+      --card: #FFFFFF;
+      --ink: #14221B;
+      --muted: #4C5F55;
+      --border: #D5E2DA;
+      --forest: #103D30;
+      --navy: #13294B;
+      --teal: #0E4D64;
+      --gold: #C9A23F;
+      --gold-soft: #F4DFA2;
     }
-    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
+    body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
     .font-editorial { font-family: "Fraunces", Georgia, serif !important; }
-  </style>
-
-  <style>
-    .font-editorial { font-family: Georgia, "Times New Roman", serif; }
     .phone-bezel {
-      width: 372px;
+      width: 382px;
       max-width: 100%;
-      border-radius: 44px;
+      border-radius: 46px;
       padding: 12px;
-      background: linear-gradient(155deg, #1b2420 0%, #0d1411 60%, #1d2824 100%);
-      box-shadow: 0 24px 60px rgba(8, 28, 22, 0.34), inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+      background: linear-gradient(155deg, #1a2722 0%, #0a1410 55%, #162a2c 100%);
+      box-shadow: 0 26px 64px rgba(10, 32, 26, 0.36), inset 0 0 0 2px rgba(225, 199, 125, 0.22);
     }
     .phone-screen {
-      background: #f8f9f5;
-      color: #14221b;
-      border-radius: 34px;
+      background: #F4F5EF;
+      color: #14221B;
+      border-radius: 36px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      height: 740px;
+      height: 756px;
       position: relative;
-      border: 1px solid rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(0, 0, 0, 0.2);
     }
     .phone-notch {
       width: 112px;
-      height: 24px;
-      background: #0d1411;
+      height: 22px;
+      background: #0a1410;
       border-radius: 999px;
       margin: 0 auto;
     }
@@ -55,1246 +55,1132 @@
       -webkit-overflow-scrolling: touch;
     }
     .phone-scroll::-webkit-scrollbar { width: 4px; }
-    .phone-scroll::-webkit-scrollbar-thumb { background: rgba(18, 72, 56, 0.25); border-radius: 999px; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: rgba(16, 61, 48, 0.26); border-radius: 999px; }
+    .step-pill { white-space: nowrap; }
     .step-pill.active {
-      background: #124838;
-      color: #ffffff;
-      border-color: #124838;
+      background: #103D30;
+      color: #FFFFFF;
+      border-color: #103D30;
     }
     .bnav-btn.active {
-      color: #124838;
-      background: #e9f3e6;
-      font-weight: 700;
+      color: #103D30;
+      background: #E7F3EC;
+      font-weight: 800;
     }
     .wa-bg {
-      background-color: #ece5dd;
-      background-image: radial-gradient(rgba(18, 72, 56, 0.06) 1px, transparent 1px);
+      background-color: #ECE5DD;
+      background-image: radial-gradient(rgba(16, 61, 48, 0.06) 1px, transparent 1px);
       background-size: 16px 16px;
     }
     .mini-phone {
       border-radius: 26px;
       padding: 7px;
-      background: #131c18;
-      box-shadow: 0 10px 26px rgba(8, 28, 22, 0.18);
+      background: #101d18;
+      box-shadow: 0 10px 26px rgba(8, 28, 22, 0.16);
     }
     .mini-screen {
-      background: #f8f9f5;
-      color: #14221b;
+      background: #F4F5EF;
+      color: #14221B;
       border-radius: 20px;
       overflow: hidden;
       height: 410px;
       display: flex;
       flex-direction: column;
     }
+    input[type="range"] { accent-color: #103D30; }
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #111827 !important; }
+      body { background: #fff !important; }
       .avoid-break { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- Top Architect Bar -->
-  <header class="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-2.5">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+<body class="antialiased m-0 p-0">
+  <!-- Sticky Top Executive Bar -->
+  <header class="no-print sticky top-0 z-40 border-b-2 border-[#C9A23F] bg-[#0B2A21] text-white px-4 py-2.5 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-8 h-8 rounded-xl bg-[#124838] text-[#d5f092] flex items-center justify-center font-bold text-sm shrink-0">📱</span>
+        <span class="w-9 h-9 rounded-xl font-extrabold text-xs text-[#0B2A21] flex items-center justify-center shrink-0" style="background:linear-gradient(145deg,#E1C77D,#B8933F)">GFP</span>
         <div class="text-xs leading-tight">
-          <div class="font-bold">AskJACS · Chief Architect Mobile UI Blueprint (Pre-Build Review)</div>
-          <div class="text-[var(--muted-foreground)]">Complete 13-screen phone journey: Invite Link → Acceptance → Sign-Up → Every Tab, Card &amp; Button</div>
+          <div class="font-extrabold tracking-tight text-white">GFP-Grow, Finance Prosper <span class="text-[#F4DFA2]">v4.6.6</span> · Interactive 16-Screen Mobile Phone Blueprint</div>
+          <div class="text-emerald-100/80">Powered by The OECS AI Institute · Built for ECCB, ECPCGC, Banks, Credit Unions, IDB, CDB &amp; Farmers</div>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
-          <button id="modeInteractiveBtn" type="button" onclick="setViewMode('interactive')" class="px-3 py-1 rounded-md font-bold bg-[#124838] text-white cursor-pointer">📱 Interactive Phone</button>
-          <button id="modeStoryboardBtn" type="button" onclick="setViewMode('storyboard')" class="px-3 py-1 rounded-md font-semibold text-[var(--muted-foreground)] cursor-pointer">🗺️ All 13 Screens Grid</button>
+        <div class="inline-flex rounded-lg border border-white/20 bg-white/10 p-0.5 text-xs">
+          <button id="modeInteractiveBtn" type="button" onclick="setViewMode('interactive')" class="px-3 py-1 rounded-md font-bold bg-[#C9A23F] text-[#0B2A21] cursor-pointer">📱 Interactive Phone</button>
+          <button id="modeStoryboardBtn" type="button" onclick="setViewMode('storyboard')" class="px-3 py-1 rounded-md font-semibold text-white/85 hover:text-white cursor-pointer">🗺️ All 16 Screens Grid</button>
         </div>
-        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] hover:opacity-85 cursor-pointer">🖨️ Print Spec</button>
+        <a href="/launch/fullscreen-blueprint.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#13294B] border border-white/25 text-white hover:opacity-90">🖥️ Full-Screen Companion</a>
+        <a href="/?view=mobile" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#0B2A21] hover:opacity-95" style="background:linear-gradient(135deg,#E1C77D,#C9A23F)">🚀 Open Live App</a>
+        <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-white/25 bg-white/10 text-white cursor-pointer">🖨️ Print</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
-    <!-- Journey Phase Stepper -->
-    <section class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Audience Quick-Tour + Stepper -->
+    <section class="no-print rounded-2xl bg-white border border-[var(--border)] p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-xs">
-          <span class="font-bold uppercase tracking-wider text-[#5e8f24]">End-to-End Mobile User Flow</span>
-          <span class="text-[var(--muted-foreground)]"> · Tap any step below OR click buttons right inside the phone screen!</span>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="font-extrabold uppercase tracking-wider text-[#103D30] mr-1">Executive Quick Tours:</span>
+          <button type="button" onclick="goScreen(5)" class="px-2.5 py-1 rounded-full bg-[#E8F0FA] text-[#13294B] font-bold border border-[#13294B]/20 cursor-pointer hover:bg-[#dce8f7]">🏦 ECCB / ECPCGC Loan Pack</button>
+          <button type="button" onclick="goScreen(6)" class="px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#065F46] font-bold border border-[#065F46]/20 cursor-pointer hover:bg-[#d1fae5]">📊 Live What-If Bankability</button>
+          <button type="button" onclick="goScreen(11)" class="px-2.5 py-1 rounded-full bg-[#E6F4F8] text-[#0E4D64] font-bold border border-[#0E4D64]/20 cursor-pointer hover:bg-[#d3ecf4]">🪸 Sea Moss 10-CTE QR</button>
+          <button type="button" onclick="goScreen(12)" class="px-2.5 py-1 rounded-full bg-[#FEF9E7] text-[#8A6108] font-bold border border-[#C9A23F]/40 cursor-pointer hover:bg-[#fdf0c4]">🤖 Solar IoT Automation</button>
+          <button type="button" onclick="goScreen(14)" class="px-2.5 py-1 rounded-full bg-[#F3E8FF] text-[#5B21B6] font-bold border border-[#5B21B6]/20 cursor-pointer hover:bg-[#e9d5ff]">🏛️ Credit Union Pilot</button>
+          <button type="button" onclick="goScreen(15)" class="px-2.5 py-1 rounded-full bg-[#FEE2E2] text-[#991B1B] font-bold border border-[#991B1B]/20 cursor-pointer hover:bg-[#fecaca]">♿ Zero-Effort Water Mode</button>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
-          <button type="button" onclick="stepScreen(-1)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold cursor-pointer">← Prev</button>
-          <span id="stepCounter" class="font-mono font-bold px-2">1 / 13</span>
-          <button type="button" onclick="stepScreen(1)" class="px-2.5 py-1 rounded-lg bg-[#124838] text-white font-semibold cursor-pointer">Next →</button>
+          <button type="button" onclick="stepScreen(-1)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] font-bold cursor-pointer">← Prev</button>
+          <span id="stepCounter" class="font-mono font-extrabold px-2 text-[#103D30]">1 / 16</span>
+          <button type="button" onclick="stepScreen(1)" class="px-2.5 py-1 rounded-lg bg-[#103D30] text-white font-bold cursor-pointer">Next →</button>
         </div>
       </div>
 
       <div id="stepStrip" class="flex gap-1.5 overflow-x-auto pb-1"></div>
     </section>
 
-    <!-- INTERACTIVE PHONE + ARCHITECT INSPECTOR MODE -->
+    <!-- INTERACTIVE PHONE + ARCHITECT & INSTITUTIONAL INSPECTOR -->
     <section id="interactiveView" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left: Realistic Interactive Smartphone Frame -->
+      <!-- Left: Realistic Smartphone Frame -->
       <div class="lg:col-span-5 flex flex-col items-center">
         <div class="phone-bezel">
           <div class="phone-screen" id="phoneScreen">
             <!-- Status Bar & Notch -->
-            <div class="px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-bold bg-[#0f3b2e] text-white shrink-0" id="phoneStatusBar">
+            <div class="px-5 pt-2 pb-1.5 flex items-center justify-between text-[11px] font-bold bg-[#0B2A21] text-white shrink-0" id="phoneStatusBar">
               <span>9:41</span>
               <div class="phone-notch"></div>
-              <span>4G · 94%</span>
+              <span id="phoneSignal">4G · 96%</span>
             </div>
             <!-- Dynamic Phone Content -->
             <div id="phoneBody" class="flex-1 flex flex-col min-h-0 overflow-hidden"></div>
           </div>
         </div>
-        <div class="mt-3 text-xs text-center text-[var(--muted-foreground)] max-w-sm">
-          <strong>Interactive Prototype:</strong> Tap cards, links, tabs, and buttons directly inside the phone frame to test the real farmer experience (390×844 mobile viewport).
+        <div class="mt-3 text-xs text-center text-[var(--muted)] max-w-sm leading-relaxed">
+          <strong>Live Interactive Phone Frame (390×844):</strong> Tap buttons, switch roles, drag the <strong>What-If DSCR sliders</strong>, test <strong>1-Click Auto-Optimize</strong>, toggle <strong>IoT E-STOP</strong>, or sign the bank loan pack right inside the screen.
         </div>
       </div>
 
-      <!-- Right: Chief Architect Component, Card & Button Spec Panel -->
+      <!-- Right: Chief Architect & Institutional Review Inspector -->
       <div class="lg:col-span-7 space-y-4">
-        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+        <div class="rounded-2xl bg-white border border-[var(--border)] p-5 space-y-4 shadow-sm">
           <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
-            <div>
-              <span id="specPhase" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#124838]/12 text-[#124838] dark:bg-[#d5f092]/15 dark:text-[#d5f092] mb-1">Phase A · Invitation</span>
-              <h2 id="specTitle" class="font-editorial text-2xl font-semibold">1. WhatsApp / SMS Invite Link Received</h2>
-              <p id="specSummary" class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed"></p>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="specPhase" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#E8F4EE] text-[#103D30]">Phase A · Onboarding</span>
+                <span id="specAudience" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EEF3FB] text-[#13294B]">Audience: Farmers &amp; Institutions</span>
+              </div>
+              <h1 id="specTitle" class="font-editorial text-2xl font-semibold text-[#103D30]">1. WhatsApp / QR Invite Link Received</h1>
+              <p id="specSummary" class="text-xs text-[var(--muted)] leading-relaxed"></p>
             </div>
-            <span id="specRoute" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">WhatsApp → /?ref=SLU</span>
+            <div class="flex flex-col items-end gap-1.5">
+              <span id="specRoute" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-[var(--bg)] border border-[var(--border)] text-[#13294B] font-bold">https://gfp-oecs.web.app/</span>
+              <a id="specLiveLink" href="/" class="px-3 py-1.5 rounded-lg bg-[#103D30] text-white text-xs font-bold hover:opacity-95">Open Live Module on gfp-oecs.web.app ↗</a>
+            </div>
           </div>
 
           <!-- Cards & UI Sections Inventory -->
           <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#5e8f24]">Cards &amp; Layout Blocks on This Screen</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0E4D64]">Cards &amp; Functional Modules on This Screen</div>
             <div id="specCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
           </div>
 
-          <!-- Interactive Buttons & Tap Targets Inventory -->
+          <!-- Interactive Buttons & Controls Inventory -->
           <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#5e8f24]">Buttons, Controls &amp; Tap Targets (≥48px Thumb Zone)</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0E4D64]">Interactive Controls &amp; Thumb-Zone Targets (≥48px–64px)</div>
             <div id="specButtons" class="space-y-1.5 text-xs"></div>
           </div>
 
-          <!-- Architecture, Offline & Data Binding Notes -->
-          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 text-xs space-y-1.5">
-            <div class="font-bold text-[var(--foreground)]">⚙️ Chief Architect Implementation Spec</div>
-            <p id="specArch" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+          <!-- Institutional Verification & Architecture Notes -->
+          <div class="rounded-xl bg-[#F4F8F6] border border-[#CFE0D7] p-3.5 text-xs space-y-1.5">
+            <div class="font-extrabold text-[#103D30]">⚙️ GFP v4.6.6 Live Engineering &amp; Institutional Proof</div>
+            <p id="specArch" class="text-[var(--muted)] leading-relaxed"></p>
           </div>
         </div>
 
-        <!-- Global Mobile Navigation Architecture Summary -->
-        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#5e8f24]">Mobile Navigation Architecture (Zero-Clutter 390px Frame)</div>
+        <!-- Global GFP v4.6.6 Mobile Architecture Summary -->
+        <div class="rounded-2xl bg-white border border-[var(--border)] p-5 space-y-3 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#103D30]">GFP v4.6.6 Mobile OS Architecture (Single Canonical URL: gfp-oecs.web.app)</div>
+            <a href="/launch/index.html" class="text-xs font-bold text-[#0E4D64] underline">← Launch Center</a>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
-              <div class="font-bold">1. Slim Top Bar (52px)</div>
-              <p class="text-[var(--muted-foreground)]">Only 4 controls: <code>☰ Menu</code>, Current Screen Title + Offline Sync Dot, <code>EN/KW ▾</code> Language Pill, and <code>🎙️ Speak</code> Voice Mic. Zero wrapping or overflow.</p>
+            <div class="rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-extrabold text-[#13294B]">1. Banking &amp; ECPCGC Engine</div>
+              <p class="text-[var(--muted)]">21 OECS banks &amp; credit unions, all 5 ECPCGC guarantee schemes, What-If Financial Annexes (B1–B3, C1–C2), 8-Point Bankability &amp; 1-Click Auto-Optimize, digital signature, PDF print &amp; email dispatch.</p>
             </div>
-            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
-              <div class="font-bold">2. 5-Button Bottom Nav (64px)</div>
-              <p class="text-[var(--muted-foreground)]">Thumb-zone daily actions: <code>✦ Ask JACS</code>, <code>🛒 Market</code>, center elevated <code>⚖️ Scale</code> POS, <code>📖 Pests</code>, and <code>☰ More</code>.</p>
+            <div class="rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-extrabold text-[#0E4D64]">2. Blue &amp; Green Field Suite</div>
+              <p class="text-[var(--muted)]">Saint Lucia Sea Moss 10-CTE offline PWA &amp; US$0/yr ISO QR, SIDS Solar Farm &amp; Livestock IoT Automation (LoRaWAN/ESP32/Shelly/Tuya + E-STOP), Offline Vision Triage, and Live Market Prices.</p>
             </div>
-            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
-              <div class="font-bold">3. ☰ More Sheet + Modals</div>
-              <p class="text-[var(--muted-foreground)]">Houses Farm Ledger, Field Tasks, Island GIS Map, OECS Hub, Standards, AI Academy &amp; National Gardens, Voice/Vision Accessibility, QR Share, and Pro/Voucher Plans.</p>
+            <div class="rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-extrabold text-[#103D30]">3. Zero-Barrier Inclusion</div>
+              <p class="text-[var(--muted)]">WCAG AAA Vision-First &amp; Zero-Effort Water Mode (64px targets), 4 languages (EN / Kwéyòl / FR / ES), Open Public Review Mode, and 9-Role server-enforced RBAC.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ALL 13 SCREENS STORYBOARD VIEW -->
+    <!-- ALL 16 SCREENS STORYBOARD GRID -->
     <section id="storyboardView" class="hidden space-y-4">
-      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="rounded-2xl bg-white border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-2 shadow-sm">
         <div>
-          <h2 class="font-editorial text-xl font-semibold">Complete 13-Screen Mobile UI Storyboard</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">End-to-end visual architecture from receiving the WhatsApp link through every signed-in farmer &amp; buyer screen. Click any screen to inspect it interactively.</p>
+          <h2 class="font-editorial text-xl font-semibold text-[#103D30]">Complete 16-Screen GFP v4.6.6 Mobile Storyboard</h2>
+          <p class="text-xs text-[var(--muted)]">Click any phone screen below to inspect and interact with it live inside the 390×844 phone frame.</p>
         </div>
-        <button type="button" onclick="setViewMode('interactive')" class="no-print px-3 py-1.5 rounded-lg bg-[#124838] text-white text-xs font-bold cursor-pointer">← Back to Interactive Phone</button>
+        <button type="button" onclick="setViewMode('interactive')" class="no-print px-3 py-1.5 rounded-lg bg-[#103D30] text-white text-xs font-bold cursor-pointer">← Back to Interactive Phone</button>
       </div>
-      <div id="storyboardGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      <div id="storyboardGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
     </section>
   </main>
 
   <script>
-    const PHOTO_PLACEHOLDERS = {
-      potatoes: "/images/produce/irish_potato.jpg",
-      tomatoes: "/images/produce/roma_tomatoes.jpg",
-      peppers: "/images/produce/sweet_peppers.jpg",
+    // Interactive state inside the phone simulator
+    const SIM = {
+      role: "farmer",
+      lang: "EN",
+      loanAmt: 45000,
+      termMos: 36,
+      priceBoost: 0,
+      iotAuto: true,
+      iotEstop: false,
+      signedName: "",
+      dispatched: false,
+      triageScanned: false,
+      recallRun: false
     };
 
-    // Helper for persistent signed-in app shell inside phone
+    const PHOTOS = {
+      potato: "/images/produce/irish_potato.jpg",
+      tomato: "/images/produce/roma_tomatoes.jpg",
+      pepper: "/images/produce/sweet_peppers.jpg",
+      dasheen: "/images/produce/dasheen_taro.jpg",
+      yam: "/images/produce/yellow_yam.jpg"
+    };
+
+    function computeWhatIf() {
+      const rate = 0.085 / 12;
+      const n = SIM.termMos;
+      const pmt = (SIM.loanAmt * (rate * Math.pow(1 + rate, n))) / (Math.pow(1 + rate, n) - 1);
+      const annDebt = pmt * 12;
+      const rev = 128000 * (1 + SIM.priceBoost / 100);
+      const opex = 69500;
+      const ebitda = rev - opex;
+      const dscr = ebitda / annDebt;
+      const stressedDscr = (rev * 0.85 - opex) / annDebt;
+      const margin = (ebitda / rev) * 100;
+      let score = 5;
+      if (dscr >= 1.35) score++;
+      if (stressedDscr >= 1.10) score++;
+      if (SIM.loanAmt <= 55000) score++;
+      return { pmt, annDebt, rev, ebitda, dscr, stressedDscr, margin, score, bankable: dscr >= 1.35 && stressedDscr >= 1.10 };
+    }
+
     function wrapAppShell(activeNav, topTitle, contentHtml, opts = {}) {
-      const showVoiceBar = opts.voiceCaption || "";
+      const caption = opts.caption || "";
+      const offline = opts.offline ? "Offline Ready · Queued" : "Synced · Saint Lucia";
+      const dotColor = opts.offline ? "bg-amber-400" : "bg-emerald-400";
       return `
-        <div class="bg-white border-b border-[#d9e2da] px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+        <div class="bg-white border-b border-[#D5E2DA] px-3 py-2 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0">
-            <button type="button" onclick="goScreen(12)" class="w-8 h-8 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] flex items-center justify-center text-sm font-bold text-[#124838] cursor-pointer" title="Open More Drawer">☰</button>
+            <button type="button" onclick="goScreen(15)" class="w-8 h-8 rounded-lg border border-[#D5E2DA] bg-[#F4F5EF] flex items-center justify-center text-sm font-extrabold text-[#103D30] cursor-pointer" title="Open Full Menu">☰</button>
             <div class="min-w-0">
-              <div class="text-xs font-bold text-[#14221b] truncate leading-tight">${topTitle}</div>
-              <div class="text-[10px] text-[#1e7a48] font-semibold flex items-center gap-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>Synced · Saint Lucia</div>
+              <div class="text-[11.5px] font-extrabold text-[#14221B] truncate leading-tight">${topTitle}</div>
+              <div class="text-[10px] text-[#103D30] font-semibold flex items-center gap-1"><span class="inline-block w-1.5 h-1.5 rounded-full ${dotColor}"></span>${offline}</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="px-2 py-1 rounded-lg border border-[#d9e2da] bg-[#f8f9f5] text-[11px] font-bold text-[#124838]">🇬🇧 EN</span>
-            <button type="button" onclick="goScreen(4)" class="px-2.5 py-1 rounded-lg bg-[#e9f3e6] border border-[#124838]/30 text-[11px] font-bold text-[#124838] cursor-pointer">🎙️ Speak</button>
+            <button type="button" onclick="cycleLang()" class="px-2 py-1 rounded-lg border border-[#D5E2DA] bg-[#F4F5EF] text-[10.5px] font-extrabold text-[#103D30] cursor-pointer">🌐 ${SIM.lang}</button>
+            <button type="button" onclick="goScreen(4)" class="px-2 py-1 rounded-lg bg-[#E7F3EC] border border-[#103D30]/25 text-[10.5px] font-extrabold text-[#103D30] cursor-pointer">🎙️ AI</button>
           </div>
         </div>
-
-        <div class="phone-scroll p-3 space-y-2.5 bg-[#f8f9f5]">
+        <div class="phone-scroll p-3 space-y-2.5 bg-[#F4F5EF]">
           ${contentHtml}
         </div>
-
-        ${showVoiceBar ? `<div class="bg-[#0b241d] text-[#fffef0] px-3 py-2 border-t-2 border-[#b6e071] text-[11px] shrink-0"><span class="text-[#b6e071] font-bold uppercase text-[10px]">🔊 Hearing Caption:</span> ${showVoiceBar}</div>` : ""}
-
-        <nav class="bg-white border-t border-[#d9e2da] px-1.5 py-1.5 grid grid-cols-5 gap-1 shrink-0">
-          <button type="button" onclick="goScreen(4)" class="bnav-btn ${activeNav === "home" ? "active" : "text-[#4c5f55]"} rounded-xl py-1 flex flex-col items-center text-[10px] cursor-pointer">
-            <span class="text-sm leading-none">✦</span><span>Ask JACS</span>
-          </button>
-          <button type="button" onclick="goScreen(5)" class="bnav-btn ${activeNav === "market" ? "active" : "text-[#4c5f55]"} rounded-xl py-1 flex flex-col items-center text-[10px] cursor-pointer">
-            <span class="text-sm leading-none">🛒</span><span>Market</span>
-          </button>
-          <button type="button" onclick="goScreen(8)" class="rounded-xl py-1 flex flex-col items-center text-[10px] font-bold cursor-pointer ${activeNav === "scale" ? "bg-[#5e8f24] text-white" : "bg-[#124838] text-[#d5f092]"}">
-            <span class="text-sm leading-none">⚖️</span><span>Scale</span>
-          </button>
-          <button type="button" onclick="goScreen(9)" class="bnav-btn ${activeNav === "pests" ? "active" : "text-[#4c5f55]"} rounded-xl py-1 flex flex-col items-center text-[10px] cursor-pointer">
-            <span class="text-sm leading-none">📖</span><span>Pests</span>
-          </button>
-          <button type="button" onclick="goScreen(12)" class="bnav-btn ${activeNav === "more" ? "active" : "text-[#4c5f55]"} rounded-xl py-1 flex flex-col items-center text-[10px] cursor-pointer">
-            <span class="text-sm leading-none">☰</span><span>More</span>
-          </button>
-        </nav>
+        ${caption ? `<div class="bg-[#0B2A21] text-[#FFFDF2] px-3 py-1.5 border-t-2 border-[#C9A23F] text-[10.5px] shrink-0"><span class="text-[#F4DFA2] font-extrabold uppercase text-[9.5px]">🔊 Voice Caption:</span> ${caption}</div>` : ""}
+        <div class="bg-white border-t border-[#D5E2DA] px-1.5 py-1.5 grid grid-cols-5 gap-1 text-center shrink-0">
+          <button type="button" onclick="goScreen(3)" class="bnav-btn ${activeNav==='home'?'active':''} rounded-xl py-1 text-[10px] text-[#4C5F55] cursor-pointer"><div class="text-sm leading-none">🏠</div>Home</button>
+          <button type="button" onclick="goScreen(5)" class="bnav-btn ${activeNav==='loan'?'active':''} rounded-xl py-1 text-[10px] text-[#4C5F55] cursor-pointer"><div class="text-sm leading-none">🏦</div>Loans</button>
+          <button type="button" onclick="goScreen(9)" class="bnav-btn ${activeNav==='pos'?'active':''} rounded-xl py-1 text-[10px] text-white bg-[#103D30] font-extrabold shadow-sm cursor-pointer"><div class="text-sm leading-none">⚖️</div>Scale</button>
+          <button type="button" onclick="goScreen(11)" class="bnav-btn ${activeNav==='blue'?'active':''} rounded-xl py-1 text-[10px] text-[#4C5F55] cursor-pointer"><div class="text-sm leading-none">🌊</div>Blue</button>
+          <button type="button" onclick="goScreen(15)" class="bnav-btn ${activeNav==='more'?'active':''} rounded-xl py-1 text-[10px] text-[#4C5F55] cursor-pointer"><div class="text-sm leading-none">☰</div>More</button>
+        </div>
       `;
     }
 
     const SCREENS = [
       {
-        id: 0,
-        short: "1. Invite Link",
-        phase: "Phase A · Invitation & Discovery",
-        title: "1. WhatsApp / SMS Invite Link Received",
-        route: "WhatsApp → https://gfp-oecs.web.app/?v=SLU",
-        summary: "A farmer, student, or supermarket buyer receives a WhatsApp message (or scans a printed Ministry/Co-op QR poster). The link includes a rich preview card and optional Ministry sponsorship voucher code.",
+        short: "1. Invite",
+        phase: "Phase A · Zero-Friction Distribution",
+        audience: "Farmers, Fishers, Banks & Extension",
+        title: "1. WhatsApp / QR Invite Received",
+        route: "WhatsApp → https://gfp-oecs.web.app/",
+        liveUrl: "/?view=mobile",
+        summary: "An extension officer, credit union, or ECCB/Ministry partner sends a single canonical link or QR card via WhatsApp. Zero App Store download required — opens instantly as a full-screen offline PWA.",
         cards: [
-          { name: "WhatsApp Message Card", desc: "Sender: Ministry Extension / Cooperative / Friend with short plain-language pitch in English or Kwéyòl." },
-          { name: "Rich Link Preview Banner", desc: "Emerald OpenGraph thumbnail, AskJACS · Caribbean Farm OS title, and live domain gfp-oecs.web.app." },
-          { name: "Sponsorship Voucher Callout", desc: "Displays pre-issued code (e.g. SLU-MOA-2026) so the user knows Pro access is sponsored." },
-          { name: "1-Tap Acceptance CTA", desc: "Zero app-store friction — tapping opens the mobile web app immediately over 3G/4G." },
+          ["Official GFP Invite Card", "Single permanent URL (https://gfp-oecs.web.app/), branded by The OECS AI Institute, works on any low-cost Android or iPhone."],
+          ["4-Language & Voice Promise", "Signals English, Saint Lucian Kwéyòl, French & Spanish plus WCAG AAA Vision-First & hands-free voice operation."]
         ],
         buttons: [
-          { label: "👉 https://gfp-oecs.web.app (Tap Link)", action: "Opens Screen 2 (Landing & PWA Install Acceptance)." },
-          { label: "📷 Scan Printed QR Poster (Alt Entry)", action: "Launches same URL with ?territory=SLU&voucher=SLU-MOA-2026 pre-filled." },
+          "Tap https://gfp-oecs.web.app/?view=mobile → Launches instant PWA Welcome Screen (Step 2)",
+          "Forward Invite to Co-op / Farmers Group → Viral parish-level onboarding"
         ],
-        arch: "Deep-link query parameters (?view=marketplace, ?lang=kweyol, ?voucher=SLU-MOA-2026) are parsed on first boot so Ministry campaigns, agricultural colleges, and cooperatives land users directly on their tailored onboarding.",
-        statusBg: "#075e54",
+        arch: "Single canonical Firebase Hosting target (gfp-oecs.web.app) with Service Worker precaching (sw.js) so first visit installs offline capability in <1.8s on 3G Caribbean coastal networks.",
         render: () => `
-          <div class="bg-[#075e54] text-white px-3 py-2.5 flex items-center gap-2.5 shrink-0">
-            <span class="text-sm">←</span>
-            <div class="w-8 h-8 rounded-full bg-[#d5f092] text-[#0b2d23] font-bold flex items-center justify-center text-xs">AF</div>
-            <div class="leading-tight">
-              <div class="text-xs font-bold">Dennery Farmers Co-op</div>
-              <div class="text-[10px] text-emerald-100">Extension Officer · Online</div>
+          <div class="bg-[#075E54] text-white px-3.5 py-2.5 flex items-center gap-2.5 shrink-0">
+            <span class="w-8 h-8 rounded-full bg-[#C9A23F] text-[#0B2A21] flex items-center justify-center font-extrabold text-xs">SLU</span>
+            <div class="text-xs leading-tight">
+              <div class="font-bold">Saint Lucia Extension &amp; CU Hub</div>
+              <div class="text-[10px] text-emerald-100">online · Verified OECS Partner</div>
             </div>
           </div>
-          <div class="phone-scroll wa-bg p-3 space-y-2.5">
-            <div class="text-center"><span class="px-2.5 py-0.5 rounded-full bg-white/80 text-[10px] font-semibold text-slate-600">TODAY</span></div>
-
-            <div class="bg-white rounded-2xl rounded-tl-sm p-3 shadow-sm max-w-[92%] space-y-2">
-              <div class="text-[11px] font-bold text-[#124838]">The OECS AI Institute Extension Group</div>
-              <p class="text-xs text-slate-800 leading-relaxed">
-                🌱 Bonjou farmers! Our new <strong>AskJACS · Caribbean Farm OS</strong> is live for Saint Lucia &amp; the OECS. Diagnose crop/livestock pests, weigh &amp; sell produce, and list harvests directly to Massy, Glace &amp; hotels!
-              </p>
-              <div class="rounded-xl overflow-hidden border border-slate-200 bg-[#f8f9f5] cursor-pointer" onclick="goScreen(1)">
-                <div class="bg-[#124838] text-white p-3 space-y-1">
-                  <div class="text-[10px] uppercase tracking-wider text-[#ffe29a] font-bold">The OECS AI Institute</div>
-                  <div class="font-editorial text-base font-bold">Ask<span class="italic text-[#d5f092]">JACS</span> · Caribbean Farm OS</div>
-                  <div class="text-[11px] text-emerald-100">AI Extension · Scale POS · Agri-Marketplace · Offline Ready</div>
+          <div class="phone-scroll wa-bg p-3 space-y-3">
+            <div class="bg-white rounded-2xl rounded-tl-sm p-3 shadow-sm border border-black/5 max-w-[92%] space-y-2">
+              <div class="text-[10.5px] font-extrabold text-[#103D30]">The OECS AI Institute · GFP Launch</div>
+              <p class="text-xs text-[#14221B] leading-relaxed">Bonjou! Tap below to open <strong>GFP-Grow, Finance Prosper v4.6.6</strong> — your free mobile farm ledger, AI bank/ECPCGC loan auto-fill, live market prices, solar IoT control &amp; AskJACS AI doctor in English or Kwéyòl:</p>
+              <button type="button" onclick="goScreen(1)" class="w-full text-left rounded-xl overflow-hidden border border-[#CFE0D7] bg-[#F4F8F6] hover:bg-[#E7F3EC] transition cursor-pointer">
+                <div class="p-2.5 text-white" style="background:linear-gradient(135deg,#0B2A21,#103D30,#13294B)">
+                  <div class="text-[10px] font-extrabold text-[#F4DFA2] uppercase">GFP v4.6.6 · Open Public Review</div>
+                  <div class="font-editorial text-sm font-semibold mt-0.5">GFP-Grow, Finance Prosper</div>
+                  <div class="text-[10.5px] text-emerald-100">Loans · ECPCGC · Ledger · Sea Moss · IoT</div>
                 </div>
-                <div class="p-2.5 flex items-center justify-between bg-white">
-                  <div class="text-[11px]">
-                    <div class="font-bold text-[#124838]">gfp-oecs.web.app</div>
-                    <div class="text-slate-500">Voucher: <span class="font-mono font-bold text-[#5e8f24]">SLU-MOA-2026</span></div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-[#124838] text-white text-[11px] font-bold">Open →</span>
+                <div class="px-2.5 py-2 flex items-center justify-between text-[11px] font-extrabold text-[#103D30]">
+                  <span class="font-mono">https://gfp-oecs.web.app/</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#103D30] text-white">OPEN →</span>
                 </div>
-              </div>
-              <button type="button" onclick="goScreen(1)" class="w-full py-2.5 rounded-xl bg-[#1b8a42] text-white text-xs font-bold shadow-sm cursor-pointer">
-                👆 Tap Link to Accept &amp; Open AskJACS
               </button>
-              <div class="text-right text-[10px] text-slate-400">9:39 AM</div>
+              <div class="text-[10px] text-right text-[#667781]">9:39 AM ✓✓</div>
+            </div>
+            <div class="bg-[#DCF8C6] rounded-2xl rounded-tr-sm p-2.5 shadow-sm max-w-[78%] ml-auto text-xs text-[#14221B]">
+              Opening it now — I want to test the ECPCGC loan auto-fill &amp; cashflow!
+              <div class="text-[10px] text-right text-[#667781] mt-0.5">9:40 AM ✓✓</div>
             </div>
           </div>
-          <div class="bg-[#f0f0f0] px-3 py-2 flex items-center gap-2 shrink-0 border-t border-slate-200">
-            <div class="flex-1 bg-white rounded-full px-3 py-1.5 text-xs text-slate-400">Message…</div>
-            <div class="w-8 h-8 rounded-full bg-[#075e54] text-white flex items-center justify-center text-xs">🎙️</div>
+          <div class="bg-[#F0F2F5] px-3 py-2 flex items-center gap-2 shrink-0 border-t border-black/10">
+            <div class="flex-1 bg-white rounded-full px-3 py-1.5 text-[11px] text-[#667781]">Tap the GFP card above to launch…</div>
+            <button type="button" onclick="goScreen(1)" class="w-8 h-8 rounded-full bg-[#103D30] text-white text-xs font-bold cursor-pointer">→</button>
           </div>
-        `,
+        `
       },
       {
-        id: 1,
-        short: "2. Accept & Install",
-        phase: "Phase A · Link Acceptance & PWA Install",
-        title: "2. Welcome Landing, Language & 1-Tap App Install",
-        route: "/welcome (First-Visit Mobile Entry)",
-        summary: "The moment the user taps the link, AskJACS opens fast with zero clutter: pick language immediately (including St. Lucian Kwéyòl), turn on Senior Easy Mode if needed, install to Home Screen, or sign up in one tap.",
+        short: "2. Welcome",
+        phase: "Phase A · Instant PWA Landing",
+        audience: "All Users & Institutional Evaluators",
+        title: "2. GFP Welcome, Territory & Language Picker",
+        route: "/?view=mobile",
+        liveUrl: "/?view=mobile",
+        summary: "No forced login wall for institutional reviewers: ECCB, banks, credit unions, IDB/CDB, and farmers can pick their OECS island, language (English, Kwéyòl, French, Spanish), and enter immediately.",
         cards: [
-          { name: "Branded Emerald Welcome Hero", desc: "Establishes immediate Caribbean trust: The OECS AI Institute." },
-          { name: "4-Language Instant Pills", desc: "English, Kwéyòl Sent Lisi, Français, Español — translates the entire onboarding before sign-up." },
-          { name: "1-Tap Home Screen Install Card", desc: "Triggers native Android/iOS PWA install + precaches all 21 produce photos & Pest Encyclopedia for offline hills." },
-          { name: "Senior Accessibility Shortcut", desc: "Large-text + Voice Guide toggle right on the welcome screen for older farmers." },
+          ["Brand Hero + Open Public Review Pill", "Establishes GFP-Grow, Finance Prosper v4.6.6 powered by The OECS AI Institute."],
+          ["Island + 4-Language Selector", "Auto-sets EC$/XCD currency, SLUMPA/NAMIS market feeds, local banks & ECPCGC eligibility."],
+          ["Direct Institutional Review Entry", "Lets ECCB/bank executives explore live loan packs & 50-farm verified financials in 1 tap."]
         ],
         buttons: [
-          { label: "G  Continue with Google (Gmail) — Primary", action: "1-tap Firebase Google Sign-In (most Caribbean farmers have Gmail)." },
-          { label: "✉️ Create Account with Email / Phone", action: "Opens Screen 3 (Role, Island, Parish & Voucher setup)." },
-          { label: "👀 Try Guest Preview First", action: "Skips sign-in and opens Screen 5 in limited offline Guest mode." },
-          { label: "⬇ Install App on Phone", action: "Fires PWA beforeinstallprompt for home-screen icon." },
+          "Continue to Quick Setup → Step 3 (Role & Accessibility Setup)",
+          "Jump Straight to Bank/ECPCGC Loan Pack → Step 6",
+          "Language Pills (EN / KW / FR / ES) → Instant UI & voice switching"
         ],
-        arch: "Service Worker (agriforte-shell-v33) installs silently in the background while the user reads the welcome card, caching the shell and offline produce imagery (~1.3 MB total).",
-        statusBg: "#0f3b2e",
+        arch: "Open Public Review Mode exposes sandboxed 50-farm demonstration datasets, AI Loan Dossier Engine, Sea Moss Traceability, and IoT Simulator without touching any private production user data (AF-SEC-002 verified).",
         render: () => `
-          <div class="phone-scroll bg-[#f8f9f5] flex flex-col">
-            <div class="bg-gradient-to-br from-[#0b2d23] via-[#124838] to-[#1f6246] text-white p-5 pb-6 space-y-3">
+          <div class="phone-scroll flex flex-col">
+            <div class="p-4 text-white space-y-2.5" style="background:linear-gradient(145deg,#0B2A21 0%,#103D30 52%,#13294B 100%)">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold"><span class="w-6 h-6 rounded-md bg-[#d5f092] text-[#0b2d23] inline-flex items-center justify-center">❧</span> Ask<i class="text-[#d5f092]">JACS</i></span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 border border-white/25">Offline Ready</span>
+                <span class="px-2 py-0.5 rounded-md font-extrabold text-[11px] text-[#0B2A21]" style="background:linear-gradient(135deg,#E1C77D,#C9A23F)">GFP v4.6.6</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[#F4DFA2]">Open Public Review</span>
               </div>
-              <h2 class="font-editorial text-2xl font-bold leading-tight">Your AI Caribbean Farm Companion</h2>
-              <p class="text-xs text-emerald-100 leading-relaxed">AI crop &amp; livestock advice, digital scale sales, farm ledger &amp; direct supermarket buyers — built for the OECS.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-full bg-[#d5f092] text-[#0b2d23] text-[11px] font-bold">🇬🇧 English</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">🇱🇨 Kwéyòl</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">🇫🇷 FR</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-semibold">🇪🇸 ES</span>
-              </div>
+              <div class="font-editorial text-2xl font-semibold leading-tight">Grow, Finance <span class="italic text-[#F4DFA2]">Prosper</span></div>
+              <p class="text-[11.5px] text-emerald-100/90 leading-snug">OECS Green &amp; Blue Economy Farm OS — Bankable Loans, Double-Entry Ledger, Sea Moss Traceability &amp; Solar IoT.</p>
             </div>
-
-            <div class="p-4 space-y-3 -mt-3">
-              <div class="bg-white rounded-2xl border border-[#d9e2da] p-3.5 shadow-sm flex items-center justify-between gap-2">
-                <div class="text-xs">
-                  <div class="font-bold text-[#124838]">📲 Install on Your Phone</div>
-                  <div class="text-[11px] text-[#4c5f55]">Works in rural hills with zero signal</div>
+            <div class="p-3.5 space-y-3 flex-1 bg-[#F4F5EF]">
+              <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-2">
+                <div class="text-[11px] font-extrabold text-[#103D30] uppercase">1. Select Territory / Island</div>
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+                  <div class="px-2.5 py-2 rounded-lg bg-[#E7F3EC] border-2 border-[#103D30] text-[#103D30]">🇱🇨 Saint Lucia</div>
+                  <div class="px-2.5 py-2 rounded-lg bg-[#F4F5EF] border border-[#D5E2DA] text-[#4C5F55]">🇩🇲 Dominica</div>
+                  <div class="px-2.5 py-2 rounded-lg bg-[#F4F5EF] border border-[#D5E2DA] text-[#4C5F55]">🇬🇩 Grenada</div>
+                  <div class="px-2.5 py-2 rounded-lg bg-[#F4F5EF] border border-[#D5E2DA] text-[#4C5F55]">🇻🇨 St. Vincent</div>
                 </div>
-                <button type="button" onclick="goScreen(2)" class="px-3 py-2 rounded-xl bg-[#e9f3e6] text-[#124838] text-xs font-bold shrink-0 cursor-pointer">⬇ Install</button>
               </div>
-
-              <div class="bg-[#fffbeb] rounded-xl border border-[#f59e0b]/40 px-3 py-2 flex items-center justify-between text-xs">
-                <span class="font-semibold text-[#92400e]">♿ Need larger text or voice?</span>
-                <button type="button" onclick="goScreen(3)" class="font-bold text-[#124838] underline cursor-pointer">Turn On</button>
+              <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-2">
+                <div class="text-[11px] font-extrabold text-[#103D30] uppercase">2. Preferred Language &amp; Voice</div>
+                <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold text-center">
+                  ${["EN","KW","FR","ES"].map(l => `<button type="button" onclick="SIM.lang='${l}';renderCurrent()" class="py-2 rounded-lg cursor-pointer ${SIM.lang===l?'bg-[#103D30] text-white':'bg-[#F4F5EF] border border-[#D5E2DA] text-[#14221B]'}">${l}</button>`).join("")}
+                </div>
               </div>
-
-              <div class="space-y-2 pt-1">
-                <button type="button" onclick="goScreen(2)" class="w-full py-3 rounded-xl bg-white border-2 border-[#124838] text-[#14221b] text-xs font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-                  <span class="font-extrabold text-[#4285F4]">G</span> Continue with Google (Gmail)
-                </button>
-                <button type="button" onclick="goScreen(2)" class="w-full py-3 rounded-xl bg-[#124838] text-white text-xs font-bold shadow-sm cursor-pointer">
-                  ✉️ Create Free Farm / Buyer Account →
-                </button>
-                <button type="button" onclick="goScreen(4)" class="w-full py-2.5 rounded-xl bg-transparent border border-[#d9e2da] text-[#4c5f55] text-xs font-semibold cursor-pointer">
-                  👀 Explore in Guest Preview Mode
-                </button>
-              </div>
-
-              <p class="text-[10px] text-center text-[#4c5f55] pt-1">The OECS AI Institute · Knowledge Lead: The OECS AI Institute</p>
+              <button type="button" onclick="goScreen(2)" class="w-full py-3 rounded-xl font-extrabold text-xs text-white bg-[#103D30] shadow-md cursor-pointer">Continue · Choose Role &amp; Accessibility →</button>
+              <button type="button" onclick="goScreen(5)" class="w-full py-2.5 rounded-xl font-extrabold text-xs text-[#13294B] bg-[#E8F0FA] border border-[#13294B]/25 cursor-pointer">🏦 ECCB / Bank Reviewer: Jump to AI Loan Pack →</button>
+              <div class="text-[10px] text-center text-[#4C5F55]">Powered by <strong>The OECS AI Institute</strong> · Installable PWA (0 MB App Store)</div>
             </div>
           </div>
-        `,
+        `
       },
       {
-        id: 2,
-        short: "3. Sign-Up Profile",
-        phase: "Phase A · Registration & Role Selection",
-        title: "3. Mobile Sign-Up, Role, Island & Voucher Setup",
-        route: "/register (Firebase Auth + Firestore users/{uid})",
-        summary: "A single thumb-friendly mobile form captures Name, WhatsApp Phone, Island/Parish, Role (Farmer, Commercial, Extension/Student, or Supermarket/Hotel Buyer), and optional Ministry Sponsorship Voucher.",
+        short: "3. Role & Access",
+        phase: "Phase A · Sign-Up & Vision-First",
+        audience: "7 User Roles + Visually Impaired Users",
+        title: "3. Role Picker & Vision-First Accessibility Setup",
+        route: "/?view=mobile#onboarding",
+        liveUrl: "/?role=farmer",
+        summary: "Users choose their operational role (Farmer, Fisher/Sea Moss, Lender/Credit Union, Extension Officer, Scientist, Buyer, or Student) and can activate WCAG AAA Vision-First & Voice OS in 1 tap.",
         cards: [
-          { name: "Account Identity Card", desc: "Full Name, WhatsApp Phone (+1-758…), Email & Password (pre-filled if Google Sign-In was tapped)." },
-          { name: "Role Selector Grid (2×2)", desc: "Large tappable tiles: Smallholder Farmer, Commercial Farm, Extension/Student, or Supermarket/Hotel Buyer." },
-          { name: "Territory & Parish Picker", desc: "11 OECS/CARICOM territories with dynamic parish dropdown (e.g. Dennery, Mabouya, Vieux Fort)." },
-          { name: "Ministry / Co-op Voucher Box", desc: "Optional sponsorship code input (e.g. SLU-MOA-2026) auto-redeemed via /redeemVoucher on submit." },
+          ["Role-Tailored Workspace Selector", "Customizes mobile dashboard KPIs, actions, and permissions backed by server-side RBAC (AF-SEC-001)."],
+          ["1-Tap Vision-First & Kwéyòl Voice Card", "Enables 20px+ AAA contrast, 64px thumb buttons, haptic cues, and continuous 'Hey JACS' voice routing."]
         ],
         buttons: [
-          { label: "4 Role Selection Tiles", action: "Sets Firestore role + buyerType and tailors Ask JACS AI depth automatically." },
-          { label: "✓ Create Account & Start Farm OS (Full-Width CTA)", action: "Creates Firebase Auth user + users/{uid} + initial farm doc, then opens Screen 4." },
-          { label: "← Back to Welcome", action: "Returns to Screen 2." },
+          "Role Cards (Farmer / Fisher / Lender / Buyer) → Sets live phone simulator role",
+          "Activate Vision-First Water Mode → Jump to Step 16 (Zero-Effort Accessibility UI)",
+          "Enter GFP Mobile Workspace → Step 4 (Home Dashboard)"
         ],
-        arch: "Writes strictly validated profile fields to Firestore users/{userId} with default subscription { plan: 'free', status: 'active' } (or immediately invokes /redeemVoucher to upgrade to 'sponsored').",
-        statusBg: "#0f3b2e",
+        arch: "Client profile stores preference only (language, contrast, role view); privileged permissions (lender, verifier, ministry_admin) are enforced exclusively via server-verified custom claims & MFA tokens (AF-SEC-001).",
         render: () => `
-          <div class="bg-[#124838] text-white px-4 py-3 flex items-center justify-between shrink-0">
-            <button type="button" onclick="goScreen(1)" class="text-xs font-bold text-emerald-100 cursor-pointer">← Back</button>
-            <div class="text-xs font-bold">Step 1 of 2 · Create Account</div>
-            <span class="text-[11px] text-[#d5f092] font-bold">Free</span>
-          </div>
-          <div class="phone-scroll p-4 space-y-3 bg-[#f8f9f5]">
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3.5 space-y-2.5">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-[#5e8f24]">Who Are You? (Tap One)</div>
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <div class="p-2.5 rounded-xl border-2 border-[#124838] bg-[#eef6e8] font-bold text-[#124838]">🌱 Smallholder Farmer ✓</div>
-                <div class="p-2.5 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-semibold text-[#4c5f55]">🚜 Commercial Farm</div>
-                <div class="p-2.5 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-semibold text-[#4c5f55]">🎓 Extension / Student</div>
-                <div class="p-2.5 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-semibold text-[#4c5f55]">🏪 Supermarket / Hotel</div>
-              </div>
+          <div class="phone-scroll p-3.5 space-y-3 bg-[#F4F5EF]">
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="goScreen(1)" class="text-xs font-bold text-[#103D30] cursor-pointer">← Back</button>
+              <span class="text-[10.5px] font-extrabold text-[#4C5F55]">Step 2 of 2 · Role &amp; Voice</span>
             </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3.5 space-y-2.5 text-xs">
-              <div>
-                <div class="font-bold text-[#4c5f55] mb-1">Full Name *</div>
-                <div class="px-3 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-semibold">Jean-Luc Charles</div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <div class="font-bold text-[#4c5f55] mb-1">Island *</div>
-                  <div class="px-2.5 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-semibold">🇱🇨 Saint Lucia ▾</div>
-                </div>
-                <div>
-                  <div class="font-bold text-[#4c5f55] mb-1">Parish *</div>
-                  <div class="px-2.5 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-semibold">Dennery ▾</div>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <div class="font-bold text-[#4c5f55] mb-1">WhatsApp Phone</div>
-                  <div class="px-2.5 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-mono text-[11px]">+1-758-482-1940</div>
-                </div>
-                <div>
-                  <div class="font-bold text-[#4c5f55] mb-1">Farm Size (Acres)</div>
-                  <div class="px-2.5 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] font-semibold">2.5 acres</div>
-                </div>
-              </div>
+            <div>
+              <div class="font-editorial text-lg font-semibold text-[#103D30]">Who is using GFP today?</div>
+              <p class="text-[11px] text-[#4C5F55]">Tap a role to tailor your live mobile workspace:</p>
             </div>
-
-            <div class="bg-[#eef6e8] rounded-2xl border border-[#5e8f24]/40 p-3 text-xs space-y-1.5">
-              <div class="font-bold text-[#124838]">🎟️ Ministry / Co-op Sponsorship Code (Optional)</div>
-              <div class="px-3 py-2 rounded-xl bg-white border border-[#124838]/30 font-mono font-bold text-[#124838] flex justify-between">
-                <span>SLU-MOA-2026</span>
-                <span class="text-[#1e7a48]">✓ Valid</span>
-              </div>
-            </div>
-
-            <button type="button" onclick="goScreen(3)" class="w-full py-3.5 rounded-xl bg-[#124838] text-white text-xs font-bold shadow-md cursor-pointer">
-              ✓ Create My Account &amp; Continue →
-            </button>
-          </div>
-        `,
-      },
-      {
-        id: 3,
-        short: "4. Setup & Vision",
-        phase: "Phase A · First-Time Welcome & Accessibility",
-        title: "4. Account Ready, Voice/Vision Check & Local Migration",
-        route: "/onboarding-ready",
-        summary: "Immediately after sign-up, the user sees confirmation of their Sponsored/Free tier, calibrates Voice & Vision settings in 5 seconds (critical for older farmers), and can migrate any older localStorage farm records.",
-        cards: [
-          { name: "Account & Sponsorship Confirmation", desc: "Greets user by name & parish; displays active Cloud Sync + Sponsored Pro badge." },
-          { name: "Voice & Vision Quick Calibrator", desc: "3 instant toggles: Text Size (100/130/160%), Crisp Voice Read-Aloud + Live Captions, and Senior Easy Mode." },
-          { name: "Legacy Data Migration Card (Conditional)", desc: "Appears only if older browser data is detected — 1-tap safe transfer to Cloud Firestore." },
-        ],
-        buttons: [
-          { label: "Text Scale Buttons (100% / 130% / 160%)", action: "Live-scales root font size and saves to accessibility prefs." },
-          { label: "🔊 Test AskJACS Voice", action: "Speaks sample greeting and previews the Hearing Caption Bar." },
-          { label: "🚀 Enter My AskJACS Farm OS", action: "Enters Screen 5 (Home Dashboard — Ask JACS Tab)." },
-        ],
-        arch: "Accessibility preferences persist in localStorage immediately (instant zero-flicker boot) while farm/profile data syncs via Firestore enableIndexedDbPersistence().",
-        statusBg: "#0f3b2e",
-        render: () => `
-          <div class="bg-[#124838] text-white px-4 py-3 flex items-center justify-between shrink-0">
-            <span class="text-xs font-bold">Step 2 of 2 · Ready!</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#d5f092] text-[#0b2d23] text-[10px] font-bold">★ Sponsored Pro</span>
-          </div>
-          <div class="phone-scroll p-4 space-y-3 bg-[#f8f9f5]">
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-4 text-center space-y-1.5">
-              <div class="w-12 h-12 mx-auto rounded-full bg-[#e9f3e6] text-[#124838] flex items-center justify-center text-2xl">✓</div>
-              <h3 class="font-editorial text-lg font-bold">Bonjou, Jean-Luc!</h3>
-              <p class="text-xs text-[#4c5f55]">Your farm profile for <strong>Dennery, Saint Lucia</strong> is synced to Cloud Firestore with <strong>Unlimited Ask JACS AI</strong> (Ministry Voucher active).</p>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3.5 space-y-2.5 text-xs">
-              <div class="font-bold text-[#124838]">♿ Quick Voice &amp; Vision Setup</div>
-              <div>
-                <div class="text-[11px] text-[#4c5f55] mb-1">Text Size for Outdoor Reading</div>
-                <div class="grid grid-cols-3 gap-1.5">
-                  <span class="py-1.5 text-center rounded-lg border border-[#d9e2da] font-semibold">100%</span>
-                  <span class="py-1.5 text-center rounded-lg border-2 border-[#124838] bg-[#eef6e8] font-bold text-[#124838]">130% Large</span>
-                  <span class="py-1.5 text-center rounded-lg border border-[#d9e2da] font-bold">160% XL</span>
-                </div>
-              </div>
-              <div class="flex items-center justify-between py-1 border-t border-[#d9e2da]">
-                <span class="font-semibold">🔊 Read Replies Aloud + Captions</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#124838] text-white text-[10px] font-bold">ON</span>
-              </div>
-              <div class="flex items-center justify-between py-1 border-t border-[#d9e2da]">
-                <span class="font-semibold">☀️ High-Contrast Sunlight Mode</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#e5e7eb] text-[#4c5f55] text-[10px] font-bold">OFF</span>
-              </div>
-            </div>
-
-            <div class="bg-[#fffbeb] rounded-xl border border-[#f59e0b]/40 p-3 flex items-center justify-between gap-2 text-xs">
-              <div>
-                <div class="font-bold text-[#92400e]">📦 Existing Phone Records Found</div>
-                <div class="text-[11px] text-[#78350f]">1 farm · 8 ledger entries ready to sync</div>
-              </div>
-              <span class="px-2.5 py-1.5 rounded-lg bg-[#d97706] text-white font-bold text-[11px] shrink-0">Migrate</span>
-            </div>
-
-            <button type="button" onclick="goScreen(4)" class="w-full py-3.5 rounded-xl bg-[#124838] text-white text-xs font-bold shadow-md cursor-pointer">
-              🚀 Enter My AskJACS Farm OS →
-            </button>
-          </div>
-        `,
-      },
-      {
-        id: 4,
-        short: "5. Ask JACS AI",
-        phase: "Phase B · Signed-In Home Tab (Tab 1)",
-        title: "5. Home Screen — “Ask JACS” AI Extension & Vet Chat",
-        route: "Bottom Nav 1 · Ask JACS",
-        summary: "The farmer's home cockpit: Nutrition & Import-Bill Impact summary, big Voice Mic & Quick Prompts, and authoritative 5-section diagnostic answers with CABI/FAO/CARDI/WOAH links and 1-tap Save Field Notes.",
-        cards: [
-          { name: "Food Security & Nutrition Pulse Bar", desc: "Shows logged local produce (lbs), families fed weekly, and EC$ kept out of the food import bill." },
-          { name: "Voice-First Ask JACS Composer", desc: "Oversized 🎙️ Speak button + text input + 3 Caribbean quick-tap symptom chips." },
-          { name: "5-Section Diagnostic Answer Card", desc: "Structured: (1) Cause, (2) Symptoms, (3) Biosecurity, (4) Treatment & Withdrawal, (5) Credible Sources & YouTube Videos." },
-          { name: "Bottom Action Strip + Hearing Caption", desc: "🔊 Read Aloud, 📌 Save to Encyclopedia, 🖨️ Print PDF Sheet, plus scrollable live captions bar." },
-        ],
-        buttons: [
-          { label: "🎙️ Speak Question (Mic Button)", action: "Starts SpeechRecognition; auto-transcribes & sends to /askFordy Cloud Function." },
-          { label: "Quick Prompt Chips", action: "1-tap common issues (Dasheen Blight, Broiler Heat Stress, Massy Tomato Specs)." },
-          { label: "📌 Save Field Note / 🖨️ Print PDF / 🔊 Read Aloud", action: "Saves diagnosis offline in IndexedDB or reads aloud with captions." },
-        ],
-        arch: "Calls server-side /askFordy Cloud Function (GEMINI_API_KEY secured in Firebase Secrets) enforcing 3/day Free limit or Unlimited Pro/Sponsored, with rich offline fallback when rural signal drops.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "home",
-          "Ask JACS · AI Extension",
-          `
-            <div class="rounded-2xl bg-gradient-to-r from-[#0f3b2e] to-[#1d5e45] text-white p-3 space-y-2">
-              <div class="flex items-center justify-between text-[10px]">
-                <span class="font-bold uppercase tracking-wider text-[#ffe29a]">🥗 Nutrition &amp; 25×25 Impact</span>
-                <span class="px-2 py-0.5 rounded-full bg-white/15 font-bold">Unlimited AI</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 text-center">
-                <div class="rounded-lg bg-white/10 p-1.5"><div class="font-bold text-xs text-[#d5f092]">1,240 lb</div><div class="text-[9px] text-emerald-100">Local Harvest</div></div>
-                <div class="rounded-lg bg-white/10 p-1.5"><div class="font-bold text-xs text-[#d5f092]">31 Homes</div><div class="text-[9px] text-emerald-100">Fed Weekly</div></div>
-                <div class="rounded-lg bg-white/10 p-1.5"><div class="font-bold text-xs text-[#d5f092]">EC$4,960</div><div class="text-[9px] text-emerald-100">Imports Saved</div></div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-2">
-              <div class="flex gap-1.5">
-                <div class="flex-1 px-2.5 py-2 rounded-xl border border-[#d9e2da] bg-[#f8f9f5] text-[11px] text-[#4c5f55]">Ask JACS about crops, pests, livestock…</div>
-                <span class="px-3 py-2 rounded-xl bg-[#124838] text-white text-xs font-bold">Ask</span>
-              </div>
-              <div class="flex gap-1.5 overflow-x-auto pb-0.5 text-[10px] font-semibold">
-                <span class="shrink-0 px-2.5 py-1 rounded-full bg-[#eef6e8] text-[#124838] border border-[#124838]/20">🌿 Dasheen leaf spots</span>
-                <span class="shrink-0 px-2.5 py-1 rounded-full bg-[#eef6e8] text-[#124838] border border-[#124838]/20">🐔 Broiler heat stress</span>
-                <span class="shrink-0 px-2.5 py-1 rounded-full bg-[#eef6e8] text-[#124838] border border-[#124838]/20">🍅 Greenhouse tomatoes</span>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-2 text-[11px]">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-[#124838]">✦ AskJACS’s 5-Section Field Diagnosis</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#eef6e8] text-[#124838] font-bold">Saint Lucia</span>
-              </div>
-              <div class="space-y-1 text-[#2a3b32] leading-snug">
-                <div><strong>1. Likely Cause:</strong> Taro Leaf Blight (<em>Phytophthora colocasiae</em>)</div>
-                <div><strong>2. Symptoms:</strong> Purple-brown water-soaked leaf lesions with yellow halos &amp; orange exudate.</div>
-                <div><strong>3. Biosecurity:</strong> Rogue heavily infected leaves; sanitize cutlasses; avoid working in wet foliage.</div>
-                <div><strong>4. Treatment:</strong> Copper oxychloride / approved protectant — confirm label &amp; withdrawal with Ministry of Agriculture.</div>
-              </div>
-              <div class="rounded-xl bg-[#f3f9ee] border border-[#5e8f24]/30 p-2 space-y-1">
-                <div class="font-bold text-[10px] text-[#124838] uppercase">📚 Credible Sources &amp; Video Guides</div>
-                <div class="flex flex-wrap gap-1 text-[10px]">
-                  <span class="px-2 py-0.5 rounded bg-white border border-[#d9e2da] font-semibold">CABI Plantwise ↗</span>
-                  <span class="px-2 py-0.5 rounded bg-white border border-[#d9e2da] font-semibold">CARDI ↗</span>
-                  <span class="px-2 py-0.5 rounded bg-white border border-[#d9e2da] font-semibold">FAO ↗</span>
-                  <span class="px-2 py-0.5 rounded bg-[#fee2e2] text-[#991b1b] font-bold">▶ YouTube Demo ↗</span>
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 pt-1 text-[10px] font-bold">
-                <span class="py-1.5 text-center rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">🔊 Read Aloud</span>
-                <span class="py-1.5 text-center rounded-lg bg-[#eef6e8] text-[#124838] border border-[#124838]/20">📌 Save Note</span>
-                <span class="py-1.5 text-center rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">🖨️ PDF Sheet</span>
-              </div>
-            </div>
-          `,
-          { voiceCaption: "Taro Leaf Blight spreads fast in wet Dennery valleys. Remove infected leaves early…" }
-        ),
-      },
-      {
-        id: 5,
-        short: "6. Marketplace",
-        phase: "Phase B · Signed-In Marketplace (Tab 2)",
-        title: "6. Caribbean Agri-Marketplace & Supermarket Filters",
-        route: "Bottom Nav 2 · Marketplace",
-        summary: "Forward-supply & live harvest catalog with authentic real produce photography, Firebase Supermarket Product Dropdown, supermarket buyer filters (Massy, RAM's, Glace, Foodland, Epicurean), and 1-tap reservations.",
-        cards: [
-          { name: "Sub-Tab Switcher Bar", desc: "Browse Harvests · 🏪 Supermarket DB & AI Scanner · 📦 My Orders (2)." },
-          { name: "Firebase Product Dropdown + Store Chips", desc: "Quick-select verified products from Firestore supermarketCatalog or filter by Massy, RAM's, Glace (Glass), Foodland." },
-          { name: "Authentic Real-Photo Produce Cards", desc: "16:9 real produce photograph, green READY NOW / amber READY [Date] badge, Organic/Cold-Chain pills, EC$ & US$ price, MOQ, SKU." },
-          { name: "Supermarket Demand Strip", desc: "Shows exactly which Caribbean supermarkets buy each item right on the card." },
-        ],
-        buttons: [
-          { label: "+ Post Harvest (Top-Right CTA)", action: "Opens Screen 7 (Post Harvest Sheet with Firebase Supermarket Product Dropdown)." },
-          { label: "🤝 Contact / Reserve Supply", action: "Opens Buyer Reservation & Quote Request modal (links into Screen 8 Orders)." },
-          { label: "📋 Spec Sheet", action: "Opens full listing detail with SKU, EAN-13 barcode, WhatsApp & Phase 2 Cart hook." },
-          { label: "🏪 Supermarket AI Sub-Tab", action: "Opens AI Supermarket Scanner (Massy, RAM's, Glace, Foodland, Epicurean)." },
-        ],
-        arch: "Backed by Firestore marketplaceListings + supermarketCatalog collections with IndexedDB v3 offline caching and 21 precached real produce photographs in /images/produce/*.jpg.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "market",
-          "Agri-Marketplace",
-          `
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex gap-1 text-[10px] font-bold">
-                <span class="px-2.5 py-1.5 rounded-lg bg-[#124838] text-white">🛒 Browse (13)</span>
-                <span class="px-2.5 py-1.5 rounded-lg bg-white border border-[#d9e2da] text-[#4c5f55]">🏪 Supermarkets</span>
-                <button type="button" onclick="goScreen(7)" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#d9e2da] text-[#4c5f55] cursor-pointer">📦 Orders (2)</button>
-              </div>
-              <button type="button" onclick="goScreen(6)" class="px-2.5 py-1.5 rounded-lg bg-[#5e8f24] text-white text-[11px] font-bold shrink-0 cursor-pointer">+ Post</button>
-            </div>
-
-            <div class="bg-white rounded-xl border border-[#d9e2da] p-2 space-y-1.5 text-[11px]">
-              <div class="px-2.5 py-1.5 rounded-lg bg-[#eef6e8] border border-[#124838]/25 font-bold text-[#124838] flex justify-between">
-                <span>🥬 Firebase Product DB (30 Items)</span><span>▾</span>
-              </div>
-              <div class="flex gap-1 overflow-x-auto text-[10px] font-bold">
-                <span class="shrink-0 px-2 py-1 rounded-full bg-[#124838] text-white">All Stores</span>
-                <span class="shrink-0 px-2 py-1 rounded-full bg-[#f8f9f5] border border-[#d9e2da]">Massy</span>
-                <span class="shrink-0 px-2 py-1 rounded-full bg-[#f8f9f5] border border-[#d9e2da]">RAM’s</span>
-                <span class="shrink-0 px-2 py-1 rounded-full bg-[#f8f9f5] border border-[#d9e2da]">Glace</span>
-                <span class="shrink-0 px-2 py-1 rounded-full bg-[#f8f9f5] border border-[#d9e2da]">Foodland</span>
-              </div>
-            </div>
-
-            <!-- Real-Photo Card 1 -->
-            <div class="bg-white rounded-2xl border border-[#d9e2da] overflow-hidden shadow-sm">
-              <div class="relative">
-                <img src="${PHOTO_PLACEHOLDERS.potatoes}" alt="Irish White Potatoes" class="w-full h-28 object-cover block">
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#124838] text-white text-[10px] font-bold">● READY NOW</span>
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/60 text-white text-[9px] font-semibold">🌿 GAP Certified</span>
-              </div>
-              <div class="p-3 space-y-1.5 text-xs">
-                <div class="flex justify-between items-start gap-2">
-                  <div>
-                    <div class="font-bold text-sm leading-tight">Irish / White Potatoes</div>
-                    <div class="text-[11px] text-[#4c5f55]">Dennery Growers Co-op · <span class="text-[#1e7a48] font-bold">✓ Verified</span></div>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-bold text-[#124838]">EC$3.60<span class="text-[10px] font-normal">/lb</span></div>
-                    <div class="text-[10px] text-[#4c5f55]">≈ US$1.33</div>
-                  </div>
-                </div>
-                <div class="text-[10px] font-semibold text-[#124838]">🏪 Massy Stores · RAM’s · Glace · Foodland</div>
-                <div class="flex gap-1.5 pt-1">
-                  <button type="button" onclick="goScreen(7)" class="flex-1 py-2 rounded-xl bg-[#124838] text-white text-[11px] font-bold cursor-pointer">🤝 Contact / Reserve</button>
-                  <span class="px-3 py-2 rounded-xl border border-[#d9e2da] text-[11px] font-bold">📋 Spec</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Real-Photo Card 2 -->
-            <div class="bg-white rounded-2xl border border-[#d9e2da] overflow-hidden shadow-sm">
-              <div class="relative">
-                <img src="${PHOTO_PLACEHOLDERS.peppers}" alt="Sweet Bell Peppers" class="w-full h-24 object-cover block">
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#c26d0a] text-white text-[10px] font-bold">⏱ READY DEC 20</span>
-              </div>
-              <div class="p-2.5 flex items-center justify-between text-xs">
-                <div>
-                  <div class="font-bold">Sweet Bell Peppers</div>
-                  <div class="text-[10px] text-[#4c5f55]">Roseau Valley · 45 crates · Cold-Chain</div>
-                </div>
-                <div class="font-bold text-[#124838]">EC$145/cr</div>
-              </div>
-            </div>
-          `
-        ),
-      },
-      {
-        id: 6,
-        short: "7. Post Harvest",
-        phase: "Phase B · Farmer Listing Modal",
-        title: "7. Post Harvest Sheet (Firebase Product Dropdown)",
-        route: "Modal · Post Harvest / List Product",
-        summary: "Farmers list live or projected harvests in under 30 seconds by picking any verified product from the Firebase Supermarket Database dropdown (auto-filling real photo, benchmark price & specs) or pre-filling from their Crop Cycle Ledger.",
-        cards: [
-          { name: "Firebase Supermarket Product Dropdown", desc: "Grouped by category (Root Crops, Vegetables, Fruits, Poultry/Eggs, Meat, Agro-Processed). Selecting an item auto-fills 6 fields." },
-          { name: "Crop Cycle Ledger Pre-Fill Banner", desc: "1-tap pulls active farm crop, acreage, and projected harvest weight directly from Firestore cropCycles." },
-          { name: "Availability, Qty, MOQ & XCD→USD Price", desc: "Toggle Ready Now vs. Projected Date; live auto-conversion from EC$ to US$." },
-          { name: "Authentic Photo Preview + Camera Upload", desc: "Auto-attaches verified real produce photo OR lets farmer snap a compressed (<120 KB) rural mobile photo." },
-        ],
-        buttons: [
-          { label: "🏪 Select Product Dropdown (30 Verified Items)", action: "Auto-populates Name, Variety, Category, Unit, Price, Specs & Photo." },
-          { label: "📋 Pre-fill from Crop Cycle Ledger", action: "Imports active crop cycle projection in 1 tap." },
-          { label: "📷 Upload Farm Photo", action: "Opens phone camera with automatic JPEG compression for slow rural networks." },
-          { label: "✓ Publish Listing to Marketplace", action: "Writes to Firestore marketplaceListings/{id} + IndexedDB cache." },
-        ],
-        arch: "Every new listing automatically generates a Phase 2 POS SKU (e.g. AF-LC-POT-412) and valid EAN-13 barcode so it works seamlessly with future Cart/POS checkout without migration.",
-        statusBg: "#0f3b2e",
-        render: () => `
-          <div class="bg-[#124838] text-white px-4 py-3 flex items-center justify-between shrink-0">
-            <div class="text-xs font-bold">🌾 Post Harvest / List Product</div>
-            <button type="button" onclick="goScreen(5)" class="text-xs font-bold text-emerald-100 cursor-pointer">✕ Close</button>
-          </div>
-          <div class="phone-scroll p-3.5 space-y-2.5 bg-[#f8f9f5] text-xs">
-            <div class="rounded-2xl bg-[#eef6e8] border-2 border-[#124838]/30 p-3 space-y-1.5">
-              <div class="font-bold text-[#124838] text-[11px]">🏪 Select Product from Firebase Supermarket DB</div>
-              <div class="px-2.5 py-2 rounded-xl bg-white border border-[#124838]/30 font-bold text-[#14221b] flex justify-between">
-                <span>Irish / White Potatoes — EC$3.60/lb</span><span>▾</span>
-              </div>
-              <div class="text-[10px] font-semibold text-[#1e7a48]">✓ Auto-filled specs, price, buyers &amp; real photo!</div>
-            </div>
-
-            <div class="rounded-xl bg-white border border-[#d9e2da] p-2.5 flex items-center justify-between">
-              <span class="text-[11px] font-semibold">📒 Active Cycle: Dennery Dasheen</span>
-              <span class="px-2 py-1 rounded-lg bg-[#e9f3e6] text-[#124838] text-[10px] font-bold">Pre-fill</span>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-2">
-              <div class="grid grid-cols-2 gap-2 text-[11px]">
-                <div><div class="text-[#4c5f55] font-semibold">Status</div><div class="mt-0.5 px-2 py-1.5 rounded-lg bg-[#eef6e8] text-[#124838] font-bold">🟢 Ready Now</div></div>
-                <div><div class="text-[#4c5f55] font-semibold">Ready Date</div><div class="mt-0.5 px-2 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-semibold">2026-12-15</div></div>
-                <div><div class="text-[#4c5f55] font-semibold">Qty Available</div><div class="mt-0.5 px-2 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-bold">500 lbs</div></div>
-                <div><div class="text-[#4c5f55] font-semibold">Asking Price</div><div class="mt-0.5 px-2 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-bold">EC$3.60 <span class="text-[10px] text-[#5e8f24]">(US$1.33)</span></div></div>
-              </div>
-              <div class="flex gap-2 text-[10px] font-bold pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-[#eef6e8] text-[#124838]">☑ 🌿 Organic / GAP</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] text-[#4c5f55]">☐ ❄️ Cold-Chain</span>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-dashed border-[#124838]/40 p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-bold">📷 Authentic Product Photo</span>
-                <span class="px-2 py-1 rounded-lg bg-[#124838] text-white text-[10px] font-bold">📷 Camera</span>
-              </div>
-              <img src="${PHOTO_PLACEHOLDERS.potatoes}" alt="Potato preview" class="w-full h-24 object-cover rounded-xl">
-            </div>
-
-            <button type="button" onclick="goScreen(5)" class="w-full py-3 rounded-xl bg-[#124838] text-white font-bold shadow-md cursor-pointer">
-              ✓ Publish Listing to Marketplace
-            </button>
-          </div>
-        `,
-      },
-      {
-        id: 7,
-        short: "8. Orders & Chat",
-        phase: "Phase B · Reservations & Orders Workflow",
-        title: "8. My Orders, Counter-Offers & Auto Stock Sync",
-        route: "Marketplace → 📦 My Orders & Inquiries",
-        summary: "Dual-role dashboard where Farmers accept incoming hotel/supermarket inquiries (automatically decrementing available stock) or counter-offer, and Buyers track confirmed harvests and chat directly.",
-        cards: [
-          { name: "Farmer / Buyer Role Toggle", desc: "Switches cleanly between 🌾 Farmer Incoming Inquiries and 🛍️ Buyer Requests." },
-          { name: "Structured Order Card", desc: "Shows Status pill, Buyer Type (HoReCa/Supermarket), Recurring Weekly badge, Delivery address, Preferred Date, and EC$/US$ total." },
-          { name: "In-App Message Thread + WhatsApp Handoff", desc: "Keep negotiation history saved in Firestore marketplaceOrders/{id} or jump to WhatsApp with pre-filled summary." },
-          { name: "Phase 2 Payment Status Badge", desc: "Displays UNPAID (Phase 2 WiPay / Stripe Ready) for zero-migration e-commerce upgrade." },
-        ],
-        buttons: [
-          { label: "✓ Accept & Reserve Stock (-200 lbs)", action: "Runs atomic Firestore transaction: marks order Confirmed & decrements listing qtyAvailable (auto-flips to SOLD OUT at 0)." },
-          { label: "💬 Counter-Offer", action: "Opens inline XCD unit price & bulk note counter-offer composer." },
-          { label: "💬 In-App Chat / 💬 WhatsApp", action: "Direct farmer-to-buyer coordination on crates & delivery windows." },
-        ],
-        arch: "Strict firestore.rules restrict marketplaceOrders reads & updates exclusively to the participating buyerId and listing sellerId.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "market",
-          "Orders & Inquiries",
-          `
-            <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-[#d9e2da] text-[11px] font-bold">
-              <span class="py-1.5 text-center rounded-lg bg-[#124838] text-white">🌾 Farmer Incoming (1)</span>
-              <span class="py-1.5 text-center rounded-lg text-[#4c5f55]">🛍️ Buyer Requests (1)</span>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3.5 space-y-2.5 text-xs shadow-sm">
-              <div class="flex flex-wrap items-center gap-1 text-[10px] font-bold">
-                <span class="px-2 py-0.5 rounded-full bg-[#c26d0a] text-white">📨 INQUIRY</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#eef6e8] text-[#124838]">HoReCa Hotel</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#fef3c7] text-[#92400e]">🔄 Weekly</span>
-              </div>
-
-              <div class="flex justify-between items-start gap-2">
-                <div>
-                  <div class="font-bold text-sm">Dasheen · 200 lbs</div>
-                  <div class="text-[11px] text-[#4c5f55]"><strong>Bay Gardens Resorts</strong> · Rodney Bay</div>
-                  <div class="text-[10px] text-[#4c5f55]">📅 Delivery Dec 17 · Stock left: 3,200 lbs</div>
-                </div>
-                <div class="text-right">
-                  <div class="font-bold text-[#124838] text-sm">EC$650</div>
-                  <div class="text-[10px] text-[#4c5f55]">US$240.74</div>
-                </div>
-              </div>
-
-              <div class="rounded-xl bg-[#f8f9f5] border border-[#d9e2da] p-2.5 text-[11px] text-[#2a3b32]">
-                <strong>🛍️ Buyer:</strong> “Need 200 lbs washed Grade A dasheen weekly starting Dec 17 in 50 lb crates.”
-              </div>
-
-              <div class="space-y-1.5">
-                <button type="button" onclick="goScreen(8)" class="w-full py-2.5 rounded-xl bg-[#124838] text-white text-xs font-bold cursor-pointer">
-                  ✓ Accept &amp; Reserve Stock (-200 lbs)
-                </button>
-                <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
-                  <span class="py-2 text-center rounded-xl border border-[#d9e2da] bg-[#f8f9f5]">💬 Counter</span>
-                  <span class="py-2 text-center rounded-xl border border-[#d9e2da] bg-[#f8f9f5]">💬 Chat (1)</span>
-                  <span class="py-2 text-center rounded-xl bg-[#1b8a42] text-white">WhatsApp</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="rounded-xl bg-[#eef6e8] border border-[#124838]/20 p-3 flex items-center justify-between text-[11px]">
-              <span class="font-semibold text-[#124838]">💳 Phase 2 Instant Checkout (WiPay / Stripe)</span>
-              <span class="px-2 py-0.5 rounded bg-white text-[10px] font-bold text-[#4c5f55]">Ready</span>
-            </div>
-          `
-        ),
-      },
-      {
-        id: 8,
-        short: "9. Scale POS",
-        phase: "Phase B · Center Bottom Nav CTA (Tab 3)",
-        title: "9. Mobile Farm Workflow & Bluetooth Digital Scale POS",
-        route: "Bottom Nav 3 (Center) · ⚖️ Scale",
-        summary: "The farmer's everyday field & market companion: 7-step Seed-to-Bank workflow bar + high-contrast digital scale readout connecting to Bluetooth or USB farm scales, printing/WhatsApping receipts, and updating nutrition impact.",
-        cards: [
-          { name: "7-Step Seed-to-Bank Stepper", desc: "Horizontally scrollable thumb pills: 1. Land Prep · 2. Plants · 3. Cultivate · 4. Reap · 5. Weigh & Sell · 6. Cash/Bank · 7. Loans/Reserve." },
-          { name: "High-Contrast Digital Scale LCD", desc: "Huge tabular-numeral readout (42.50 lbs net), crate tare deduction, live XCD & USD sale total readable in bright sunlight." },
-          { name: "Buyer Channel & Price Card", desc: "Quick tap for Supermarket, Hotel, Municipal Market, or Farm Gate + crop & EC$/lb." },
-          { name: "Instant Farm-Gate Receipt", desc: "Logs revenue straight into Cloud/Offline Ledger and shares formatted receipt via WhatsApp or Bluetooth printer." },
-        ],
-        buttons: [
-          { label: "🔵 Bluetooth Scale / 🔌 USB Scale", action: "Connects Web Bluetooth / Web Serial weight sensor or toggles manual weight entry." },
-          { label: "Tare Crate (-2.5 lbs)", action: "Zeroes container weight so net produce weight is exact." },
-          { label: "✓ Complete Sale & Share Receipt", action: "Records ledger sale + updates Nutrition & Import-Bill Reduction metrics." },
-        ],
-        arch: "Uses Web Bluetooth & Web Serial APIs with graceful manual fallback on iOS/older Android phones; every weighed sale writes an offline-resilient ledger entry.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "scale",
-          "Farm Workflow & Scale",
-          `
-            <div class="flex gap-1.5 overflow-x-auto pb-1 text-[10px] font-bold">
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#d9e2da] text-[#4c5f55]">1. Land</span>
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#d9e2da] text-[#4c5f55]">2. Plants</span>
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#d9e2da] text-[#4c5f55]">3. Grow</span>
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#d9e2da] text-[#4c5f55]">4. Reap</span>
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#124838] text-[#d5f092]">5. Weigh &amp; Sell</span>
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#d9e2da] text-[#4c5f55]">6. Cash/Bank</span>
-              <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#d9e2da] text-[#4c5f55]">7. Loans</span>
-            </div>
-
-            <div class="rounded-2xl bg-gradient-to-br from-[#0b2c23] to-[#124838] text-white p-4 space-y-2 shadow-md">
-              <div class="flex items-center justify-between text-[10px]">
-                <span class="text-[#d5f092] font-bold uppercase tracking-wider">⚖️ Live Scale Readout</span>
-                <span class="px-2 py-0.5 rounded-full bg-white/15 font-semibold">🔵 BT Connected</span>
-              </div>
-              <div class="font-mono text-4xl font-bold text-[#d5f092] tracking-tight">42.50 <span class="text-lg">lbs</span></div>
-              <div class="flex items-center justify-between text-[11px] text-emerald-100 border-t border-white/15 pt-2">
-                <span>Tare: 2.50 lbs</span>
-                <span class="font-bold text-white text-sm">EC$153.00 <span class="text-[10px] font-normal">(US$56.67)</span></span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
-              <span class="py-2 text-center rounded-xl bg-white border border-[#d9e2da]">🔵 Connect Scale</span>
-              <span class="py-2 text-center rounded-xl bg-white border border-[#d9e2da]">⚖️ Zero / Tare</span>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-2 text-xs">
-              <div class="grid grid-cols-2 gap-2 text-[11px]">
-                <div><div class="text-[#4c5f55] font-semibold">Crop</div><div class="mt-0.5 px-2 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-bold">Roma Tomatoes ▾</div></div>
-                <div><div class="text-[#4c5f55] font-semibold">Price / lb</div><div class="mt-0.5 px-2 py-1.5 rounded-lg bg-[#f8f9f5] border border-[#d9e2da] font-bold">EC$3.60</div></div>
-              </div>
-              <div class="flex gap-1 text-[10px] font-bold">
-                <span class="px-2 py-1 rounded-lg bg-[#eef6e8] text-[#124838] border border-[#124838]/30">🏪 Massy/Retail</span>
-                <span class="px-2 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">🏨 Hotel</span>
-                <span class="px-2 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">🌾 Farm Gate</span>
-              </div>
-            </div>
-
-            <button type="button" onclick="goScreen(10)" class="w-full py-3 rounded-xl bg-[#5e8f24] text-white text-xs font-bold shadow-sm cursor-pointer">
-              ✓ Log Sale &amp; Issue WhatsApp Receipt →
-            </button>
-          `
-        ),
-      },
-      {
-        id: 9,
-        short: "10. Pests Guide",
-        phase: "Phase B · Offline Biosecurity Tab (Tab 4)",
-        title: "10. Offline Disease & Pest Encyclopedia + Camera Compare",
-        route: "Bottom Nav 4 · 📖 Pests",
-        summary: "Instant zero-signal field reference for 20+ Caribbean crop & livestock diseases. Includes Crops vs. Livestock filter, Early vs. Advanced symptom cards, live Phone Camera Comparison, and verified CABI/FAO/CARDI links.",
-        cards: [
-          { name: "Domain & Category Filter Pills", desc: "Switch Crops vs. Livestock/Poultry and filter by Fungal, Bacterial, Viral, Pest/Parasite, or Nutritional." },
-          { name: "Threat Identification Cards", desc: "Common + Scientific name, Severity badge, affected species, quick symptoms, and territory relevance." },
-          { name: "Compare with Camera Banner", desc: "Launches phone rear camera alongside Early vs. Advanced reference visuals right in the field." },
-        ],
-        buttons: [
-          { label: "📷 Compare with Camera", action: "Opens live camera preview beside reference symptom diagrams." },
-          { label: "✦ Ask JACS About This", action: "Opens Screen 5 pre-loaded with disease & island context." },
-          { label: "🎥 Watch CARDI/FAO Video", action: "Opens verified YouTube extension demonstration." },
-        ],
-        arch: "Stored in public Firestore encyclopedia/{entryId} and mirrored to IndexedDB so farmers in mountainous parishes get sub-50ms offline search.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "pests",
-          "Pest & Disease Guide",
-          `
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="px-2 py-0.5 rounded-full bg-[#eef6e8] text-[#124838] font-bold">✓ 20 Threats · Offline Ready</span>
-              <span class="font-semibold text-[#4c5f55]">CABI · FAO · CARDI</span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-1 bg-white p-1 rounded-xl border border-[#d9e2da] text-[11px] font-bold">
-              <span class="py-1.5 text-center rounded-lg bg-[#124838] text-white">All (20)</span>
-              <span class="py-1.5 text-center rounded-lg text-[#4c5f55]">🌱 Crops</span>
-              <span class="py-1.5 text-center rounded-lg text-[#4c5f55]">🐔 Livestock</span>
-            </div>
-
-            <div class="px-3 py-2 rounded-xl bg-white border border-[#d9e2da] text-[11px] text-[#4c5f55]">🔍 Search e.g. Black Sigatoka, Moko, Newcastle…</div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-2 text-xs shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 rounded-full bg-[#fdecec] text-[#9e2a20] text-[10px] font-bold">CRITICAL · Fungal</span>
-                <span class="text-[10px] text-[#4c5f55]">Bananas &amp; Plantains</span>
-              </div>
-              <div>
-                <div class="font-bold text-sm">Black Sigatoka</div>
-                <div class="text-[10px] italic text-[#4c5f55]">Pseudocercospora fijiensis</div>
-              </div>
-              <p class="text-[11px] text-[#4c5f55] leading-snug">Reddish-brown leaf streaks turning black with yellow halos; causes premature ripening.</p>
-              <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px] font-bold">
-                <span class="py-2 text-center rounded-xl bg-[#0b241d] text-[#d5f092]">📷 Compare Camera</span>
-                <button type="button" onclick="goScreen(4)" class="py-2 text-center rounded-xl bg-[#124838] text-white cursor-pointer">✦ Ask JACS</button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-1 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 rounded-full bg-[#eef2ff] text-[#2f3b8c] text-[10px] font-bold">LIVESTOCK · Viral</span>
-                <span class="text-[10px] text-[#4c5f55]">Broilers &amp; Layers</span>
-              </div>
-              <div class="font-bold">Newcastle Disease</div>
-              <div class="text-[11px] text-[#4c5f55]">Sudden drop in eggs, greenish diarrhea, twisted neck. Strict vaccination &amp; biosecurity.</div>
-            </div>
-          `
-        ),
-      },
-      {
-        id: 10,
-        short: "11. Farm Ledger",
-        phase: "Phase B · Financial Management (via ☰ More)",
-        title: "11. Bankable Farm Ledger, Cash Reconciliation & Loans",
-        route: "More Drawer → 📒 Farm Ledger",
-        summary: "Gives every farmer clean financial discipline: real-time Cash on Hand, Bank Deposits, Loans Payable, and protected 25% Replanting Reserve — ready to export for Credit Unions and Development Banks.",
-        cards: [
-          { name: "4-Tile Financial KPI Grid", desc: "Cash on Hand, Banked Deposits, Replanting Reserve (25%), and Active Loan Balance." },
-          { name: "Daily Cash Reconciliation Check", desc: "Compare physical pocket cash against logged ledger cash — flags exact balance, overage, or shortage." },
-          { name: "Recent Crop-Cycle Transactions", desc: "Color-coded Expenses, Sales, Bank Deposits, and Reserve Transfers synced to Firestore." },
-        ],
-        buttons: [
-          { label: "+ Log Expense / + Bank Deposit / + Pay Loan", action: "Quick mobile modal to log any stage transaction offline or online." },
-          { label: "⬇ Export Bankable CSV Statement", action: "Downloads clean spreadsheet ready for bank loan applications." },
-          { label: "🔄 Roll Over Crop Cycle", action: "Closes current harvest and carries forward Replanting Reserve into next cycle." },
-        ],
-        arch: "Stored under farms/{farmId}/cropCycles/{cycleId}/ledgerEntries/{entryId} with strict owner-only Firestore security rules.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "more",
-          "Farm Ledger · Dennery",
-          `
             <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="bg-white rounded-xl border border-[#d9e2da] p-2.5">
-                <div class="text-[10px] text-[#4c5f55] font-semibold">Cash on Hand</div>
-                <div class="font-bold text-base text-[#124838] font-mono">EC$840.00</div>
-              </div>
-              <div class="bg-white rounded-xl border border-[#d9e2da] p-2.5">
-                <div class="text-[10px] text-[#4c5f55] font-semibold">Bank Deposits</div>
-                <div class="font-bold text-base text-[#124838] font-mono">EC$3,420.00</div>
-              </div>
-              <div class="bg-[#eef6e8] rounded-xl border border-[#5e8f24]/40 p-2.5">
-                <div class="text-[10px] text-[#124838] font-bold">Replanting Reserve</div>
-                <div class="font-bold text-base text-[#124838] font-mono">EC$1,240.00</div>
-              </div>
-              <div class="bg-white rounded-xl border border-[#d9e2da] p-2.5">
-                <div class="text-[10px] text-[#4c5f55] font-semibold">Loan Balance</div>
-                <div class="font-bold text-base text-[#9a3412] font-mono">EC$650.00</div>
-              </div>
+              ${[
+                ["farmer","🌱","Farmer / Co-op","Plots, Loans &amp; Scale"],
+                ["fisher","⚓","Fisher / Sea Moss","Trips, 10-CTE &amp; QR"],
+                ["lender","🏦","Bank / Credit Union","ECPCGC, DSCR &amp; PAR"],
+                ["buyer","🛒","Supermarket / Hotel","Harvests, POs &amp; Prices"]
+              ].map(([id,ic,nm,sub]) => `
+                <button type="button" onclick="SIM.role='${id}';renderCurrent()" class="text-left p-2.5 rounded-xl border-2 cursor-pointer transition ${SIM.role===id?'border-[#103D30] bg-[#E7F3EC]':'border-[#D5E2DA] bg-white'}">
+                  <div class="text-lg">${ic}</div>
+                  <div class="font-extrabold text-[#14221B] text-[11.5px] mt-0.5">${nm}</div>
+                  <div class="text-[10px] text-[#4C5F55]">${sub}</div>
+                </button>
+              `).join("")}
             </div>
-
-            <div class="rounded-xl bg-[#e6f6ec] border border-[#8fd1a6] p-2.5 flex items-center justify-between text-[11px] text-[#11532d] font-bold">
-              <span>✓ Cash Count Reconciled (EC$0.00 diff)</span>
-              <span class="underline">Recount</span>
+            <div class="rounded-xl bg-[#0B2A21] text-white p-3 space-y-2 border-2 border-[#C9A23F]">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-extrabold text-[#F4DFA2]">♿ Vision-First &amp; Hands-Free Voice OS</div>
+                <span class="px-1.5 py-0.5 rounded bg-[#C9A23F] text-[#0B2A21] text-[9.5px] font-extrabold">WCAG AAA</span>
+              </div>
+              <p class="text-[10.5px] text-emerald-100/90">No typing needed: oversized 64px buttons, high-contrast daylight/night modes &amp; spoken Kwéyòl/English guidance.</p>
+              <button type="button" onclick="goScreen(15)" class="w-full py-2 rounded-lg bg-[#C9A23F] text-[#0B2A21] font-extrabold text-[11px] cursor-pointer">Preview Zero-Effort Water/Field Mode →</button>
             </div>
-
-            <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
-              <span class="py-2 text-center rounded-xl bg-[#124838] text-white">+ Expense</span>
-              <span class="py-2 text-center rounded-xl bg-[#5e8f24] text-white">+ Bank</span>
-              <span class="py-2 text-center rounded-xl bg-white border border-[#d9e2da]">+ Pay Loan</span>
+            <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-2">
+              <div class="text-[11px] font-bold text-[#14221B]">Quick Sign-In (Optional in Public Review)</div>
+              <button type="button" onclick="goScreen(3)" class="w-full py-2.5 rounded-xl bg-[#103D30] text-white font-extrabold text-xs cursor-pointer">Continue with Google / Demo Account →</button>
             </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-2 text-[11px]">
-              <div class="flex justify-between items-center font-bold">
-                <span>Recent Entries (Dasheen Cycle)</span>
-                <span class="text-[#124838] underline">⬇ CSV</span>
-              </div>
-              <div class="flex justify-between border-t border-[#d9e2da] pt-1.5">
-                <div><strong>Weighed Sale · Massy</strong><div class="text-[10px] text-[#4c5f55]">42.5 lbs Roma Tomatoes</div></div>
-                <span class="font-bold text-[#1e7a48] font-mono">+EC$153.00</span>
-              </div>
-              <div class="flex justify-between border-t border-[#d9e2da] pt-1.5">
-                <div><strong>Replanting Reserve (25%)</strong><div class="text-[10px] text-[#4c5f55]">Protected for next cycle</div></div>
-                <span class="font-bold text-[#124838] font-mono">EC$38.25</span>
-              </div>
-              <div class="flex justify-between border-t border-[#d9e2da] pt-1.5">
-                <div><strong>Bank Deposit · BOSL</strong><div class="text-[10px] text-[#4c5f55]">Cash transferred to bank</div></div>
-                <span class="font-bold text-[#4c5f55] font-mono">EC$450.00</span>
-              </div>
-            </div>
-          `
-        ),
+          </div>
+        `
       },
       {
-        id: 11,
-        short: "12. Island GIS",
-        phase: "Phase B · Plot Mapping & Weather (via ☰ More)",
-        title: "12. Farm Plot Map, Google Earth, Street View & Agro-Weather",
-        route: "More Drawer → 🛰️ Farm Map & GIS",
-        summary: "Farmers across all 11 islands drop a GPS pin on their exact parcel, inspect satellite & Street View imagery, view live agro-weather, and launch free soil/climate GIS platforms (Copernicus, FAO, CIMH).",
+        short: "4. Mobile Home",
+        phase: "Phase B · Daily Command Center",
+        audience: "Farmers, Fishers, Lenders & Buyers",
+        title: "4. Role-Tailored GFP Mobile Home Dashboard",
+        route: "/?view=mobile",
+        liveUrl: "/?view=mobile",
+        summary: "Clean single-column mobile home screen tailored to the selected role, combining Saint Lucia Territory Weather/Pest Early Warning, live financial KPIs, and 1-tap launch pads to every v4.6.6 engine.",
         cards: [
-          { name: "Interactive Satellite Plot Card", desc: "Shows saved GPS coordinates, elevation, and embedded Google Satellite map centered on the farmer's parcel." },
-          { name: "Live Agro-Weather Strip", desc: "Real-time temperature, rainfall forecast, wind speed & spraying suitability for the pinned coordinates." },
-          { name: "Free Caribbean GIS & Climate Portals", desc: "Direct links to Copernicus Sentinel, FAO Hand-in-Hand, CIMH Drought Monitor, SoilGrids & OECS GeoNode." },
+          ["Territory Climate & Pest Early-Warning", "Island-specific rainfall, tropical wave, and fungal/heat-stress alert banner."],
+          ["Live Credit Readiness & Cash KPIs", "Shows Verified Credit Score (82/100), Current Cash (EC$14,820), and Stressed DSCR (1.42x)."],
+          ["6 Giant 1-Tap Action Tiles", "Direct thumb-zone access to AI Loan Pack, What-If Bankability, Scale POS, AskJACS Vision, Sea Moss QR, and Solar IoT."]
         ],
         buttons: [
-          { label: "📍 Pin My Current GPS Plot", action: "Uses mobile geolocation and saves coordinates to Firestore farms/{farmId}." },
-          { label: "🌍 Google Earth 3D / 🚶 Street View", action: "Launches exact farm coordinates in Google Earth or Street View." },
-          { label: "🛰️ Copernicus / FAO / CIMH Portal Links", action: "Opens free land, soil, weather & climate datasets for the selected island." },
+          "🏦 AI Loan & ECPCGC Pack → Step 6",
+          "📊 What-If Bankability → Step 7",
+          "🎙️ AskJACS Vision & Offline Triage → Step 5",
+          "⚖️ Scale POS → Step 10 · 🪸 Sea Moss → Step 12 · 🤖 Solar IoT → Step 13"
         ],
-        arch: "Covers all 11 OECS & CARICOM territories with island bounding coordinates, elevation lookup, and Open-Meteo live agro-weather API.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "more",
-          "Farm Map & Island GIS",
-          `
-            <div class="bg-white rounded-2xl border border-[#d9e2da] overflow-hidden shadow-sm">
-              <div class="h-36 bg-gradient-to-br from-[#1b4d3e] via-[#2e6f40] to-[#6a994e] relative p-3 flex flex-col justify-between text-white">
-                <div class="flex justify-between text-[10px] font-bold">
-                  <span class="px-2 py-0.5 rounded-full bg-black/50">🛰️ Satellite · Dennery Valley</span>
-                  <span class="px-2 py-0.5 rounded-full bg-[#124838]">13.914°N, 60.892°W</span>
-                </div>
-                <div class="self-center text-2xl drop-shadow">📍</div>
-                <div class="flex justify-between text-[10px]">
-                  <span class="px-2 py-0.5 rounded bg-black/50">Elev: 84m · 2.5 ac</span>
-                  <span class="px-2 py-0.5 rounded bg-[#5e8f24] font-bold">✓ Plot Saved</span>
-                </div>
+        arch: "All KPI values bind dynamically to the single authoritative double-entry ledger in IndexedDB + Firestore so farmers and lenders always see identical reconciled figures.",
+        render: () => {
+          const roleLabels = { farmer: "Green Valley Farm · Saint Lucia", fisher: "Praslin Sea Moss Co-op · Saint Lucia", lender: "Laborie Credit Union · Loan Desk", buyer: "Massy / HoReCa Procurement Desk" };
+          return wrapAppShell("home", roleLabels[SIM.role] || "GFP Mobile Home", `
+            <div class="rounded-xl p-2.5 text-white space-y-1" style="background:linear-gradient(135deg,#0E4D64,#103D30)">
+              <div class="flex items-center justify-between text-[10px] font-extrabold text-[#F4DFA2]">
+                <span>🌦️ SAINT LUCIA AGRO-MET ALERT</span><span>LIVE</span>
               </div>
-              <div class="p-2.5 grid grid-cols-3 gap-1.5 text-[10px] font-bold">
-                <span class="py-1.5 text-center rounded-lg bg-[#eef6e8] text-[#124838]">🗺️ Maps ↗</span>
-                <span class="py-1.5 text-center rounded-lg bg-[#eef6e8] text-[#124838]">🌍 Earth 3D ↗</span>
-                <span class="py-1.5 text-center rounded-lg bg-[#eef6e8] text-[#124838]">🚶 Street ↗</span>
+              <div class="text-[11px] leading-snug">Tropical wave rainfall forecast (+38mm). <strong>Auto Rain-Skip armed</strong> on Solar Drip; scout dasheen/tomatoes for blight.</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-white border border-[#D5E2DA] p-2">
+                <div class="text-[9.5px] font-bold text-[#4C5F55]">CASH BAL.</div>
+                <div class="text-xs font-extrabold text-[#103D30]">EC$14.8k</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#D5E2DA] p-2">
+                <div class="text-[9.5px] font-bold text-[#4C5F55]">CREDIT SCORE</div>
+                <div class="text-xs font-extrabold text-[#13294B]">82 / 100</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#D5E2DA] p-2">
+                <div class="text-[9.5px] font-bold text-[#4C5F55]">BANKABLE</div>
+                <div class="text-xs font-extrabold text-[#065F46]">8/8 PASS</div>
               </div>
             </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-1.5 text-xs">
-              <div class="font-bold text-[#124838]">🌦️ Live Plot Agro-Weather</div>
-              <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-                <div class="p-2 rounded-xl bg-[#f8f9f5] border border-[#d9e2da]"><div class="font-bold">29°C</div><div class="text-[9px] text-[#4c5f55]">Temp</div></div>
-                <div class="p-2 rounded-xl bg-[#f8f9f5] border border-[#d9e2da]"><div class="font-bold">4.2 mm</div><div class="text-[9px] text-[#4c5f55]">Rain 24h</div></div>
-                <div class="p-2 rounded-xl bg-[#eef6e8] border border-[#5e8f24]/30"><div class="font-bold text-[#124838]">Good</div><div class="text-[9px] text-[#124838]">Spray Window</div></div>
+            <div class="rounded-xl bg-[#13294B] text-white p-3 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase text-[#F4DFA2]">ECCB “Big Push” Ready</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 font-bold">21 Lenders</span>
+              </div>
+              <div class="text-xs font-bold leading-snug">AI Auto-Fill Bank, Credit Union &amp; ECPCGC Loan Dossier + What-If Annexes</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="goScreen(5)" class="py-2 rounded-lg bg-[#C9A23F] text-[#0B2A21] font-extrabold text-[11px] cursor-pointer">✨ Build Loan Pack</button>
+                <button type="button" onclick="goScreen(6)" class="py-2 rounded-lg bg-white/15 border border-white/25 text-white font-bold text-[11px] cursor-pointer">📊 What-If DSCR</button>
               </div>
             </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-1.5 text-[11px]">
-              <div class="font-bold text-[#124838]">🌍 Free Island Land &amp; Climate Portals</div>
-              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                <span class="px-2.5 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">Copernicus Sentinel ↗</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">FAO Hand-in-Hand ↗</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">CIMH Climate ↗</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#f8f9f5] border border-[#d9e2da]">SoilGrids ↗</span>
-              </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button type="button" onclick="goScreen(4)" class="p-2.5 rounded-xl bg-white border border-[#D5E2DA] text-left cursor-pointer hover:border-[#103D30]">
+                <div class="text-base">🔬</div><div class="font-extrabold text-[#14221B] text-[11px]">AskJACS Vision</div><div class="text-[10px] text-[#4C5F55]">100% Offline Triage</div>
+              </button>
+              <button type="button" onclick="goScreen(11)" class="p-2.5 rounded-xl bg-white border border-[#D5E2DA] text-left cursor-pointer hover:border-[#0E4D64]">
+                <div class="text-base">🪸</div><div class="font-extrabold text-[#14221B] text-[11px]">Sea Moss 10-CTE</div><div class="text-[10px] text-[#4C5F55]">US$0/yr ISO QR</div>
+              </button>
+              <button type="button" onclick="goScreen(12)" class="p-2.5 rounded-xl bg-white border border-[#D5E2DA] text-left cursor-pointer hover:border-[#103D30]">
+                <div class="text-base">🤖</div><div class="font-extrabold text-[#14221B] text-[11px]">Solar IoT Hub</div><div class="text-[10px] text-[#4C5F55]">6 Fail-Safe Rules</div>
+              </button>
+              <button type="button" onclick="goScreen(10)" class="p-2.5 rounded-xl bg-white border border-[#D5E2DA] text-left cursor-pointer hover:border-[#103D30]">
+                <div class="text-base">🛒</div><div class="font-extrabold text-[#14221B] text-[11px]">Market &amp; Prices</div><div class="text-[10px] text-[#4C5F55]">SLUMPA/NAMIS Feed</div>
+              </button>
             </div>
-          `
-        ),
+          `, { caption: "Good morning! Your farm cash balance is EC$14,820 and your ECPCGC loan pack is 8/8 Bankable." });
+        }
       },
       {
-        id: 12,
-        short: "13. More, Academy & QR",
-        phase: "Phase B · Full Workspace Drawer & Sharing (Tab 5)",
-        title: "13. ☰ More Hub: Academy, National Gardens, Voice/Vision & QR Share",
-        route: "Bottom Nav 5 · ☰ More Drawer",
-        summary: "Clean slide-over mobile hub keeping the main bar clutter-free while giving 1-tap access to Farm Ledger, Field Tasks, Island GIS, AI Academy & National Backyard/Greenhouse Project, Voice/Vision controls, QR/WhatsApp sharing, and Pro/Voucher Plans.",
+        short: "5. Offline Vision",
+        phase: "Phase B · AskJACS AI & Diagnostics",
+        audience: "Farmers, Extension Officers & Scientists",
+        title: "5. AskJACS Tele-Consult & 100% Offline Vision Triage",
+        route: "/?view=offline-triage",
+        liveUrl: "/?view=offline-triage",
+        summary: "Works even with ZERO cell signal in rural Saint Lucia hills! On-device color/lesion heuristic engine triages 12 high-priority OECS crop & livestock diseases offline, then syncs with Gemini multimodal Vision & 14 global repositories online.",
         cards: [
-          { name: "Farmer Profile & Plan Header", desc: "Shows Jean-Luc Charles · Dennery, Saint Lucia · ★ Sponsored Pro (Unlimited)." },
-          { name: "Workspace Shortcuts Grid (2×3)", desc: "Ledger, Field Tasks, Island GIS Map, OECS Hub, Standards, and AI Academy + National Backyard/Greenhouse Programme." },
-          { name: "Accessibility & Share Quick Bar", desc: "1-tap Voice & Vision Settings, QR Code + WhatsApp/Gmail/Teams Share, and Upgrade/Voucher Plans." },
+          ["Offline Field Camera & Color-Space Triage", "Analyzes leaf chlorosis, necrotic lesions, or poultry comb/eye distress locally in <300ms with zero internet."],
+          ["Severity Badge + Withdrawal Safety", "Flags Routine (Green), Urgent (Amber), or Reportable Biosecurity Alert (Red) + mandatory harvest/meat withdrawal days."],
+          ["14 Premier Global Repositories", "1-tap verified search links to CARDI, CABI PlantwisePlus, FAO TECA, CIP, WOAH, Merck Vet & YouTube Extension."]
         ],
         buttons: [
-          { label: "🎓 Academy & National Backyard/Greenhouse", action: "Opens SALCC Syllabus, FAO Livestock AI Keynote & National Garden Blueprint." },
-          { label: "📲 Share App via QR / WhatsApp / Gmail / Teams", action: "Generates scannable QR code & AI-drafted invite message (loops back to Screen 1!)." },
-          { label: "♿ Voice, Hearing & Low-Vision Settings", action: "Adjust speech rate, live captions, text scale 100–160%, and Senior Easy Mode." },
-          { label: "💎 Plans, WiPay/Stripe & Ministry Vouchers", action: "Opens Upgrade modal or voucher code redemption." },
+          "📸 Run Offline Triage Scan (Live Interactive Button inside phone)",
+          "Escalate to Local Extension / Vet → Opens Verifier Workbench (Step 14)",
+          "🔊 Read Diagnosis Aloud in Kwéyòl / English"
         ],
-        arch: "Closes the viral growth loop: any farmer or extension officer can tap 📲 Share & QR to send a new WhatsApp invite link (Screen 1) to neighbors, cooperatives, or agricultural students.",
-        statusBg: "#0f3b2e",
-        render: () => wrapAppShell(
-          "more",
-          "All Farm Tools & Profile",
-          `
-            <div class="bg-[#124838] text-white rounded-2xl p-3.5 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-[#d5f092] text-[#0b2d23] font-bold flex items-center justify-center text-sm">JC</div>
-                <div class="leading-tight">
-                  <div class="text-xs font-bold">Jean-Luc Charles</div>
-                  <div class="text-[10px] text-emerald-100">Smallholder · Dennery, SLU</div>
+        arch: "Powered by public/js/gfp-offline-vision-triage.js (12 verified OECS pathology profiles) + Gemini multimodal askJacs Cloud Function + IndexedDB field-prescription library.",
+        render: () => wrapAppShell("home", "AskJACS · Offline Vision Triage", `
+          <div class="rounded-xl bg-[#0B2A21] text-white p-3 space-y-2">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-extrabold text-[#F4DFA2]">📡 0 BARS · ON-DEVICE TRIAGE READY</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-bold">12 OECS Profiles</span>
+            </div>
+            <div class="rounded-lg overflow-hidden relative h-28 bg-[#16382C] border border-white/20 flex items-center justify-center">
+              <img src="${PHOTOS.dasheen}" alt="Dasheen leaf sample" class="w-full h-full object-cover opacity-80">
+              <div class="absolute inset-0 border-2 border-dashed border-[#F4DFA2]/80 m-3 rounded-lg flex items-end justify-between p-1.5">
+                <span class="bg-black/70 text-[9.5px] px-1.5 py-0.5 rounded text-white">Subject: Dasheen / Taro Leaf</span>
+                <span class="bg-[#C9A23F] text-[#0B2A21] text-[9.5px] font-extrabold px-1.5 py-0.5 rounded">Focus OK</span>
+              </div>
+            </div>
+            <button type="button" onclick="SIM.triageScanned=!SIM.triageScanned;renderCurrent()" class="w-full py-2 rounded-lg bg-[#C9A23F] text-[#0B2A21] font-extrabold text-xs cursor-pointer">
+              ${SIM.triageScanned ? "✅ Re-Run Offline Vision Triage" : "📸 Snap & Diagnose Offline (No Signal)"}
+            </button>
+          </div>
+          ${SIM.triageScanned ? `
+            <div class="rounded-xl bg-white border-2 border-amber-400 p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#14221B]">Taro Leaf Blight (Phytophthora)</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9.5px] font-extrabold">URGENT · 88%</span>
+              </div>
+              <p class="text-[10.5px] text-[#4C5F55] leading-snug"><strong>Immediate Biosecurity:</strong> Remove infected lower leaves before heavy rain; avoid walking wet rows; widen spacing.</p>
+              <p class="text-[10.5px] text-[#991B1B] font-semibold">⚠️ Verify approved copper fungicide &amp; 7-day PHI with Saint Lucia MoA.</p>
+              <div class="flex gap-1.5 pt-1">
+                <span class="px-2 py-1 rounded-md bg-[#E7F3EC] text-[#103D30] text-[10px] font-bold">CABI Plantwise ↗</span>
+                <span class="px-2 py-1 rounded-md bg-[#E8F0FA] text-[#13294B] text-[10px] font-bold">CARDI Guide ↗</span>
+                <button type="button" onclick="goScreen(13)" class="px-2 py-1 rounded-md bg-[#103D30] text-white text-[10px] font-bold cursor-pointer">Escalate Vet/Ext →</button>
+              </div>
+            </div>
+          ` : `
+            <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 text-[11px] text-[#4C5F55] space-y-1">
+              <div class="font-extrabold text-[#14221B]">Tap “Snap &amp; Diagnose Offline” above to test</div>
+              <div>Covers Black Sigatoka, Moko, Taro Leaf Blight, Sweet Potato Weevil, Citrus HLB, Broiler Coccidiosis, Newcastle &amp; Haemonchus.</div>
+            </div>
+          `}
+        `, { offline: true, caption: SIM.triageScanned ? "Urgent: Probable Taro Leaf Blight detected offline. Remove affected leaves and check CARDI guide." : "Hold camera 15cm from leaf lesion and tap Snap." });
+      },
+      {
+        short: "6. AI Loan Pack",
+        phase: "Phase C · ECCB “Big Push” & ECPCGC",
+        audience: "ECCB, ECPCGC, Commercial Banks & Credit Unions",
+        title: "6. AI Automated Bank, Credit Union & ECPCGC Loan Dossier",
+        route: "/?view=loan-pack",
+        liveUrl: "/?view=loan-pack",
+        summary: "Flagship v4.6.6 banking engine: Farmers pick any of 21 OECS banks/credit unions and any of the 5 ECPCGC Guarantee Schemes — AI auto-fills 92%+ of the institution's exact loan application & ECPCGC Annex 1–3 forms directly from verified ledger & passport data.",
+        cards: [
+          ["21 OECS Banks & Credit Unions Registry", "Includes SLDB, Bank of Saint Lucia, 1st National, Republic, Laborie CU, St. Lucia Civil Service CU, DOMAID, GDB, GCU, and more."],
+          ["All 5 ECPCGC Guarantee Schemes", "Standard 75%, Youth/Women 80%, Climate-Smart 85%, Start-Up 80%, and Working Capital — auto-calculating exact guarantee fee & bank net risk exposure."],
+          ["Auto-Filled Institutional Checklist", "Maps KYC, Business Plan, Digital Farm Passport, Collateral/ECPCGC Split, and Financial Annexes B1–B3 & C1–C2."]
+        ],
+        buttons: [
+          "📊 Open Live What-If Financial Annexes & 8-Point Bankability → Step 7",
+          "✍️ Review, Sign, Print PDF & Email to Bank → Step 8",
+          "🏛️ View Credit Union Underwriting Side → Step 15"
+        ],
+        arch: "Powered by public/js/gfp-loan-pack-generator.js with authentic ECPCGC Annex 1 (Guarantee Application), Annex 2 (Financial Summary), and Annex 3 (Collateral & Risk Mitigants) templates.",
+        render: () => wrapAppShell("loan", "AI Bank & ECPCGC Loan Pack", `
+          <div class="rounded-xl text-white p-3 space-y-1.5" style="background:linear-gradient(135deg,#13294B,#103D30)">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-extrabold text-[#F4DFA2]">✨ 92% AUTO-FILLED FROM LEDGER</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 font-bold">ECPCGC LIVE</span>
+            </div>
+            <div class="text-xs font-extrabold">Saint Lucia Development Bank (SLDB)</div>
+            <div class="text-[10.5px] text-blue-100">Scheme: <strong>ECPCGC Climate-Smart Agri (85% Guarantee)</strong></div>
+          </div>
+          <div class="rounded-xl bg-white border border-[#D5E2DA] p-2.5 space-y-2 text-[11px]">
+            <div class="flex justify-between items-center border-b border-[#EEF3F0] pb-1.5">
+              <span class="text-[#4C5F55]">Requested Facility</span>
+              <strong class="text-[#13294B] font-mono">EC$${SIM.loanAmt.toLocaleString()}</strong>
+            </div>
+            <div class="flex justify-between items-center border-b border-[#EEF3F0] pb-1.5">
+              <span class="text-[#4C5F55]">ECPCGC 85% Guarantee</span>
+              <strong class="text-[#065F46] font-mono">EC$${Math.round(SIM.loanAmt*0.85).toLocaleString()}</strong>
+            </div>
+            <div class="flex justify-between items-center border-b border-[#EEF3F0] pb-1.5">
+              <span class="text-[#4C5F55]">Bank Net Risk (15%)</span>
+              <strong class="text-[#103D30] font-mono">EC$${Math.round(SIM.loanAmt*0.15).toLocaleString()}</strong>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[#4C5F55]">Annual Guarantee Fee (1.5%)</span>
+              <strong class="font-mono">EC$${Math.round(SIM.loanAmt*0.85*0.015).toLocaleString()}/yr</strong>
+            </div>
+          </div>
+          <div class="rounded-xl bg-[#ECFDF5] border border-[#86EFAC] p-2.5 space-y-1 text-[10.5px]">
+            <div class="font-extrabold text-[#065F46]">✓ Auto-Attached Bank &amp; ECPCGC Annexes:</div>
+            <div class="text-[#14221B]">• Annex A: SLDB Application + Digital Farm Passport<br>• Annex B1–B3: 12-Mo Cashflow, 3-Yr P&amp;L, Balance Sheet<br>• Annex C1–C2: Amortization, Stress Test &amp; ECPCGC Forms</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="goScreen(6)" class="py-2.5 rounded-xl bg-[#13294B] text-white font-extrabold text-[11px] cursor-pointer">📊 What-If Annexes →</button>
+            <button type="button" onclick="goScreen(7)" class="py-2.5 rounded-xl bg-[#103D30] text-white font-extrabold text-[11px] cursor-pointer">✍️ Sign &amp; Email Bank</button>
+          </div>
+        `, { caption: "92% of your SLDB and ECPCGC 85% Climate-Smart Guarantee dossier is pre-filled." })
+      },
+      {
+        short: "7. What-If DSCR",
+        phase: "Phase C · Bankable Financial Annexes",
+        audience: "ECCB, Banks, Credit Unions, IDB & CDB",
+        title: "7. Interactive What-If Annexes & 8-Point Bankability",
+        route: "/?view=loan-pack#what-if",
+        liveUrl: "/?view=loan-pack",
+        summary: "Try dragging the sliders right inside the phone! Banks see AI-generated Cashflow (B1), 3-Yr P&L (B2), Balance Sheet (B3), Debt Schedule (C1), and Stress Test (C2) scored on an 8-Point Bankability Rubric — plus 1-Click Auto-Optimize to fix any gap!",
+        cards: [
+          ["Live What-If Scenario Sliders", "Adjust Loan Amount (EC$15k–EC$95k), Tenor (12–60 mos), and Price/Yield uplift — watch DSCR & Stressed DSCR update live."],
+          ["8-Point Bankability Engine + Gap Detector", "Tests Base DSCR ≥ 1.35x, Stressed DSCR (−15% Rev) ≥ 1.10x, Net Margin, Cash Cushion & Collateral/ECPCGC Coverage."],
+          ["✨ 1-Click Auto-Optimize to Bankable", "Automatically solves for the exact sustainable tenor/loan size so farmers present a bankable deal on first submission."]
+        ],
+        buttons: [
+          "Drag Loan Amount & Term Sliders inside the phone frame!",
+          "✨ 1-Click Auto-Optimize to Bankable (Live solver inside phone)",
+          "Proceed to Sign, Print & Email Bank Pack → Step 8"
+        ],
+        arch: "Mirrors computeAutoBankableFix() in public/js/gfp-loan-pack-generator.js — tested across all 50 fictional Caribbean farms with deterministic double-entry reconciliation.",
+        render: () => {
+          const w = computeWhatIf();
+          return wrapAppShell("loan", "What-If Financial Annexes", `
+            <div class="rounded-xl p-3 text-white flex items-center justify-between" style="background:${w.bankable ? 'linear-gradient(135deg,#065F46,#103D30)' : 'linear-gradient(135deg,#991B1B,#7F1D1D)'}">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase text-[#F4DFA2]">8-Point Bankability Audit</div>
+                <div class="text-sm font-extrabold">${w.bankable ? '✅ BANKABLE READY' : '⚠️ GAP DETECTED'} (${w.score}/8)</div>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-sm font-extrabold">${w.dscr.toFixed(2)}x</div>
+                <div class="text-[9.5px] opacity-90">Stress: ${w.stressedDscr.toFixed(2)}x</div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-2.5 text-[11px]">
+              <div>
+                <div class="flex justify-between font-bold"><span>Loan Amount (EC$)</span><span class="font-mono text-[#13294B]">EC$${SIM.loanAmt.toLocaleString()}</span></div>
+                <input type="range" min="15000" max="95000" step="2500" value="${SIM.loanAmt}" oninput="SIM.loanAmt=+this.value;renderCurrent()" class="w-full">
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Repayment Term (Months)</span><span class="font-mono text-[#13294B]">${SIM.termMos} mos</span></div>
+                <input type="range" min="12" max="60" step="6" value="${SIM.termMos}" oninput="SIM.termMos=+this.value;renderCurrent()" class="w-full">
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Direct Market Price Uplift</span><span class="font-mono text-[#065F46]">+${SIM.priceBoost}%</span></div>
+                <input type="range" min="-15" max="20" step="5" value="${SIM.priceBoost}" oninput="SIM.priceBoost=+this.value;renderCurrent()" class="w-full">
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+              <div class="rounded-lg bg-white border border-[#D5E2DA] p-2"><div class="text-[#4C5F55]">Monthly Pmt</div><strong class="font-mono text-[#13294B]">EC$${Math.round(w.pmt).toLocaleString()}</strong></div>
+              <div class="rounded-lg bg-white border border-[#D5E2DA] p-2"><div class="text-[#4C5F55]">EBITDA</div><strong class="font-mono text-[#065F46]">EC$${Math.round(w.ebitda/1000)}k</strong></div>
+              <div class="rounded-lg bg-white border border-[#D5E2DA] p-2"><div class="text-[#4C5F55]">Margin</div><strong class="font-mono text-[#103D30]">${w.margin.toFixed(1)}%</strong></div>
+            </div>
+            ${!w.bankable ? `
+              <button type="button" onclick="SIM.loanAmt=45000;SIM.termMos=48;SIM.priceBoost=5;renderCurrent()" class="w-full py-2.5 rounded-xl bg-[#C9A23F] text-[#0B2A21] font-extrabold text-xs shadow cursor-pointer">✨ 1-Click Auto-Optimize to Bankable</button>
+            ` : `
+              <button type="button" onclick="goScreen(7)" class="w-full py-2.5 rounded-xl bg-[#103D30] text-white font-extrabold text-xs shadow cursor-pointer">✓ Lock Annexes B1–C2 &amp; Sign Pack →</button>
+            `}
+          `);
+        }
+      },
+      {
+        short: "8. Sign & Email",
+        phase: "Phase C · Bank-Compliant Dispatch",
+        audience: "Borrowers, Commercial Banks & Credit Unions",
+        title: "8. Digital Signature, Print PDF & Direct Bank Email",
+        route: "/?view=loan-pack#dispatch",
+        liveUrl: "/docs/GFP_Sample_Completed_Loan_and_ECPCGC_Pack.pdf",
+        summary: "Borrowers sign digitally on screen (or print for wet-ink branch signing) and dispatch the complete, properly paginated bank-compliant PDF pack straight to the bank's credit desk via email or WhatsApp.",
+        cards: [
+          ["Electronic / Wet-Ink Signature Capture", "Records timestamped legal borrower attestation compliant with ECCU Electronic Transactions Acts."],
+          ["Zero-Clipping Printable PDF Pack", "Strictly formatted Letter-size annex layout verified with zero clipped columns or page splits."],
+          ["1-Tap Email / WhatsApp Credit Desk Dispatch", "Pre-fills subject, institution credit email, borrower passport ID & bankability summary."]
+        ],
+        buttons: [
+          "✍️ Tap to Apply Digital Signature (Live inside phone)",
+          "🖨️ Export Bank-Compliant PDF · ✉️ Email Credit Desk",
+          "View Ledger Behind These Numbers → Step 9"
+        ],
+        arch: "Generates a self-contained print document with embedded ECPCGC Annex 1–3, Financial Annexes B1–B3 & C1–C2, and cryptographic audit hash linked to the farmer's Digital Enterprise Passport.",
+        render: () => wrapAppShell("loan", "Sign, Print & Email Bank Pack", `
+          <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-2 text-xs">
+            <div class="font-extrabold text-[#13294B]">📄 Ready Package: SLDB + ECPCGC 85% Dossier</div>
+            <div class="text-[10.5px] text-[#4C5F55]">Ref: <code>GFP-SLU-2027-0418</code> · 8/8 Bankable · EC$${SIM.loanAmt.toLocaleString()}</div>
+            <div class="rounded-lg border-2 border-dashed border-[#103D30]/40 bg-[#FAFDFB] p-3 text-center space-y-1">
+              ${SIM.signedName ? `
+                <div class="font-editorial italic text-xl text-[#13294B]">${SIM.signedName}</div>
+                <div class="text-[9.5px] text-[#065F46] font-bold">✓ Digitally Signed · ${new Date().toISOString().slice(0,10)} · SHA-256 Verified</div>
+              ` : `
+                <div class="text-[11px] text-[#4C5F55]">Tap below to sign electronically or print for branch wet-ink signing</div>
+                <button type="button" onclick="SIM.signedName='Marcus Joseph (Green Valley Farm)';renderCurrent()" class="px-3 py-1.5 rounded-lg bg-[#103D30] text-white text-[11px] font-bold cursor-pointer">✍️ Apply Digital Signature</button>
+              `}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" onclick="SIM.dispatched=true;renderCurrent()" class="w-full py-2.5 rounded-xl bg-[#13294B] text-white font-extrabold text-xs cursor-pointer">✉️ Email Complete Pack to SLDB Credit Desk</button>
+            <a href="/docs/GFP_Sample_Completed_Loan_and_ECPCGC_Pack.pdf" target="_blank" class="block text-center w-full py-2.5 rounded-xl bg-white border-2 border-[#103D30] text-[#103D30] font-extrabold text-xs">🖨️ Open Sample Completed Bank PDF ↗</a>
+          </div>
+          ${SIM.dispatched ? `
+            <div class="rounded-xl bg-[#ECFDF5] border border-[#86EFAC] p-2.5 text-[11px] text-[#065F46] font-bold">
+              ✅ Dispatched to credit@sldb.lc + logged in Audit Trail! View lender underwriting view in Step 15.
+            </div>
+          ` : ""}
+        `)
+      },
+      {
+        short: "9. Farm Ledger",
+        phase: "Phase D · Authoritative Accounting Engine",
+        audience: "Farmers, Accountants & Auditors",
+        title: "9. Double-Entry Farm Ledger & Bank Reconciliation",
+        route: "/?view=ledger",
+        liveUrl: "/?view=ledger",
+        summary: "One single authoritative double-entry general ledger powers every balance sheet, P&L, cashflow, bank reconciliation, and loan application — separating Household Drawings (Account 3100) from Business Expenses.",
+        cards: [
+          ["Zero-Keyboard Voice & Preset Expense Entry", "Log sales/expenses by voice ('Log 150 dollars fertilizer') or 1-tap presets (+$10, +$50, +$100) with balanced Dr/Cr posting."],
+          ["Cash-to-Bank Deposit & Loan Reconciliation", "Tracks cash on hand, bank deposits, credit union repayments, and voluntary savings reserves."]
+        ],
+        buttons: [
+          "+ Log Sale / Expense → Balanced Dr/Cr journal entry",
+          "Household Drawings (3100) Guard → Prevents mixing personal & farm expenses",
+          "Open Bluetooth Scale POS → Step 10"
+        ],
+        arch: "Strict integer minor-unit arithmetic, balanced Dr == Cr journal invariant, duplicate idempotency protection, and verified 50-farm trial balance reconciliation (Checkpoint 36.2).",
+        render: () => wrapAppShell("home", "Double-Entry Farm Ledger", `
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl bg-[#103D30] text-white p-2.5"><div class="text-[9.5px] text-[#F4DFA2] font-bold">NET INCOME (YTD)</div><div class="text-base font-extrabold font-mono">EC$58,500</div></div>
+            <div class="rounded-xl bg-white border border-[#D5E2DA] p-2.5"><div class="text-[9.5px] text-[#4C5F55] font-bold">TRIAL BALANCE</div><div class="text-base font-extrabold text-[#065F46]">✓ BALANCED</div></div>
+          </div>
+          <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-2 text-[11px]">
+            <div class="flex justify-between items-center font-extrabold text-[#103D30]">
+              <span>Recent Reconciled Journals</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-[#E7F3EC]">Dr = Cr</span>
+            </div>
+            <div class="divide-y divide-[#EEF3F0]">
+              <div class="py-1.5 flex justify-between"><div><strong>Massy Produce Sale</strong><div class="text-[9.5px] text-[#4C5F55]">Dr 1020 Bank · Cr 4010 Crop Sales</div></div><strong class="text-[#065F46] font-mono">+EC$2,450</strong></div>
+              <div class="py-1.5 flex justify-between"><div><strong>NPK Fertilizer (Cardi)</strong><div class="text-[9.5px] text-[#4C5F55]">Dr 5010 Inputs · Cr 1010 Cash</div></div><strong class="text-[#991B1B] font-mono">-EC$480</strong></div>
+              <div class="py-1.5 flex justify-between"><div><strong>Household Drawing</strong><div class="text-[9.5px] text-[#4C5F55]">Dr 3100 Drawings (Isolated)</div></div><strong class="text-[#13294B] font-mono">-EC$600</strong></div>
+              <div class="py-1.5 flex justify-between"><div><strong>Laborie CU Repayment</strong><div class="text-[9.5px] text-[#4C5F55]">Dr 2100 Principal + 5400 Int.</div></div><strong class="text-[#13294B] font-mono">-EC$1,420</strong></div>
+            </div>
+          </div>
+          <button type="button" onclick="goScreen(9)" class="w-full py-2.5 rounded-xl bg-[#103D30] text-white font-extrabold text-xs cursor-pointer">⚖️ Open Bluetooth Scale POS →</button>
+        `)
+      },
+      {
+        short: "10. Scale POS",
+        phase: "Phase D · Harvest-to-Cash POS",
+        audience: "Farmers, Fishers & Market Vendors",
+        title: "10. Bluetooth Scale POS & Live Market Price Benchmark",
+        route: "/?view=prices",
+        liveUrl: "/?view=prices",
+        summary: "Connects to Bluetooth farm-gate scales to weigh produce/seafood live, benchmarks against real SLUMPA / NAMIS / JAMIS wholesale & retail prices, prints/WhatsApps a receipt, and posts straight to the double-entry ledger.",
+        cards: [
+          ["Live Bluetooth Scale Readout", "Auto-reads weight in lbs/kg, applies crate tare, calculates EC$ total & issues instant WhatsApp/thermal receipt."],
+          ["SLUMPA / NAMIS / JAMIS Price Ticker", "Shows live farm-gate vs supermarket prices (e.g. Sweet Peppers EC$8.50/lb direct vs EC$5.75 wholesale = +48% margin uplift)."]
+        ],
+        buttons: [
+          "⚖️ Tare & Capture Weight → Posts directly to Farm Ledger",
+          "📈 Compare Live OECS Market Prices → Opens Marketplace (Step 11)"
+        ],
+        arch: "Backed by public/js/gfp-market-prices.js (SEED_CARIBBEAN_MARKET_PRICES + ingestMarketPriceFeed Cloud Function) and Web Bluetooth GATT scale bridge.",
+        render: () => wrapAppShell("pos", "Bluetooth Scale POS & Prices", `
+          <div class="rounded-xl bg-[#0B2A21] text-white p-3.5 text-center space-y-1.5 border-2 border-[#C9A23F]">
+            <div class="flex justify-between text-[10px] text-[#F4DFA2] font-bold"><span>⚖️ BT SCALE CONNECTED</span><span>TARE: 1.2 lb</span></div>
+            <div class="font-mono text-3xl font-extrabold text-white">48.5 <span class="text-base text-[#F4DFA2]">lbs</span></div>
+            <div class="text-xs text-emerald-200 font-bold">Roma Tomatoes · Grade A · EC$6.50/lb = <span class="text-[#F4DFA2]">EC$315.25</span></div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button type="button" onclick="goScreen(8)" class="py-2 rounded-lg bg-[#C9A23F] text-[#0B2A21] font-extrabold text-[11px] cursor-pointer">✓ Collect &amp; Post GL</button>
+              <button type="button" onclick="goScreen(10)" class="py-2 rounded-lg bg-white/15 text-white font-bold text-[11px] cursor-pointer">📲 WhatsApp Receipt</button>
+            </div>
+          </div>
+          <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-1.5 text-[11px]">
+            <div class="flex justify-between items-center font-extrabold text-[#103D30]">
+              <span>📈 Live Caribbean Price Feed</span>
+              <span class="text-[9.5px] px-1.5 py-0.5 rounded bg-[#E8F0FA] text-[#13294B]">SLUMPA / NAMIS</span>
+            </div>
+            <div class="divide-y divide-[#EEF3F0] text-[10.5px]">
+              <div class="py-1 flex justify-between"><span>Sweet Peppers (SLU)</span><span class="font-mono font-bold text-[#065F46]">EC$8.50/lb (+42%)</span></div>
+              <div class="py-1 flex justify-between"><span>Dasheen / Taro (SLU)</span><span class="font-mono font-bold text-[#065F46]">EC$4.75/lb (+31%)</span></div>
+              <div class="py-1 flex justify-between"><span>Yellow Yam (DOM/SLU)</span><span class="font-mono font-bold text-[#065F46]">EC$5.25/lb (+28%)</span></div>
+            </div>
+          </div>
+        `)
+      },
+      {
+        short: "11. Marketplace",
+        phase: "Phase D · Farm-to-Hotel & Supermarket",
+        audience: "Supermarkets (Massy/RAMS), Hotels & Exporters",
+        title: "11. Caribbean Agri-Marketplace & Forward Harvests",
+        route: "/?view=marketplace",
+        liveUrl: "/?view=marketplace",
+        summary: "Authentic Caribbean produce photography and forward-supply directory connecting smallholder farms & fishing co-ops directly to Massy, RAMS, hotels, restaurants, and exporters across the OECS.",
+        cards: [
+          ["Ready Now vs Projected Harvest Tabs", "Lets hotels & supermarkets reserve upcoming harvests 2–6 weeks early to cut the OECS food import bill."],
+          ["Authentic Caribbean Produce Catalog", "Real photos (Irish Potatoes, Yellow Yam, Dasheen, Roma Tomatoes, Sweet Peppers) with Grade A / GAP / Cold-Chain badges."]
+        ],
+        buttons: [
+          "Reserve Harvest Supply → Creates verified Purchase Order",
+          "Explore Sea Moss Traceability → Step 12"
+        ],
+        arch: "Backed by marketplaceListings & marketplaceOrders Firestore schema ready for Phase 2 WiPay Caribbean & Stripe instant checkout, with offline IndexedDB catalog caching.",
+        render: () => wrapAppShell("home", "Caribbean Agri-Marketplace", `
+          <div class="flex gap-1.5 text-[10.5px] font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-[#103D30] text-white">Ready Now (24)</span>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-[#D5E2DA] text-[#4C5F55]">Projected Harvest (18)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            ${[
+              [PHOTOS.tomato, "Roma Tomatoes", "Babonneau · 420 lbs", "EC$6.50/lb", "READY NOW", "bg-emerald-100 text-emerald-800"],
+              [PHOTOS.pepper, "Sweet Peppers", "Mabouya · 250 lbs", "EC$8.50/lb", "READY NOW", "bg-emerald-100 text-emerald-800"],
+              [PHOTOS.yam, "Yellow Yam", "Vieux Fort · 900 lbs", "EC$5.25/lb", "JAN 14", "bg-amber-100 text-amber-800"],
+              [PHOTOS.potato, "Irish Potatoes", "Choiseul · 600 lbs", "EC$4.40/lb", "JAN 22", "bg-amber-100 text-amber-800"]
+            ].map(([img,t,loc,px,st,cls]) => `
+              <div class="rounded-xl bg-white border border-[#D5E2DA] overflow-hidden shadow-xs">
+                <img src="${img}" alt="${t}" class="w-full h-20 object-cover">
+                <div class="p-2 space-y-0.5">
+                  <span class="inline-block px-1.5 py-0.5 rounded text-[8.5px] font-extrabold ${cls}">${st}</span>
+                  <div class="text-[11px] font-extrabold text-[#14221B] truncate">${t}</div>
+                  <div class="text-[9.5px] text-[#4C5F55] truncate">${loc}</div>
+                  <div class="text-[11px] font-extrabold text-[#103D30] font-mono">${px}</div>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded-full bg-[#ffe29a]/20 border border-[#ffe29a]/50 text-[#ffe29a] text-[10px] font-bold">★ Sponsored</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-              <button type="button" onclick="goScreen(10)" class="p-3 rounded-2xl bg-white border border-[#d9e2da] text-left space-y-1 cursor-pointer">
-                <div class="text-base">📒</div><div>Farm Ledger</div><div class="text-[10px] font-normal text-[#4c5f55]">Cash, bank &amp; reserve</div>
-              </button>
-              <button type="button" onclick="goScreen(11)" class="p-3 rounded-2xl bg-white border border-[#d9e2da] text-left space-y-1 cursor-pointer">
-                <div class="text-base">🛰️</div><div>Farm Map &amp; GIS</div><div class="text-[10px] font-normal text-[#4c5f55]">Earth, Street &amp; Weather</div>
-              </button>
-              <div class="p-3 rounded-2xl bg-[#eef6e8] border border-[#5e8f24]/40 text-left space-y-1">
-                <div class="text-base">🎓</div><div class="text-[#124838]">AI Academy</div><div class="text-[10px] font-normal text-[#124838]">SALCC · Livestock · Gardens</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-white border border-[#d9e2da] text-left space-y-1">
-                <div class="text-base">✅</div><div>Field Tasks</div><div class="text-[10px] font-normal text-[#4c5f55]">Daily farm checklist</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-white border border-[#d9e2da] text-left space-y-1">
-                <div class="text-base">🌍</div><div>OECS Hub</div><div class="text-[10px] font-normal text-[#4c5f55]">11 islands &amp; buyers</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-white border border-[#d9e2da] text-left space-y-1">
-                <div class="text-base">🛡️</div><div>Standards</div><div class="text-[10px] font-normal text-[#4c5f55]">GAP · SPS · Export</div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-[#d9e2da] p-3 space-y-2 text-xs">
-              <div class="flex items-center justify-between py-1 border-b border-[#d9e2da]">
-                <span class="font-bold">♿ Voice, Captions &amp; Vision</span>
-                <button type="button" onclick="goScreen(3)" class="text-[#124838] font-bold text-[11px] cursor-pointer">Adjust →</button>
-              </div>
-              <div class="flex items-center justify-between py-1 border-b border-[#d9e2da]">
-                <span class="font-bold">📲 Share App (QR · WhatsApp · Gmail)</span>
-                <button type="button" onclick="goScreen(0)" class="px-2 py-1 rounded-lg bg-[#1b8a42] text-white font-bold text-[10px] cursor-pointer">Send Invite</button>
-              </div>
-              <div class="flex items-center justify-between py-1">
-                <span class="font-bold">💎 Plans &amp; Ministry Vouchers</span>
-                <span class="text-[#5e8f24] font-bold text-[11px]">Active ✓</span>
-              </div>
-            </div>
-          `
-        ),
+            `).join("")}
+          </div>
+        `)
       },
+      {
+        short: "12. Sea Moss QR",
+        phase: "Phase E · Blue Economy (BE-CLME+)",
+        audience: "CRFM, Dept. of Fisheries, FAO & Sea Moss Co-ops",
+        title: "12. Saint Lucia Sea Moss 10-CTE Traceability & Zero-PII QR",
+        route: "/?view=seamoss",
+        liveUrl: "/?view=seamoss",
+        summary: "Built directly for CRFM BE-CLME+ Activity 1.1.2.3 across Praslin, Savannes Bay (PSEPA), Eau Piquant, and Vieux Fort: 10-stage CTE/KDE capture, internal US$0/yr ISO/IEC 18004 QR generator, Zero-PII buyer verification, and 0.2ms Mock Recall.",
+        cards: [
+          ["10-Stage CTE/KDE Lineage Engine", "Tracks Site → Cultivation → Harvest → Aggregation (M:1) → Washing → Drying → Storage → Processing (1:M) → Packaging → Export."],
+          ["Zero-PII Public QR & 0.2ms Mock Recall", "Buyers scan QR to verify origin, moisture & GMP/HACCP with zero personal farmer data exposed; regulators run instant recalls."]
+        ],
+        buttons: [
+          "🚨 Run 0.2ms Mock Recall Drill (Live Interactive Button inside phone)",
+          "View Solar Farm & Sea Moss IoT Hub → Step 13"
+        ],
+        arch: "100% open unencumbered handover to CRFM & Saint Lucia Department of Fisheries (Clarification ST-03), offline IndexedDB capture + matched waterproof paper CTE binders (ST-07).",
+        render: () => wrapAppShell("blue", "Saint Lucia Sea Moss 10-CTE", `
+          <div class="rounded-xl text-white p-3 space-y-1.5" style="background:linear-gradient(135deg,#082838,#0E4D64,#103D30)">
+            <div class="flex justify-between text-[9.5px] font-extrabold text-[#F4DFA2]"><span>BE-CLME+ ACTIVITY 1.1.2.3</span><span>US$0/YR ISO QR</span></div>
+            <div class="text-xs font-extrabold">Lot: SLU-VA-2026-PRASLIN-009</div>
+            <div class="text-[10.5px] text-cyan-100">Praslin &amp; Savannes Bay (PSEPA) · <em>Eucheuma cottonii</em> · Moisture 11.8% (PASS)</div>
+          </div>
+          <div class="rounded-xl bg-white border border-[#D5E2DA] p-2.5 space-y-1.5 text-[10.5px]">
+            <div class="font-extrabold text-[#0E4D64]">10-Stage Verified Chain of Custody</div>
+            <div class="grid grid-cols-2 gap-1 text-[10px]">
+              <div class="px-2 py-1 rounded bg-[#ECFDF5] text-[#065F46] font-bold">✓ 1–3 Plot &amp; Harvest</div>
+              <div class="px-2 py-1 rounded bg-[#ECFDF5] text-[#065F46] font-bold">✓ 4–6 Agg &amp; Solar Dry</div>
+              <div class="px-2 py-1 rounded bg-[#ECFDF5] text-[#065F46] font-bold">✓ 7–8 Gel/Dry Pack</div>
+              <div class="px-2 py-1 rounded bg-[#E6F4F8] text-[#0E4D64] font-bold">✓ 9–10 Zero-PII QR</div>
+            </div>
+            <button type="button" onclick="SIM.recallRun=!SIM.recallRun;renderCurrent()" class="w-full py-2 rounded-lg bg-[#9B1C1C] text-white font-extrabold text-[11px] cursor-pointer">
+              ${SIM.recallRun ? "✅ Recall Complete (0.2 ms) — Reset" : "🚨 Run Formal Mock Recall Drill"}
+            </button>
+          </div>
+          ${SIM.recallRun ? `
+            <div class="rounded-xl bg-[#FEF2F2] border border-[#F87171] p-2.5 text-[10.5px] text-[#7F1D1D] space-y-1">
+              <div class="font-extrabold">⚡ TRACE-BACK + TRACE-FORWARD COMPLETE (0.2 ms)</div>
+              <div>Origin: 3 Praslin rafts (<code>SLU-RAW-014..016</code>) → 2 Hotels &amp; 1 UK Export Pallet flagged. Zero farmer PII leaked.</div>
+            </div>
+          ` : `
+            <div class="rounded-xl bg-white border border-[#D5E2DA] p-2.5 text-[10.5px] text-[#4C5F55]">
+              <strong>Zero-PII Public Buyer View:</strong> Scanning QR displays cluster, harvest window, BRCGS/SLBS moisture test &amp; sustainability proof without personal phone/address.
+            </div>
+          `}
+        `)
+      },
+      {
+        short: "13. Solar IoT",
+        phase: "Phase E · SIDS Precision Automation",
+        audience: "Smallholders, Climate Donors (GEF/GCF/IDB/CDB)",
+        title: "13. SIDS Farm & Livestock Solar IoT Automation Hub",
+        route: "/?view=automation",
+        liveUrl: "/?view=automation",
+        summary: "6 ready-to-deploy Caribbean SIDS automation kits (Solar Drip, Greenhouse Shade/Fan, Poultry THI/Ammonia, Pasture Trough/Fence, Tilapia Aerator, Sea Moss Drying Gate) with fail-safe AUTO/MANUAL/E-STOP controls & Credit Union loan hook.",
+        cards: [
+          ["Open Hardware Protocol (Zero Monthly SIM Fees)", "Supports LoRaWAN + ESP32 shared village gateways AND off-the-shelf Shelly / Tuya Wi-Fi relays."],
+          ["Fail-Safe Interlocks & E-STOP", "Hard max-run timer, dry-tank pump cutoff, automatic Rain-Skip, and instant 1-tap E-STOP override."],
+          ["Hardware ROI → Credit Union Loan Hook", "1-tap 'Apply for Climate-Smart Equipment Loan' pre-fills the AI Loan Dossier (Step 6)."]
+        ],
+        buttons: [
+          "Toggle AUTO / MANUAL and Test E-STOP right inside the phone!",
+          "🏦 Finance Solar Kit via ECPCGC Loan → Jumps to Step 6"
+        ],
+        arch: "Powered by public/js/gfp-farm-automation.js + open firmware starter kits in public/firmware/ (ESP32 .ino, LoRaWAN TTN decoder, Shelly Gen2 & Tuya webhook) + server fail-safe evaluator.",
+        render: () => wrapAppShell("blue", "SIDS Solar IoT Automation Hub", `
+          <div class="rounded-xl p-3 text-white space-y-2" style="background:${SIM.iotEstop ? '#991B1B' : 'linear-gradient(135deg,#103D30,#0E4D64)'}">
+            <div class="flex items-center justify-between text-[10px] font-extrabold">
+              <span class="text-[#F4DFA2]">🤖 LORAWAN + ESP32 + SHELLY</span>
+              <span>${SIM.iotEstop ? '🛑 E-STOP ACTIVE' : (SIM.iotAuto ? '🟢 AUTO MODE' : '🟡 MANUAL')}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="SIM.iotEstop=false;SIM.iotAuto=!SIM.iotAuto;renderCurrent()" class="py-1.5 rounded-lg bg-white/15 border border-white/25 text-[11px] font-extrabold cursor-pointer">${SIM.iotAuto ? 'Switch to MANUAL' : 'Enable AUTO'}</button>
+              <button type="button" onclick="SIM.iotEstop=!SIM.iotEstop;renderCurrent()" class="py-1.5 rounded-lg bg-[#DC2626] text-white text-[11px] font-extrabold cursor-pointer">${SIM.iotEstop ? 'Reset E-STOP' : '🛑 E-STOP ALL'}</button>
+            </div>
+          </div>
+          <div class="space-y-1.5 text-[10.5px]">
+            ${[
+              ["💧 Solar Vegetable Drip", "Moisture 34% · Rain-Skip Armed", "AUTO"],
+              ["🐔 Poultry THI & Ammonia", "29.4°C · Exhaust Fan ON (12m max)", "SAFE"],
+              ["🪸 Sea Moss Solar Dryer Gate", "Humidity 58% · Flap Open", "DRYING"]
+            ].map(([n,d,b]) => `
+              <div class="rounded-xl bg-white border border-[#D5E2DA] p-2.5 flex items-center justify-between">
+                <div><div class="font-extrabold text-[#14221B]">${n}</div><div class="text-[9.5px] text-[#4C5F55]">${d}</div></div>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${SIM.iotEstop?'bg-red-100 text-red-800':'bg-emerald-100 text-emerald-800'}">${SIM.iotEstop?'HALTED':b}</span>
+              </div>
+            `).join("")}
+          </div>
+          <button type="button" onclick="goScreen(5)" class="w-full py-2.5 rounded-xl bg-[#C9A23F] text-[#0B2A21] font-extrabold text-[11px] cursor-pointer">🏦 Finance EC$4,800 Solar Kit (ECPCGC 85% Loan) →</button>
+        `)
+      },
+      {
+        short: "14. Verifier",
+        phase: "Phase F · Independent Trust Layer",
+        audience: "Extension Officers, Vets, Banks & Credit Unions",
+        title: "14. Independent Verifier Workbench & Enterprise Passport",
+        route: "/?view=verifier",
+        liveUrl: "/?view=verifier",
+        summary: "Closes the bankability trust gap: Independent Ministry Extension Officers, Licensed Vets, and Cooperative Inspectors sign cryptographic GPS- & photo-backed field attestations that upgrade a farm's Digital Enterprise Passport from Self-Declared to Independently Verified.",
+        cards: [
+          ["Digital Enterprise Passport (Green & Blue)", "Tracks registration, land tenure/vessel license, insurance, catch/yield history, and revocable consent QR."],
+          ["Cryptographic Field Attestation", "Distinguishes Self-Declared vs Independently Verified evidence — required before Credit Committee disbursement."]
+        ],
+        buttons: [
+          "✓ Sign Field Verification Attestation → Unlocks Lender Approval",
+          "Revoke / Grant Bank Consent → Strict borrower data sovereignty",
+          "View Credit Union Underwriting → Step 15"
+        ],
+        arch: "Powered by public/js/gfp-verifier-workbench.js + server-side segregation of duties (borrower can never self-verify; requires verifier MFA claim).",
+        render: () => wrapAppShell("home", "Verifier & Enterprise Passport", `
+          <div class="rounded-xl bg-white border-2 border-[#103D30] p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#065F46] text-[9.5px] font-extrabold">✓ INDEPENDENTLY VERIFIED</span>
+              <span class="font-mono text-[10px] text-[#4C5F55]">ID: SLU-EP-0042</span>
+            </div>
+            <div class="text-xs font-extrabold text-[#14221B]">Green Valley Farm · Babonneau, Saint Lucia</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <div class="p-1.5 rounded bg-[#F4F8F6]"><strong>Acreage:</strong> 4.5 ac (GPS OK)</div>
+              <div class="p-1.5 rounded bg-[#F4F8F6]"><strong>Consent:</strong> SLDB &amp; Laborie CU</div>
+              <div class="p-1.5 rounded bg-[#F4F8F6]"><strong>Inspector:</strong> MoA Ext. #14</div>
+              <div class="p-1.5 rounded bg-[#F4F8F6]"><strong>Hash:</strong> <code>9f4a…c21e</code></div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-[#EEF3FB] border border-[#13294B]/20 p-2.5 text-[10.5px] text-[#13294B] space-y-1">
+            <div class="font-extrabold">🔐 Revocable Consent &amp; Segregation of Duties</div>
+            <div>Borrower grants time-bound read access to lenders. Public QR never reveals personal ID, phone, or bank balances.</div>
+          </div>
+          <button type="button" onclick="goScreen(14)" class="w-full py-2.5 rounded-xl bg-[#13294B] text-white font-extrabold text-xs cursor-pointer">🏛️ Open Credit Union Committee View →</button>
+        `)
+      },
+      {
+        short: "15. Credit Union",
+        phase: "Phase F · Institutional Lending & Core Banking",
+        audience: "Credit Unions (Laborie Pilot), ECCB & Development Banks",
+        title: "15. Credit Union Edition (Laborie EC$1.25M Pilot) & Maker-Checker",
+        route: "/?view=laborie",
+        liveUrl: "/?view=laborie",
+        summary: "Dedicated isolated institutional workspace showcasing a fictional 50-member, EC$1.25M agricultural & fisheries loan portfolio with Maker-Checker Credit Committee approvals, PAR-30 aging, and a vendor-neutral Mock Emortelle Core Banking Gateway.",
+        cards: [
+          ["EC$1.25M Fictional Pilot Portfolio", "Covers crop production, livestock, fisheries, equipment, climate-smart & agro-processing across 50 fictional members."],
+          ["Maker-Checker + Mock Emortelle Adapter", "Credit Officer prepares dossier; Independent Approver authorizes disbursement; Idempotent OpenAPI transfer queue reconciles repayments."]
+        ],
+        buttons: [
+          "Approve / Counter-Offer (Maker-Checker enforced on server)",
+          "View Mock Emortelle Settlement Queue & Audit Log",
+          "Explore Zero-Effort Accessibility & Full Menu → Step 16"
+        ],
+        arch: "Strict multi-tenant isolation, Maker-Checker separation (creator cannot self-approve), Auditor read-only guard, and clearly labeled fictional pilot disclosure.",
+        render: () => wrapAppShell("loan", "Credit Union Pilot (Laborie)", `
+          <div class="rounded-lg bg-amber-50 border border-amber-300 px-2.5 py-1.5 text-[9.5px] font-bold text-amber-900">
+            FICTIONAL INSTITUTIONAL DEMO · Illustrative pilot dataset only
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="rounded-xl bg-[#13294B] text-white p-2"><div class="text-[9px] text-[#F4DFA2]">PORTFOLIO</div><div class="text-xs font-extrabold">EC$1.25M</div></div>
+            <div class="rounded-xl bg-white border border-[#D5E2DA] p-2"><div class="text-[9px] text-[#4C5F55]">MEMBERS</div><div class="text-xs font-extrabold text-[#103D30]">50 Farms</div></div>
+            <div class="rounded-xl bg-white border border-[#D5E2DA] p-2"><div class="text-[9px] text-[#4C5F55]">PAR-30</div><div class="text-xs font-extrabold text-[#065F46]">2.4%</div></div>
+          </div>
+          <div class="rounded-xl bg-white border border-[#D5E2DA] p-3 space-y-2 text-[10.5px]">
+            <div class="flex justify-between font-extrabold text-[#13294B]"><span>Credit Committee Queue</span><span class="text-[#065F46]">Maker-Checker ON</span></div>
+            <div class="p-2 rounded-lg bg-[#F4F8F6] space-y-1">
+              <div class="flex justify-between"><strong>Green Valley Farm</strong><span class="font-mono font-bold">EC$45,000</span></div>
+              <div class="text-[9.5px] text-[#4C5F55]">Verified Passport ✓ · Stress DSCR 1.42x · ECPCGC 85%</div>
+              <div class="flex gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-[#065F46] text-white font-bold text-[9.5px]">✓ Approver Ready</span>
+                <span class="px-2 py-0.5 rounded bg-[#E8F0FA] text-[#13294B] font-bold text-[9.5px]">Emortelle Sync</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="goScreen(15)" class="w-full py-2.5 rounded-xl bg-[#103D30] text-white font-extrabold text-xs cursor-pointer">♿ View Zero-Effort Water Mode &amp; Full Menu →</button>
+        `)
+      },
+      {
+        short: "16. Water/Voice",
+        phase: "Phase G · Radical Accessibility & Full Drawer",
+        audience: "Blind, Low-Vision, Older & Wet-Hands Farmers/Fishers",
+        title: "16. Zero-Effort Water/Field Mode & ☰ Full App Drawer",
+        route: "/?view=mobile#accessibility",
+        liveUrl: "/?view=mobile",
+        summary: "Designed specifically for blind, visually impaired, or wet-handed farmers and fishers working on boats or in fields: giant 64px high-contrast buttons, zero typing, 'Hey JACS' voice router, plus 1-tap access to the 15-Module Academy (53 hrs), 36-Species Encyclopedia, Island GIS Maps & Sign-Off.",
+        cards: [
+          ["64px Thumb Targets & WCAG AAA Contrast", "High-Contrast Daylight, High-Contrast Night (Yellow/Black), and Amber Low-Glare themes with haptic feedback."],
+          ["Complete ☰ Drawer Modules", "15-Module AI Academy (SALCC + Sea Moss + ECPCGC), 36-Species Encyclopedia, Island GIS/Earth Maps, User Management (9-Role RBAC) & QR Share."]
+        ],
+        buttons: [
+          "🎙️ Giant 64px Tap-to-Speak Command Dock (Bottom 15% of screen)",
+          "Jump Back to Step 1 (Invite) or Launch Real Full-Screen Desktop Blueprint ↗"
+        ],
+        arch: "Strict semantic HTML + ARIA live regions for Android TalkBack & iPhone VoiceOver, plus continuous voiceCommandRouter.js supporting navigation, ledger logging & field notes completely hands-free.",
+        render: () => `
+          <div class="bg-black text-[#FFF799] px-3.5 py-2.5 flex items-center justify-between border-b-2 border-[#FFF799] shrink-0">
+            <div class="text-xs font-extrabold">♿ VISION-FIRST · WATER MODE</div>
+            <button type="button" onclick="goScreen(3)" class="px-2 py-1 rounded bg-[#FFF799] text-black text-[10px] font-extrabold cursor-pointer">Standard UI</button>
+          </div>
+          <div class="phone-scroll bg-black text-white p-3 space-y-2.5">
+            <button type="button" onclick="goScreen(4)" class="w-full py-3.5 px-3 rounded-2xl bg-[#FFF799] text-black font-extrabold text-sm text-left flex items-center justify-between border-2 border-white cursor-pointer">
+              <span>🎙️ ASK JACS / DIAGNOSE</span><span class="text-lg">→</span>
+            </button>
+            <button type="button" onclick="goScreen(9)" class="w-full py-3.5 px-3 rounded-2xl bg-[#1A1A1A] text-[#FFF799] font-extrabold text-sm text-left flex items-center justify-between border-2 border-[#FFF799] cursor-pointer">
+              <span>⚖️ WEIGH &amp; LOG SALE</span><span class="text-lg">→</span>
+            </button>
+            <button type="button" onclick="goScreen(5)" class="w-full py-3.5 px-3 rounded-2xl bg-[#1A1A1A] text-[#7CE8FF] font-extrabold text-sm text-left flex items-center justify-between border-2 border-[#7CE8FF] cursor-pointer">
+              <span>🏦 BANK &amp; ECPCGC LOAN</span><span class="text-lg">→</span>
+            </button>
+            <button type="button" onclick="goScreen(11)" class="w-full py-3.5 px-3 rounded-2xl bg-[#1A1A1A] text-[#86EFAC] font-extrabold text-sm text-left flex items-center justify-between border-2 border-[#86EFAC] cursor-pointer">
+              <span>🪸 LOG SEA MOSS CATCH</span><span class="text-lg">→</span>
+            </button>
+            <div class="rounded-xl bg-[#141414] border border-white/25 p-2.5 text-[11px] space-y-1">
+              <div class="font-extrabold text-[#FFF799]">☰ ALSO IN FULL DRAWER:</div>
+              <div class="text-gray-200">🎓 15-Module Academy (53 hrs) · 📖 36-Species Encyclopedia · 🛰️ Island GIS Maps · 👥 9-Role User Admin · 📲 QR Share</div>
+            </div>
+          </div>
+          <div class="bg-[#0B2A21] p-2.5 border-t-2 border-[#FFF799] shrink-0">
+            <button type="button" onclick="goScreen(0)" class="w-full py-3 rounded-2xl bg-[#FFF799] text-black font-extrabold text-sm cursor-pointer">🎙️ HOLD TO SPEAK (“Hey JACS…”)</button>
+          </div>
+        `
+      }
     ];
 
-    let activeIdx = 0;
+    let currentIdx = 0;
 
-    function renderStepStrip() {
-      const strip = document.getElementById("stepStrip");
-      strip.innerHTML = SCREENS.map(
-        (s, i) => `<button type="button" onclick="goScreen(${i})" class="step-pill ${i === activeIdx ? "active" : "bg-[var(--background)] text-[var(--muted-foreground)]"} shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] cursor-pointer">${s.short}</button>`
-      ).join("");
+    function cycleLang() {
+      const langs = ["EN", "KW", "FR", "ES"];
+      SIM.lang = langs[(langs.indexOf(SIM.lang) + 1) % langs.length];
+      renderCurrent();
     }
 
-    function renderActiveScreen() {
-      const s = SCREENS[activeIdx];
-      document.getElementById("stepCounter").textContent = `${activeIdx + 1} / ${SCREENS.length}`;
-      document.getElementById("phoneStatusBar").style.background = s.statusBg || "#0f3b2e";
+    function renderStepStrip() {
+      const host = document.getElementById("stepStrip");
+      host.innerHTML = SCREENS.map((s, i) => `
+        <button type="button" onclick="goScreen(${i})" class="step-pill ${i === currentIdx ? "active" : ""} px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[11px] font-bold text-[#14221B] cursor-pointer transition">
+          ${s.short}
+        </button>
+      `).join("");
+    }
+
+    function renderCurrent() {
+      const s = SCREENS[currentIdx];
+      document.getElementById("stepCounter").textContent = `${currentIdx + 1} / ${SCREENS.length}`;
       document.getElementById("phoneBody").innerHTML = s.render();
-
       document.getElementById("specPhase").textContent = s.phase;
+      document.getElementById("specAudience").textContent = `Audience: ${s.audience}`;
       document.getElementById("specTitle").textContent = s.title;
-      document.getElementById("specRoute").textContent = s.route;
       document.getElementById("specSummary").textContent = s.summary;
+      document.getElementById("specRoute").textContent = s.route;
+      document.getElementById("specLiveLink").href = s.liveUrl;
       document.getElementById("specArch").textContent = s.arch;
-
-      document.getElementById("specCards").innerHTML = s.cards
-        .map(
-          (c) => `<div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
-            <div class="font-bold text-[var(--foreground)]">${c.name}</div>
-            <div class="text-[var(--muted-foreground)] leading-snug">${c.desc}</div>
-          </div>`
-        )
-        .join("");
-
-      document.getElementById("specButtons").innerHTML = s.buttons
-        .map(
-          (b) => `<div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-            <span class="font-bold text-[#124838] dark:text-[#d5f092]">${b.label}</span>
-            <span class="text-[var(--muted-foreground)]">${b.action}</span>
-          </div>`
-        )
-        .join("");
-
+      document.getElementById("specCards").innerHTML = s.cards.map(([h, b]) => `
+        <div class="rounded-xl bg-[var(--bg)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-extrabold text-[#103D30]">${h}</div>
+          <p class="text-[var(--muted)] leading-relaxed">${b}</p>
+        </div>
+      `).join("");
+      document.getElementById("specButtons").innerHTML = s.buttons.map((b) => `
+        <div class="rounded-lg bg-[#F4F8F6] border border-[#DCE7E1] px-3 py-1.5 font-semibold text-[#14221B]">▸ ${b}</div>
+      `).join("");
       renderStepStrip();
     }
 
     function renderStoryboard() {
       const grid = document.getElementById("storyboardGrid");
-      grid.innerHTML = SCREENS.map(
-        (s, i) => `<article class="avoid-break rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col gap-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wide text-[#5e8f24]">${s.phase}</div>
-              <h3 class="font-editorial text-base font-bold leading-snug">${s.title}</h3>
-            </div>
-            <button type="button" onclick="inspectFromStoryboard(${i})" class="no-print shrink-0 px-2.5 py-1 rounded-lg bg-[#124838] text-white text-[11px] font-bold cursor-pointer">Inspect</button>
+      grid.innerHTML = SCREENS.map((s, i) => `
+        <div class="avoid-break rounded-2xl bg-white border border-[var(--border)] p-3 space-y-2.5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-[#103D30] truncate">${s.title}</div>
+            <button type="button" onclick="goScreen(${i});setViewMode('interactive')" class="no-print shrink-0 px-2 py-0.5 rounded-md bg-[#E7F3EC] text-[#103D30] text-[10px] font-extrabold cursor-pointer">Test Live →</button>
           </div>
-          <div class="mini-phone cursor-pointer" onclick="inspectFromStoryboard(${i})">
-            <div class="mini-screen">
-              <div class="px-3 py-1 flex justify-between text-[9px] font-bold text-white" style="background:${s.statusBg || "#0f3b2e"}">
-                <span>9:41</span><span>AskJACS</span><span>4G</span>
-              </div>
-              <div class="flex-1 flex flex-col min-h-0 overflow-hidden">${s.render()}</div>
+          <div class="mini-phone cursor-pointer" onclick="goScreen(${i});setViewMode('interactive')">
+            <div class="mini-screen pointer-events-none">
+              <div class="px-3 py-1 bg-[#0B2A21] text-white text-[9px] font-bold flex justify-between shrink-0"><span>9:41</span><span>GFP v4.6.6</span><span>96%</span></div>
+              <div class="flex-1 flex flex-col min-h-0 overflow-hidden" style="zoom:0.78;">${s.render()}</div>
             </div>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-snug">${s.summary}</p>
-        </article>`
-      ).join("");
+          <div class="text-[10.5px] text-[var(--muted)] leading-snug">${s.summary}</div>
+        </div>
+      `).join("");
     }
 
     function goScreen(idx) {
-      activeIdx = Math.max(0, Math.min(SCREENS.length - 1, idx));
-      renderActiveScreen();
+      currentIdx = Math.max(0, Math.min(SCREENS.length - 1, idx));
+      renderCurrent();
     }
 
     function stepScreen(delta) {
-      goScreen((activeIdx + delta + SCREENS.length) % SCREENS.length);
-    }
-
-    function inspectFromStoryboard(idx) {
-      setViewMode("interactive");
-      goScreen(idx);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      goScreen((currentIdx + delta + SCREENS.length) % SCREENS.length);
     }
 
     function setViewMode(mode) {
-      const inter = document.getElementById("interactiveView");
-      const board = document.getElementById("storyboardView");
-      const btnI = document.getElementById("modeInteractiveBtn");
-      const btnS = document.getElementById("modeStoryboardBtn");
-      if (mode === "storyboard") {
-        inter.classList.add("hidden");
-        board.classList.remove("hidden");
-        btnS.className = "px-3 py-1 rounded-md font-bold bg-[#124838] text-white cursor-pointer";
-        btnI.className = "px-3 py-1 rounded-md font-semibold text-[var(--muted-foreground)] cursor-pointer";
-        renderStoryboard();
-      } else {
-        board.classList.add("hidden");
-        inter.classList.remove("hidden");
-        btnI.className = "px-3 py-1 rounded-md font-bold bg-[#124838] text-white cursor-pointer";
-        btnS.className = "px-3 py-1 rounded-md font-semibold text-[var(--muted-foreground)] cursor-pointer";
-      }
+      const isInt = mode === "interactive";
+      document.getElementById("interactiveView").classList.toggle("hidden", !isInt);
+      document.getElementById("storyboardView").classList.toggle("hidden", isInt);
+      document.getElementById("modeInteractiveBtn").className = isInt
+        ? "px-3 py-1 rounded-md font-bold bg-[#C9A23F] text-[#0B2A21] cursor-pointer"
+        : "px-3 py-1 rounded-md font-semibold text-white/85 hover:text-white cursor-pointer";
+      document.getElementById("modeStoryboardBtn").className = !isInt
+        ? "px-3 py-1 rounded-md font-bold bg-[#C9A23F] text-[#0B2A21] cursor-pointer"
+        : "px-3 py-1 rounded-md font-semibold text-white/85 hover:text-white cursor-pointer";
+      if (!isInt) renderStoryboard();
     }
 
-    renderActiveScreen();
+    renderCurrent();
   </script>
 </body>
 </html>

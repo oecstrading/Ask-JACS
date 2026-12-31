@@ -165,6 +165,8 @@ if (liveArg) {
     ["/docs/seamoss-presentation.html", "Slide 12 of 12"],
     ["/docs/seamoss-rfp-proposal.html", "Tessa Marie Boland"],
     ["/launch/index.html", "v4.6.3"],
+    ["/launch/mobile-blueprint.html", "Interactive 16-Screen Mobile Phone Blueprint"],
+    ["/launch/fullscreen-blueprint.html", "Full-Screen Desktop Platform Blueprint"],
     ["/launch/brochure.html", "v4.6.3"],
     ["/launch/user-manual.html", "Chapter 13"],
     ["/launch/launch-letters.html", "v4.6.6"],
