@@ -36,6 +36,10 @@ const TARGETS = [
     route: "/docs/crfm-rfp-submission-kit.html",
     outPdf: path.join(PUBLIC_DIR, "docs", "GFP_CRFM_Sea_Moss_RFP_Submission_Kit.pdf"),
   },
+  {
+    route: "/docs/seamoss-dof-review-response.html",
+    outPdf: path.join(PUBLIC_DIR, "docs", "GFP_CRFM_DoF_Review_Response_and_Recommendations.pdf"),
+  },
 ];
 
 const server = http.createServer((req, res) => {
