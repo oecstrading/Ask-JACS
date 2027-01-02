@@ -596,16 +596,16 @@ def append_annex_a2_rufus(doc, page_break=True):
         doc.add_page_break()
     add_cv_banner(
         doc,
-        "ANNEX A2 • CURRICULUM VITAE (KEY EXPERT 2) • CRFM RFP SUBMISSION",
+        "ANNEX A2 • CURRICULUM VITAE (KEY EXPERT 2 — DEPUTY TEAM LEADER) • CRFM RFP SUBMISSION",
         'Leandre "Fordy" Rufus',
-        "Rufus Leandre, MBE • Agricultural & Rural Development Specialist • Extension, Community Mobilization & Participatory ToT Lead (TOR §9.2 & §9.4)",
+        "Rufus Leandre, MBE • Deputy Team Leader • Institutional Liaison, Sector Mobilization & Participatory ToT Specialist (TOR §9.2 & §9.4)",
     )
     add_cv_meta_table(
         doc,
         [
             [
                 "Proposed Position",
-                "Agricultural Extension, Community Mobilization, Participatory ToT & Gender/Youth Inclusion Specialist",
+                "Deputy Team Leader — Institutional & Legal Liaison, Independent/Co-op Mobilization & Participatory ToT Specialist",
                 "Firm / Consortium",
                 "OECS Trading & Investment Co. LLC / OECS AI Institute",
             ],
@@ -642,8 +642,8 @@ def append_annex_a2_rufus(doc, page_break=True):
                 "Agricultural Surveyor [Verify exact membership status & admission year].",
             ),
             (
-                "RFP Alignment (TOR §9.2 & §9.4): ",
-                "Over 30 years leading national agricultural extension networks (120+ technical staff), rural value-chain modernization, Farmer Field Schools, and participatory community mobilization across Saint Lucia and the OECS — uniquely positioned to anchor Southeast Coast producer mobilization (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort), Department of Fisheries/agency alignment, Kwéyòl/inclusive ToT workshops, and national scale-up adoption with NOP-IPFA.",
+                "RFP Alignment (Deputy Team Leader — TOR §9.2 & §9.4): ",
+                "Over 30 years leading national Saint Lucia agricultural extension networks (120+ technical staff), rural value-chain modernization, Farmer Field Schools, and participatory community mobilization across Saint Lucia and the OECS — uniquely positioned to co-lead Department of Fisheries/interagency legal & policy alignment (DoF, SLBS, MoH, PSEPA), ground-truth independent and association-based sea moss workflows, and deliver Kwéyòl/inclusive ToT for national adoption.",
             ),
         ],
     )
@@ -724,7 +724,7 @@ def append_annex_a2_rufus(doc, page_break=True):
     add_cv_section_bar(doc, "7. Certification & Signatures")
     add_cv_certification_box(
         doc,
-        'Leandre "Fordy" Rufus (Rufus Leandre, MBE)',
+        'Leandre "Fordy" Rufus (Rufus Leandre, MBE) — Deputy Team Leader',
         "Verify bracketed dates/DOB and exact MSc degree title from Mr. Leandre's official certificate, attach degree copy, and sign prior to CRFM submission.",
     )
 
@@ -840,8 +840,8 @@ def append_annex_a3_john(doc, page_break=True):
         doc,
         "Project 1: GFP-Grow, Finance Prosper — Saint Lucia Sea Moss 10-CTE Digital/Hybrid Traceability PoC",
         "Year / Location: 2025–2026 | Saint Lucia & OECS  •  Client: OECS Trading & Investment Co. LLC / OECS AI Institute  •  Role: Chief Systems Architect & Product Director",
-        "Architected and deployed the live offline-first Saint Lucia Sea Moss Traceability Proof-of-Concept (https://gfp-oecs.web.app/?view=seamoss) supporting Praslin, Savannes Bay/PSEPA, Eau Piquant, and Vieux Fort clusters: 10-stage CTE/KDE capture, many-to-one aggregation & one-to-many value-added transformation DAG, internal zero-subscription ISO/IEC 18004 QR generator (US$0/yr), 0.2 ms mock recall, Zero-PII public buyer verification, open CSV/JSON export, and complete illustrated operations manual.",
-        "TOR Alignment (§9.2 Role 2, ST-02, ST-03, ST-07 & Products 4, 5, 8): De-risks Product 4 completely with a working, audited prototype ready for immediate Saint Lucia customization and open CRFM/DoF handover.",
+        "Architected and deployed the live offline-first Saint Lucia Sea Moss Traceability Proof-of-Concept (https://gfp-oecs.web.app/?view=seamoss) using indicative demonstration clusters (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort) and an illustrative draft coding grammar ready for formal DoF co-design: 10-stage CTE/KDE capture, independent farm-gate lot splitting + voluntary many-to-one aggregation DAG, strict species & verified/unverified source segregation, internal zero-subscription ISO/IEC 18004 QR generator (US$0/yr), 0.2 ms mock recall, Zero-PII public buyer verification, open CSV/JSON export, and complete illustrated operations manual.",
+        "TOR Alignment (§9.2 Role 2, ST-02, ST-03, ST-07 & Products 4, 5, 8): De-risks Product 4 completely with a working, audited prototype ready for immediate Department of Fisheries customization and open CRFM/DoF handover.",
     )
     add_cv_project_card(
         doc,
@@ -912,8 +912,8 @@ def build_full_proposal_docx():
         "Submitted to: Caribbean Regional Fisheries Mechanism (CRFM) Secretariat / BE-CLME+ PMU (Executing Agency), "
         "in partnership with CAF, FAO, and the Department of Fisheries of Saint Lucia.\n"
         "Submitted by: The OECS Trading & Investment Company LLC in Technical Partnership with The OECS AI Institute.\n"
-        "Key Experts (Annexes A1–A3): Tessa Marie Boland, MSc (Project Lead / Team Leader)  •  Leandre \"Fordy\" Rufus, MBE  •  B. Cuthbert John, PMP\n"
-        "Live Evaluation Proof-of-Concept (ST-02): https://gfp-oecs.web.app/?view=seamoss"
+        "Key Experts (Annexes A1–A3): Tessa Marie Boland, MSc [Team Leader]  •  Leandre \"Fordy\" Rufus, MBE [Deputy Team Leader]  •  B. Cuthbert John, PMP [Systems Architect]\n"
+        "Live Illustrative Proof-of-Concept (ST-02 — Indicative Draft Sites & Coding Subject to DoF Co-Design): https://gfp-oecs.web.app/?view=seamoss"
     )
     r2.font.size = Pt(9.4)
     r2.font.color.rgb = SUB_PALE
@@ -931,62 +931,160 @@ def build_full_proposal_docx():
     # Section 1
     add_prop_section_header(
         doc,
-        "Section 1 · Observations on the TOR & Unmatched Consortium Advantage",
-        "Why Our Consortium De-Risks Activity 1.1.2.3 from Day One",
+        "Section 1 · Strategic Philosophy — Building a System vs. Making a Sector Traceable",
+        "Beyond Software: Making Saint Lucia's Decentralized Sea Moss Sector Traceable",
     )
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.line_spacing = 1.16
+    r_lead = p.add_run("Building a traceability software tool and making an artisanal, decentralized sector genuinely traceable are two distinct challenges. ")
+    r_lead.bold = True
+    r_lead.font.color.rgb = CV_DARK
     p.add_run(
-        "We have thoroughly reviewed the BE-CLME+ Terms of Reference for Activity 1.1.2.3 and all seven CRFM "
-        "Clarification Responses (ST-01 through ST-07). Led by Saint Lucia-based Project Lead Ms. Tessa Marie Boland, "
-        "MSc, BSc (Chemistry), our consortium combines direct FAO Saint Lucia Sea Moss Value Chain & BRCGS/HACCP/SLBS "
-        "standards mastery, 30+ years of Saint Lucia agricultural extension leadership, and 35+ years of PMP digital "
-        "systems architecture:"
+        "Technology alone fails if it assumes formal cooperatives or exclusive buyer contracts that do not exist on the ground. "
+        "That is why our consultancy is led from the ground up by Saint Lucia value-chain, food-safety, and extension authorities — "
+        "Team Leader Ms. Tessa Marie Boland, MSc, BSc (Chemistry) and Deputy Team Leader Mr. Leandre \"Fordy\" Rufus, MBE — "
+        "with Mr. B. Cuthbert John, PMP delivering adaptable digital/paper systems that strictly serve field realities, legal mandates, and buyer incentives:"
     )
     add_cv_bullets(
         doc,
         [
             (
-                "1. Project Lead with Direct FAO Sea Moss Value Chain & BRCGS Mastery (Tessa Marie Boland, MSc, BSc Chemistry — Annex A1): ",
-                "Project Lead / Team Leader who served directly as Export Marketing Positioning Specialist on the FAO Sea Moss Value Chain, coached a Saint Lucian sea moss company under the ITC/Caribbean Export Green-to-Compete Voluntary Sustainability Standards programme, led SLBS/CDB packaging & labelling upgrades in Saint Lucia, and holds BRCGS Lead Auditor (Food Safety Issue 9), SLBS QMS ISO 9001 & HACCP, 10+ years GlobalG.A.P. Internal Auditing, and COLEAD Pedagogical ToT credentials.",
+                "1. Team Leader — Value-Chain, Legal/Standards & Sea Moss Authority (Tessa Marie Boland, MSc, BSc Chemistry — Annex A1): ",
+                "Served directly as Export Marketing Positioning Specialist on the FAO Sea Moss Value Chain, coached a Saint Lucian sea moss company under the ITC/Caribbean Export Green-to-Compete Voluntary Sustainability Standards programme, led SLBS/CDB packaging & labelling upgrades in Saint Lucia, and holds BRCGS Lead Auditor (Food Safety Issue 9), SLBS QMS ISO 9001 & HACCP, 10+ years GlobalG.A.P. Internal Auditing, and COLEAD Pedagogical ToT credentials.",
             ),
             (
-                "2. Live Working Sea Moss PoC + Zero-Fee Internal ISO QR (B. Cuthbert John, PMP — Annex A3): ",
-                "Working Saint Lucia Sea Moss Traceability Proof-of-Concept is already live (https://gfp-oecs.web.app/?view=seamoss) covering Praslin, Savannes Bay (PSEPA), Eau Piquant, and Vieux Fort across all 10 CTE stages, with an internal pure-JS ISO/IEC 18004 QR generator (US$0/yr recurring fee), sub-second mock recall, Zero-PII buyer verification, and 100% unencumbered open handover to CRFM & Department of Fisheries (ST-02 & ST-03).",
+                '2. Deputy Team Leader — Sector Mobilization & Public Institutional Trust (Leandre "Fordy" Rufus, MBE — Annex A2): ',
+                "Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia), FAO Consultant, and 30+ yr veteran leading field verification across independent growers and farmer groups, interagency legal/regulatory alignment (DoF, SLBS, MoH, PSEPA), Saint Lucian Kwéyòl/inclusive ToT, and farmer adoption without imposing bureaucratic barriers.",
             ),
             (
-                '3. Deep Saint Lucia Coastal Mobilization & Kwéyòl/Offline Inclusion (Leandre "Fordy" Rufus, MBE — Annex A2): ',
-                "Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia), FAO Consultant, and 30+ yr veteran anchoring our hybrid system combining true offline-first PWA mobile capture (exceeding ST-07) with matched waterproof paper CTE field pads, Saint Lucian Kwéyòl voice/visual guides, and zero-typing Water Mode for women-led collectives, youth, and older coastal growers.",
+                "3. Systems Architect — Adaptable Hybrid Prototype & Open Handover (B. Cuthbert John, PMP — Annex A3): ",
+                "35+ yrs ICT/Systems & Blue Economy MRV architect delivering the configurable offline-first PWA & matched waterproof paper kit (https://gfp-oecs.web.app/?view=seamoss), internal pure-JS ISO/IEC 18004 QR generator (US$0/yr recurring fee), independent-farmer & co-op lineage engine, Zero-PII buyer verification, and 100% unencumbered open handover to CRFM & Department of Fisheries (ST-02, ST-03 & ST-07).",
             ),
         ],
     )
 
-    # Callout on Institutional Alignment
+    # Callout on Indicative Assumptions & DoF Co-Design
     ct = doc.add_table(rows=1, cols=1)
     ct.alignment = WD_TABLE_ALIGNMENT.CENTER
     ct.autofit = False
     cc = ct.rows[0].cells[0]
     cc.width = Inches(7.3)
-    set_cell_shading(cc, SEC_HDR_HEX)
+    set_cell_shading(cc, NOTE_BG_HEX)
     set_cell_margins(cc, 80, 80, 125, 115)
-    set_cell_borders(cc, BORDER_HEX, "4", left_color=CV_TEAL_HEX, left_sz="24")
+    set_cell_borders(cc, "EBD382", "4", left_color=GOLD_HEX, left_sz="24")
     cp = cc.paragraphs[0]
     cp.paragraph_format.space_after = Pt(0)
     cp.paragraph_format.line_spacing = 1.14
-    cr1 = cp.add_run("Institutional Alignment & Anti-Duplication Commitment (TOR §3.1 & §6.2): ")
+    cr1 = cp.add_run("Calibration on Indicative Assumptions & Department of Fisheries Co-Design (TOR §3.1–§3.3): ")
     cr1.bold = True
-    cr1.font.size = Pt(9.0)
-    cr1.font.color.rgb = CV_DARK
+    cr1.font.size = Pt(8.9)
+    cr1.font.color.rgb = AMBER_DARK
     cr2 = cp.add_run(
-        "During Inception (Month 0.5), Project Lead Ms. Boland and Senior Extension Specialist Mr. Rufus—leveraging "
-        "existing working relationships across Saint Lucia's public and private sectors—will coordinate directly with "
-        "the Department of Fisheries, FISHAdapt, GCAF Project, Export Saint Lucia, Saint Lucia Bureau of Standards "
-        "(SLBS), and PSEPA management authorities to harmonize operator IDs, SLBS packaging/labelling & GMP/HACCP "
-        "checklists, and stakeholder consultations so zero consultation fatigue occurs."
+        "All illustrative pilot sites (e.g., Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort), drying hubs, aggregation paths, "
+        "and draft code patterns shown in our ST-02 demonstration prototype and manual are strictly indicative examples using fictional data. "
+        "No identification standard or pilot location is pre-decided: final pilot sites, operating workflows, and operator/lot coding grammar "
+        "will be verified on the ground and formally co-designed and approved with the Department of Fisheries of Saint Lucia during Products 1–3."
     )
-    cr2.font.size = Pt(9.0)
+    cr2.font.size = Pt(8.9)
     cr2.font.color.rgb = INK
+
+    # Section 1B & 1C (Dedicated Governance & Legal Review Page)
+    doc.add_page_break()
+    add_prop_section_header(
+        doc,
+        "Section 1B · Making a Decentralized Sector Traceable (Operational & Commercial Design)",
+        "Accommodating Independent Growers, Spot Sales, Source Segregation & Species Integrity",
+    )
+    p1b = doc.add_paragraph()
+    p1b.paragraph_format.space_after = Pt(5)
+    p1b.paragraph_format.line_spacing = 1.14
+    r1b = p1b.add_run(
+        "Rather than forcing Saint Lucia's sea moss growers into a cooperative-only model, our baseline (Product 2) and protocol (Product 3) "
+        "are engineered around how the sector actually operates today — supporting Dual-Track workflows for independent self-drying farmers and voluntary associations alike:"
+    )
+    r1b.font.size = Pt(9.0)
+    r1b.font.color.rgb = MUTED
+    add_styled_table(
+        doc,
+        ["Sector Traceability Challenge", "Operational Solution Led by Team Leader (Boland) & Deputy (Rufus)"],
+        [
+            [
+                "1. Role of Existing Farmer Associations / Groups",
+                "Assess existing Saint Lucia sea moss associations on the ground (Product 2) to test whether they can serve as voluntary shared-service nodes (scales, moisture meters, thermal QR printers, drying tables) — without forcing independent farmers into mandatory cooperative membership or collective selling.",
+            ],
+            [
+                "2. Supply Arrangements Without Rigid Lock-In",
+                "Avoid rigid exclusive supply contracts that alienate artisanal producers. Instead, evaluate lightweight, voluntary Traceability Participation Agreements & simple Lot-Transfer Vouchers (digital or carbon-copy waterproof slips) anchored by tangible buyer incentives (faster payment, export/hospitality market access, price premiums for verified dry moisture & origin).",
+            ],
+            [
+                "3. Independent Farmers Drying Own Moss & Selling to Multiple Buyers / Exporters",
+                "Producer-Owned Portable Lots & 1-to-Many Farm-Gate Splitting: An independent farmer who harvests and dries their own moss generates one Farmer Harvest/Dry Lot ID (format approved by DoF) and can sell portions spot-market to multiple processors, local buyers, or exporters at different times. Each sale issues a linked sub-lot transfer voucher deducting weight from the farmer's dry-lot balance — zero exclusivity required.",
+            ],
+            [
+                "4. Buyer Verification of Origin",
+                "Any processor, hotel, retailer, or exporter scans the lot QR or enters the human-readable Lot Code against the DoF-governed Zero-PII Verification Registry, instantly confirming active operator status, cultivation zone, species, harvest/dry window, and remaining mass-balance weight — preventing counterfeit 'Saint Lucia sea moss' substitution while keeping farmer PII private.",
+            ],
+            [
+                "5. Segregation of Verified vs. Unverified Sources",
+                "Apply BRCGS Issue 9 / GlobalG.A.P. Chain-of-Custody controls: (a) physical segregation (colour-coded sacks/dedicated storage racks for Verified vs. Unverified moss), (b) strict digital no-commingling rule (if an aggregator or processor blends verified and unverified moss, the output lot is automatically downgraded to 'Unverified / Mixed Origin' and barred from carrying the verified Saint Lucia origin QR), and (c) mass-balance reconciliation (verified output weight cannot exceed verified input weight).",
+            ],
+            [
+                "6. Multi-Species Aggregation & Labelling Implications",
+                "Enforce default species-level lot separation between farmed Eucheuma cottonii (Kappaphycus) and native Gracilaria spp. (distinct carrageenan vs. agar properties, drying ratios, market pricing, and customs/HS codes). Undisclosed cross-species bulking is prohibited; where a processor intentionally formulates a blended value-added SKU (e.g., mixed-species gel/drink), the batch record and SLBS label must explicitly declare each parent species and % composition.",
+            ],
+        ],
+        [2.05, 5.25],
+        font_size=8.3,
+    )
+
+    add_prop_section_header(
+        doc,
+        "Section 1C · Legal, Regulatory & Institutional Dimension (Embedded in Products 2, 3 & 6)",
+        "Targeted 8-Domain Legislative, Regulatory & Policy Framework Review",
+    )
+    p1c = doc.add_paragraph()
+    p1c.paragraph_format.space_after = Pt(5)
+    p1c.paragraph_format.line_spacing = 1.14
+    r1c = p1c.add_run(
+        "Led by Ms. Boland & Mr. Rufus in direct consultation with the Department of Fisheries, Legal Liaison, SLBS, Ministry of Health, "
+        "NEMA/PSEPA, and Export Saint Lucia, Product 2 delivers a targeted statutory & institutional gap analysis identifying whether existing "
+        "provisions adequately support traceability or require new policy instruments, subsidiary regulations, administrative SOPs, or interagency MOUs:"
+    )
+    r1c.font.size = Pt(9.0)
+    r1c.font.color.rgb = MUTED
+    add_styled_table(
+        doc,
+        ["Legal / Regulatory Domain", "Targeted Traceability Scope", "Legal / Regulatory Domain", "Targeted Traceability Scope"],
+        [
+            [
+                "1. Fisheries Legislation & Regulations",
+                "Review Saint Lucia Fisheries Act & Regulations for statutory authority over mariculture traceability, landing/lot records & recalls.",
+                "5. Food Safety & Public Health",
+                "Assess Public Health Act / MoH Environmental Health hygiene rules for home-based solar drying vs. commercial gel/powder processing.",
+            ],
+            [
+                "2. Aquaculture Registration & Authorisation",
+                "Examine DoF registration/licensing pathways for independent farmers, aggregators & processors as the foundation for Operator IDs.",
+                "6. Product Labelling & Standards (SLBS)",
+                "Align KDEs with SLBS mandatory/voluntary sea moss & food labelling rules (species declaration, moisture, batch/expiry coding).",
+            ],
+            [
+                "3. Access to & Use of Marine Space",
+                "Review seabed/raft allocation, mooring permits, spatial zoning & conflict resolution with artisanal capture fishers.",
+                "7. Export Certification Requirements",
+                "Map DoF/Quarantine/Health export permits & target-market compliance (UK, EU, US FDA Prior Notice / FSMA 204 traceability).",
+            ],
+            [
+                "4. Environmental & Protected Areas",
+                "Confirm compliance with PSEPA / marine reserve permits, carrying capacity, and NEMA / Sustainable Development safeguards.",
+                "8. Data Protection & Info Sharing",
+                "Ensure Saint Lucia Data Protection Act compliance, Zero-PII public buyer scans, farmer consent & DoF–SLBS–MoH–Export SLU MOUs.",
+            ],
+        ],
+        [1.55, 2.10, 1.55, 2.10],
+        font_size=8.1,
+    )
 
     # Section 2
     doc.add_page_break()
@@ -997,67 +1095,67 @@ def build_full_proposal_docx():
     )
     add_styled_table(
         doc,
-        ["TOR Product", "Technical Approach, Food Safety Alignment & Live PoC Evidence", "Lead / Co-Lead", "Due", "Pay"],
+        ["TOR Product", "Technical Approach, Legal/Sector Governance & Live PoC Evidence", "Lead / Co-Lead", "Due", "Pay"],
         [
             [
                 "Product 1\nInception Report & Work Plan",
-                "Convene joint inception meeting with CRFM/PMU & Saint Lucia Department of Fisheries under Project Lead Ms. Boland; align scope with NOP-IPFA (2025), 2026 Value Chain Roadmap, FISHAdapt & GCAF; confirm Southeast Coast pilot sites (Praslin, Savannes Bay/PSEPA, Eau Piquant, Vieux Fort), stakeholder consultation protocol, and PMP risk/contingency matrix.",
-                "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
+                "Convene joint inception meeting with CRFM/PMU & Saint Lucia Department of Fisheries under Team Leader Ms. Boland & Deputy Mr. Rufus; align with NOP-IPFA (2025), 2026 Value Chain Roadmap, FISHAdapt & GCAF; establish joint criteria to verify indicative pilot sites on the ground (no sites or ID structures pre-assumed), finalize legal-review scope, stakeholder consultation protocol, and PMP risk matrix.",
+                "Lead: T. M. Boland\nDeputy: L. Rufus, MBE\nCo: B. C. John, PMP",
                 "M 0.5",
                 "15%",
             ],
             [
-                "Product 2\nBaseline / Gap Assessment & Value Chain Map",
-                "Field Mission #1 across Saint Lucia's Southeast Coast: map all 10 stages (site → cultivation → harvest → aggregation → washing → drying → storage → processing → packaging → market) for Eucheuma cottonii & native Gracilaria across dried moss, gel, powder, drinks, capsules & cosmetics. Ms. Boland leads the value-chain, food-safety (GMP/HACCP), SLBS labelling, and UK/EU/US export compliance gap audit, building directly on her FAO Sea Moss Value Chain & ITC Green-to-Compete work.",
-                "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
+                "Product 2\nBaseline, Sector Governance & 8-Domain Legal Review",
+                "Field Mission #1 across Saint Lucia sea moss zones: map real-world practices of independent self-drying farmers, spot buyers, associations, processors & exporters across Eucheuma cottonii & native Gracilaria. Deliver (a) Dual-Track Operating Model (associations, voluntary vouchers, multi-buyer splits, segregation & species rules), (b) 8-Domain Legislative & Regulatory Review (§1C), and (c) GMP/HACCP, SLBS & UK/EU/US export gap audit.",
+                "Lead: T. M. Boland\nDeputy: L. Rufus, MBE\nCo: B. C. John, PMP",
                 "M 2.5",
                 "20% (P2+P3)",
             ],
             [
                 "Product 3\nTraceability Protocol & SOPs",
-                "Deliver standardized CTE/KDE Matrix, Data Dictionary, deterministic coding rules (SLU-OP-*, SLU-RAW-*, SLU-AGG-*, SLU-VA-*), chain-of-custody transfer SOPs, BRCGS/GMP/HACCP drying-moisture & sanitation checkpoints, SLBS packaging/labelling integration, Zero-PII public QR confidentiality rules, and matched waterproof paper backup pads.",
-                "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
+                "Co-design and submit for formal Department of Fisheries approval: the official Operator/Site/Lot Identification Grammar (replacing preliminary illustrative codes), standardized CTE/KDE Matrix, Data Dictionary, Dual-Track SOPs (Independent Farmer 1-to-Many Spot Sales + Voluntary Co-op Hub Aggregation), Verified vs. Unverified Segregation & Species-Separation Rules, BRCGS/GMP/HACCP moisture/sanitation gates, SLBS labelling specs, Data Protection/Zero-PII rules, and matched waterproof paper vouchers.",
+                "Lead: T. M. Boland\nDeputy: L. Rufus, MBE\nCo: B. C. John, PMP",
                 "M 2.5",
                 "(incl. above)",
             ],
             [
                 "Product 4\nLow-Cost Digital/Hybrid Prototype",
-                "Tailor and deploy our live offline-first mobile PWA prototype (https://gfp-oecs.web.app/?view=seamoss) on standard Android phones/tablets: operator/site registry, 10-stage CTE/KDE capture, many-to-one aggregation & one-to-many transformation DAG, internal zero-subscription ISO/IEC 18004 QR generator (US$0/yr), instant trace-back/trace-forward, open CSV/JSON export, data dictionary, user manual, and full unencumbered source/configuration handover to CRFM & DoF (ST-03).",
+                "Configure our live offline-first mobile PWA prototype (https://gfp-oecs.web.app/?view=seamoss) strictly to the DoF-approved Product 3 coding & Dual-Track SOPs: independent-farmer lot splitting, multi-buyer voucher transfers, automated Verified/Unverified auto-downgrade & mass-balance checks, species-separation alerts, internal pure-JS ISO/IEC 18004 QR generator (US$0/yr), Zero-PII buyer origin verification, open CSV/JSON export, user manual, and full unencumbered handover to CRFM & DoF (ST-03).",
                 "Lead: B. C. John, PMP\nCo: T. M. Boland & L. Rufus",
                 "M 3.5",
                 "15%",
             ],
             [
                 "Product 5\nEquipment Specs (3+ Suppliers) & Field Pilot",
-                "Submit finalized minor-equipment specs + 3-supplier quotes (thermal QR printers, waterproof synthetic labels, IP65 scales, rugged tablets, moisture/pH kits, waterproof CTE pads) for CRFM/PMU RFQ procurement. Deploy across real Praslin, Savannes Bay, Eau Piquant & Vieux Fort cultivation, drying, value-added processing, hospitality & export batches; hand over inventoried equipment to Department of Fisheries.",
-                "Lead: T. M. Boland & B. C. John\nCo: L. Rufus",
+                "Submit finalized minor-equipment specs + 3-supplier quotes (thermal QR printers, waterproof synthetic labels, IP65 scales, rugged tablets, moisture/pH kits, waterproof Lot-Transfer Voucher pads) for CRFM/PMU RFQ procurement. Pilot across ground-verified Saint Lucia sites covering both independent direct-drying farmers selling to multiple buyers and association/processor pathways; hand over inventoried equipment to DoF.",
+                "Lead: T. M. Boland & B. C. John\nDeputy: L. Rufus, MBE",
                 "M 6.5",
                 "15% (P5+P7)",
             ],
             [
                 "Product 7\nCapacity Building & Training-of-Trainers (ToT)",
-                "Deliver hands-on practical ToT workshops for DoF officers, SLBS/Export SLU staff, cooperative leaders, women & youth producers using actual pilot tablets, scales, QR printers, and Kwéyòl/visual SOP guides. Mr. Rufus leads Saint Lucia Farmer Field School mobilization & inclusive rural outreach alongside Ms. Boland's certified COLEAD Pedagogical Field Training & Moodle e-learning design—producing gender-disaggregated attendance logs, competency assessments, and refresher SOPs.",
-                "Lead: L. Rufus & T. M. Boland\nCo: B. C. John",
+                "Deliver hands-on practical ToT workshops for DoF officers, SLBS/MoH/Export SLU staff, independent farmers, association leaders, buyers, women & youth using pilot kits and Kwéyòl/visual SOP guides. Deputy Team Leader Mr. Rufus leads Farmer Field School mobilization & inclusive rural outreach alongside Ms. Boland's certified COLEAD Pedagogical Field Training & Moodle design — covering origin verification, segregation, and species labelling.",
+                "Lead: L. Rufus & T. M. Boland\nCo: B. C. John, PMP",
                 "M 6.5",
                 "(incl. above)",
             ],
             [
-                "Product 6\nFinal Evaluation, Mock Recall & Scale-Up Roadmap",
-                "Coordinate formal Mock Recall Drill (TOR §3.6) with DoF, SLBS & producers—led and audited by Ms. Boland (BRCGS Issue 9 Lead Auditor) to verify trace-back/trace-forward speed, KDE completeness, lot-split integrity, simulated product withdrawal, and CAPA corrective actions. Convene participatory stakeholder evaluation (Field Mission #2) with Mr. Rufus and deliver Costed National Scale-Up Roadmap linking DoF registration, SLBS national sea moss standard, GMP/HACCP certification, UK/EU/US market access, and sustainable financing.",
-                "Lead: T. M. Boland\nCo: L. Rufus & B. C. John",
+                "Product 6\nFinal Evaluation, Mock Recall & Policy/Scale-Up Roadmap",
+                "Coordinate formal Mock Recall Drill (TOR §3.6) across both independent multi-buyer lots and aggregated lots — led and audited by Ms. Boland (BRCGS Issue 9 Lead Auditor) to verify trace-back/trace-forward speed, mass balance, segregation integrity, and CAPA actions. Convene participatory evaluation (Field Mission #2) with Mr. Rufus and deliver a Costed National Scale-Up & Regulatory/Policy Action Roadmap (recommended regulations, administrative SOPs, interagency MOUs, DoF registration & market incentives).",
+                "Lead: T. M. Boland\nDeputy: L. Rufus, MBE\nCo: B. C. John, PMP",
                 "M 7.5",
                 "25%",
             ],
             [
                 "Product 8\nComms Products & Final Handover Report",
-                "Deliver CRFM-formatted Final Technical Report (editable Word), Executive Policy Brief, PowerPoint deck, producer visual/Kwéyòl quick-reference infographics, and complete unencumbered open-format handover package (datasets, CSV/JSON schemas, source/config files, QR coding specs & user manuals) to CRFM & Department of Fisheries.",
-                "Lead: T. M. Boland & B. C. John\nCo: L. Rufus",
+                "Deliver CRFM-formatted Final Technical Report (editable Word), Executive Legal/Policy Brief, PowerPoint deck, producer visual/Kwéyòl quick-reference guides (independent & co-op tracks), and complete unencumbered open-format handover package (datasets, CSV/JSON schemas, source/config files, DoF-approved coding specs & manuals) to CRFM & Department of Fisheries.",
+                "Lead: T. M. Boland & B. C. John\nDeputy: L. Rufus, MBE",
                 "M 8.0",
                 "10%",
             ],
         ],
         [1.25, 3.65, 1.25, 0.55, 0.60],
-        font_size=8.4,
+        font_size=8.3,
     )
 
     # Section 3 & Section 4
@@ -1071,14 +1169,14 @@ def build_full_proposal_docx():
         doc,
         ["Workstream & Key Deliverables", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"],
         [
-            ["P1: Inception Meeting, Agency Alignment & Final Work Plan", "●", "", "", "", "", "", "", ""],
-            ["P2: Field Mission #1 (Baseline, Value Chain & GMP/HACCP Gap Map)", "●", "●", "◐", "", "", "", "", ""],
-            ["P3: Standardized CTE/KDE Traceability Protocol, Coding & SOPs", "", "●", "◐", "", "", "", "", ""],
-            ["P4: Offline PWA Digital/Hybrid Prototype, Internal ISO QR & Manuals", "", "", "●", "◐", "", "", "", ""],
-            ["P5: 3-Supplier Equipment Specs & Southeast Coast Field Pilot", "", "", "◐", "●", "●", "●", "◐", ""],
+            ["P1: Inception, Site Verification Criteria & DoF Co-Design Charter", "●", "", "", "", "", "", "", ""],
+            ["P2: Field Mission #1 (Independent/Co-op Baseline & 8-Domain Legal Review)", "●", "●", "◐", "", "", "", "", ""],
+            ["P3: DoF-Approved Coding Standard, Dual-Track SOPs & Segregation Rules", "", "●", "◐", "", "", "", "", ""],
+            ["P4: Offline PWA Prototype (Dual-Track, Zero-PII QR & Species Guards)", "", "", "●", "◐", "", "", "", ""],
+            ["P5: 3-Supplier Equipment Specs & Ground-Verified Field Pilot", "", "", "◐", "●", "●", "●", "◐", ""],
             ["P7: Practical ToT Workshops (FFS/COLEAD), Kwéyòl Guides & Assessments", "", "", "", "●", "●", "●", "", ""],
-            ["P6: Formal Mock Recall Audit (BRCGS), Mission #2 & Scale-Up Roadmap", "", "", "", "", "", "◐", "●", "◐"],
-            ["P8: Final Technical Report, Comms Products & Open CRFM/DoF Handover", "", "", "", "", "", "", "◐", "●"],
+            ["P6: Dual-Track Mock Recall (BRCGS), Mission #2 & Policy/Scale-Up Roadmap", "", "", "", "", "", "◐", "●", "◐"],
+            ["P8: Final Technical/Policy Report, Comms Products & CRFM/DoF Handover", "", "", "", "", "", "", "◐", "●"],
         ],
         [4.1, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4],
         font_size=8.4,
@@ -1094,9 +1192,9 @@ def build_full_proposal_docx():
         ["TOR §9 Requirement", "Assigned Key Expert(s)", "Verified Qualifications & Direct Saint Lucia / Sea Moss Evidence", "TOR Match"],
         [
             [
-                "§9.2 Project Lead / Team Leader — Value Chain & Traceability\nMSc+, 7+ yrs Caribbean agri-food/aquaculture value chains, CTE/KDE & SOPs",
-                'Tessa Marie Boland, MSc, BSc (Chem) (Project Lead — Annex A1)\nSupported by: Leandre "Fordy" Rufus, MBE (Annex A2)',
-                "Boland: MSc International Marketing (UK) + BSc Chemistry (UWI); 25+ yrs Windward Islands field-to-UK retail value chains; FAO Sea Moss Value Chain Export Marketing Positioning Specialist; coached a Saint Lucian sea moss company (ITC/Caribbean Export); BRCGS Issue 9 Lead Auditor; 10+ yrs GlobalG.A.P. Internal Auditor.\nRufus: MSc (University of Reading), 30+ yrs experience; MBE (2020); Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia); FAO Consultant; ESIA/ESMP specialist.",
+                "§9.2 Team Leader & Deputy — Value Chain, Governance & Legal Alignment\nMSc+, 7+ yrs Caribbean agri-food/aquaculture value chains, CTE/KDE & SOPs",
+                'Tessa Marie Boland, MSc, BSc (Chem) (Team Leader — Annex A1)\nLeandre "Fordy" Rufus, MBE (Deputy Team Leader — Annex A2)',
+                "Boland: MSc International Marketing (UK) + BSc Chemistry (UWI); 25+ yrs Windward Islands field-to-UK retail value chains; FAO Sea Moss Value Chain Export Marketing Positioning Specialist; coached a Saint Lucian sea moss company (ITC/Caribbean Export); BRCGS Issue 9 Lead Auditor; 10+ yrs GlobalG.A.P. Internal Auditor.\nRufus: MSc (University of Reading), 30+ yrs experience; MBE (2020); Former Chief Agricultural Extension Officer & Project Manager (MoA Saint Lucia); FAO Consultant; ESIA/ESMP & institutional policy specialist.",
                 "EXCEEDS\n(25+/30+ yrs)",
             ],
             [
@@ -1106,14 +1204,14 @@ def build_full_proposal_docx():
                 "EXCEEDS\n(35+ yrs)",
             ],
             [
-                "§9.3 Food Safety & Quality Assurance (GMP/HACCP)\nGMP/HACCP, standards, certification & lab/testing alignment",
-                "Tessa Marie Boland, MSc, BSc (Chem)\n(Project Lead & Food Safety / Standards Lead — Annex A1)",
+                "§9.3 Food Safety, Quality Assurance & Regulatory Standards (GMP/HACCP/SLBS)\nGMP/HACCP, standards, segregation, species labelling & export certification",
+                "Tessa Marie Boland, MSc, BSc (Chem)\n(Team Leader & Food Safety / Regulatory Standards Lead — Annex A1)",
                 "BRCGS Lead Auditor – Food Safety Issue 9 (Feb 2023); QMS ISO 9001 (SLBS); HACCP Training (SLBS); Internal Auditor (TTBS); former GMP Internal Auditor (Sunfresh Ltd, GM 2012–2020); 10+ yrs Annual GlobalG.A.P. Internal QMS Auditor (St. Lucia National Fair Trade Org.); CROSQ/UNIDO Regional Expert on Voluntary Sustainability Standards (2024–2026); SLBS/CDB Saint Lucia MSME Packaging & Labelling trainer; UK/EU market compliance auditor (24 CARIFORUM MSMEs for ITC/UKTP).",
                 "100% EXACT\nMATCH",
             ],
             [
-                "§9.4 Participatory Stakeholder Engagement, ToT & Gender/Youth Inclusion\nAccessible to women, youth, co-ops & smallholders",
-                'Leandre "Fordy" Rufus, MBE (Lead — Annex A2) & Tessa Marie Boland, MSc (Co-Lead — Annex A1)\n(+ Local SLU Field Support)',
+                "§9.4 Participatory Stakeholder Engagement, ToT & Gender/Youth Inclusion\nIndependent growers, women, youth, associations & smallholders",
+                'Leandre "Fordy" Rufus, MBE (Deputy Team Leader — Annex A2) & Tessa Marie Boland, MSc (Annex A1)\n(+ Local SLU Field Support)',
                 "Rufus: 30+ yrs leading national Saint Lucia agricultural extension networks (120+ staff), Farmer Field Schools, ESIA/ESMP rural consultations, and Kwéyòl/inclusive rural outreach (including Vision-First accessibility design).\nBoland: Certified COLEAD Pedagogical Field Trainer (Trinidad Jun 2025, Guyana Feb 2026), COLEAD Sustainability Self-Assessment System (SAS) Coach, COLEAD Moodle Online Training Specialist (Nov 2024), and ITC Voluntary Sustainability Standards Coach working directly with Saint Lucian women- and youth-led sea moss MSMEs.",
                 "100%\nCERTIFIED",
             ],
@@ -1135,39 +1233,39 @@ def build_full_proposal_docx():
         [
             {"style": "subhead_a", "cells": ["A. Professional Fees (Tax-Inclusive — Exact TOR Allocation)", "", "US$90,400.00"]},
             [
-                "Key Expert 1 (Project Lead / Team Leader): Tessa Marie Boland, MSc — Project Lead, Sea Moss Value Chain, Food Safety (GMP/HACCP) & Standards Lead (Annex A1)",
-                "52 person-days @ US$550/day (Inception, Baseline, SOPs/SLBS, BRCGS Mock Recall, Roadmap)",
+                "Key Expert 1 (Team Leader / Project Lead): Tessa Marie Boland, MSc — Value Chain, Food Safety (GMP/HACCP), Legal/Standards & BRCGS Lead (Annex A1)",
+                "52 person-days @ US$550/day (Inception, Baseline/Legal Review, Dual-Track SOPs, BRCGS Mock Recall, Roadmap)",
                 "28,600.00",
             ],
             [
-                'Key Expert 2: Leandre "Fordy" Rufus, MBE — Agricultural Extension, Community Engagement, Participatory ToT & Gender/Youth Specialist (Annex A2)',
-                "52 person-days @ US$550/day (Mission #1/#2, Co-op Mobilization, FFS/Kwéyòl ToT, Evaluation)",
+                'Key Expert 2 (Deputy Team Leader): Leandre "Fordy" Rufus, MBE — Institutional/Regulatory Liaison, Community Mobilization, FFS/ToT & Gender/Youth Lead (Annex A2)',
+                "52 person-days @ US$550/day (Mission #1/#2, DoF/Agency Alignment, Independent & Co-op Outreach, ToT, Evaluation)",
                 "28,600.00",
             ],
             [
                 "Key Expert 3: B. Cuthbert John, PMP — Information Systems, Digital Traceability Architect & Project Director (Annex A3)",
-                "48 person-days @ US$550/day (PWA/QR Prototype, Data Dict., Equip Specs, PMO & Handover)",
+                "48 person-days @ US$550/day (Dual-Track PWA/QR Prototype, Data Dict., Equip Specs, PMO & Open Handover)",
                 "26,400.00",
             ],
             [
-                "Local Field & Gender/Youth Enumeration Support (Saint Lucia Southeast Coast — Praslin, Savannes Bay, Vieux Fort)",
-                "34 person-days @ US$200/day (Kwéyòl field registration, paper-pad logistics & workshop support)",
+                "Local Field & Gender/Youth Enumeration Support (Ground-Verified Saint Lucia Sea Moss Pilot Zones)",
+                "34 person-days @ US$200/day (Kwéyòl independent-grower registration, paper voucher logistics & workshop support)",
                 "6,800.00",
             ],
             {"style": "subhead_b", "cells": ["B. Travel, 2+ Saint Lucia Field Missions, Workshops & Traceability Equipment (Exact TOR Allocation)", "", "US$22,600.00"]},
             [
-                "Field Mission #1 (Baseline Consultations) & Field Mission #2 (Validation, ToT & Mock Recall Drill)",
-                "Airfare (Regional/International Expert), Saint Lucia accommodation, Southeast Coast transport & meals",
+                "Field Mission #1 (Baseline, Site Verification & Legal Consultations) & Field Mission #2 (Validation, ToT & Mock Recall Drill)",
+                "Airfare (Regional/International Expert), Saint Lucia accommodation, coastal field transport & meals",
                 "7,800.00",
             ],
             [
                 "Stakeholder Validation Workshops, ToT Venues, Printing & Kwéyòl Visual SOP Guides",
-                "Vieux Fort / Praslin / Castries venues, catering, waterproof training binders & visual charts",
+                "Coastal & Castries venues, catering, waterproof Lot-Transfer Voucher binders & dual-track visual charts",
                 "6,360.00",
             ],
             [
                 "Traceability Demonstration Equipment & Waterproof Consumables (TOR §3.5 — Handed Over to DoF)",
-                "6 thermal QR printers, 30k waterproof labels, 8 IP65 scales, 10 rugged tablets, 6 moisture/pH kits, 40 waterproof CTE pads",
+                "6 thermal QR printers, 30k waterproof labels, 8 IP65 scales, 10 rugged tablets, 6 moisture/pH kits, 40 waterproof CTE/voucher pads",
                 "8,440.00",
             ],
             {"style": "total", "cells": ["TOTAL TAX-INCLUSIVE FINANCIAL PROPOSAL (100% WITHIN BE-CLME+ CEILING)", "", "US$113,000.00"]},
@@ -1198,7 +1296,7 @@ def build_full_proposal_docx():
         [
             (
                 "Declaration of Availability & No Conflict of Interest: ",
-                'OECS Trading & Investment Company LLC and The OECS AI Institute formally declare that all three named Key Experts (Project Lead Tessa Marie Boland, MSc; Leandre "Fordy" Rufus, MBE; and B. Cuthbert John, PMP) are fully available for the 8-month consultancy window, hold no conflict of interest with CRFM, CAF, FAO, GEF, or Saint Lucia sea moss commercial buyers/equipment vendors, and accept CRFM\'s 3-week review and 2-week revision acceptance schedule (TOR §8.1).',
+                'OECS Trading & Investment Company LLC and The OECS AI Institute formally declare that all three named Key Experts (Team Leader Tessa Marie Boland, MSc; Deputy Team Leader Leandre "Fordy" Rufus, MBE; and B. Cuthbert John, PMP) are fully available for the 8-month consultancy window, hold no conflict of interest with CRFM, CAF, FAO, GEF, or Saint Lucia sea moss commercial buyers/equipment vendors, and accept CRFM\'s 3-week review and 2-week revision acceptance schedule (TOR §8.1).',
             ),
             (
                 "Open Handover & CRFM / DoF Ownership Commitment (ST-03): ",
