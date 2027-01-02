@@ -993,97 +993,98 @@ def build_full_proposal_docx():
     doc.add_page_break()
     add_prop_section_header(
         doc,
-        "Section 1B · Making a Decentralized Sector Traceable (Operational & Commercial Design)",
-        "Accommodating Independent Growers, Spot Sales, Source Segregation & Species Integrity",
+        "Section 1B · Making a Decentralized Sector Traceable (Six Core Operational Recommendations)",
+        "Dual-Track Custody: Independent Growers, Spot Sales, Source Segregation & Species Integrity",
     )
     p1b = doc.add_paragraph()
     p1b.paragraph_format.space_after = Pt(5)
     p1b.paragraph_format.line_spacing = 1.14
     r1b = p1b.add_run(
         "Rather than forcing Saint Lucia's sea moss growers into a cooperative-only model, our baseline (Product 2) and protocol (Product 3) "
-        "are engineered around how the sector actually operates today — supporting Dual-Track workflows for independent self-drying farmers and voluntary associations alike:"
+        "are engineered around how the sector actually operates today — operationalizing six practical design recommendations across "
+        "Track 1 (Independent Self-Drying Farmers) and Track 2 (Voluntary Associations & Commercial Processors):"
     )
     r1b.font.size = Pt(9.0)
     r1b.font.color.rgb = MUTED
     add_styled_table(
         doc,
-        ["Sector Traceability Challenge", "Operational Solution Led by Team Leader (Boland) & Deputy (Rufus)"],
+        ["Sector Challenge & Recommendation", "Operational Design Led by Team Leader (Boland) & Deputy (Rufus)"],
         [
             [
-                "1. Role of Existing Farmer Associations / Groups",
-                "Assess existing Saint Lucia sea moss associations on the ground (Product 2) to test whether they can serve as voluntary shared-service nodes (scales, moisture meters, thermal QR printers, drying tables) — without forcing independent farmers into mandatory cooperative membership or collective selling.",
+                "1. Position Farmer Associations as Voluntary Service Nodes",
+                "Do not make cooperative membership a prerequisite for traceability. Assess existing Saint Lucia sea moss associations on the ground (Product 2) as optional shared-service nodes (calibrated IP65 scales, moisture meters, solar drying tables, thermal QR printers) while giving independent growers equal direct access to DoF registration and lot coding.",
             ],
             [
-                "2. Supply Arrangements Without Rigid Lock-In",
-                "Avoid rigid exclusive supply contracts that alienate artisanal producers. Instead, evaluate lightweight, voluntary Traceability Participation Agreements & simple Lot-Transfer Vouchers (digital or carbon-copy waterproof slips) anchored by tangible buyer incentives (faster payment, export/hospitality market access, price premiums for verified dry moisture & origin).",
+                "2. Replace Rigid Supply Contracts with Market-Driven Vouchers",
+                "Avoid rigid exclusive supply contracts that alienate artisanal producers. Instead, pilot lightweight, non-exclusive Traceability Participation Agreements & pre-numbered waterproof Lot-Transfer Vouchers (digital or carbon-copy slips) anchored by tangible buyer incentives (faster settlement, hospitality/export market access, and verified moisture/origin price premiums).",
             ],
             [
-                "3. Independent Farmers Drying Own Moss & Selling to Multiple Buyers / Exporters",
-                "Producer-Owned Portable Lots & 1-to-Many Farm-Gate Splitting: An independent farmer who harvests and dries their own moss generates one Farmer Harvest/Dry Lot ID (format approved by DoF) and can sell portions spot-market to multiple processors, local buyers, or exporters at different times. Each sale issues a linked sub-lot transfer voucher deducting weight from the farmer's dry-lot balance — zero exclusivity required.",
+                "3. Producer-Owned Portable Lots for 1-to-Many Spot Sales",
+                "Allow independent farmers who harvest and dry their own moss to generate one DoF-compliant Farmer Harvest/Dry Lot ID per harvest and sell portions spot-market to multiple processors, local buyers, or exporters at different times. Each partial sale issues a linked sub-lot transfer voucher deducting kilograms from the farmer's verified dry-lot mass balance — zero exclusivity required.",
             ],
             [
-                "4. Buyer Verification of Origin",
-                "Any processor, hotel, retailer, or exporter scans the lot QR or enters the human-readable Lot Code against the DoF-governed Zero-PII Verification Registry, instantly confirming active operator status, cultivation zone, species, harvest/dry window, and remaining mass-balance weight — preventing counterfeit 'Saint Lucia sea moss' substitution while keeping farmer PII private.",
+                "4. DoF-Governed Zero-PII Buyer Origin Verification Lookup",
+                "Enable supermarkets, hotels, processors, and exporters to scan any lot QR or enter the Lot Code against a DoF-governed Zero-PII Verification Registry returning: (a) active operator status, (b) cultivation zone, (c) declared species, (d) harvest/dry window & moisture pass, and (e) remaining verified weight — preventing counterfeit substitution while protecting farmer PII.",
             ],
             [
-                "5. Segregation of Verified vs. Unverified Sources",
-                "Apply BRCGS Issue 9 / GlobalG.A.P. Chain-of-Custody controls: (a) physical segregation (colour-coded sacks/dedicated storage racks for Verified vs. Unverified moss), (b) strict digital no-commingling rule (if an aggregator or processor blends verified and unverified moss, the output lot is automatically downgraded to 'Unverified / Mixed Origin' and barred from carrying the verified Saint Lucia origin QR), and (c) mass-balance reconciliation (verified output weight cannot exceed verified input weight).",
+                "5. Enforce Hard Verified vs. Unverified Source Segregation",
+                "Apply BRCGS Issue 9 / GlobalG.A.P. chain-of-custody controls: (a) physical segregation (colour-coded Green = DoF-Verified vs. Grey/Yellow = Unverified racks/sacks/zones), (b) non-overridable digital no-commingling rule (mixing any unverified moss automatically downgrades the entire resulting lot to UNVERIFIED / MIXED ORIGIN and blocks Verified Origin QR issuance), and (c) mass-balance reconciliation (verified output <= verified input).",
             ],
             [
-                "6. Multi-Species Aggregation & Labelling Implications",
-                "Enforce default species-level lot separation between farmed Eucheuma cottonii (Kappaphycus) and native Gracilaria spp. (distinct carrageenan vs. agar properties, drying ratios, market pricing, and customs/HS codes). Undisclosed cross-species bulking is prohibited; where a processor intentionally formulates a blended value-added SKU (e.g., mixed-species gel/drink), the batch record and SLBS label must explicitly declare each parent species and % composition.",
+                "6. Default Single-Species Lots & Explicit Blend Labelling",
+                "Mandate default species-level lot separation between farmed Eucheuma cottonii (Kappaphycus — carrageenan) and native Gracilaria spp. (agar) at harvest, drying, and aggregation to protect drying ratios, gel functionality, pricing integrity, and SLBS/HS customs accuracy. Undisclosed cross-species bulking is prohibited; intentional blended value-added SKUs must explicitly declare each parent species and % composition digitally and on SLBS-compliant labels.",
             ],
         ],
         [2.05, 5.25],
-        font_size=8.3,
+        font_size=8.2,
     )
 
     add_prop_section_header(
         doc,
-        "Section 1C · Legal, Regulatory & Institutional Dimension (Embedded in Products 2, 3 & 6)",
-        "Targeted 8-Domain Legislative, Regulatory & Policy Framework Review",
+        "Section 1C · Legal, Regulatory & Institutional Dimension (Embedded in Products 2, 3, 6 & 8)",
+        "Targeted 8-Domain Legislative, Regulatory & Policy Assessment Framework",
     )
     p1c = doc.add_paragraph()
     p1c.paragraph_format.space_after = Pt(5)
     p1c.paragraph_format.line_spacing = 1.14
     r1c = p1c.add_run(
-        "Led by Ms. Boland & Mr. Rufus in direct consultation with the Department of Fisheries, Legal Liaison, SLBS, Ministry of Health, "
-        "NEMA/PSEPA, and Export Saint Lucia, Product 2 delivers a targeted statutory & institutional gap analysis identifying whether existing "
-        "provisions adequately support traceability or require new policy instruments, subsidiary regulations, administrative SOPs, or interagency MOUs:"
+        "Led by Ms. Boland & Mr. Rufus with DoF, Legal Liaison, SLBS, Ministry of Health, PSEPA/NEMA, and Export Saint Lucia, "
+        "Product 2 classifies each domain as (A) Adequately Supported by Existing Law, (B) Addressable via Administrative SOP / Interagency MOU, "
+        "or (C) Requiring Policy Instrument / Subsidiary Regulation:"
     )
-    r1c.font.size = Pt(9.0)
+    r1c.font.size = Pt(8.9)
     r1c.font.color.rgb = MUTED
     add_styled_table(
         doc,
-        ["Legal / Regulatory Domain", "Targeted Traceability Scope", "Legal / Regulatory Domain", "Targeted Traceability Scope"],
+        ["Statutory / Regulatory Domain", "Core Legal Scope & Target Output", "Statutory / Regulatory Domain", "Core Legal Scope & Target Output"],
         [
             [
                 "1. Fisheries Legislation & Regulations",
-                "Review Saint Lucia Fisheries Act & Regulations for statutory authority over mariculture traceability, landing/lot records & recalls.",
+                "Audit Saint Lucia Fisheries Act authority for mariculture lot records & recalls → Gap memo + draft directive/regulation clause.",
                 "5. Food Safety & Public Health",
-                "Assess Public Health Act / MoH Environmental Health hygiene rules for home-based solar drying vs. commercial gel/powder processing.",
+                "Assess Public Health Act / MoH rules for home solar drying vs. commercial processing → Proportionate GMP hygiene SOP tiers.",
             ],
             [
                 "2. Aquaculture Registration & Authorisation",
-                "Examine DoF registration/licensing pathways for independent farmers, aggregators & processors as the foundation for Operator IDs.",
+                "Examine DoF registration/licensing for independent growers, driers & processors → Streamlined DoF registration SOP linked to IDs.",
                 "6. Product Labelling & Standards (SLBS)",
-                "Align KDEs with SLBS mandatory/voluntary sea moss & food labelling rules (species declaration, moisture, batch/expiry coding).",
+                "Align KDEs with SLBS food & sea moss standards (species, moisture, batch/expiry) → SLBS label & species-blend template.",
             ],
             [
                 "3. Access to & Use of Marine Space",
-                "Review seabed/raft allocation, mooring permits, spatial zoning & conflict resolution with artisanal capture fishers.",
+                "Review seabed/raft allocation, mooring permits & spatial zoning vs. capture fishers → Plot-authorisation criteria for Site IDs.",
                 "7. Export Certification Requirements",
-                "Map DoF/Quarantine/Health export permits & target-market compliance (UK, EU, US FDA Prior Notice / FSMA 204 traceability).",
+                "Map DoF/Quarantine/Health permits & UK/EU/US FDA FSMA 204 lineage rules → Export Traceability Dossier checklist.",
             ],
             [
                 "4. Environmental & Protected Areas",
-                "Confirm compliance with PSEPA / marine reserve permits, carrying capacity, and NEMA / Sustainable Development safeguards.",
+                "Confirm PSEPA / marine reserve permits, carrying capacity & NEMA safeguards → Protected-area CTE-01 onboarding checklist.",
                 "8. Data Protection & Info Sharing",
-                "Ensure Saint Lucia Data Protection Act compliance, Zero-PII public buyer scans, farmer consent & DoF–SLBS–MoH–Export SLU MOUs.",
+                "Verify Saint Lucia Data Protection Act, consent & Zero-PII scans → Farmer consent form + draft DoF–SLBS–MoH–Export SLU MOU.",
             ],
         ],
         [1.55, 2.10, 1.55, 2.10],
-        font_size=8.1,
+        font_size=8.0,
     )
 
     # Section 2
@@ -1106,7 +1107,7 @@ def build_full_proposal_docx():
             ],
             [
                 "Product 2\nBaseline, Sector Governance & 8-Domain Legal Review",
-                "Field Mission #1 across Saint Lucia sea moss zones: map real-world practices of independent self-drying farmers, spot buyers, associations, processors & exporters across Eucheuma cottonii & native Gracilaria. Deliver (a) Dual-Track Operating Model (associations, voluntary vouchers, multi-buyer splits, segregation & species rules), (b) 8-Domain Legislative & Regulatory Review (§1C), and (c) GMP/HACCP, SLBS & UK/EU/US export gap audit.",
+                "Field Mission #1 across Saint Lucia sea moss zones: map real-world practices of independent self-drying farmers, spot buyers, associations, processors & exporters across Eucheuma cottonii & native Gracilaria. Deliver (a) Dual-Track Operating Model (6 recommendations in §1B), (b) 8-Domain Legislative & Regulatory Review (§1C) with A/B/C policy classification, and (c) GMP/HACCP, SLBS & UK/EU/US export gap audit.",
                 "Lead: T. M. Boland\nDeputy: L. Rufus, MBE\nCo: B. C. John, PMP",
                 "M 2.5",
                 "20% (P2+P3)",
@@ -1155,8 +1156,36 @@ def build_full_proposal_docx():
             ],
         ],
         [1.25, 3.65, 1.25, 0.55, 0.60],
-        font_size=8.3,
+        font_size=8.2,
     )
+
+    # Product 1 Joint Co-Design Charter Callout
+    cd = doc.add_table(rows=1, cols=1)
+    cd.alignment = WD_TABLE_ALIGNMENT.CENTER
+    cd.autofit = False
+    prevent_row_split(cd.rows[0])
+    cdc = cd.rows[0].cells[0]
+    cdc.width = Inches(7.3)
+    set_cell_shading(cdc, SEC_HDR_HEX)
+    set_cell_margins(cdc, 70, 70, 115, 110)
+    set_cell_borders(cdc, BORDER_HEX, "4", left_color=CV_TEAL_HEX, left_sz="24")
+    cdp = cdc.paragraphs[0]
+    cdp.paragraph_format.space_after = Pt(0)
+    cdp.paragraph_format.line_spacing = 1.13
+    cdr1 = cdp.add_run("Product 1 (Inception) Joint Co-Design Charter with the Department of Fisheries: ")
+    cdr1.bold = True
+    cdr1.font.size = Pt(8.6)
+    cdr1.font.color.rgb = CV_DARK
+    cdr2 = cdp.add_run(
+        "Immediately upon mobilization, Ms. Boland, Mr. Rufus, and Mr. John will convene a structured co-design session with DoF leadership "
+        "to finalize four foundational decisions prior to field piloting: (1) Site Verification & Selection (objective field criteria to ground-truth "
+        "coastal sites, independent self-drying growers, voluntary associations, and processors); (2) Official Identification Structure (joint review "
+        "and formal adoption of DoF's Operator, Site, and Lot ID grammar); (3) Interagency Legal Review Kick-Off (coordinated DoF, SLBS, MoH, "
+        "PSEPA/NEMA & Export SLU consultations with zero consultation fatigue); and (4) Commercial Buyer & Incentive Alignment (enrolling local "
+        "processors, hotels & exporters to pilot Zero-PII origin verification and reward verified, single-species, properly dried lots)."
+    )
+    cdr2.font.size = Pt(8.6)
+    cdr2.font.color.rgb = INK
 
     # Section 3 & Section 4
     doc.add_page_break()
